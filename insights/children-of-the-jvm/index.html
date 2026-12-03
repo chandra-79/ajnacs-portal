@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Children of the JVM: How New Languages Burst Out of Java | Ajna CS</title>
+<meta name="description" content="Groovy, Scala, Clojure and Kotlin all grew inside the Java Virtual Machine, broke out in their own shapes, and then taught Java how to change. Here is the…">
+<meta name="author" content="Chandra Lanka">
+<link rel="canonical" href="https://ajnacs.com/insights/children-of-the-jvm/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajna Consulting Services">
+<meta property="og:title" content="Children of the JVM: How New Languages Burst Out of Java">
+<meta property="og:description" content="Groovy, Scala, Clojure and Kotlin all grew inside the Java Virtual Machine, broke out in their own shapes, and then taught Java how to change. Here is the…">
+<meta property="og:url" content="https://ajnacs.com/insights/children-of-the-jvm/">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/children-of-the-jvm.png?v=9272c1746985">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Conceptual illustration for Children of the JVM: How New Languages Burst Out of Java: Application, Runtime, System.">
+<meta property="article:published_time" content="2026-12-03">
+
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Children of the JVM: How New Languages Burst Out of Java">
+<meta name="twitter:description" content="Groovy, Scala, Clojure and Kotlin all grew inside the Java Virtual Machine, broke out in their own shapes, and then taught Java how to change. Here is the…">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/children-of-the-jvm.png?v=9272c1746985">
+<meta name="twitter:image:alt" content="Conceptual illustration for Children of the JVM: How New Languages Burst Out of Java: Application, Runtime, System.">
+
+<link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
+<link rel="icon" href="/images/ajna-mark.svg?v=8affdbd5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=8affdbd5">
+<meta name="theme-color" content="#0a1020">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=2b1f3d22">
+<link rel="stylesheet" href="/assets/css/portal.css?v=2b1f3d22">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=2b1f3d22">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=2b1f3d22">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=2b1f3d22">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=2b1f3d22">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
+<script>
+/* Theme and reading preferences are applied before first paint, so the page
+   never flashes the wrong ground or resets someone's text size mid-read. */
+(function(){try{
+var d=document.documentElement,t=localStorage.getItem('acs-theme');
+if(t!=='dark'&&t!=='light'&&t!=='sepia')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);
+['rsize','rwidth','rface'].forEach(function(k){
+  var v=localStorage.getItem('acs-'+k);
+  if(v&&/^[a-z]{1,5}$/.test(v))d.setAttribute('data-'+k,v);
+});
+
+}catch(e){}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Children of the JVM: How New Languages Burst Out of Java","description":"Groovy, Scala, Clojure and Kotlin all grew inside the Java Virtual Machine, broke out in their own shapes, and then taught Java how to change. Here is the family story, and where each language stands in late 2026.","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/children-of-the-jvm/","image":"https://ajnacs.com/assets/og/articles/children-of-the-jvm.png?v=9272c1746985","keywords":"Java, JVM, Programming","articleSection":"Software Engineering","wordCount":2616}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Software Engineering","item":"https://ajnacs.com/learn/software-engineering/"},{"@type":"ListItem","position":4,"name":"Children of the JVM: How New Languages Burst Out of Java"}]}</script>
+</head>
+<body class="article-frame" data-topic="Programming">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell-inner header-inner">
+    <div class="brand">
+      <button class="brand-motion" type="button" data-ajna-motion data-arrival aria-label="Open Ajna logo" aria-pressed="false"><svg class="ajna-mark" viewBox="0 0 100 100" width="56" height="56" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-hdr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-hdr" d="M 50 4 L 96 50"/><path id="k-hdr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-hdr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-hdr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><path id="ll-hdr" d="M 50 50 C 34 30.26, 40.08 9.579999999999998, 50 3 C 59.92 9.579999999999998, 66 30.26, 50 50 Z"/><path id="ls-hdr" d="M 50 50 C 36 33.620000000000005, 41.32 16.46, 50 11 C 58.68 16.46, 64 33.620000000000005, 50 50 Z"/><clipPath id="clip-ll-hdr"><use href="#ll-hdr"/></clipPath><clipPath id="clip-ls-hdr"><use href="#ls-hdr"/></clipPath></defs><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(0) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(45) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(90) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(135) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(180) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(225) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(270) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(315) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-bud"><g class="am-petal" style="--a:0deg"><use href="#t-hdr" fill="#D95547"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.07"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:90deg"><use href="#t-hdr" fill="#E8A347"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.12"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:180deg"><use href="#t-hdr" fill="#348C72"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.05"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:270deg"><use href="#t-hdr" fill="#3B69C4"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.30"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-hdr)"/></g></svg></button>
+      <a class="brand-home" href="/" aria-label="Ajna Consulting Services — home"><span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/topics/" aria-current="location">Topics</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/services/">Services</a>
+      <a href="/notes/">Personal Notes</a>
+      <a href="/insights/#article-search">Search</a>
+      <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="reading-layout">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/topics/">Topics</a> <span aria-hidden="true">/</span> <a href="/learn/software-engineering/">Software Engineering</a></nav>
+      <h1 class="h1">Children of the JVM: How New Languages Burst Out of Java</h1>
+      <p class="lede" style="margin-top:1rem">Groovy, Scala, Clojure and Kotlin all grew inside the Java Virtual Machine, broke out in their own shapes, and then taught Java how to change. Here is the family story, and where each language stands in late 2026.</p>
+      <div class="article-meta">
+        <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
+        <span class="dot" aria-hidden="true"></span><time datetime="2026-12-03">3 Dec 2026</time>
+        
+        <span class="dot"></span><span>12 min read</span>
+        <div class="copy-control">
+    <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
+    <span class="sr-only" id="copyStatus" role="status"></span>
+    <label class="copy-fallback" id="copyFallback" hidden>Page link
+      <input id="copyValue" type="text" readonly>
+      <span>Select and copy this link.</span>
+    </label>
+  </div>
+      </div>
+    </header>
+
+    <div class="article-hero" data-topic="Programming"><img data-article-art="children-of-the-jvm" src="/assets/covers/children-of-the-jvm.svg?v=fa06242c83b4" width="1280" height="720" alt="Conceptual illustration for Children of the JVM: How New Languages Burst Out of Java: Application, Runtime, System." decoding="async" fetchpriority="high"></div>
+<div class="reader-aside"><nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol><li><a href="#a-strange-kind-of-family">A strange kind of family</a></li><li><a href="#why-the-jvm-made-such-a-good-host">Why the JVM made such a good host</a></li><li><a href="#the-first-hatchlings-groovy-jython-jruby">The first hatchlings: Groovy, Jython, JRuby</a></li><li><a href="#scala-the-clever-child-who-argued-at-the-dinner-table">Scala: the clever child who argued at the dinner table</a></li><li><a href="#clojure-the-quiet-one-who-looks-nothing-like-the-family">Clojure: the quiet one who looks nothing like the family</a></li><li><a href="#kotlin-the-child-who-took-over-a-whole-room-of-the-house">Kotlin: the child who took over a whole room of the house</a></li><li><a href="#how-the-children-changed-their-mother">How the children changed their mother</a></li><li><a href="#where-the-children-won-and-where-the-mother-held-on">Where the children won, and where the mother held on</a></li><li><a href="#closing-thoughts-a-family-not-a-horror-film">Closing thoughts: a family, not a horror film</a></li><li><a href="#references-and-further-reading">References and further reading</a></li></ol>
+</nav></div>
+    <div class="article-copy">
+      <div class="prose">
+
+<h2 id="a-strange-kind-of-family"><a class="h-anchor" href="#a-strange-kind-of-family" aria-hidden="true" tabindex="-1">#</a>A strange kind of family</h2>
+<p>Java did not just raise one language. It carried a whole brood, and several of them broke out, grew up fast, and went on to tell their mother how to live.</p>
+<p>Think of the old science-fiction film scene. A creature grows quietly inside a host, feeding on everything the host eats. One day it bursts out, small and odd-looking, and within weeks it is taller than everyone in the room. That is roughly the story of the languages born on the Java Virtual Machine.</p>
+<p>Keep three roles in mind as you read:</p>
+<ul>
+<li><strong>The mother</strong> is Java the language: steady, verbose, careful, a little slow to change.</li>
+<li><strong>The womb</strong> is the JVM: the runtime, the garbage collector, the JIT compiler and thirty years of libraries. This is what every child feeds on.</li>
+<li><strong>The children</strong> are Groovy, Scala, Clojure, Kotlin and their smaller siblings. Each one eats the same food as the mother, but grows into a different shape.</li>
+</ul>
+<p>The twist in this family story is a happy one. The mother did not die when the children burst out. She watched them, learned from them, and slowly grew new limbs of her own.</p>
+<p><figure><img src="/images/children-of-the-jvm.svg" alt="The JVM family: Java the mother, five children breaking out, ideas flowing back" loading="lazy" decoding="async"></figure></p>
+<p>Each child cracks through the JVM&#39;s wall and grows its own way. Kotlin, marked in colour, is the one that took over a room of the house. The dashed path shows the best ideas travelling back to the mother.</p>
+<h2 id="why-the-jvm-made-such-a-good-host"><a class="h-anchor" href="#why-the-jvm-made-such-a-good-host" aria-hidden="true" tabindex="-1">#</a>Why the JVM made such a good host</h2>
+<p>The JVM never cared which language wrote the bytecode it runs. That one fact is why so many children could grow inside it.</p>
+<p>When Sun shipped Java in 1995, the plan was &quot;write once, run anywhere&quot;. The Java compiler turns source code into <code>.class</code> files full of bytecode, and the JVM runs that bytecode on any machine. But the JVM only reads bytecode. If you can write a compiler that produces valid class files, the JVM will happily run your language too, with no questions asked.</p>
+<p>So a new language got four gifts on day one:</p>
+<ol>
+<li><strong>A fast engine.</strong> The HotSpot JIT compiler had years of tuning behind it. A new language got that speed for free.</li>
+<li><strong>A garbage collector.</strong> Nobody had to write their own memory manager.</li>
+<li><strong>Every Java library ever written.</strong> Database drivers, web servers, logging, XML, messaging. A baby language could call all of it from its first day.</li>
+<li><strong>A ready audience.</strong> Millions of Java developers already had the JVM installed at work.</li>
+</ol>
+<p>One more gift came later. In Java 7 (2011), the JVM added the <code>invokedynamic</code> instruction. It was built mainly for the dynamic children like Groovy and JRuby, so they could call methods without heavy reflection tricks. Java itself later used it for lambdas. That is the first sign of the family pattern: something built for the children ended up feeding the mother.</p>
+<h2 id="the-first-hatchlings-groovy-jython-jruby"><a class="h-anchor" href="#the-first-hatchlings-groovy-jython-jruby" aria-hidden="true" tabindex="-1">#</a>The first hatchlings: Groovy, Jython, JRuby</h2>
+<p>The first children were scripting languages, and they were born out of plain impatience with how much typing Java needed.</p>
+<p>In the early 2000s, writing a small Java program meant a class, a <code>public static void main</code>, getters, setters and checked exceptions. People who had used Python or Ruby wanted that lighter feel without leaving the JVM.</p>
+<ul>
+<li><strong>Jython</strong> (late 1990s) put Python on the JVM. It was useful for scripting Java apps, but it stayed on Python 2 for years and slowly faded.</li>
+<li><strong>JRuby</strong> put Ruby on the JVM. It had a real moment around 2008 to 2012, when teams ran Rails apps on JVM servers for better threads and deployment. It is still maintained today, but it is a niche choice.</li>
+<li><strong>Groovy</strong> (2003) was the one that stuck. It looked almost like Java, so a Java developer could read it on day one, but it dropped the semicolons, added closures and made lists and maps feel natural.</li>
+</ul>
+<p>Groovy found its home in build and test tooling. Gradle build scripts were written in Groovy for years, Jenkins pipelines still are, and the Spock testing framework is a favourite in many Java shops. It is still alive and well: <a href="https://groovy-lang.org/releasenotes/groovy-5.0.html" rel="noopener" target="_blank">Apache Groovy 5.0</a> supports JDK 11 to 25, and it now adds more than 2000 helper methods to over 150 JDK classes. In our story, Groovy is the cheerful first child who never left the house. It helps with chores and gets along with everyone.</p>
+<h2 id="scala-the-clever-child-who-argued-at-the-dinner-table"><a class="h-anchor" href="#scala-the-clever-child-who-argued-at-the-dinner-table" aria-hidden="true" tabindex="-1">#</a>Scala: the clever child who argued at the dinner table</h2>
+<p>Scala was the first child to openly say that its mother was doing things wrong, and it was right about most of them.</p>
+<p>Martin Odersky released Scala in 2004. He was no outsider. He had worked on Java generics and wrote the compiler that became <code>javac</code> in Java 1.3. So Scala was born from someone who knew the mother very well and had ideas she was not ready for.</p>
+<p>Scala mixed object-oriented and functional programming. From the start it had:</p>
+<ul>
+<li>functions as values, years before Java had lambdas</li>
+<li>immutable collections as the default</li>
+<li>pattern matching and case classes</li>
+<li>type inference, so you wrote far fewer type names</li>
+<li>traits, a richer form of interfaces</li>
+</ul>
+<p>Around 2010 to 2015 Scala was the exciting place to be. Twitter moved parts of its backend to it. Apache Spark and Apache Kafka were written in it. Akka brought the actor model for concurrency. If you worked in big data then, you probably met Scala.</p>
+<p>Then the child got complicated. Implicits, heavy type-level tricks and long compile times scared away many teams. Binary breaks between 2.x versions made upgrades painful. Kafka slowly moved its newer code to Java.</p>
+<p>Scala 3 (2021) was a cleaner rebirth. Today <a href="https://endoflife.date/scala" rel="noopener" target="_blank">Scala 3.9 is the long-term support line</a>, released in September 2026 (Scala 3.10 followed in October as the newest feature release), and a <a href="https://devnewsletter.com/p/state-of-scala-2026/" rel="noopener" target="_blank">2026 community survey</a> describes a small but well-paid niche. The clever child did not take over the house, but nearly every idea it shouted at dinner is now part of the mother&#39;s own cooking.</p>
+<h2 id="clojure-the-quiet-one-who-looks-nothing-like-the-family"><a class="h-anchor" href="#clojure-the-quiet-one-who-looks-nothing-like-the-family" aria-hidden="true" tabindex="-1">#</a>Clojure: the quiet one who looks nothing like the family</h2>
+<p>Clojure is the child that came out looking completely alien, all parentheses, and still turned out to be one of the most thoughtful members of the family.</p>
+<p>Rich Hickey released Clojure in 2007. It is a Lisp, so code looks like <code>(map inc [1 2 3])</code> rather than anything Java-shaped. Hickey&#39;s big idea was that shared, changing state is the root of most bugs. So in Clojure, data is immutable by default, and the language gives you careful tools (atoms, refs, agents) for the rare places where things must change.</p>
+<p>Clojure never tried to win a popularity contest. It found loyal users in finance, data work and companies like Nubank, which runs a huge banking platform on it. It also has ClojureScript, which runs the same ideas in the browser.</p>
+<p>What makes Clojure interesting today is how closely it still holds its mother&#39;s hand. The <a href="https://clojure.org/news/2024/09/05/clojure-1-12-0" rel="noopener" target="_blank">Clojure 1.12 release</a> was mostly about smoother Java interop: Java methods can now be passed around as plain functions. The <a href="https://clojure.org/releases/downloads" rel="noopener" target="_blank">current stable release is 1.12.8</a>, and the team now recommends running it on Java 25.</p>
+<h2 id="kotlin-the-child-who-took-over-a-whole-room-of-the-house"><a class="h-anchor" href="#kotlin-the-child-who-took-over-a-whole-room-of-the-house" aria-hidden="true" tabindex="-1">#</a>Kotlin: the child who took over a whole room of the house</h2>
+<p>Kotlin is the one child that truly pushed its mother aside, at least on Android.</p>
+<p>JetBrains, the company behind IntelliJ IDEA, began work on Kotlin in 2010, unveiled it in 2011 and shipped 1.0 in 2016. Their goal was practical, not academic. They wanted a better Java for their own huge codebase, one that compiled fast, worked with their existing Java code line by line, and fixed the daily annoyances.</p>
+<p>Kotlin&#39;s main gifts were simple ones that developers felt on the first day:</p>
+<ul>
+<li><strong>Null safety in the type system.</strong> <code>String</code> and <code>String?</code> are different types, so most <code>NullPointerException</code> bugs are caught at compile time.</li>
+<li><strong>Data classes</strong>, so a plain value class is one line instead of fifty.</li>
+<li><strong>Extension functions</strong>, smart casts and sensible defaults.</li>
+<li><strong>Coroutines</strong>, a friendly way to write async code that reads top to bottom.</li>
+<li><strong>Full two-way interop.</strong> Kotlin and Java files can live side by side in the same project.</li>
+</ul>
+<p>The moment the alien burst out was Google I/O 2017. Google <a href="https://android-developers.googleblog.com/2022/08/celebrating-5-years-of-kotlin-on-android.html" rel="noopener" target="_blank">announced official Kotlin support for Android</a>, and in 2019 it went further and declared Android <a href="https://developer.android.com/kotlin/first" rel="noopener" target="_blank">Kotlin-first</a>. Jetpack Compose, Android&#39;s modern UI toolkit, works only in Kotlin.</p>
+<p>Kotlin also grew up fast. Kotlin 2.0 (May 2024) brought the new K2 compiler, and <a href="https://kotlinlang.org/docs/whatsnew23.html" rel="noopener" target="_blank">Kotlin 2.3</a>, released in December 2025, added Java 25 support. <a href="https://kotlinlang.org/docs/whatsnew24.html" rel="noopener" target="_blank">Kotlin 2.4</a> followed in June 2026 with stable context parameters and Java 26 support, and Kotlin 2.5.0 shipped on 2 December 2026. It is now used for Spring Boot backends too, and Kotlin Multiplatform lets teams share code across Android, iOS, desktop and web.</p>
+<h2 id="how-the-children-changed-their-mother"><a class="h-anchor" href="#how-the-children-changed-their-mother" aria-hidden="true" tabindex="-1">#</a>How the children changed their mother</h2>
+<p>Almost every big Java feature of the last twelve years is something one of the children proved first. The mother watched, waited, and then took the idea in her own careful way.</p>
+<p>For a long stretch, Java moved slowly. Java 6 (2006) to Java 7 (2011) took five years, and Java 8 came three years after that. During that gap, Scala, Groovy and later Kotlin showed developers what a friendlier JVM language felt like. Many Java teams felt left behind. That pressure mattered.</p>
+<p>In 2017 Java switched to a release every six months. Since then it has borrowed steadily:</p>
+<div class="table-wrap"><table><thead><tr><th>Java feature</th><th>Java version</th><th>Where the idea was already living on the JVM</th></tr></thead><tbody><tr><td>Lambdas and streams</td><td>Java 8 (2014)</td><td>Groovy closures, Scala functions and collections</td></tr><tr><td>Local type inference (<code>var</code>)</td><td>Java 10 (2018)</td><td>Scala <code>val</code>/<code>var</code>, Kotlin <code>val</code>/<code>var</code></td></tr><tr><td>Switch expressions</td><td>Java 14 (2020)</td><td>Scala <code>match</code>, Kotlin <code>when</code></td></tr><tr><td>Text blocks (multi-line strings)</td><td>Java 15 (2020)</td><td>Groovy and Scala triple-quoted strings</td></tr><tr><td>Records</td><td>Java 16 (2021)</td><td>Scala case classes, Kotlin data classes</td></tr><tr><td>Sealed classes</td><td>Java 17 (2021)</td><td>Scala sealed traits, Kotlin sealed classes</td></tr><tr><td>Pattern matching for switch and record patterns</td><td>Java 21 (2023)</td><td>Scala pattern matching</td></tr><tr><td>Virtual threads</td><td>Java 21 (2023)</td><td>Kotlin coroutines and Akka showed demand for cheap concurrency</td></tr><tr><td>Compact source files, <code>void main()</code></td><td>Java 25 (2025)</td><td>Groovy scripts, Kotlin top-level functions</td></tr></tbody></table></div>
+<p>To be fair to the mother, she rarely copied exactly. Virtual threads, for example, keep the plain blocking style that Java developers already know, instead of asking them to learn async keywords. Records are deliberately simpler than Scala case classes. Java&#39;s habit is to wait until an idea has been tested in the wild, then build a version that will still work in twenty years.</p>
+<p>The newest long-term support mother, <a href="https://www.infoq.com/news/2025/09/java25-released/" rel="noopener" target="_blank">Java 25</a>, arrived on 16 September 2025 as the first long-term support release since Java 21, with 18 JEPs. Feature releases kept coming after it: <a href="https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/" rel="noopener" target="_blank">Java 27</a> shipped on 15 September 2026, and Project Valhalla is now previewing in JDK 28 early-access builds. Java 25 even lets beginners write a program with just <code>void main()</code>. <a href="https://heise.de/-10421922" rel="noopener" target="_blank">Groovy 5 supported that same style</a> right away, which is a nice reversal: now the child copies the mother.</p>
+<p>One gap remains. Java still has no built-in null safety like Kotlin&#39;s <code>String?</code>. Work on null-restricted types is under way as part of Project Valhalla, but it has not shipped yet.</p>
+<h2 id="where-the-children-won-and-where-the-mother-held-on"><a class="h-anchor" href="#where-the-children-won-and-where-the-mother-held-on" aria-hidden="true" tabindex="-1">#</a>Where the children won, and where the mother held on</h2>
+<p>Only one child truly replaced Java in a big area, and that is Kotlin on Android. Everywhere else, the children found their own rooms while Java kept the main house.</p>
+<div class="table-wrap"><table><thead><tr><th>Language</th><th>Born</th><th>Status in late 2026</th><th>Where it beat or replaced Java</th><th>Where Java still rules</th></tr></thead><tbody><tr><td>Kotlin</td><td>2011 (1.0 in 2016)</td><td>Kotlin 2.5 line (2.5.0 shipped December 2026), very active</td><td>Android apps (Kotlin-first since 2019); popular for new Spring services</td><td>Large existing enterprise codebases</td></tr><tr><td>Scala</td><td>2004</td><td>Scala 3.9 LTS and 3.10, small but strong community</td><td>Data engineering (Spark), functional backends</td><td>General enterprise work; Kafka&#39;s newer code</td></tr><tr><td>Groovy</td><td>2003</td><td>Groovy 5.x, stable</td><td>Jenkins pipelines, Spock tests, scripting</td><td>Application code itself</td></tr><tr><td>Clojure</td><td>2007</td><td>1.12.8, slow and steady by design</td><td>Data-heavy and finance systems that value immutability</td><td>Almost everywhere else</td></tr><tr><td>JRuby</td><td>2001</td><td>Maintained, niche</td><td>Running Ruby apps on JVM servers</td><td>Most JVM work</td></tr><tr><td>Jython</td><td>1997</td><td>Largely faded</td><td>Older scripting inside Java tools</td><td>Most JVM work</td></tr></tbody></table></div>
+<p>A few honest notes on this picture:</p>
+<ul>
+<li><strong>Gradle is a good example of a child moving rooms.</strong> Gradle builds were Groovy for years. Kotlin DSL is now the default for new Gradle projects, so one child quietly passed a room to another.</li>
+<li><strong>Java itself got more popular with its children around.</strong> Many teams that once moved to Scala for nicer code now find modern Java good enough and easier to hire for.</li>
+<li><strong>The JVM is the real winner.</strong> Every language on this table depends on it. Improvements like faster garbage collectors and virtual threads help all the children at once.</li>
+</ul>
+<h2 id="closing-thoughts-a-family-not-a-horror-film"><a class="h-anchor" href="#closing-thoughts-a-family-not-a-horror-film" aria-hidden="true" tabindex="-1">#</a>Closing thoughts: a family, not a horror film</h2>
+<p>The alien-birth picture is fun, but the ending is kinder than the film. The children burst out, yes. Yet none of them killed the host, because all of them still need her to live.</p>
+<p>If you are choosing today, a simple rule of thumb works well:</p>
+<ul>
+<li>Building an Android app: start with Kotlin.</li>
+<li>Building a typical backend service: modern Java (21 or 25) or Kotlin are both sound choices. Pick what your team reads most easily.</li>
+<li>Doing heavy data work or love functional style: Scala or Clojure will reward the effort.</li>
+<li>Writing build scripts, pipelines or tests: Groovy still earns its keep.</li>
+</ul>
+<p>The best part of the story is that you are not really choosing between enemies. You can mix Java and Kotlin in the same project, call Java libraries from Clojure, and run all of them on the same JVM. It is one big, slightly odd-looking family sitting around the same table.</p>
+<h2 id="references-and-further-reading"><a class="h-anchor" href="#references-and-further-reading" aria-hidden="true" tabindex="-1">#</a>References and further reading</h2>
+<p><strong>Sources used for this article</strong></p>
+<ul>
+<li><a href="https://developer.android.com/kotlin/first" rel="noopener" target="_blank">Android&#39;s Kotlin-first approach</a> (Android Developers)</li>
+<li><a href="https://android-developers.googleblog.com/2022/08/celebrating-5-years-of-kotlin-on-android.html" rel="noopener" target="_blank">Celebrating 5 years of Kotlin on Android</a> (Android Developers Blog, 2022)</li>
+<li><a href="https://kotlinlang.org/docs/whatsnew23.html" rel="noopener" target="_blank">What&#39;s new in Kotlin 2.3.0</a> (kotlinlang.org)</li>
+<li><a href="https://kotlinlang.org/docs/releases.html" rel="noopener" target="_blank">Kotlin releases</a> (kotlinlang.org)</li>
+<li><a href="https://kotlinlang.org/docs/k2-compiler-migration-guide.html" rel="noopener" target="_blank">Kotlin K2 compiler migration guide</a> (kotlinlang.org)</li>
+<li><a href="https://www.infoq.com/news/2025/09/java25-released/" rel="noopener" target="_blank">Java 25 released</a> (InfoQ, September 2025)</li>
+<li><a href="https://www.oracle.com/news/announcement/oracle-releases-java-25-2025-09-16/" rel="noopener" target="_blank">Oracle Releases Java 25</a> (Oracle press release)</li>
+<li><a href="https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/" rel="noopener" target="_blank">Oracle Releases Java 27</a> (Oracle press release, September 2026)</li>
+<li><a href="https://www.azul.com/blog/a-java-champions-guide-to-jdk-25-features/" rel="noopener" target="_blank">A Java Champion&#39;s guide to JDK 25 features</a> (Azul)</li>
+<li><a href="https://endoflife.date/scala" rel="noopener" target="_blank">Scala release history</a> (endoflife.date)</li>
+<li><a href="https://devnewsletter.com/p/state-of-scala-2026/" rel="noopener" target="_blank">State of Scala 2026</a> (Dev Newsletter, February 2026)</li>
+<li><a href="https://groovy-lang.org/releasenotes/groovy-5.0.html" rel="noopener" target="_blank">Release notes for Groovy 5.0</a> (groovy-lang.org)</li>
+<li><a href="https://heise.de/-10421922" rel="noopener" target="_blank">Apache Groovy 5.0 brings compact source notations</a> (heise online)</li>
+<li><a href="https://clojure.org/news/2024/09/05/clojure-1-12-0" rel="noopener" target="_blank">Clojure 1.12.0 release notes</a> (clojure.org)</li>
+<li><a href="https://clojure.org/releases/downloads" rel="noopener" target="_blank">Clojure downloads and current release</a> (clojure.org)</li>
+</ul>
+<p><strong>Further reading</strong></p>
+<ul>
+<li><a href="https://openjdk.org/jeps/0" rel="noopener" target="_blank">JEP 0: the JEP index</a> (OpenJDK): every Java feature proposal, with the reasoning behind it</li>
+<li><a href="https://openjdk.org/jeps/444" rel="noopener" target="_blank">JEP 444: Virtual Threads</a> (OpenJDK)</li>
+<li><a href="https://openjdk.org/jeps/395" rel="noopener" target="_blank">JEP 395: Records</a> (OpenJDK)</li>
+<li><a href="https://openjdk.org/projects/valhalla/" rel="noopener" target="_blank">Project Valhalla</a> (OpenJDK): value classes and the road to null-restricted types</li>
+<li><a href="https://jcp.org/en/jsr/detail?id=292" rel="noopener" target="_blank">JSR 292: invokedynamic</a> (Java Community Process)</li>
+<li><a href="https://kotlinlang.org/docs/home.html" rel="noopener" target="_blank">Kotlin documentation</a> and <a href="https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html" rel="noopener" target="_blank">Kotlin for Java developers</a></li>
+<li><a href="https://docs.scala-lang.org/scala3/book/introduction.html" rel="noopener" target="_blank">Scala 3 Book</a> (scala-lang.org)</li>
+<li><a href="https://clojure.org/about/rationale" rel="noopener" target="_blank">Rationale for Clojure</a> by Rich Hickey (clojure.org)</li>
+<li><a href="https://groovy-lang.org/documentation.html" rel="noopener" target="_blank">Groovy documentation</a> (groovy-lang.org)</li>
+</ul>
+
+      </div>
+
+
+
+
+<aside class="refs" aria-labelledby="refs-h">
+  <h2 id="refs-h" class="refs-title">References &amp; further reading</h2>
+  <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
+  <ul>
+    <li><a href="https://kafka.apache.org/documentation/" rel="noopener" target="_blank">Apache Kafka documentation</a><span>Partitioning, consumer groups and delivery semantics.</span></li>
+    <li><a href="https://spark.apache.org/docs/latest/" rel="noopener" target="_blank">Apache Spark</a><span>Execution model and tuning.</span></li>
+  </ul>
+</aside>
+
+
+
+
+      <section class="lane-reading" data-lane-continuation="software-engineering" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#50764b"><h2 id="lane-reading-title" class="h3">Continue in Software Engineering</h2><a class="lane-reading-next" data-lane-next href="/insights/java-graalvm-native-image/"><strong>GraalVM Native Image for Enterprise Java: When Compiling Ahead of Time Pays</strong><span class="lane-reading-reason">Continue with java in another part of this topic.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/java-jvm-tuning-production/"><strong>JVM Tuning for Production: Heap, GC, and the Flags Worth Setting in 2026</strong><span class="lane-reading-reason">Another perspective on java.</span></a></li><li><a data-lane-related href="/insights/java-virtual-threads-enterprise/"><strong>Virtual Threads in the Enterprise: What Changes, What Doesn&#39;t, and What Breaks</strong><span class="lane-reading-reason">Another perspective on java.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/software-engineering/">All Software Engineering articles</a></section>
+      <footer class="article-foot">
+        <div class="row" style="gap:.4rem">
+          <a class="chip" href="/topics/java/">Java</a><a class="chip" href="/topics/jvm/">JVM</a><a class="chip" href="/topics/programming/">Programming</a>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="writing-promos" aria-label="Promotions" data-ad-slot="article-rail">
+  <p class="promo-label">From our projects</p>
+  <div class="promo-cards">
+    <section class="promo-card promo-techknowen" aria-label="TechKnowen">
+      <p class="promo-name">TechKnowen</p>
+      <p>Practical reading on software, architecture, and engineering.</p>
+      <a class="card-destination" href="https://www.techknowen.com/" rel="noopener">Explore TechKnowen</a>
+    </section>
+    <section class="promo-card promo-ziggle" aria-label="Ziggle">
+      <p class="promo-name">Ziggle</p>
+      <p>A new place to play brain teasers.</p>
+      <a class="card-destination" href="/projects/ziggle/">Ziggle preview</a> <span class="promo-status">Coming soon</span>
+    </section>
+  </div>
+</aside>
+  </div>
+
+  
+
+  <section class="section">
+    <div class="art-wrap"><div class="cta-panel">
+      <h2 class="h2">Working on this in production?</h2>
+      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/services/">See what we do</a>
+      </div>
+    </div></div>
+  </section>
+</article>
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
+<div class="reader-tools">
+  <button class="icon-btn" id="readerBtn" type="button" aria-expanded="false" aria-controls="readerPanel" title="Reading settings" aria-label="Reading settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode" aria-label="Enter focus mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+</div>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-label="Reading settings" hidden>
+  <fieldset><legend>Text size</legend>
+    <div class="seg" data-pref="rsize">
+      <button type="button" data-val="s" aria-pressed="false"><span class="sample s">Aa</span>Small</button><button type="button" data-val="m" aria-pressed="false"><span class="sample ">Aa</span>Default</button><button type="button" data-val="l" aria-pressed="false"><span class="sample l">Aa</span>Large</button><button type="button" data-val="xl" aria-pressed="false"><span class="sample l">Aa</span>Largest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Ground</legend>
+    <div class="seg" data-pref="theme">
+      <button type="button" data-val="light" aria-pressed="false"><span class="swatch light"></span>Light</button><button type="button" data-val="sepia" aria-pressed="false"><span class="swatch sepia"></span>Sepia</button><button type="button" data-val="dark" aria-pressed="false"><span class="swatch dark"></span>Dark</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Column width</legend>
+    <div class="seg" data-pref="rwidth">
+      <button type="button" data-val="s" aria-pressed="false">Narrow</button><button type="button" data-val="m" aria-pressed="false">Default</button><button type="button" data-val="l" aria-pressed="false">Wide</button><button type="button" data-val="xl" aria-pressed="false">Widest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Typeface</legend>
+    <div class="seg" data-pref="rface">
+      <button type="button" data-val="sans" aria-pressed="false"><span class="sample">Aa</span>Sans</button>
+      <button type="button" data-val="serif" aria-pressed="false"><span class="sample serif">Aa</span>Serif</button>
+    </div>
+  </fieldset>
+  <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
+  <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
+  <p class="reader-note">Reading preferences are saved in this browser.</p>
+</div>
+<button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
+
+<div class="chapter-bar" id="chapterBar">
+  <div class="chapter-where">
+    <b>Children of the JVM: How New Languages Burst Out of Java</b>
+    <span>Software Engineering</span>
+  </div>
+  <span class="chapter-left" id="chapterLeft"></span>
+  <nav class="chapter-step" aria-label="Article navigation">
+    <a href="/insights/python-async-production/" aria-label="Previous: Async Python in Production: What asyncio Buys You, and What It Costs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="/insights/java-graalvm-native-image/" aria-label="Next: GraalVM Native Image for Enterprise Java: When Compiling Ahead of Time Pays"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell-inner">
+    <div class="grid g-4" style="gap:2rem">
+      <div>
+        <a class="brand" href="/" style="color:#fff;margin-bottom:.9rem" aria-label="Ajna Consulting Services — home">
+          <svg class="ajna-mark is-still" viewBox="0 0 100 100" width="52" height="52" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-ftr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-ftr" d="M 50 4 L 96 50"/><path id="k-ftr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-ftr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-ftr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><g class="am-bud"><g transform="rotate(0 50 50)"><use href="#t-ftr" fill="#D95547"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.07"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(90 50 50)"><use href="#t-ftr" fill="#E8A347"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.12"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(180 50 50)"><use href="#t-ftr" fill="#348C72"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.05"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(270 50 50)"><use href="#t-ftr" fill="#3B69C4"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.30"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-ftr)"/></g></svg>
+          <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
+        </a>
+        <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
+          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+        </p>
+        <div class="social" style="margin-top:1.1rem">
+          <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>
+          <a href="https://techknowen.com" rel="noopener" aria-label="TechKnowen blog"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v3H4zm0 5h16v13l-8-4-8 4z"/></svg></a>
+          <a href="/feed.xml" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3a6.6 6.6 0 0 1 6.6 6.6h3A9.6 9.6 0 0 0 4 10.2zM4 4v3c7.2 0 13 5.8 13 13h3C20 11.2 12.8 4 4 4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-title">Services</h2>
+        <ul>
+          <li><a href="/services/#architecture">Enterprise architecture</a></li>
+          <li><a href="/services/#ai">AI &amp; MLOps</a></li>
+          <li><a href="/services/#training">Technical enablement</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Insights</h2>
+        <ul>
+          <li><a href="/insights/">All articles</a></li>
+          <li><a href="/field-guides/">Field guides</a></li>
+          <li><a href="/deep-dives/">Deep dives</a></li>
+          <li><a href="/follow/">Follow new writing</a></li>
+          <li><a href="/series/">Series</a></li>
+          <li><a href="/topics/">Topics</a></li>
+          <li><a href="/notes/">Personal notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@ajnacs.com">info@ajnacs.com</a></li>
+          <li><a href="/contact/">Start an engagement</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> Ajna Consulting Services. All rights reserved.</span>
+      <span style="display:flex;gap:1.2rem"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=2b1f3d22" defer></script>
+
+<script type="module" src="/assets/js/brand-motion.mjs?v=2b1f3d22"></script>
+</body>
+</html>
