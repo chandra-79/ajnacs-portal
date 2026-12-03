@@ -20,9 +20,7 @@ Keep three roles in mind as you read:
 
 The twist in this family story is a happy one. The mother did not die when the children burst out. She watched them, learned from them, and slowly grew new limbs of her own.
 
-![The JVM family: Java the mother, five children breaking out, ideas flowing back](/images/children-of-the-jvm.svg)
-
-Each child cracks through the JVM's wall and grows its own way. Kotlin, marked in colour, is the one that took over a room of the house. The dashed path shows the best ideas travelling back to the mother.
+In the picture at the top of this post, each child cracks through the JVM's wall and grows its own way. Kotlin, marked in colour, is the one that took over a room of the house. The dashed path shows the best ideas travelling back to the mother.
 
 ## Why the JVM made such a good host
 
