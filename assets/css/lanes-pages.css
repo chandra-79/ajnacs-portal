@@ -195,6 +195,7 @@
 .field-index-count { margin-block: .65rem; }
 .field-index-list { list-style: none; padding: 0; border-block-end: 1px solid var(--line); }
 .field-index-row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .45rem 1rem;
@@ -203,6 +204,7 @@
   border-block-start: 1px solid var(--line);
 }
 .field-index-row .card-destination { text-decoration: none; }
+.field-index-row a:not(.card-destination) { position: relative; z-index: 1; }
 .field-index-row .card-destination:hover { text-decoration: underline; }
 .field-index-title p {
   color: var(--text-2);
