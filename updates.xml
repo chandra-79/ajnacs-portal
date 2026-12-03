@@ -5,7 +5,7 @@
   <link rel="self" href="https://ajnacs.com/updates.xml"/>
   <link href="https://ajnacs.com/follow/"/>
   <icon>https://ajnacs.com/favicon.png</icon>
-  <updated>2026-11-30T09:00:00.000Z</updated>
+  <updated>2026-12-02T09:00:00.000Z</updated>
   <author><name>Ajna Consulting Services</name></author>
   <entry>
     <title>SRE Toil: How to Measure It and Decide What to Automate</title>
@@ -30,6 +30,14 @@
     <published>2025-10-15T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Reconcile effective cloud cost, allocate shared services, and compare spend per completed business unit using a repeatable worksheet.</summary>
+  </entry>
+  <entry>
+    <title>Observability in Distributed Systems: Logs, Metrics, and Traces Are Not Interchangeable</title>
+    <id>https://ajnacs.com/insights/observability-distributed-systems/</id>
+    <link href="https://ajnacs.com/insights/observability-distributed-systems/"/>
+    <published>2026-12-02T09:00:00.000Z</published>
+    <updated>2026-12-02T09:00:00.000Z</updated>
+    <summary>Logs, metrics, and traces each answer different questions about a distributed system. Understanding the distinction matters when something breaks at 2am and you need to find the cause quickly.</summary>
   </entry>
   <entry>
     <title>Monitoring AI Models in Production: The Observability Stack Nobody Talks About</title>
@@ -318,13 +326,5 @@
     <published>2026-06-02T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>How Linux namespaces isolate processes, filesystems, networks, and users — and how cgroups enforce resource limits. The primitives that Docker, Kubernetes, and every container runtime are built on.</summary>
-  </entry>
-  <entry>
-    <title>Designing an Internal Developer Platform: Abstraction Layers, Golden Paths, and the Governance Balance</title>
-    <id>https://ajnacs.com/insights/platform-eng-idp-design/</id>
-    <link href="https://ajnacs.com/insights/platform-eng-idp-design/"/>
-    <published>2026-05-19T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>How to design the abstraction layer between your platform and your application teams — what to hide, what to expose, and how to build the golden paths that make good practices the easy practices.</summary>
   </entry>
 </feed>

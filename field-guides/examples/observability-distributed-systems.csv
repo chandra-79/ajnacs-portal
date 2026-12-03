@@ -1,0 +1,4 @@
+"label","value","unit","data_origin","method"
+"Queue waiting","700","ms","synthetic","Synthetic nonoverlapping timeline: 700+200+100=1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way."
+"Worker execution","200","ms","synthetic","Synthetic nonoverlapping timeline: 700+200+100=1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way."
+"Result publication","100","ms","synthetic","Synthetic nonoverlapping timeline: 700+200+100=1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way."
