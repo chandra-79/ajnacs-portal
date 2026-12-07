@@ -5,7 +5,7 @@
   <link rel="self" href="https://ajnacs.com/updates.xml"/>
   <link href="https://ajnacs.com/follow/"/>
   <icon>https://ajnacs.com/favicon.png</icon>
-  <updated>2026-12-04T09:00:00.000Z</updated>
+  <updated>2026-12-07T09:00:00.000Z</updated>
   <author><name>Ajna Consulting Services</name></author>
   <entry>
     <title>SRE Toil: How to Measure It and Decide What to Automate</title>
@@ -30,6 +30,14 @@
     <published>2025-10-15T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Reconcile effective cloud cost, allocate shared services, and compare spend per completed business unit using a repeatable worksheet.</summary>
+  </entry>
+  <entry>
+    <title>Technical Roadmap Planning: How to Build One That Gets Used</title>
+    <id>https://ajnacs.com/insights/technical-roadmap-planning/</id>
+    <link href="https://ajnacs.com/insights/technical-roadmap-planning/"/>
+    <published>2026-12-07T09:00:00.000Z</published>
+    <updated>2026-12-07T09:00:00.000Z</updated>
+    <summary>Most technical roadmaps are either too abstract to act on or too granular to survive contact with reality. The version that actually works balances strategic intent with enough specificity to coordinate across teams.</summary>
   </entry>
   <entry>
     <title>Technical Debt Triage: A Framework for Prioritising What to Actually Fix</title>
@@ -318,13 +326,5 @@
     <published>2026-07-06T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Cloud cost overruns that show up in the monthly invoice are already weeks old. Here&#39;s how to set up anomaly detection that catches cost spikes in hours, with enough context to diagnose the cause quickly.</summary>
-  </entry>
-  <entry>
-    <title>Writing Production-Grade Dockerfiles: The Decisions That Actually Matter</title>
-    <id>https://ajnacs.com/insights/containers-production-dockerfiles/</id>
-    <link href="https://ajnacs.com/insights/containers-production-dockerfiles/"/>
-    <published>2026-06-24T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>Multi-stage builds, minimal base images, layer caching, non-root users, build arguments, and the specific Dockerfile patterns that separate a working image from a secure, efficient, maintainable one.</summary>
   </entry>
 </feed>
