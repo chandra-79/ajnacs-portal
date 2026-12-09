@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NGINX as a Reverse Proxy and Load Balancer: A Practical Introduction | Ajna CS</title>
+<meta name="description" content="What NGINX actually does, why it&#39;s everywhere, and how to configure it as a reverse proxy and load balancer — with practical config examples you can use.">
+<meta name="author" content="Chandra Lanka">
+<link rel="canonical" href="https://ajnacs.com/insights/nginx-reverse-proxy-load-balancing/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajna Consulting Services">
+<meta property="og:title" content="NGINX as a Reverse Proxy and Load Balancer: A Practical Introduction">
+<meta property="og:description" content="What NGINX actually does, why it&#39;s everywhere, and how to configure it as a reverse proxy and load balancer — with practical config examples you can use.">
+<meta property="og:url" content="https://ajnacs.com/insights/nginx-reverse-proxy-load-balancing/">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/nginx-reverse-proxy-load-balancing.png?v=29adaec13b27">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A client connection terminates at NGINX, which chooses an eligible backend and opens or reuses a separate upstream connection.">
+<meta property="article:published_time" content="2026-12-09">
+
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NGINX as a Reverse Proxy and Load Balancer: A Practical Introduction">
+<meta name="twitter:description" content="What NGINX actually does, why it&#39;s everywhere, and how to configure it as a reverse proxy and load balancer — with practical config examples you can use.">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/nginx-reverse-proxy-load-balancing.png?v=29adaec13b27">
+<meta name="twitter:image:alt" content="A client connection terminates at NGINX, which chooses an eligible backend and opens or reuses a separate upstream connection.">
+
+<link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
+<link rel="icon" href="/images/ajna-mark.svg?v=8affdbd5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=8affdbd5">
+<meta name="theme-color" content="#0a1020">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
+<script>
+/* Theme and reading preferences are applied before first paint, so the page
+   never flashes the wrong ground or resets someone's text size mid-read. */
+(function(){try{
+var d=document.documentElement,t=localStorage.getItem('acs-theme');
+if(t!=='dark'&&t!=='light'&&t!=='sepia')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);
+['rsize','rwidth','rface'].forEach(function(k){
+  var v=localStorage.getItem('acs-'+k);
+  if(v&&/^[a-z]{1,5}$/.test(v))d.setAttribute('data-'+k,v);
+});
+
+}catch(e){}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NGINX as a Reverse Proxy and Load Balancer: A Practical Introduction","description":"What NGINX actually does, why it's everywhere, and how to configure it as a reverse proxy and load balancer — with practical config examples you can use.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/nginx-reverse-proxy-load-balancing/","image":"https://ajnacs.com/assets/og/articles/nginx-reverse-proxy-load-balancing.png?v=29adaec13b27","keywords":"Programming, Infrastructure, Systems, Fundamentals","articleSection":"Systems Architecture","wordCount":2379}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Systems Architecture","item":"https://ajnacs.com/learn/systems-architecture/"},{"@type":"ListItem","position":4,"name":"NGINX as a Reverse Proxy and Load Balancer: A Practical Introduction"}]}</script>
+</head>
+<body class="article-frame" data-topic="Programming">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell-inner header-inner">
+    <div class="brand">
+      <button class="brand-motion" type="button" data-ajna-motion data-arrival aria-label="Open Ajna logo" aria-pressed="false"><svg class="ajna-mark" viewBox="0 0 100 100" width="56" height="56" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-hdr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-hdr" d="M 50 4 L 96 50"/><path id="k-hdr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-hdr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-hdr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><path id="ll-hdr" d="M 50 50 C 34 30.26, 40.08 9.579999999999998, 50 3 C 59.92 9.579999999999998, 66 30.26, 50 50 Z"/><path id="ls-hdr" d="M 50 50 C 36 33.620000000000005, 41.32 16.46, 50 11 C 58.68 16.46, 64 33.620000000000005, 50 50 Z"/><clipPath id="clip-ll-hdr"><use href="#ll-hdr"/></clipPath><clipPath id="clip-ls-hdr"><use href="#ls-hdr"/></clipPath></defs><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(0) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(45) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(90) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(135) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(180) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(225) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(270) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(315) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-bud"><g class="am-petal" style="--a:0deg"><use href="#t-hdr" fill="#D95547"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.07"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:90deg"><use href="#t-hdr" fill="#E8A347"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.12"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:180deg"><use href="#t-hdr" fill="#348C72"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.05"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:270deg"><use href="#t-hdr" fill="#3B69C4"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.30"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-hdr)"/></g></svg></button>
+      <a class="brand-home" href="/" aria-label="Ajna Consulting Services — home"><span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/topics/" aria-current="location">Topics</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/services/">Services</a>
+      <a href="/notes/">Personal Notes</a>
+      <a href="/insights/#article-search">Search</a>
+      <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="reading-layout">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/topics/">Topics</a> <span aria-hidden="true">/</span> <a href="/learn/systems-architecture/">Systems Architecture</a></nav>
+      <h1 class="h1">NGINX as a Reverse Proxy and Load Balancer: A Practical Introduction</h1>
+      <p class="lede" style="margin-top:1rem">What NGINX actually does, why it&#39;s everywhere, and how to configure it as a reverse proxy and load balancer — with practical config examples you can use.</p>
+      <div class="article-meta">
+        <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
+        <span class="dot" aria-hidden="true"></span><time datetime="2026-12-09">9 Dec 2026</time>
+        
+        <span class="dot"></span><span>11 min read</span>
+        <div class="copy-control">
+    <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
+    <span class="sr-only" id="copyStatus" role="status"></span>
+    <label class="copy-fallback" id="copyFallback" hidden>Page link
+      <input id="copyValue" type="text" readonly>
+      <span>Select and copy this link.</span>
+    </label>
+  </div>
+      </div>
+    </header>
+
+    <div class="article-hero" data-topic="Programming"><img data-article-art="nginx-reverse-proxy-load-balancing" src="/assets/covers/nginx-reverse-proxy-load-balancing.svg?v=f2bc6907acd9" width="1280" height="720" alt="A client connection terminates at NGINX, which chooses an eligible backend and opens or reuses a separate upstream connection." decoding="async" fetchpriority="high"></div>
+<div class="reader-aside"><nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol><li><a href="#what-nginx-is-doing">What NGINX is doing</a></li><li><a href="#setting-up-nginx-as-a-reverse-proxy">Setting up NGINX as a reverse proxy</a></li><li><a href="#adding-ssl-termination">Adding SSL termination</a></li><li><a href="#load-balancing-configuration">Load balancing configuration</a></li><li><a href="#load-balancing-algorithms">Load balancing algorithms</a></li><li><a href="#health-checks-and-failover">Health checks and failover</a></li><li><a href="#rate-limiting">Rate limiting</a></li><li><a href="#things-that-trip-people-up">Things that trip people up</a></li><li><a href="#treat-the-proxy-as-a-boundary-with-two-connections">Treat the proxy as a boundary with two connections</a></li><li><a href="#worked-example-weighted-routing-is-a-traffic-allocation">Worked example: weighted routing is a traffic allocation</a></li><li><a href="#timeout-directives-do-not-all-define-a-total-deadline">Timeout directives do not all define a total deadline</a></li><li><a href="#buffering-streaming-and-body-limits-are-separate-choices">Buffering, streaming, and body limits are separate choices</a></li><li><a href="#health-checks-and-rate-limits-need-observable-semantics">Health checks and rate limits need observable semantics</a></li><li><a href="#a-local-proxy-lab">A local proxy lab</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li></ol>
+</nav></div>
+    <div class="article-copy">
+      <div class="prose">
+
+<p>NGINX is a widely used web server and proxy but often isn&#39;t well understood by the teams using it. It gets added to the stack, it works, and nobody looks at it again until something breaks.</p>
+<p>This is a practical walkthrough of what NGINX actually does and how to configure it for the two most common use cases: reverse proxy and load balancing.</p>
+<h2 id="what-nginx-is-doing"><a class="h-anchor" href="#what-nginx-is-doing" aria-hidden="true" tabindex="-1">#</a>What NGINX is doing</h2>
+<p>At its core, NGINX is a web server with a non-blocking, event-driven architecture. Unlike older web servers that spawned a new thread or process per connection, NGINX handles thousands of concurrent connections with a small, fixed number of worker processes.</p>
+<p>That architecture is why NGINX is ubiquitous — it&#39;s efficient enough to handle high-traffic scenarios without requiring large amounts of memory or a fleet of servers.</p>
+<p>The two roles it plays most often:</p>
+<p><figure><img src="/images/nginx-reverse-proxy.svg" alt="NGINX as a Reverse Proxy" loading="lazy" decoding="async"></figure></p>
+<p><strong>Reverse proxy</strong> — sits between clients and your application servers. Clients talk to NGINX; NGINX forwards requests to your backend and returns the response. The client never directly connects to your application.</p>
+<p><strong>Load balancer</strong> — when you have multiple backend servers, NGINX distributes incoming requests across them, distributing work according to configured policy; capacity and overload controls remain necessary.</p>
+<p><figure><img src="/images/nginx-load-balancing.svg" alt="NGINX Load Balancing Architecture" loading="lazy" decoding="async"></figure></p>
+<h2 id="setting-up-nginx-as-a-reverse-proxy"><a class="h-anchor" href="#setting-up-nginx-as-a-reverse-proxy" aria-hidden="true" tabindex="-1">#</a>Setting up NGINX as a reverse proxy</h2>
+<p>The basic configuration is straightforward. Here&#39;s a minimal reverse proxy that forwards HTTP requests to an application running on port 3000:</p>
+<pre><code class="language-nginx">server {
+    listen 80;
+    server_name yourdomain.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+
+        # Forward client information to the backend
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+</code></pre>
+<p>A few things worth understanding in this config:</p>
+<p><code>proxy_http_version 1.1</code> — selects the upstream HTTP version for these examples. Traditional WebSocket upgrade proxying also needs appropriate Upgrade and Connection headers; this minimal configuration is not a complete WebSocket proxy. Defaults vary by NGINX version; set the intended upstream HTTP version explicitly and configure connection reuse separately.</p>
+<p><code>X-Real-IP</code> and <code>X-Forwarded-For</code> — your backend application will see NGINX&#39;s IP as the client IP without these headers. These headers carry address information, but the application must trust only approved proxies and handle client-supplied values safely.</p>
+<p><code>X-Forwarded-Proto</code> — here reports the scheme observed by NGINX. If another TLS terminator precedes it, the original scheme needs an explicit trusted-proxy design.</p>
+<h2 id="adding-ssl-termination"><a class="h-anchor" href="#adding-ssl-termination" aria-hidden="true" tabindex="-1">#</a>Adding SSL termination</h2>
+<p>NGINX can terminate TLS at the proxy layer. The backend connection is a separate security decision; use verified upstream TLS when the threat model and deployment require it.</p>
+<pre><code class="language-nginx">server {
+    listen 443 ssl;
+    server_name yourdomain.com;
+
+    ssl_certificate /etc/ssl/certs/yourdomain.crt;
+    ssl_certificate_key /etc/ssl/private/yourdomain.key;
+    
+    # Modern TLS config
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256;
+    ssl_prefer_server_ciphers off;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+
+## Redirect HTTP to HTTPS
+server {
+    listen 80;
+    server_name yourdomain.com;
+    return 301 https://$server_name$request_uri;
+}
+</code></pre>
+<p>Certbot with Let&#39;s Encrypt is one option for certificate automation; other public and private CA workflows may fit the deployment. Certbot can write this config for you — but understanding what it generates helps when things break.</p>
+<h2 id="load-balancing-configuration"><a class="h-anchor" href="#load-balancing-configuration" aria-hidden="true" tabindex="-1">#</a>Load balancing configuration</h2>
+<p><figure><img src="/images/nginx-architecture.svg" alt="NGINX Architecture: Reverse Proxy &amp;amp; Load Balancing" loading="lazy" decoding="async"></figure></p>
+<p>When you have multiple backend servers, define an <code>upstream</code> block:</p>
+<pre><code class="language-nginx">upstream backend_servers {
+    server 10.0.1.10:3000;
+    server 10.0.1.11:3000;
+    server 10.0.1.12:3000;
+}
+
+server {
+    listen 80;
+    server_name yourdomain.com;
+
+    location / {
+        proxy_pass http://backend_servers;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+</code></pre>
+<p>The default upstream method uses weighted round-robin. Observed order and short-window counts can vary with worker state, server availability, and connection behavior.</p>
+<h2 id="load-balancing-algorithms"><a class="h-anchor" href="#load-balancing-algorithms" aria-hidden="true" tabindex="-1">#</a>Load balancing algorithms</h2>
+<p>NGINX supports several algorithms via the <code>upstream</code> block:</p>
+<p><strong>Weighted round-robin (default)</strong> — distributes requests according to configured weights among eligible servers. Equal weights target equal shares under comparable conditions.</p>
+<p><strong>Least connections</strong> — considers active connections and configured weights. It may help with uneven request durations, but measure workload behavior before choosing it.</p>
+<pre><code class="language-nginx">upstream backend_servers {
+    least_conn;
+    server 10.0.1.10:3000;
+    server 10.0.1.11:3000;
+    server 10.0.1.12:3000;
+}
+</code></pre>
+<p><strong>IP hash</strong> — the same client IP tends to select the same backend while the available upstream set and configuration remain stable. Useful for stateful applications where session data is stored locally rather than in a shared store.</p>
+<pre><code class="language-nginx">upstream backend_servers {
+    ip_hash;
+    server 10.0.1.10:3000;
+    server 10.0.1.11:3000;
+}
+</code></pre>
+<p><strong>Weighted</strong> — send more traffic to more capable servers.</p>
+<pre><code class="language-nginx">upstream backend_servers {
+    server 10.0.1.10:3000 weight=3;  # Targets a 3:1 weighted share while both servers are eligible
+    server 10.0.1.11:3000 weight=1;
+}
+</code></pre>
+<h2 id="health-checks-and-failover"><a class="h-anchor" href="#health-checks-and-failover" aria-hidden="true" tabindex="-1">#</a>Health checks and failover</h2>
+<p>NGINX Open Source does passive health checking — it marks a server as down when requests to it fail, and stops sending traffic there. The parameters:</p>
+<pre><code class="language-nginx">upstream backend_servers {
+    server 10.0.1.10:3000 max_fails=3 fail_timeout=30s;
+    server 10.0.1.11:3000 max_fails=3 fail_timeout=30s;
+    server 10.0.1.12:3000 backup;  # Only used when others are down
+}
+</code></pre>
+<p><code>max_fails=3</code> — use three qualifying unsuccessful attempts within fail_timeout to mark the server unavailable<br><code>fail_timeout=30s</code> — the failure-counting window and the period the server is considered unavailable<br><code>backup</code> — standby server, only receives traffic when all primary servers are down</p>
+<p>The built-in HTTP active health-check module is a commercial NGINX Plus feature. An open-source deployment can use passive checks or a separately designed external controller; do not imply that an external probe automatically changes upstream routing.</p>
+<h2 id="rate-limiting"><a class="h-anchor" href="#rate-limiting" aria-hidden="true" tabindex="-1">#</a>Rate limiting</h2>
+<p>One of NGINX&#39;s more useful features for protecting backends:</p>
+<pre><code class="language-nginx">## Define a rate limit zone: 10 requests/second per IP, 10MB memory for tracking
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
+
+server {
+    location /api/ {
+        limit_req zone=api_limit burst=20 nodelay;
+        limit_req_status 429;
+        proxy_pass http://backend_servers;
+    }
+}
+</code></pre>
+<p><code>burst=20</code> — provides excess-request capacity; rejection uses 429 here because limit_req_status is set explicitly (the module default is 503)<br><code>nodelay</code> — processes burst requests immediately rather than queuing them</p>
+<h2 id="things-that-trip-people-up"><a class="h-anchor" href="#things-that-trip-people-up" aria-hidden="true" tabindex="-1">#</a>Things that trip people up</h2>
+<p><strong>Timeouts.</strong> Choose timeouts from the request budget and failure behavior rather than increasing them indiscriminately. If you&#39;re seeing intermittent 504s, check these:</p>
+<pre><code class="language-nginx">proxy_connect_timeout 60s;
+proxy_send_timeout 60s;
+proxy_read_timeout 60s;
+</code></pre>
+<p><strong>Buffer sizes.</strong> NGINX buffers responses from backends before sending to clients. Large response bodies may spill to temporary files under buffering; large upstream headers can instead cause a header-buffer error. Diagnose the actual error before changing sizes:</p>
+<pre><code class="language-nginx">proxy_buffer_size 16k;
+proxy_buffers 4 16k;
+proxy_busy_buffers_size 32k;
+</code></pre>
+<p><strong>URI replacement.</strong> In the ordinary prefix-location examples below, a proxy_pass URI replaces the matched normalized location prefix. Without a URI, the original or changed request URI is forwarded according to the documented rules. Regex locations, variables, and rewrite directives require separate handling. This causes subtle routing bugs that take time to diagnose.</p>
+<pre><code class="language-nginx">## These behave differently:
+location /api/ { proxy_pass http://backend/; }   # /api/users → /users
+location /api/ { proxy_pass http://backend; }     # /api/users → /api/users
+</code></pre>
+<p>NGINX rewards investment in understanding it. The configuration is declarative and logical once you have the mental model, and a well-configured NGINX is remarkably stable — it&#39;s one of those tools where you set it up correctly once and it quietly keeps working.</p>
+<p><em>Running into a specific NGINX configuration issue? <a href="/about">Reach out</a> — happy to help think through it.</em></p>
+<h2 id="treat-the-proxy-as-a-boundary-with-two-connections"><a class="h-anchor" href="#treat-the-proxy-as-a-boundary-with-two-connections" aria-hidden="true" tabindex="-1">#</a>Treat the proxy as a boundary with two connections</h2>
+<p>A reverse proxy terminates one connection and creates another toward the upstream. Client-side TLS settings do not automatically secure the upstream connection. If the backend uses HTTPS, configure the relevant trust and hostname verification settings and test certificate rotation. If it uses a local Unix socket or loopback connection, document that scope. “Internal” is not a complete threat model.</p>
+<p>The proxy also creates a trust boundary for headers. A client can send its own X-Forwarded-For value. Appending an address produces a chain, not a magically authenticated client identity. Configure the application to trust only known proxy hops, or overwrite the header at the appropriate trusted edge according to the architecture. If another load balancer precedes NGINX, configure real-client-address handling only for that trusted source range.</p>
+<p>Host and scheme handling affect redirects, absolute URLs, and security decisions. Test the values the application actually receives through the full path. A proxy behind another TLS terminator may see an HTTP connection even though the original client used HTTPS. Do not trust an arbitrary forwarded-protocol header from the public internet to resolve that difference.</p>
+<h2 id="worked-example-weighted-routing-is-a-traffic-allocation"><a class="h-anchor" href="#worked-example-weighted-routing-is-a-traffic-allocation" aria-hidden="true" tabindex="-1">#</a>Worked example: weighted routing is a traffic allocation</h2>
+<p>Consider two hypothetical healthy upstreams with weights three and one. Across an idealized steady sample of four hundred comparable requests, the intended proportion is three quarters and one quarter: three hundred requests to the first server and one hundred to the second. The chart shows those counts. It is a synthetic allocation example, not a guarantee for every short interval or a performance benchmark.</p>
+<p>Weights do not establish capacity automatically. If the first server can handle twice as much work, assigning three times the traffic may overload it. Request cost can also vary: one expensive report is not equivalent to one cached read. Observe upstream latency, active work, errors, and resource use under a representative mix before choosing weights or a balancing method.</p>
+<p>Failure and connection reuse can alter the observed distribution. A backend marked unavailable receives different treatment, and persistent connections or other balancing features affect routing behavior. Record the algorithm, upstream configuration, worker model, and sample window when interpreting a traffic chart. A distribution that differs from the simple ratio is a diagnostic question, not immediate proof of a bug.</p>
+<h2 id="timeout-directives-do-not-all-define-a-total-deadline"><a class="h-anchor" href="#timeout-directives-do-not-all-define-a-total-deadline" aria-hidden="true" tabindex="-1">#</a>Timeout directives do not all define a total deadline</h2>
+<p>proxy_connect_timeout concerns establishing the upstream connection. proxy_send_timeout and proxy_read_timeout apply between successive write or read operations, not necessarily to the entire request or response duration. A slowly streaming response can continue longer than the read-timeout value if data keeps arriving within the interval. An application-level request deadline may still be necessary.</p>
+<p>Choose a coherent budget across client, proxy, application, and dependencies. If the client gives up before the application stops work, retries can create duplicate load. If the proxy waits much longer than the business operation is useful, it can retain connections without improving the outcome. Document what happens to upstream work when the client disconnects and test that behavior for expensive operations.</p>
+<p>Retry configuration deserves special care for requests with side effects. A connection failure can leave uncertainty about whether an upstream processed the request. Do not enable broad retries of non-idempotent operations without an application-level contract such as an idempotency key. Bound retry count and elapsed retry budget so a failing backend does not multiply load across the remaining healthy servers.</p>
+<h2 id="buffering-streaming-and-body-limits-are-separate-choices"><a class="h-anchor" href="#buffering-streaming-and-body-limits-are-separate-choices" aria-hidden="true" tabindex="-1">#</a>Buffering, streaming, and body limits are separate choices</h2>
+<p>Response buffering can let NGINX receive upstream data and serve it to a slower client, using memory and potentially temporary files. A large body does not inherently produce a partial response because it exceeds one buffer. Large response headers are a different concern and can trigger header-related errors. Inspect the error log and upstream behavior before increasing memory allocations.</p>
+<p>Streaming responses and server-sent events may require a different buffering strategy from ordinary JSON responses. Test time to first data, inter-message delay, connection lifetime, and behavior through every proxy in the path. Turning buffering off changes how slow clients influence upstream connections. It should be a workload-specific decision, not a universal performance tweak.</p>
+<p>Set request-body limits and upload behavior deliberately. A large upload can consume disk, memory, network, and upstream capacity. Decide whether the proxy buffers the body before forwarding it and how timeouts apply. Return a useful error when a request exceeds the supported size. The application should enforce its own semantic limits too; the proxy&#39;s byte cap does not validate the content.</p>
+<h2 id="health-checks-and-rate-limits-need-observable-semantics"><a class="h-anchor" href="#health-checks-and-rate-limits-need-observable-semantics" aria-hidden="true" tabindex="-1">#</a>Health checks and rate limits need observable semantics</h2>
+<p>Passive health checking reacts to qualifying unsuccessful attempts according to the upstream and next-upstream configuration. max_fails and fail_timeout work together, and a single-server upstream has special behavior described in the documentation. A server returning a business-level error may not be treated like a failed connection. Test the precise failure you intend the proxy to detect.</p>
+<p>Active checks, where available in the selected product or external controller, should probe a meaningful readiness condition without making the check itself expensive. A health endpoint that always returns success can keep a broken service in rotation. A check that depends on every downstream system can instead remove all instances during a shared dependency outage. Choose the readiness contract carefully.</p>
+<p>Rate limiting is keyed by the configured value. An IP-based key can group many users behind one NAT, while a user-provided header can be forged unless authenticated by a trusted layer. The module&#39;s default rejection status is 503; set limit_req_status 429 explicitly when that matches the API contract. Test burst behavior and monitor rejected requests before enforcing a new policy broadly.</p>
+<h2 id="a-local-proxy-lab"><a class="h-anchor" href="#a-local-proxy-lab" aria-hidden="true" tabindex="-1">#</a>A local proxy lab</h2>
+<p>Run two harmless local HTTP backends on different loopback ports, each returning its identity. Create an isolated NGINX configuration with a nonprivileged listener and those upstreams. Validate the configuration using nginx -t with the intended config path. Send a fixed set of requests, record the responding backend, then stop one backend and observe the configured failover behavior.</p>
+<p>Test a slow response, an oversized header, a body over the allowed limit, and a request path with and without the location prefix. Keep these cases separate so each observation has a clear cause. The proxy_pass URI replacement rules depend on the location and configuration form; the simple trailing-slash example does not cover regex locations, variables, or rewrite interactions.</p>
+<p>Inspect both access and error logs. Include request time and relevant upstream timing fields in the lab&#39;s logging format, while avoiding sensitive payloads or credentials. A client-visible 504 can originate from different timeout conditions, and an upstream 502 can have several causes. Correlate the proxy evidence with the backend rather than diagnosing solely from the status code.</p>
+<p>The practical takeaway is to validate the proxy&#39;s complete contract: routing, identity, trust, deadlines, retries, buffering, and overload behavior. A syntax-valid configuration is only the beginning. A small reproducible lab gives each directive an observable meaning before it becomes part of a production traffic path.</p>
+<h2 id="sources-and-further-reading"><a class="h-anchor" href="#sources-and-further-reading" aria-hidden="true" tabindex="-1">#</a>Sources and further reading</h2>
+<ul>
+<li><a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener" target="_blank">NGINX · HTTP proxy module</a></li>
+<li><a href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html" rel="noopener" target="_blank">NGINX · Upstream module</a></li>
+<li><a href="https://nginx.org/en/docs/http/ngx_http_limit_req_module.html" rel="noopener" target="_blank">NGINX · Request limiting</a></li>
+</ul>
+
+      </div>
+
+<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Synthetic400 comparable requests at ideal 3:1 allocation. Assumes healthy servers; actual short-window routing and capacity vary.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="nginx-reverse-proxy-load-balancing" role="img" aria-label="An idealized four-hundred-request sample allocates three hundred requests to weight three and one hundred to weight one."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">Illustrative weighted upstream allocation</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Illustrative inputs · requests</tspan></text><path d="M390 193V594" stroke="#dce4ed"/><text x="390" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="390" dy="0">0</tspan></text><path d="M553.75 193V594" stroke="#dce4ed"/><text x="553.75" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="553.75" dy="0">75</tspan></text><path d="M717.5 193V594" stroke="#dce4ed"/><text x="717.5" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="717.5" dy="0">150</tspan></text><path d="M881.25 193V594" stroke="#dce4ed"/><text x="881.25" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="881.25" dy="0">225</tspan></text><path d="M1045 193V594" stroke="#dce4ed"/><text x="1045" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="1045" dy="0">300</tspan></text><text x="352" y="311.5" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Weight3 upstream</tspan></text><rect x="390" y="281.5" width="655" height="44" rx="7" fill="#206c68"/><text x="1058" y="311.5" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="1058" dy="0">300</tspan></text><text x="352" y="496.5" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Weight1 upstream</tspan></text><rect x="390" y="466.5" width="218.33333333333331" height="44" rx="7" fill="#306cb3"/><text x="621.3333333333333" y="496.5" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="621.3333333333333" dy="0">100</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">AJNA / Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><details><summary>Read the chart values</summary><ul><li>Weight3 upstream: <strong>300 requests</strong></li><li>Weight1 upstream: <strong>100 requests</strong></li></ul></details><p><a href="/field-guides/examples/nginx-reverse-proxy-load-balancing.csv" download>Download these example values (CSV)</a></p></section>
+
+
+
+<nav class="series-box" aria-label="Study paths">
+    <h2 class="h3">Study this in more depth</h2>
+    <ul class="series-list"><li><a href="/deep-dives/networks/">Networks and workload isolation <span>· Levels 2–4</span></a></li><li><a href="/deep-dives/performance/">Latency and capacity <span>· Levels 2–4</span></a></li></ul>
+  </nav>
+
+
+
+      <section class="lane-reading" data-lane-continuation="systems-architecture" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#5f56a1"><h2 id="lane-reading-title" class="h3">Continue in Systems Architecture</h2><a class="lane-reading-next" data-lane-next href="/insights/api-design-enterprise/"><strong>API Design for Enterprise Systems: The Decisions That Age Well</strong><span class="lane-reading-reason">Continue with programming in another part of this topic.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/system-design-patterns-backend/"><strong>System Design Patterns Every Backend Engineer Should Know</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li><li><a data-lane-related href="/insights/postgresql-performance-tuning/"><strong>PostgreSQL Performance Tuning: The Settings and Patterns That Actually Matter</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/systems-architecture/">All Systems Architecture articles</a></section>
+      <footer class="article-foot">
+        <div class="row" style="gap:.4rem">
+          <a class="chip" href="/topics/programming/">Programming</a><a class="chip" href="/topics/infrastructure/">Infrastructure</a><a class="chip" href="/topics/systems/">Systems</a><a class="chip" href="/topics/fundamentals/">Fundamentals</a>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="writing-promos" aria-label="Promotions" data-ad-slot="article-rail">
+  <p class="promo-label">From our projects</p>
+  <div class="promo-cards">
+    <section class="promo-card promo-techknowen" aria-label="TechKnowen">
+      <p class="promo-name">TechKnowen</p>
+      <p>Practical reading on software, architecture, and engineering.</p>
+      <a class="card-destination" href="https://www.techknowen.com/" rel="noopener">Explore TechKnowen</a>
+    </section>
+    <section class="promo-card promo-ziggle" aria-label="Ziggle">
+      <p class="promo-name">Ziggle</p>
+      <p>A new place to play brain teasers.</p>
+      <a class="card-destination" href="/projects/ziggle/">Ziggle preview</a> <span class="promo-status">Coming soon</span>
+    </section>
+  </div>
+</aside>
+  </div>
+
+  
+
+  <section class="section">
+    <div class="art-wrap"><div class="cta-panel">
+      <h2 class="h2">Working on this in production?</h2>
+      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/services/">See what we do</a>
+      </div>
+    </div></div>
+  </section>
+</article>
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
+<div class="reader-tools">
+  <button class="icon-btn" id="readerBtn" type="button" aria-expanded="false" aria-controls="readerPanel" title="Reading settings" aria-label="Reading settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode" aria-label="Enter focus mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+</div>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-label="Reading settings" hidden>
+  <fieldset><legend>Text size</legend>
+    <div class="seg" data-pref="rsize">
+      <button type="button" data-val="s" aria-pressed="false"><span class="sample s">Aa</span>Small</button><button type="button" data-val="m" aria-pressed="false"><span class="sample ">Aa</span>Default</button><button type="button" data-val="l" aria-pressed="false"><span class="sample l">Aa</span>Large</button><button type="button" data-val="xl" aria-pressed="false"><span class="sample l">Aa</span>Largest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Ground</legend>
+    <div class="seg" data-pref="theme">
+      <button type="button" data-val="light" aria-pressed="false"><span class="swatch light"></span>Light</button><button type="button" data-val="sepia" aria-pressed="false"><span class="swatch sepia"></span>Sepia</button><button type="button" data-val="dark" aria-pressed="false"><span class="swatch dark"></span>Dark</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Column width</legend>
+    <div class="seg" data-pref="rwidth">
+      <button type="button" data-val="s" aria-pressed="false">Narrow</button><button type="button" data-val="m" aria-pressed="false">Default</button><button type="button" data-val="l" aria-pressed="false">Wide</button><button type="button" data-val="xl" aria-pressed="false">Widest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Typeface</legend>
+    <div class="seg" data-pref="rface">
+      <button type="button" data-val="sans" aria-pressed="false"><span class="sample">Aa</span>Sans</button>
+      <button type="button" data-val="serif" aria-pressed="false"><span class="sample serif">Aa</span>Serif</button>
+    </div>
+  </fieldset>
+  <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
+  <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
+  <p class="reader-note">Reading preferences are saved in this browser.</p>
+</div>
+<button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
+
+<div class="chapter-bar" id="chapterBar">
+  <div class="chapter-where">
+    <b>NGINX as a Reverse Proxy and Load Balancer: A Practical Introduction</b>
+    <span>Systems Architecture</span>
+  </div>
+  <span class="chapter-left" id="chapterLeft"></span>
+  <nav class="chapter-step" aria-label="Article navigation">
+    <a href="/insights/database-replication-patterns/" aria-label="Previous: Database Replication Patterns: Read Replicas, Multi-Primary, and When Each Applies"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="/insights/api-design-enterprise/" aria-label="Next: API Design for Enterprise Systems: The Decisions That Age Well"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell-inner">
+    <div class="grid g-4" style="gap:2rem">
+      <div>
+        <a class="brand" href="/" style="color:#fff;margin-bottom:.9rem" aria-label="Ajna Consulting Services — home">
+          <svg class="ajna-mark is-still" viewBox="0 0 100 100" width="52" height="52" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-ftr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-ftr" d="M 50 4 L 96 50"/><path id="k-ftr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-ftr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-ftr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><g class="am-bud"><g transform="rotate(0 50 50)"><use href="#t-ftr" fill="#D95547"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.07"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(90 50 50)"><use href="#t-ftr" fill="#E8A347"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.12"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(180 50 50)"><use href="#t-ftr" fill="#348C72"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.05"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(270 50 50)"><use href="#t-ftr" fill="#3B69C4"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.30"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-ftr)"/></g></svg>
+          <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
+        </a>
+        <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
+          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+        </p>
+        <div class="social" style="margin-top:1.1rem">
+          <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>
+          <a href="https://techknowen.com" rel="noopener" aria-label="TechKnowen blog"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v3H4zm0 5h16v13l-8-4-8 4z"/></svg></a>
+          <a href="/feed.xml" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3a6.6 6.6 0 0 1 6.6 6.6h3A9.6 9.6 0 0 0 4 10.2zM4 4v3c7.2 0 13 5.8 13 13h3C20 11.2 12.8 4 4 4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-title">Services</h2>
+        <ul>
+          <li><a href="/services/#architecture">Enterprise architecture</a></li>
+          <li><a href="/services/#ai">AI &amp; MLOps</a></li>
+          <li><a href="/services/#training">Technical enablement</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Insights</h2>
+        <ul>
+          <li><a href="/insights/">All articles</a></li>
+          <li><a href="/field-guides/">Field guides</a></li>
+          <li><a href="/deep-dives/">Deep dives</a></li>
+          <li><a href="/follow/">Follow new writing</a></li>
+          <li><a href="/series/">Series</a></li>
+          <li><a href="/topics/">Topics</a></li>
+          <li><a href="/notes/">Personal notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@ajnacs.com">info@ajnacs.com</a></li>
+          <li><a href="/contact/">Start an engagement</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> Ajna Consulting Services. All rights reserved.</span>
+      <span style="display:flex;gap:1.2rem"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=17b20280" defer></script>
+
+<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+</body>
+</html>
