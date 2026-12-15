@@ -5,7 +5,7 @@
   <link rel="self" href="https://ajnacs.com/updates.xml"/>
   <link href="https://ajnacs.com/follow/"/>
   <icon>https://ajnacs.com/favicon.png</icon>
-  <updated>2026-12-11T09:00:00.000Z</updated>
+  <updated>2026-12-14T09:00:00.000Z</updated>
   <author><name>Ajna Consulting Services</name></author>
   <entry>
     <title>SRE Toil: How to Measure It and Decide What to Automate</title>
@@ -30,6 +30,14 @@
     <published>2025-10-15T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Reconcile effective cloud cost, allocate shared services, and compare spend per completed business unit using a repeatable worksheet.</summary>
+  </entry>
+  <entry>
+    <title>Multipass for Reproducible Ubuntu Development Labs</title>
+    <id>https://ajnacs.com/insights/multipass-local-vm-development/</id>
+    <link href="https://ajnacs.com/insights/multipass-local-vm-development/"/>
+    <published>2026-12-14T09:00:00.000Z</published>
+    <updated>2026-12-14T09:00:00.000Z</updated>
+    <summary>Validate bootstrap scripts and service behaviour in disposable Ubuntu VMs, with explicit limits on what local tests establish.</summary>
   </entry>
   <entry>
     <title>The Real Cost of Technical Debt: How to Measure It and When to Pay It Down</title>
@@ -318,13 +326,5 @@
     <published>2026-08-11T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Model serving, latency, cost, monitoring, governance, and the operational discipline that separates a proof of concept from an AI system that runs reliably at enterprise scale.</summary>
-  </entry>
-  <entry>
-    <title>What Containers Actually Are — Not the Marketing Version</title>
-    <id>https://ajnacs.com/insights/containers-what-they-actually-are/</id>
-    <link href="https://ajnacs.com/insights/containers-what-they-actually-are/"/>
-    <published>2026-07-30T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>Containers are not lightweight VMs. They are processes with resource constraints and namespace isolation. Understanding the actual mechanism makes you a better user of Docker, Kubernetes, and every container runtime.</summary>
   </entry>
 </feed>
