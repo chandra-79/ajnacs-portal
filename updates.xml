@@ -5,7 +5,7 @@
   <link rel="self" href="https://ajnacs.com/updates.xml"/>
   <link href="https://ajnacs.com/follow/"/>
   <icon>https://ajnacs.com/favicon.png</icon>
-  <updated>2026-12-14T09:00:00.000Z</updated>
+  <updated>2026-12-16T09:00:00.000Z</updated>
   <author><name>Ajna Consulting Services</name></author>
   <entry>
     <title>SRE Toil: How to Measure It and Decide What to Automate</title>
@@ -30,6 +30,14 @@
     <published>2025-10-15T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Reconcile effective cloud cost, allocate shared services, and compare spend per completed business unit using a repeatable worksheet.</summary>
+  </entry>
+  <entry>
+    <title>gRPC vs REST: Choosing the Right API Protocol for Microservices</title>
+    <id>https://ajnacs.com/insights/grpc-vs-rest-api/</id>
+    <link href="https://ajnacs.com/insights/grpc-vs-rest-api/"/>
+    <published>2026-12-16T09:00:00.000Z</published>
+    <updated>2026-12-16T09:00:00.000Z</updated>
+    <summary>REST and gRPC serve different needs. REST&#39;s broad tooling and human-readability suit external APIs and browser clients. gRPC&#39;s efficiency and strong contracts suit high-throughput internal service communication.</summary>
   </entry>
   <entry>
     <title>Multipass for Reproducible Ubuntu Development Labs</title>
@@ -318,13 +326,5 @@
     <published>2026-08-25T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Retrieval-augmented generation, system prompts, few-shot examples, chain-of-thought, structured output, and the engineering patterns that make LLM applications reliable in production.</summary>
-  </entry>
-  <entry>
-    <title>Putting AI in Production: What Enterprise AI Deployment Actually Requires</title>
-    <id>https://ajnacs.com/insights/aiml-production-ai/</id>
-    <link href="https://ajnacs.com/insights/aiml-production-ai/"/>
-    <published>2026-08-11T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>Model serving, latency, cost, monitoring, governance, and the operational discipline that separates a proof of concept from an AI system that runs reliably at enterprise scale.</summary>
   </entry>
 </feed>

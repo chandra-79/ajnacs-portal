@@ -1,0 +1,3 @@
+"label","value","unit","data_origin","method"
+"JSON assumption","120","MB","synthetic","Assume 100,000 responses of 1,200 JSON bytes or 700 protobuf bytes. Totals are 120,000,000 and 70,000,000 bytes, expressed as decimal MB. Excludes headers, TLS, compression, requests and retransmissions; not a benchmark."
+"Protobuf assumption","70","MB","synthetic","Assume 100,000 responses of 1,200 JSON bytes or 700 protobuf bytes. Totals are 120,000,000 and 70,000,000 bytes, expressed as decimal MB. Excludes headers, TLS, compression, requests and retransmissions; not a benchmark."
