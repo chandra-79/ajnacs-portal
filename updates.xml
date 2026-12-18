@@ -5,7 +5,7 @@
   <link rel="self" href="https://ajnacs.com/updates.xml"/>
   <link href="https://ajnacs.com/follow/"/>
   <icon>https://ajnacs.com/favicon.png</icon>
-  <updated>2026-12-16T09:00:00.000Z</updated>
+  <updated>2026-12-18T09:00:00.000Z</updated>
   <author><name>Ajna Consulting Services</name></author>
   <entry>
     <title>SRE Toil: How to Measure It and Decide What to Automate</title>
@@ -30,6 +30,14 @@
     <published>2025-10-15T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Reconcile effective cloud cost, allocate shared services, and compare spend per completed business unit using a repeatable worksheet.</summary>
+  </entry>
+  <entry>
+    <title>RAG in Production: The Architecture Decisions That Separate Working Systems from Demos</title>
+    <id>https://ajnacs.com/insights/llm-rag-production-architecture/</id>
+    <link href="https://ajnacs.com/insights/llm-rag-production-architecture/"/>
+    <published>2026-12-18T09:00:00.000Z</published>
+    <updated>2026-12-18T09:00:00.000Z</updated>
+    <summary>Retrieval-Augmented Generation demos are easy. Production RAG systems that answer accurately, handle edge cases, and stay within cost budgets are not. Here&#39;s the architecture that works at scale — chunking, embedding, retrieval, reranking, and the failure modes to design around.</summary>
   </entry>
   <entry>
     <title>gRPC vs REST: Choosing the Right API Protocol for Microservices</title>
@@ -318,13 +326,5 @@
     <published>2026-09-04T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Neurons, layers, weights, activation functions, backpropagation, and gradient descent — the actual mechanics of how a neural network learns from data, explained without the mathematics becoming the obstacle.</summary>
-  </entry>
-  <entry>
-    <title>RAG, Prompting, and Building Applications on LLMs: The Practitioner&#39;s Guide</title>
-    <id>https://ajnacs.com/insights/aiml-rag-and-prompting/</id>
-    <link href="https://ajnacs.com/insights/aiml-rag-and-prompting/"/>
-    <published>2026-08-25T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>Retrieval-augmented generation, system prompts, few-shot examples, chain-of-thought, structured output, and the engineering patterns that make LLM applications reliable in production.</summary>
   </entry>
 </feed>
