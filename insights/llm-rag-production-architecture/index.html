@@ -163,7 +163,6 @@ d.setAttribute('data-theme',t);
 <li><strong>Answer relevance</strong>: does the answer address the question that was asked?</li>
 </ul>
 <p>RAGAS is an open-source evaluation framework that automates these metrics. Choose evaluation size and coverage from the task, risk and uncertainty rather than a universal minimum count.</p>
-<p><em>Building a RAG system or debugging one that&#39;s not performing well in production? <a href="/contact">Happy to compare implementations.</a></em></p>
 <h2 id="treat-the-index-as-a-derived-release-artifact"><a class="h-anchor" href="#treat-the-index-as-a-derived-release-artifact" aria-hidden="true" tabindex="-1">#</a>Treat the index as a derived release artifact</h2>
 <p>A production retrieval index should be reproducible from source documents, parsing rules, chunking configuration and embedding version. Keep those inputs identifiable. If an engineer cannot explain which corpus produced an index, a regression becomes difficult to diagnose and a deletion request becomes difficult to verify. The index is an optimized representation, not the source of truth.</p>
 <p>Publish changes through a controlled path. Ingest and validate new documents, build or update the candidate index, run retrieval and answer tests, then expose the change. For large collections, incremental updates may be necessary, but they still need version and failure tracking. A partially indexed document should not appear as a complete, authoritative source without a known policy.</p>
@@ -190,6 +189,7 @@ d.setAttribute('data-theme',t);
 <p>A quality chart should explain who wrote the questions, how answerability was judged, which sources were eligible and how disagreements were resolved. State whether the evaluation corpus was used during tuning. Separate synthetic examples from production observations, and avoid presenting a small internal test as a general ranking of vendors or models.</p>
 <p>Include the limits of the system&#39;s knowledge. If the corpus covers one department or only approved documents, readers need that scope to interpret an answer. A citation interface and a clear uncertainty path make the assistant a navigable entry point into evidence rather than an opaque replacement for it.</p>
 <p>The production architecture is successful when its behavior can be inspected and improved stage by stage. Reproducible indexing, explicit permissions, measured retrieval and grounded answers create that path. More components are useful only when they solve a demonstrated failure and remain operable when a dependency changes.</p>
+<p><em>Building a RAG system or debugging one that&#39;s not performing well in production? <a href="/contact/">Happy to compare implementations.</a></em></p>
 <h2 id="sources-and-further-study"><a class="h-anchor" href="#sources-and-further-study" aria-hidden="true" tabindex="-1">#</a>Sources and further study</h2>
 <ul>
 <li><p><a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">Lewis et al. — Retrieval-Augmented Generation</a></p>

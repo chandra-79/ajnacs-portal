@@ -10,7 +10,7 @@ format: article
 
 Shell scripts are everywhere in production Linux environments — deployment pipelines, cron jobs, backup procedures, health checks, and system initialization. Scripts written without structure or error handling work on the first run and fail silently in the worst circumstances. This lesson covers bash scripting from the essentials to the practices that make scripts production-ready.
 
-## The Script Header
+## The script header
 
 One common Bash header is:
 
@@ -30,35 +30,35 @@ IFS=$'\n\t'
 ## Variables
 
 ```bash
-## Assign (no spaces around =)
+# Assign (no spaces around =)
 name="production"
 count=42
 
-## Reference — always quote variable references
+# Reference — always quote variable references
 echo "$name"
 echo "${name}_suffix"
 
-## Command substitution: capture command output
+# Command substitution: capture command output
 current_date=$(date +%Y-%m-%d)
-## GNU find: count matched files without relying on filename newlines
+# GNU find: count matched files without relying on filename newlines
 file_count=$(find /var/log -type f -name "*.log" -printf x | wc -c)
 
-## Arithmetic
+# Arithmetic
 total=$((count + 10))
 remainder=$((count % 7))
 
-## Default values
+# Default values
 env="${ENV:-production}"
 log_dir="${LOG_DIR:-/var/log/app}"
 
-## String operations
+# String operations
 str="hello world"
 echo "${str^^}"              # uppercase: HELLO WORLD
 echo "${#str}"               # length: 11
 echo "${str/world/Linux}"    # replace: hello Linux
 echo "${str:0:5}"            # substring first 5: hello
 
-## Arrays
+# Arrays
 servers=("web01" "web02" "web03")
 echo "${servers[0]}"         # first element
 echo "${servers[@]}"         # all elements
@@ -76,7 +76,7 @@ else
     echo "nginx not installed"
 fi
 
-## Common test expressions
+# Common test expressions
 [[ -f file ]]          # is a regular file
 [[ -d dir ]]           # is a directory
 [[ -e path ]]          # exists (any type)
@@ -88,7 +88,7 @@ fi
 [[ $n -gt 10 ]]        # greater than
 [[ "$str" =~ ^[0-9]+$ ]]  # matches regex
 
-## case statement
+# case statement
 case "$environment" in
     production)  log_level="warn" ;;
     staging)     log_level="info" ;;
@@ -100,22 +100,22 @@ esac
 ## Loops
 
 ```bash
-## for over a list
+# for over a list
 for host in web01 web02 web03; do
     ping -c 1 "$host" && echo "$host is up" || echo "$host is DOWN"
 done
 
-## for over an array
+# for over an array
 for host in "${servers[@]}"; do
     ssh "$host" "systemctl status nginx"
 done
 
-## for with range
+# for with range
 for i in {1..10}; do
     echo "Iteration $i"
 done
 
-## while loop
+# while loop
 attempts=0
 status="pending"
 while [[ "$status" != "ready" && $attempts -lt 30 ]]; do
@@ -125,7 +125,7 @@ while [[ "$status" != "ready" && $attempts -lt 30 ]]; do
 done
 [[ "$status" == "ready" ]] || { echo "Deployment did not become ready" >&2; exit 1; }
 
-## Read a file line by line
+# Read a file line by line
 while IFS= read -r line; do
     echo "Processing: $line"
 done < servers.txt
@@ -154,7 +154,7 @@ check_service() {
     fi
 }
 
-## To return a string: echo it and capture with $()
+# To return a string: echo it and capture with $()
 get_container_ip() {
     local container="$1"
     docker inspect --format '{{.NetworkSettings.IPAddress}}' "$container"
@@ -163,10 +163,10 @@ get_container_ip() {
 ip=$(get_container_ip "my-api")
 ```
 
-## Error Handling
+## Error handling
 
 ```bash
-## Trap: run cleanup on exit or error
+# Trap: run cleanup on exit or error
 TEMP_FILE="$(mktemp)"
 
 cleanup() {
@@ -177,13 +177,13 @@ cleanup() {
 trap cleanup EXIT
 trap 'log_error "Interrupted"; exit 1' INT TERM
 
-## die: print error and exit
+# die: print error and exit
 die() {
     log_error "$*"
     exit 1
 }
 
-## Require a command to exist
+# Require a command to exist
 require_command() {
     command -v "$1" >/dev/null 2>&1 || die "Required command not found: $1"
 }
@@ -191,7 +191,7 @@ require_command() {
 require_command docker
 require_command kubectl
 
-## Retry logic
+# Retry logic
 retry() {
     local attempts="$1"
     local delay="$2"
@@ -217,7 +217,7 @@ retry() {
 retry 3 3 curl --connect-timeout 1 --max-time 2 -sf "https://api.service.internal/health"
 ```
 
-## Argument Parsing
+## Argument parsing
 
 ```bash
 usage() {
@@ -242,11 +242,11 @@ done
 [[ "$ENVIRONMENT" =~ ^(production|staging|development)$ ]] || die "Invalid: $ENVIRONMENT"
 ```
 
-## A Deployment Sketch to Adapt and Test
+## A deployment sketch to adapt and test
 
 ```bash
 #!/usr/bin/env bash
-## deploy.sh — Deploy application to target environment
+# deploy.sh — Deploy application to target environment
 set -euo pipefail
 IFS=$'\n\t'
 

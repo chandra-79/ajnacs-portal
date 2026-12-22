@@ -59,8 +59,6 @@ In practice, document databases benefit from schema validation (MongoDB's JSON S
 
 PostgreSQL's JSONB column type offers a middle path: store structured data with a defined schema for most columns, use JSONB for genuinely variable attributes, and query both with standard SQL.
 
-*Working through a database architecture decision or evaluating a migration from one database type to another? [Happy to think through the access pattern analysis.](/contact/)*
-
 ## Replace category labels with explicit invariants
 
 “NoSQL” groups products with substantially different data models, transaction boundaries and consistency options. MongoDB supports document validation and transactions; DynamoDB combines key-value and document capabilities with explicit access-pattern and partition design. Redis data structures are not interchangeable with a durable transactional system simply because both support key lookup. Compare named products and deployment modes, not a binary category with imagined universal guarantees.
@@ -96,6 +94,8 @@ Build a small migration proof before committing to a platform. Export a represen
 Score the candidates against required invariants, query flexibility, skew handling, recovery, operator experience and cost. Use hard disqualifiers for mandatory guarantees rather than averaging them away in a numerical score. A product that fails a required recovery objective does not become acceptable because it has a friendly query language.
 
 Conclude with a written decision and a revisit trigger: a measured latency limit, a partition-pressure threshold, a new multi-region requirement or a sustained operational burden. Keep the data export format and ownership clear. The best initial database is the one whose capabilities fit the demonstrated requirements and whose limitations the team can operate deliberately.
+
+*Working through a database architecture decision or evaluating a migration from one database type to another? [Happy to think through the access pattern analysis.](/contact/)*
 
 ### Figure methodology
 

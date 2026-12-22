@@ -63,8 +63,6 @@ With automated assessment tools in place, compliance posture becomes a real-time
 
 This shifts the conversation from "are we compliant at audit time?" to "what is our current compliance posture, and are we trending in the right direction?"
 
-*Building out a compliance automation program for cloud infrastructure or preparing for a first SOC 2 or PCI audit in a cloud environment? [Happy to compare what the implementation looks like.](/contact)*
-
 ## Measure evidence coverage before control pass rate
 
 Automated collection is limited by scope, permissions and supported resources. A green dashboard may describe a healthy estate, or it may omit a region, resource type or failed collector. Keep unknown outcomes distinct from passing outcomes. The collector's own health and the completeness of its inventory are part of the evidence model.
@@ -105,6 +103,8 @@ Measure actual preparation effort before and after automation instead of publish
 | Collection failed | 10 |
 
 **Figure method.** Synthetic 200-resource scope: assessed = 170 (85% coverage); assessed pass rate = 153/170 = 90%; verified passing across scope = 153/200 = 76.5%. No certification claim.
+
+*Building out a compliance automation program for cloud infrastructure or preparing for a first SOC 2 or PCI audit in a cloud environment? [Happy to compare what the implementation looks like.](/contact/)*
 
 ## Further reading
 

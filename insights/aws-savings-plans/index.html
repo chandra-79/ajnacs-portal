@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Compute Savings Plans and Reserved Instances are compared against a low-usage hour to reveal which commitment the workload can sustain.">
 <meta property="article:published_time" content="2025-05-27">
-<meta property="article:modified_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AWS Savings Plans vs Reserved Instances: Making the Commitment Decision">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AWS Savings Plans vs Reserved Instances: Making the Commitment Decision","description":"Savings Plans replaced most Reserved Instance use cases but not all of them. Understanding the difference determines whether you leave money on the table or over-commit to an inflexible discount structure.","datePublished":"2025-05-27","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/aws-savings-plans/","image":"https://ajnacs.com/assets/og/articles/aws-savings-plans.png?v=74cd9da65a5c","keywords":"FinOps, Cloud Architecture","articleSection":"Cloud & FinOps","wordCount":1480}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AWS Savings Plans vs Reserved Instances: Making the Commitment Decision","description":"Savings Plans replaced most Reserved Instance use cases but not all of them. Understanding the difference determines whether you leave money on the table or over-commit to an inflexible discount structure.","datePublished":"2025-05-27","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/aws-savings-plans/","image":"https://ajnacs.com/assets/og/articles/aws-savings-plans.png?v=74cd9da65a5c","keywords":"FinOps, Cloud Architecture","articleSection":"Cloud & FinOps","wordCount":1480}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Cloud & FinOps","item":"https://ajnacs.com/learn/cloud-finops/"},{"@type":"ListItem","position":4,"name":"AWS Savings Plans vs Reserved Instances: Making the Commitment Decision"}]}</script>
 </head>
 <body class="article-frame" data-topic="FinOps">
@@ -95,7 +95,7 @@ d.setAttribute('data-theme',t);
       <div class="article-meta">
         <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
         <span class="dot" aria-hidden="true"></span><time datetime="2025-05-27">27 May 2025</time>
-        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
         <span class="dot"></span><span>7 min read</span>
         <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -157,7 +157,6 @@ d.setAttribute('data-theme',t);
 <li><strong>All upfront</strong>: full payment for the term upfront. Compare the quoted rate with other payment options for the same commitment and term. Include the cost of tying up cash in your comparison.</li>
 </ul>
 <p>Most organizations use no-upfront or partial-upfront Savings Plans. The all-upfront discount rarely justifies the cash commitment for a 1-year term; it is more compelling for a 3-year term at scale.</p>
-<p><em>Modeling Savings Plans or RI purchases for a significant AWS spend? The commitment analysis requires a solid understanding of your usage patterns over time. <a href="/contact/">Happy to walk through the approach.</a></em></p>
 <h2 id="replay-the-plan-one-hour-at-a-time"><a class="h-anchor" href="#replay-the-plan-one-hour-at-a-time" aria-hidden="true" tabindex="-1">#</a>Replay the plan one hour at a time</h2>
 <p>Build a small simulation from an hourly cost export for the accounts and usage families the purchase could cover. Keep eligible demand at its On-Demand equivalent and convert each applicable line to plan-rate dollars before consuming the commitment. That conversion matters because a dollar of hourly commitment can cover more than a dollar of On-Demand spend. Keep the rest of the bill out of the simulation, then add it back unchanged when comparing whole-account totals.</p>
 <p>Put benefits you already own into the replay once. If an instance is still covered by a Reserved Instance for the simulated period, do not count that usage as demand for a new commitment. Model the covered line when its RI expires as well. Use the payer&#39;s current sharing settings. Different account sharing can change which usage receives the benefit. Reserve a test month at the end of the export so your assumptions face an interval you did not use to pick the purchase size.</p>
@@ -172,6 +171,7 @@ d.setAttribute('data-theme',t);
 <p>Give the approver a short record with the export window, eligibility assumptions, existing commitments, sharing configuration, candidate purchases, and the On-Demand comparison. Include one low-demand forecast and one planned architecture change. Show the worst period of unused commitment alongside the median. A low monthly average can hide repeat waste every night or weekend.</p>
 <p>Separate the payment schedule from expected economic cost. An all-upfront quote includes an immediate cash outlay. Show that event and the per-period cost in different columns. Compare it with the no-upfront and partial-upfront alternatives using the same dates and term. End with a renewal owner, notice date, and a condition that would stop renewal. After purchase, use the observed benefit allocation in <a href="https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-monitoring.html" rel="noopener" target="_blank">Savings Plans monitoring reports</a> to check whether it follows the simulation. A mismatch is a reason to inspect eligibility, sharing and rate assumptions before increasing the commitment. Compare unblended cash charges and unused commitments as separate rows so the explanation stays reproducible even if the finance report uses different amortization dates.</p>
 <p>Review one hourly record where the model predicts both unused commitment and uncovered spend. That combination can be legitimate if the uncovered service or rate is ineligible. A simultaneous surplus and shortfall on genuinely matching usage usually indicates that a rate, account boundary, or sharing preference was applied incorrectly. Trace the record from the underlying usage to the commitment and invoice, then turn that example into a reusable check for each future purchase.</p>
+<p><em>Modeling Savings Plans or RI purchases for a significant AWS spend? The commitment analysis requires a solid understanding of your usage patterns over time. <a href="/contact/">Happy to walk through the approach.</a></em></p>
 
       </div>
 <section class="field-worksheet worked-example" aria-labelledby="worked-example">

@@ -61,7 +61,7 @@ GCP's Recommender API surfaces actionable optimization recommendations across yo
 - **Unused IP address recommendations**: reserved static IPs that are not attached to any resource
 
 ```bash
-## List all cost recommendations for a project
+# List all cost recommendations for a project
 gcloud recommender recommendations list \
   --project=my-project \
   --location=us-central1 \
@@ -87,8 +87,6 @@ cost-centre: engineering | data-science
 Enforce label policies via Organization Policies: require specific labels on resources, deny creation of resources without required labels. Without enforcement, labels drift over time and attribution becomes incomplete.
 
 GCP billing export + labels = team-level cost showback without requiring separate projects per team.
-
-*Managing GCP costs at scale or building a FinOps practice across GCP projects? [Happy to compare approaches for your specific usage patterns.](/contact/)*
 
 ## Build an invoice view and a usage view
 
@@ -125,3 +123,5 @@ Give your reconciliation a test covering a project that moves between folders, a
 Start with one project, service, SKU and usage day. Check whether the detailed export identifies the resource. If the resource has a label now, compare the billing timestamp with when the label was applied. Google Cloud reports label-specific usage from the application date, and services can supply those details at different times. Use Cloud Asset Inventory history or saved snapshots to check past ownership where available. For GKE namespace attribution, confirm that cost allocation was enabled and inspect the documented namespace keys for supported resources. [Detailed export label behavior](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage) · [Cloud Asset Inventory history](https://docs.cloud.google.com/asset-inventory/docs/get-asset-history)
 
 Keep charges grouped by why they remain unattributed, such as missing historical ownership or absent resource metadata. Apply a documented mapping only where the historical match is defensible. Reconcile total cost before and after the mapping.
+
+*Managing GCP costs at scale or building a FinOps practice across GCP projects? [Happy to compare approaches for your specific usage patterns.](/contact/)*

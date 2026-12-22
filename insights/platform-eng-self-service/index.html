@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="Engineering Leadership"><img data-article-art="platform-eng-self-service" src="/assets/covers/platform-eng-self-service.svg?v=b0d0bd261634" width="1280" height="720" alt="An approved infrastructure template provisions standard requests and routes exceptions through human review before the resource is ready." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#what-self-service-infrastructure-looks-like-in-practice">What Self-Service Infrastructure Looks Like in Practice</a></li><li><a href="#infrastructure-templates-the-technical-foundation">Infrastructure Templates: The Technical Foundation</a></li><li><a href="#scaffolding-new-services">Scaffolding New Services</a></li><li><a href="#approval-workflows-when-to-require-human-judgment">Approval Workflows: When to Require Human Judgment</a></li><li><a href="#measuring-self-service-adoption">Measuring Self-Service Adoption</a></li><li><a href="#give-a-request-a-durable-lifecycle">Give a request a durable lifecycle</a></li><li><a href="#prove-that-provisioned-means-usable">Prove that provisioned means usable</a></li><li><a href="#measure-where-the-work-went">Measure where the work went</a></li><li><a href="#design-for-the-lifecycle-after-creation">Design for the lifecycle after creation</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#what-self-service-infrastructure-looks-like-in-practice">What self-service infrastructure looks like in practice</a></li><li><a href="#infrastructure-templates-the-technical-foundation">Infrastructure templates: The technical foundation</a></li><li><a href="#scaffolding-new-services">Scaffolding new services</a></li><li><a href="#approval-workflows-when-to-require-human-judgment">Approval workflows: When to require human judgment</a></li><li><a href="#measuring-self-service-adoption">Measuring self-service adoption</a></li><li><a href="#give-a-request-a-durable-lifecycle">Give a request a durable lifecycle</a></li><li><a href="#prove-that-provisioned-means-usable">Prove that provisioned means usable</a></li><li><a href="#measure-where-the-work-went">Measure where the work went</a></li><li><a href="#design-for-the-lifecycle-after-creation">Design for the lifecycle after creation</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Platform Engineering: From Concept to Internal Developer Platform</p>
       <ol><li><a href="/insights/platform-eng-what-it-is/">Platform Engineering: What It Is, Why It Emerged, and What Makes It Different from DevOps</a></li><li><a href="/insights/platform-eng-idp-design/">Designing an Internal Developer Platform: Abstraction Layers, Golden Paths, and the Governance Balance</a></li><li aria-current="true"><a href="/insights/platform-eng-self-service/">Self-Service Infrastructure: How to Build It Without Losing Operational Control</a></li><li><a href="/insights/platform-eng-observability/">Platform Observability: Building the Visibility Layer Every Application Team Gets Automatically</a></li><li><a href="/insights/platform-eng-measuring-success/">Measuring Platform Engineering Success: The Metrics That Actually Matter</a></li></ol>
@@ -124,9 +124,9 @@ d.setAttribute('data-theme',t);
 <p><strong>Completion without a help ticket.</strong> If 84 of 100 eligible provisioning attempts complete with no platform-team interaction and 10 require a ticket, self-service completion is 84%. Classify the remaining six as abandoned or failed, and compare wait times with the old process.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
 <p>Further reading: <a href="https://dora.dev/guides/dora-metrics/" rel="noopener" target="_blank">DORA’s software delivery performance metrics</a>.</p>
-<h2 id="what-self-service-infrastructure-looks-like-in-practice"><a class="h-anchor" href="#what-self-service-infrastructure-looks-like-in-practice" aria-hidden="true" tabindex="-1">#</a>What Self-Service Infrastructure Looks Like in Practice</h2>
+<h2 id="what-self-service-infrastructure-looks-like-in-practice"><a class="h-anchor" href="#what-self-service-infrastructure-looks-like-in-practice" aria-hidden="true" tabindex="-1">#</a>What self-service infrastructure looks like in practice</h2>
 <p>The experience from the developer&#39;s perspective should be as simple as possible:</p>
-<pre><code class="language-bash">## Request a new PostgreSQL instance for a service
+<pre><code class="language-bash"># Request a new PostgreSQL instance for a service
 platform db create \
   --service billing-service \
   --engine postgres \
@@ -134,20 +134,20 @@ platform db create \
   --size small \
   --env staging
 
-## Output:
-## Creating PostgreSQL instance for billing-service in staging...
-## ✓ Instance provisioned: billing-db-staging (10.0.1.45:5432)
-## ✓ Connection string added to billing-service secrets
-## ✓ Network policy created: billing-service → billing-db-staging
-## ✓ Backup policy applied: daily, 14-day retention
-## ✓ Monitoring dashboard created: grafana.internal/d/billing-db-staging
-## # Your database is ready. Connection details available via:
-## platform secret get billing-service/db-connection-string
+# Output:
+# Creating PostgreSQL instance for billing-service in staging...
+# ✓ Instance provisioned: billing-db-staging (10.0.1.45:5432)
+# ✓ Connection string added to billing-service secrets
+# ✓ Network policy created: billing-service → billing-db-staging
+# ✓ Backup policy applied: daily, 14-day retention
+# ✓ Monitoring dashboard created: grafana.internal/d/billing-db-staging
+# # Your database is ready. Connection details available via:
+# platform secret get billing-service/db-connection-string
 </code></pre>
 <p>Behind that command: the platform applies a Terraform module that provisions the database with the organization&#39;s standard configuration — encryption at rest, automated backups, the correct network policies, monitoring setup, and secrets stored in the approved secrets manager. The developer gets a working database; the platform team gets consistent, policy-compliant infrastructure.</p>
-<h2 id="infrastructure-templates-the-technical-foundation"><a class="h-anchor" href="#infrastructure-templates-the-technical-foundation" aria-hidden="true" tabindex="-1">#</a>Infrastructure Templates: The Technical Foundation</h2>
+<h2 id="infrastructure-templates-the-technical-foundation"><a class="h-anchor" href="#infrastructure-templates-the-technical-foundation" aria-hidden="true" tabindex="-1">#</a>Infrastructure templates: The technical foundation</h2>
 <p>Terraform modules and Helm charts are the building blocks of self-service infrastructure. Each template encodes one approved pattern:</p>
-<pre><code class="language-hcl">## modules/postgresql/main.tf — approved PostgreSQL pattern
+<pre><code class="language-hcl"># modules/postgresql/main.tf — approved PostgreSQL pattern
 
 module &quot;postgresql&quot; {
   source = &quot;../../modules/postgresql&quot;
@@ -166,36 +166,36 @@ module &quot;postgresql&quot; {
 }
 </code></pre>
 <p>The module exposes the parameters that legitimately vary (service name, size, environment). It enforces everything that should be the same for all instances. A developer invoking the module cannot accidentally create an unencrypted database or a database accessible from everywhere.</p>
-<h2 id="scaffolding-new-services"><a class="h-anchor" href="#scaffolding-new-services" aria-hidden="true" tabindex="-1">#</a>Scaffolding New Services</h2>
+<h2 id="scaffolding-new-services"><a class="h-anchor" href="#scaffolding-new-services" aria-hidden="true" tabindex="-1">#</a>Scaffolding new services</h2>
 <p>New service creation is the highest-value self-service capability. A scaffolding tool generates everything a new service needs:</p>
 <pre><code class="language-bash">platform service create payment-processor \
   --type api \
   --language python \
   --owner payments-team
 
-## Generates:
-## payment-processor/
-## ├── .github/workflows/
-## │   ├── ci.yml              # Testing, linting, security scanning
-## │   └── deploy.yml          # Staged deployment pipeline
-## ├── kubernetes/
-## │   ├── deployment.yaml     # Standard deployment template
-## │   ├── service.yaml
-## │   └── hpa.yaml            # Horizontal pod autoscaler
-## ├── monitoring/
-## │   └── alerts.yaml         # Default SLO-based alerts
-## ├── src/
-## │   └── main.py             # Application entrypoint with health check
-## ├── tests/
-## ├── Dockerfile              # Production-ready, non-root, multi-stage
-## ├── catalog-info.yaml       # Backstage registration
-## └── README.md               # Service documentation template
+# Generates:
+# payment-processor/
+# ├── .github/workflows/
+# │   ├── ci.yml              # Testing, linting, security scanning
+# │   └── deploy.yml          # Staged deployment pipeline
+# ├── kubernetes/
+# │   ├── deployment.yaml     # Standard deployment template
+# │   ├── service.yaml
+# │   └── hpa.yaml            # Horizontal pod autoscaler
+# ├── monitoring/
+# │   └── alerts.yaml         # Default SLO-based alerts
+# ├── src/
+# │   └── main.py             # Application entrypoint with health check
+# ├── tests/
+# ├── Dockerfile              # Production-ready, non-root, multi-stage
+# ├── catalog-info.yaml       # Backstage registration
+# └── README.md               # Service documentation template
 </code></pre>
 <p>The generated service is immediately deployable, monitored, and compliant. The developer starts writing business logic immediately.</p>
-<h2 id="approval-workflows-when-to-require-human-judgment"><a class="h-anchor" href="#approval-workflows-when-to-require-human-judgment" aria-hidden="true" tabindex="-1">#</a>Approval Workflows: When to Require Human Judgment</h2>
+<h2 id="approval-workflows-when-to-require-human-judgment"><a class="h-anchor" href="#approval-workflows-when-to-require-human-judgment" aria-hidden="true" tabindex="-1">#</a>Approval workflows: When to require human judgment</h2>
 <p>Not everything should be fully automated. Production database creation, external network exposure, and elevated IAM permissions benefit from a lightweight approval step — not as a bottleneck, but as a human review that catches mistakes.</p>
 <p>The design principle: approvals should be fast (minutes, not days) and targeted (specific risk, specific reviewer, clear criteria for approval).</p>
-<pre><code class="language-yaml">## Self-service request requiring approval
+<pre><code class="language-yaml"># Self-service request requiring approval
 request:
   type: external-endpoint
   service: billing-service
@@ -208,14 +208,14 @@ reviewers:
   - billing-team-lead
 approval-sla: 4 hours   # platform commitment to review time
 
-## Approval criteria (shown to reviewers):
-## 1. Is the exposed service the correct one for this use case?
-## 2. Is TLS termination configured?
-## 3. Is authentication documented in the request?
-## 4. Has the external IP range been verified as the partner&#39;s?
+# Approval criteria (shown to reviewers):
+# 1. Is the exposed service the correct one for this use case?
+# 2. Is TLS termination configured?
+# 3. Is authentication documented in the request?
+# 4. Has the external IP range been verified as the partner&#39;s?
 </code></pre>
 <p>The approval workflow should document what reviewers are checking so the review is consistent and not dependent on individual knowledge.</p>
-<h2 id="measuring-self-service-adoption"><a class="h-anchor" href="#measuring-self-service-adoption" aria-hidden="true" tabindex="-1">#</a>Measuring Self-Service Adoption</h2>
+<h2 id="measuring-self-service-adoption"><a class="h-anchor" href="#measuring-self-service-adoption" aria-hidden="true" tabindex="-1">#</a>Measuring self-service adoption</h2>
 <p>Self-service success is measured by:</p>
 <ul>
 <li><strong>Time to first deployment</strong>: how long from service creation request to first successful deployment in staging</li>

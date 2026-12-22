@@ -12,7 +12,7 @@ That's not shift-left security. That's a scanner that generates findings which s
 
 Here's what shifting security earlier requires.
 
-## What Shallow Shift-Left Looks Like
+## What shallow shift-left looks like
 
 A shallow implementation can look like this:
 - SAST tool added to CI pipeline with default rules
@@ -22,7 +22,7 @@ A shallow implementation can look like this:
 
 This produces the appearance of shift-left with none of the outcomes. The signal-to-noise ratio depends on the tool, rules, codebase and triage process. Developers learn to scroll past the scanner output. Security debt accumulates behind the "accepted risk" label.
 
-## The Technical Foundation That Actually Works
+## The technical foundation that actually works
 
 Effective security shift-left requires four things working together:
 
@@ -46,7 +46,7 @@ OWASP Dependency Check, Snyk, or Dependabot catching known CVEs in third-party l
 
 Trivy, Checkov, or OPA/Rego validating Terraform or Bicep before it touches a cloud environment. Policy violations caught at PR review time, not in a post-deployment audit.
 
-## The Organizational Side
+## The organizational side
 
 Technical tools without organizational adoption are noise generators.
 
@@ -58,7 +58,7 @@ The patterns that make shift-left stick:
 
 **Fix-velocity tracking, not finding-velocity tracking.** Most security dashboards track the number of open findings. The metric that matters is how quickly findings are remediated after discovery. That's the number that tells you whether shift-left is working or just generating paperwork.
 
-## The Honest Ceiling
+## The honest ceiling
 
 Shift-left catches a class of issues early. It doesn't replace:
 - Threat modeling at design time
@@ -69,8 +69,6 @@ Shift-left catches a class of issues early. It doesn't replace:
 Shift-left is the cost-of-entry layer. What it enables, when implemented properly, is that your penetration tests find real architectural issues rather than trivial, scannable problems that should have been caught in CI.
 
 That's the actual goal: move the noise out so the signal can be heard.
-
-*Building a DevSecOps program from the ground up, or trying to mature an existing one? [I'd find this conversation useful.](/contact)*
 
 ## Start with a threat and a test oracle
 
@@ -109,6 +107,8 @@ Retain threat modeling, runtime observation and incident-response capacity. Earl
 | Design unclear | 5 |
 
 **Figure method.** Synthetic thirty-case inventory: 18 + 7 + 5 = 30. Unclear permissions must be resolved before tests can establish correctness; counts do not measure security effectiveness.
+
+*Building a DevSecOps program from the ground up, or trying to mature an existing one? [I'd find this conversation useful.](/contact/)*
 
 ## Further reading
 

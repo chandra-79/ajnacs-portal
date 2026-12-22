@@ -73,8 +73,6 @@ Edge compute is constrained: CPU time limits, limited memory, no persistent conn
 
 **Real User Monitoring (RUM)**: synthetic tests from monitoring locations don't capture the geographic distribution of your actual users. RUM data from user browsers, aggregated by geography, shows where performance is poor.
 
-*Working through CDN selection or configuration for a specific architecture? The trade-offs vary a lot by workload. [Happy to compare notes.](/contact/)*
-
 ## Define which requests can share a response
 
 Write a short cache contract for each response family. List the resource owner, maximum acceptable age, visibility and the inputs that change the representation. A public product image may vary by transformation and media type. A catalog page may vary by locale and currency. A private account page can change with session and entitlements. Shared caching rules should follow those boundaries. Test the actual response seen by a second independent client to verify that the platform policy, origin assumptions and edge code agree.
@@ -102,3 +100,5 @@ When evaluating a provider or switching policy, keep the origin version, content
 Use a limited experiment with a rollback rule tied to response correctness, error rate, latency and origin saturation. Record cache warm-up separately. A switch may otherwise compare a cold CDN with a warm one, or overload the origin during what appears to be a minor traffic move. Keep validation and purge times with the published results, along with object mix and routing scope. That record gives readers a way to evaluate whether the measured improvement is likely to carry over to their workloads.
 
 Budget the experiment over an agreed window using actual cost dimensions. In a simple illustrative model, avoiding 12 TB of origin transfer at an assumed $0.03 per GB saves $360 using decimal units. This estimate excludes requests, shield traffic and CDN delivery. If annual commitments or bundled usage make marginal origin transfer free during the window, the same traffic reduction yields no direct transfer savings. Keep the observed traffic separate from quoted rate assumptions and check the result against the bill. Reduced origin saturation can justify a policy even when the billing benefit is small.
+
+*Working through CDN selection or configuration for a specific architecture? The trade-offs vary a lot by workload. [Happy to compare notes.](/contact/)*

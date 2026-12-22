@@ -97,8 +97,6 @@ If the answer is "our event publishing is unreliable" — outbox.
 
 A pattern applied because it's architecturally interesting, not because it solves a specific problem, adds complexity without benefit. The simplest implementation that meets the requirements is usually the right one.
 
-*Working through a distributed systems design challenge? [Always happy to think through trade-offs.](/contact/)*
-
 ## Start with the invariant the product depends on
 
 Take a hypothetical order workflow where a customer can authorize payment while a warehouse reserves stock. Write down the properties the system must preserve. The confirmed order must have a valid reservation. A customer should never be charged twice for the same order. The support team needs to know when a payment is awaiting reconciliation. Put the team that can enforce each rule next to it in the design. A local database can enforce the uniqueness of an order record. Confirmation across an external payment service needs a way to identify and verify the outcome before fulfilling.
@@ -136,3 +134,5 @@ Scope ordering to the operation that depends on it. A projection may need one or
 At the design review, attach tests to the decisions about where each pattern is used. Include a plan to withdraw a candidate if its delivery lag, operational cost or failure modes exceed your tolerances. Publish the test inputs, result and limitations beside the architecture. An implementation choice should follow from the workflow’s needs and what the team has demonstrated it can operate.
 
 For the first release, pick one representative workflow and record its behavior in an agreed test ledger. Give support a lookup by order identifier, provide finance with a reconciliation view and ask each service owner to verify the transitions it owns. Repeat with the operator who would respond after hours. Review how often provisional states or manual repairs occur before expanding the workflow to independent services.
+
+*Working through a distributed systems design challenge? [Always happy to think through trade-offs.](/contact/)*

@@ -24,7 +24,7 @@ The Vertical Pod Autoscaler observes actual usage and recommends (or applies) re
 
 Why this layer is non-optional regardless of tooling: **requests are the currency of the whole scheduling economy.** Requests influence scheduling and bin-packing (over-request and you pay for phantom capacity — one potential source of unnecessary reserved capacity), HPA math (above), and resource-sharing and eviction considerations alongside other factors. Limits are a different instrument: memory limits constrain container memory use and can lead to OOM termination when exceeded; CPU limits are contested — throttling latency-sensitive pods at p99 is a classic self-inflicted wound, and many mature shops set CPU requests honestly and skip CPU limits entirely. Whatever the house policy, "every workload has evidence-based requests, reviewed quarterly" is the foundation the other layers stand on.
 
-## Layer 3: nodes — from Cluster Autoscaler to Karpenter
+## Layer 3: Nodes — from Cluster Autoscaler to Karpenter
 
 Someone has to make the machines. The classic **Cluster Autoscaler** works against pre-defined node groups (ASGs/node pools): pending pods trigger scale-up of a group, eligible underutilized nodes can be removed. Its behavior depends on supported providers and configuration, but it thinks in *groups* — you curate instance types in advance, and heterogeneous workloads mean either group sprawl or poor fit.
 

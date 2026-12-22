@@ -95,4 +95,4 @@ The durable outcome is an organization that knows where cryptography operates an
 - [NIST FIPS 203 — ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
 - [NIST FIPS 204 — ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
 - [NIST — Post-quantum cryptography standards and transition](https://csrc.nist.gov/projects/post-quantum-cryptography)
-- [NIST NCCoE — Migration discovery and inventory](https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/)
+- [NIST NCCoE — Migration discovery and inventory](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc)

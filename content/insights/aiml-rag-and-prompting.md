@@ -16,7 +16,7 @@ The gap between a demo that works and an application that is reliable in product
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## Retrieval-Augmented Generation (RAG)
+## Retrieval-augmented generation (RAG)
 
 LLMs have fixed training knowledge. RAG extends this by retrieving relevant documents at inference time and including them in the context sent to the model.
 
@@ -58,7 +58,7 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
 
 **Vector databases** (Pinecone, Weaviate, Qdrant, pgvector) store pre-computed embeddings and retrieve nearest neighbors at query time.
 
-## Prompt Engineering That Matters in Production
+## Prompt engineering that matters in production
 
 The system prompt can guide answers. Enforce source entitlements, tool authorization and write permissions in application code outside the model.
 
@@ -98,7 +98,7 @@ Assistant: AWS accounts for 62% of cloud spend, Azure 31%, and GCP 7%.
 
 **Reasoning tasks**: test model-specific guidance and ask for verifiable evidence or calculations. A generic instruction to think step by step does not reliably improve results, especially when the model already handles reasoning internally.
 
-## Structured Output
+## Structured output
 
 Unstructured text is difficult to parse reliably. For applications that need to process model output programmatically, enforce structured output:
 
@@ -133,7 +133,7 @@ summary = choice.message.parsed
 # Reconcile totals and source provenance before use.
 ```
 
-## Evaluation: The Work Nobody Does Until It Is Expensive
+## Evaluation: The work nobody does until it is expensive
 
 Production LLM applications need automated evaluation. Without it, a model version change that degrades performance reaches users before anyone notices.
 

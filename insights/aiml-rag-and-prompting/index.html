@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="aiml-rag-and-prompting" src="/assets/covers/aiml-rag-and-prompting.svg?v=11cf887d57ae" width="1280" height="720" alt="A retrieval-augmented application selects eligible source passages, combines them with the question, and checks whether the resulting citations support the answer." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#retrieval-augmented-generation-rag">Retrieval-Augmented Generation (RAG)</a></li><li><a href="#prompt-engineering-that-matters-in-production">Prompt Engineering That Matters in Production</a></li><li><a href="#structured-output">Structured Output</a></li><li><a href="#evaluation-the-work-nobody-does-until-it-is-expensive">Evaluation: The Work Nobody Does Until It Is Expensive</a></li><li><a href="#establish-what-makes-a-passage-eligible">Establish what makes a passage eligible</a></li><li><a href="#measure-retrieval-interpretation-and-citation-separately">Measure retrieval, interpretation and citation separately</a></li><li><a href="#decide-what-happens-when-the-number-will-drive-a-decision">Decide what happens when the number will drive a decision</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#retrieval-augmented-generation-rag">Retrieval-augmented generation (RAG)</a></li><li><a href="#prompt-engineering-that-matters-in-production">Prompt engineering that matters in production</a></li><li><a href="#structured-output">Structured output</a></li><li><a href="#evaluation-the-work-nobody-does-until-it-is-expensive">Evaluation: The work nobody does until it is expensive</a></li><li><a href="#establish-what-makes-a-passage-eligible">Establish what makes a passage eligible</a></li><li><a href="#measure-retrieval-interpretation-and-citation-separately">Measure retrieval, interpretation and citation separately</a></li><li><a href="#decide-what-happens-when-the-number-will-drive-a-decision">Decide what happens when the number will drive a decision</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">AI, ML, LLMs, and Neural Networks: A Practitioner&#39;s Introduction</p>
       <ol><li><a href="/insights/aiml-what-is-machine-learning/">What Machine Learning Actually Is — Before the Hype and After the Buzzwords</a></li><li><a href="/insights/aiml-neural-networks/">Neural Networks Explained: What They Are, How They Learn, and Why They Work</a></li><li><a href="/insights/aiml-llms-explained/">Large Language Models: What They Are, How They Are Built, and What They Cannot Do</a></li><li aria-current="true"><a href="/insights/aiml-rag-and-prompting/">RAG, Prompting, and Building Applications on LLMs: The Practitioner&#39;s Guide</a></li><li><a href="/insights/aiml-production-ai/">Putting AI in Production: What Enterprise AI Deployment Actually Requires</a></li></ol>
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Retrieval coverage versus answer grounding.</strong> If 75 of 100 questions retrieve the required evidence in the top five chunks, retrieval coverage at five is 75%. If 68 of those 75 answers accurately cite that evidence, conditional grounding is about 91%. Report the end-to-end result of 68 out of 100 as well.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="retrieval-augmented-generation-rag"><a class="h-anchor" href="#retrieval-augmented-generation-rag" aria-hidden="true" tabindex="-1">#</a>Retrieval-Augmented Generation (RAG)</h2>
+<h2 id="retrieval-augmented-generation-rag"><a class="h-anchor" href="#retrieval-augmented-generation-rag" aria-hidden="true" tabindex="-1">#</a>Retrieval-augmented generation (RAG)</h2>
 <p>LLMs have fixed training knowledge. RAG extends this by retrieving relevant documents at inference time and including them in the context sent to the model.</p>
 <pre><code>User query: &quot;What is our current cloud egress cost per GB?&quot;
 
@@ -157,7 +157,7 @@ def cosine_similarity(a: list[float], b: list[float]) -&gt; float:
     return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 </code></pre>
 <p><strong>Vector databases</strong> (Pinecone, Weaviate, Qdrant, pgvector) store pre-computed embeddings and retrieve nearest neighbors at query time.</p>
-<h2 id="prompt-engineering-that-matters-in-production"><a class="h-anchor" href="#prompt-engineering-that-matters-in-production" aria-hidden="true" tabindex="-1">#</a>Prompt Engineering That Matters in Production</h2>
+<h2 id="prompt-engineering-that-matters-in-production"><a class="h-anchor" href="#prompt-engineering-that-matters-in-production" aria-hidden="true" tabindex="-1">#</a>Prompt engineering that matters in production</h2>
 <p>The system prompt can guide answers. Enforce source entitlements, tool authorization and write permissions in application code outside the model.</p>
 <pre><code class="language-python">SYSTEM_PROMPT = &quot;&quot;&quot;You are a cloud cost analysis assistant for Acme Corp.
 
@@ -189,7 +189,7 @@ Assistant: AWS accounts for 62% of cloud spend, Azure 31%, and GCP 7%.
 &quot;&quot;&quot;
 </code></pre>
 <p><strong>Reasoning tasks</strong>: test model-specific guidance and ask for verifiable evidence or calculations. A generic instruction to think step by step does not reliably improve results, especially when the model already handles reasoning internally.</p>
-<h2 id="structured-output"><a class="h-anchor" href="#structured-output" aria-hidden="true" tabindex="-1">#</a>Structured Output</h2>
+<h2 id="structured-output"><a class="h-anchor" href="#structured-output" aria-hidden="true" tabindex="-1">#</a>Structured output</h2>
 <p>Unstructured text is difficult to parse reliably. For applications that need to process model output programmatically, enforce structured output:</p>
 <pre><code class="language-python">import os
 
@@ -220,7 +220,7 @@ if choice.finish_reason != &quot;stop&quot; or choice.message.refusal or choice.
 summary = choice.message.parsed
 # Reconcile totals and source provenance before use.
 </code></pre>
-<h2 id="evaluation-the-work-nobody-does-until-it-is-expensive"><a class="h-anchor" href="#evaluation-the-work-nobody-does-until-it-is-expensive" aria-hidden="true" tabindex="-1">#</a>Evaluation: The Work Nobody Does Until It Is Expensive</h2>
+<h2 id="evaluation-the-work-nobody-does-until-it-is-expensive"><a class="h-anchor" href="#evaluation-the-work-nobody-does-until-it-is-expensive" aria-hidden="true" tabindex="-1">#</a>Evaluation: The work nobody does until it is expensive</h2>
 <p>Production LLM applications need automated evaluation. Without it, a model version change that degrades performance reaches users before anyone notices.</p>
 <p><strong>Minimum viable evaluation framework</strong>:</p>
 <ol>

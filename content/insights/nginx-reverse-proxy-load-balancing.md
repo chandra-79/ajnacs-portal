@@ -82,7 +82,7 @@ server {
     }
 }
 
-## Redirect HTTP to HTTPS
+# Redirect HTTP to HTTPS
 server {
     listen 80;
     server_name yourdomain.com;
@@ -179,7 +179,7 @@ The built-in HTTP active health-check module is a commercial NGINX Plus feature.
 One of NGINX's more useful features for protecting backends:
 
 ```nginx
-## Define a rate limit zone: 10 requests/second per IP, 10MB memory for tracking
+# Define a rate limit zone: 10 requests/second per IP, 10MB memory for tracking
 limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
 
 server {
@@ -215,7 +215,7 @@ proxy_busy_buffers_size 32k;
 **URI replacement.** In the ordinary prefix-location examples below, a proxy_pass URI replaces the matched normalized location prefix. Without a URI, the original or changed request URI is forwarded according to the documented rules. Regex locations, variables, and rewrite directives require separate handling. This causes subtle routing bugs that take time to diagnose.
 
 ```nginx
-## These behave differently:
+# These behave differently:
 location /api/ { proxy_pass http://backend/; }   # /api/users → /users
 location /api/ { proxy_pass http://backend; }     # /api/users → /api/users
 ```

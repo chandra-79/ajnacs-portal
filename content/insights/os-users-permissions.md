@@ -10,7 +10,7 @@ format: article
 
 Linux access control is built on a model that has been in place since the 1970s: every process runs as a user, every file has an owner and a group, and access is determined by matching the process's user and group against the file's permission bits. Understanding this model completely — including its extensions (sudo, ACLs, capabilities) — is essential for both daily operations and security hardening.
 
-## Users and Groups
+## Users and groups
 
 Every user has a numeric user ID (UID) and belongs to one or more groups, each with a numeric group ID (GID). Local mappings appear in these files; NSS can also obtain identities from directory services:
 
@@ -19,7 +19,7 @@ cat /etc/passwd    # users: username:password:UID:GID:comment:home:shell
 cat /etc/group     # groups: groupname:password:GID:member1,member2,...
 cat /etc/shadow    # protected password hashes; distribution-specific privileged access applies
 
-## View your own identity
+# View your own identity
 id                 # uid=1000(chandra) gid=1000(chandra) groups=1000(chandra),27(sudo),4(adm)
 whoami             # just the username
 ```
@@ -27,7 +27,7 @@ whoami             # just the username
 System and human account UID ranges depend on distribution and local policy. A service account can have a home directory and its login behavior must be inspected rather than inferred from its number.
 
 ```bash
-## User management
+# User management
 sudo useradd -m -s /bin/bash -G sudo chandra    # create with home dir, bash, sudo group
 sudo useradd -r -s /usr/sbin/nologin appuser     # create system user
 sudo passwd chandra                               # set password
@@ -36,17 +36,17 @@ sudo usermod -s /bin/zsh chandra                  # change login shell
 # Destructive example for an approved disposable account only:
 # sudo userdel -r labuser  # also removes its home; inspect owned data and running processes first
 
-## Group management
+# Group management
 sudo groupadd engineers
 sudo gpasswd -a chandra engineers                 # add user to group
 sudo gpasswd -d chandra engineers                 # remove user from group
 
-## Switch users
+# Switch users
 su - postgres                                     # switch to postgres user (- loads their environment)
 sudo -u www-data nginx -t                         # run one command as www-data
 ```
 
-## The Permission Model
+## The permission model
 
 Every file and directory has three permission sets:
 
@@ -62,7 +62,7 @@ Permission bits:
 - `x` (1): execute file / traverse directory (enter it, access files within)
 
 ```bash
-## Change permissions
+# Change permissions
 chmod 755 script.sh              # rwxr-xr-x
 chmod 644 config.txt             # rw-r--r--
 chmod 600 ~/.ssh/id_ed25519      # restrictive private-key example; ownership and alternate valid modes matter
@@ -72,29 +72,29 @@ chmod u+x,g-w script.sh          # symbolic: add owner exec, remove group write
 find ./lab-web -type d -exec chmod 755 {} +
 find ./lab-web -type f -exec chmod 644 {} +
 
-## Change ownership
+# Change ownership
 chown chandra file               # change owner
 chown chandra:engineers file     # change owner and group
-## Keep deployed code owned by a deployment identity; grant the runtime
-## write access only to the specific state directories it requires.
+# Keep deployed code owned by a deployment identity; grant the runtime
+# write access only to the specific state directories it requires.
 chgrp engineers file             # change group only
 
-## umask clears permission bits from the mode requested at creation
+# umask clears permission bits from the mode requested at creation
 umask                            # shows current mask (typically 022)
-## For requested modes 0666/0777 without default ACLs: 022 gives 0644/0755
-## Under the same assumptions: 027 gives 0640/0750
+# For requested modes 0666/0777 without default ACLs: 022 gives 0644/0755
+# Under the same assumptions: 027 gives 0640/0750
 ```
 
-## Special Permission Bits
+## Special permission bits
 
 **Setuid (s)**: on an eligible executable, execution can change the effective UID to the file owner while retaining other identity information. Mount flags, no_new_privs, tracing, namespaces, and kernel rules can suppress or constrain this behavior. Used by `passwd` and `sudo` to temporarily gain root privileges.
 
 ```bash
 ls -la /usr/bin/passwd
-## -rwsr-xr-x 1 root root 68208 /usr/bin/passwd
-## Setuid can set effective UID to the owner when execution conditions permit.
+# -rwsr-xr-x 1 root root 68208 /usr/bin/passwd
+# Setuid can set effective UID to the owner when execution conditions permit.
 
-## Set/remove setuid
+# Set/remove setuid
 chmod u+s /path/to/binary
 chmod 4755 /path/to/binary      # 4 prefix sets setuid
 ```
@@ -114,11 +114,11 @@ chmod 2775 /shared/project       # engineers can create files, group is preserve
 
 ```bash
 ls -la / | grep tmp
-## drwxrwxrwt  /tmp                # t = sticky bit
+# drwxrwxrwt  /tmp                # t = sticky bit
 chmod +t /shared/uploads         # also allows directory-owner or privileged exceptions
 ```
 
-## sudo — Controlled Privilege Escalation
+## sudo — Controlled privilege escalation
 
 `sudo` allows specified users to run commands as root (or another user) with logging.
 
@@ -128,75 +128,75 @@ sudo -u postgres psql            # run as specific user
 sudo -l                          # list your sudo permissions
 sudo -i                          # open root shell (use carefully)
 
-## The sudoers file — always edit with visudo (validates syntax)
+# The sudoers file — always edit with visudo (validates syntax)
 sudo visudo
 ```
 
 Key sudoers patterns:
 
 ```
-## /etc/sudoers.d/engineers  (preferred: drop files in sudoers.d/)
+# /etc/sudoers.d/engineers  (preferred: drop files in sudoers.d/)
 
-## Allow engineers group to run all commands as root
+# Allow engineers group to run all commands as root
 %engineers  ALL=(ALL:ALL) ALL
 
-## Allow chandra to restart nginx without password
+# Allow chandra to restart nginx without password
 chandra  ALL=(root) NOPASSWD: /bin/systemctl restart nginx
 
-## Allow deploy user to run deployment script only
+# Allow deploy user to run deployment script only
 deploy  ALL=(root) NOPASSWD: /opt/scripts/deploy.sh
 
-## Allow appuser to run specific commands as www-data
-## General interpreters and package managers can execute arbitrary code;
-## do not treat them as narrowly scoped sudo permissions.
+# Allow appuser to run specific commands as www-data
+# General interpreters and package managers can execute arbitrary code;
+# do not treat them as narrowly scoped sudo permissions.
 ```
 
 Grant the minimum command and identity scope required. Broad passwordless administration needs an explicit, reviewed reason and compensating controls; it is not a default service-account pattern.
 
-## Access Control Lists (ACLs)
+## Access control lists (ACLs)
 
 The basic permission model allows one owner and one group. ACLs can express named-user and named-group permissions where the filesystem and mount support them.
 
 ```bash
-## Show ACLs
+# Show ACLs
 getfacl /var/www/html
 
-## Set ACL — give alice read/write without changing group
+# Set ACL — give alice read/write without changing group
 setfacl -m u:alice:rw /var/www/html/config.php
 
-## Set ACL for a group
+# Set ACL for a group
 setfacl -m g:deployers:rx /var/www/html
 
-## Set default ACL — new files in directory inherit these
+# Set default ACL — new files in directory inherit these
 setfacl -d -m u:alice:rw /var/www/html
 
-## Remove specific ACL
+# Remove specific ACL
 setfacl -x u:alice /var/www/html/config.php
 
-## Remove all ACLs
+# Remove all ACLs
 setfacl -b /var/www/html/config.php
 ```
 
-## Practical: Hardening File Permissions
+## Practical: Hardening file permissions
 
 ```bash
-## Find world-writable files (security risk)
+# Find world-writable files (security risk)
 find / -perm -002 -type f -not -path "*/proc/*" 2>/dev/null
 
-## Find setuid binaries
+# Find setuid binaries
 find / -perm -4000 -type f 2>/dev/null
 
-## Find files with no owner
+# Find files with no owner
 find / -nouser -o -nogroup 2>/dev/null
 
-## Audit sudo usage
+# Audit sudo usage
 journalctl _COMM=sudo | tail -50
 grep sudo /var/log/auth.log
 
-## Check for accounts with empty passwords
+# Check for accounts with empty passwords
 awk -F: '($2 == "" ) {print $1}' /etc/shadow
 
-## Lock an account
+# Lock an account
 sudo passwd -l username          # locks the password
 sudo usermod -e 1 username       # expire the account immediately
 ```

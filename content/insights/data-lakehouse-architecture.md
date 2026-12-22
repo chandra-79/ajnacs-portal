@@ -76,8 +76,6 @@ A lakehouse without a data catalog is a data lake — you can find the files, bu
 
 Enforce row filters and column masking on every approved query path that supports them. Restrict direct object-store access, exports and other engines separately. Test each route using the same restricted identity to confirm policy enforcement.
 
-*Designing a lakehouse architecture or migrating from a traditional data warehouse? The table format and partition design choices compound — worth getting right early. [Happy to compare approaches.](/contact/)*
-
 ## Prove compatibility with the operations you actually use
 
 List every writer and reader and the exact behaviors each needs. Include catalog operations, table creation, appends, updates, deletes, schema evolution, snapshot reads and access policy. An engine that can read a current table may not be able to read it after a writer activates a new table feature. For Delta Lake, table features appear in the protocol. Engines need support for the relevant reader or writer features before those operations are available. Keep versions and credentials in the compatibility sheet, and retest after changing the runtime or catalog. [Delta Lake feature compatibility](https://docs.delta.io/versioning/)
@@ -111,3 +109,5 @@ Record the table revision, dataset size, representative queries, concurrency, en
 Keep the cost ledger aligned with the data comparison. Storage tiers, request pricing, compute contracts and transfer can change independently of file volume. Show the observed units and price assumptions before publishing currency totals. If replay writes are a significant expense, track the share attributable to normal workload, reprocessing and compaction. A small platform may get more benefit from accepting a few larger ingestion batches than from optimizing its query engine. Compare the change in publication delay alongside the avoided work so the recommendation carries a clear operating trade-off.
 
 An owner should be able to name the table and source revision behind every reported value. Run a restore after an application update as well as before deployment, because restore dependencies and access roles can evolve independently of the data path.
+
+*Designing a lakehouse architecture or migrating from a traditional data warehouse? The table format and partition design choices compound — worth getting right early. [Happy to compare approaches.](/contact/)*

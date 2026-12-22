@@ -77,8 +77,6 @@ RAG systems need evaluation against a ground-truth dataset before production dep
 
 RAGAS is an open-source evaluation framework that automates these metrics. Choose evaluation size and coverage from the task, risk and uncertainty rather than a universal minimum count.
 
-*Building a RAG system or debugging one that's not performing well in production? [Happy to compare implementations.](/contact)*
-
 ## Treat the index as a derived release artifact
 
 A production retrieval index should be reproducible from source documents, parsing rules, chunking configuration and embedding version. Keep those inputs identifiable. If an engineer cannot explain which corpus produced an index, a regression becomes difficult to diagnose and a deletion request becomes difficult to verify. The index is an optimized representation, not the source of truth.
@@ -130,6 +128,8 @@ A quality chart should explain who wrote the questions, how answerability was ju
 Include the limits of the system's knowledge. If the corpus covers one department or only approved documents, readers need that scope to interpret an answer. A citation interface and a clear uncertainty path make the assistant a navigable entry point into evidence rather than an opaque replacement for it.
 
 The production architecture is successful when its behavior can be inspected and improved stage by stage. Reproducible indexing, explicit permissions, measured retrieval and grounded answers create that path. More components are useful only when they solve a demonstrated failure and remain operable when a dependency changes.
+
+*Building a RAG system or debugging one that's not performing well in production? [Happy to compare implementations.](/contact/)*
 
 ## Sources and further study
 

@@ -157,7 +157,7 @@ LIMIT 10;
 <li><strong>Persistent disk snapshot recommendations</strong>: snapshots older than defined thresholds that may be candidates for deletion</li>
 <li><strong>Unused IP address recommendations</strong>: reserved static IPs that are not attached to any resource</li>
 </ul>
-<pre><code class="language-bash">## List all cost recommendations for a project
+<pre><code class="language-bash"># List all cost recommendations for a project
 gcloud recommender recommendations list \
   --project=my-project \
   --location=us-central1 \
@@ -175,7 +175,6 @@ cost-centre: engineering | data-science
 </code></pre>
 <p>Enforce label policies via Organization Policies: require specific labels on resources, deny creation of resources without required labels. Without enforcement, labels drift over time and attribution becomes incomplete.</p>
 <p>GCP billing export + labels = team-level cost showback without requiring separate projects per team.</p>
-<p><em>Managing GCP costs at scale or building a FinOps practice across GCP projects? <a href="/contact/">Happy to compare approaches for your specific usage patterns.</a></em></p>
 <h2 id="build-an-invoice-view-and-a-usage-view"><a class="h-anchor" href="#build-an-invoice-view-and-a-usage-view" aria-hidden="true" tabindex="-1">#</a>Build an invoice view and a usage view</h2>
 <p>First identify which export you have. Google Cloud documents both <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage" rel="noopener" target="_blank">standard usage cost data</a> and <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage" rel="noopener" target="_blank">detailed usage cost data</a>. Detailed fields can identify individual resources where the product provides them. Missing resource identifiers are a real attribution outcome. Do not turn them into fake resources or allocate them to the current project owner without recording the rule. Check which service and SKU fields are available for the data you query.</p>
 <p>Build an invoice view grouped by invoice month and currency, including cost types such as taxes and adjustments where they belong in the reconciliation. Build an operational view grouped by usage time with an explicit late-arrival policy. A record used last month can arrive or be invoiced later. Do not explain the difference by telling finance that its invoice period is wrong or telling engineering that the work took place in the month the bill landed. Show the amount in transit and resolve it when the export and invoice cutoff are known.</p>
@@ -194,6 +193,7 @@ cost-centre: engineering | data-science
 <h2 id="diagnose-missing-labels-before-reallocating-costs"><a class="h-anchor" href="#diagnose-missing-labels-before-reallocating-costs" aria-hidden="true" tabindex="-1">#</a>Diagnose missing labels before reallocating costs</h2>
 <p>Start with one project, service, SKU and usage day. Check whether the detailed export identifies the resource. If the resource has a label now, compare the billing timestamp with when the label was applied. Google Cloud reports label-specific usage from the application date, and services can supply those details at different times. Use Cloud Asset Inventory history or saved snapshots to check past ownership where available. For GKE namespace attribution, confirm that cost allocation was enabled and inspect the documented namespace keys for supported resources. <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage" rel="noopener" target="_blank">Detailed export label behavior</a> · <a href="https://docs.cloud.google.com/asset-inventory/docs/get-asset-history" rel="noopener" target="_blank">Cloud Asset Inventory history</a></p>
 <p>Keep charges grouped by why they remain unattributed, such as missing historical ownership or absent resource metadata. Apply a documented mapping only where the historical match is defensible. Reconcile total cost before and after the mapping.</p>
+<p><em>Managing GCP costs at scale or building a FinOps practice across GCP projects? <a href="/contact/">Happy to compare approaches for your specific usage patterns.</a></em></p>
 
       </div>
 <section class="field-worksheet worked-example" aria-labelledby="worked-example">

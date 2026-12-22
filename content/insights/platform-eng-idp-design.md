@@ -18,7 +18,7 @@ The design of a platform's abstraction layer determines whether developers adopt
 
 Further reading: [DORA’s software delivery performance metrics](https://dora.dev/guides/dora-metrics/).
 
-## The Golden Path Concept
+## The golden path concept
 
 A golden path is an opinionated, supported route through the platform — the recommended way to deploy a service, set up monitoring, or manage a secret. It is not the only way, but it is the way that is documented, tested, and automatically compliant with security and operational standards.
 
@@ -40,7 +40,7 @@ Golden path for deploying a service:
 
 The developer writes application code. The platform handles infrastructure, compliance, and observability.
 
-## What to Abstract vs What to Expose
+## What to abstract vs what to expose
 
 A useful design heuristic: abstract whatever is the same for all services; expose control over whatever varies legitimately between services.
 
@@ -61,7 +61,7 @@ A useful design heuristic: abstract whatever is the same for all services; expos
 
 The platform interface should be simple enough that a new developer can deploy their first service within one day without reading infrastructure documentation. Every hour spent debugging platform configuration is an hour not spent on product work.
 
-## The Escape Hatch Design Decision
+## The escape hatch design decision
 
 Rigid platforms break when developers encounter legitimate requirements outside the golden path. Every platform needs escape hatches: defined ways to access the underlying infrastructure when the abstraction is insufficient.
 
@@ -72,7 +72,7 @@ Rigid platforms break when developers encounter legitimate requirements outside 
 
 Escape hatches prevent the platform from becoming an obstacle while keeping usage visible. If 30% of services are using Tier 3 regularly, that is a signal that the golden path does not cover a common requirement — time to add it to Tier 2.
 
-## Service Catalogs: Making the Platform Discoverable
+## Service catalogs: Making the platform discoverable
 
 A service catalog is the discovery layer for the platform. It answers: what services exist, who owns them, what do they depend on, and how do they behave?
 
@@ -83,7 +83,7 @@ Backstage (from Spotify, now a CNCF project) is the most widely adopted open-sou
 - Software templates that generate new services from golden paths
 
 ```yaml
-## backstage/catalog-info.yaml — registered with the catalog
+# backstage/catalog-info.yaml — registered with the catalog
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
@@ -103,12 +103,12 @@ spec:
     - resource:billing-database
 ```
 
-## Policy as Code: Governance Without Bureaucracy
+## Policy as code: Governance without bureaucracy
 
 The platform enforces governance automatically, not through approval gates. Security, compliance, and operational standards are encoded as policies that evaluate every deployment:
 
 ```yaml
-## OPA/Gatekeeper policy: no containers running as root
+# OPA/Gatekeeper policy: no containers running as root
 apiVersion: constraints.gatekeeper.sh/v1beta1
 kind: K8sNoRoot
 metadata:

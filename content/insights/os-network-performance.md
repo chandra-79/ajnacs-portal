@@ -15,28 +15,28 @@ Network performance investigations can begin with symptoms such as throughput li
 `ss` replaced `netstat`. It provides detailed socket state and filtering through kernel interfaces.
 
 ```bash
-## All listening sockets
+# All listening sockets
 ss -lntp
-## -l: listening, -n: numeric (no DNS), -t: TCP, -p: show process
+# -l: listening, -n: numeric (no DNS), -t: TCP, -p: show process
 
-## All established connections
+# All established connections
 ss -tnp state established
 
-## All sockets with summary counts
+# All sockets with summary counts
 ss -s
 
-## Connections to/from a specific IP
+# Connections to/from a specific IP
 ss -tnp dst 10.0.1.50
 ss -tnp src 10.0.1.50
 
-## Connections on a specific port
+# Connections on a specific port
 ss -tnp sport = 443
 ss -tnp dport = 5432
 
-## Full output with timers (retransmission timers, keep-alive timers)
+# Full output with timers (retransmission timers, keep-alive timers)
 ss -tnp -o
 
-## Count connections by state
+# Count connections by state
 ss -tan | awk 'NR>1{counts[$1]++} END{for(s in counts) print counts[s], s}' | sort -rn
 ```
 
@@ -52,35 +52,35 @@ High `TIME_WAIT` counts can be normal after short-lived connections. Investigate
 ## tcpdump — packet capture
 
 ```bash
-## Capture all traffic on an interface
+# Capture all traffic on an interface
 sudo tcpdump -i eth0
 
-## Request the tool’s maximum snapshot length and print packet bytes
+# Request the tool’s maximum snapshot length and print packet bytes
 sudo tcpdump -i eth0 -s 0 -XX
 
-## Capture to a file for analysis in Wireshark
+# Capture to a file for analysis in Wireshark
 sudo tcpdump -i eth0 -w /tmp/capture.pcap
 
-## Filter by host
+# Filter by host
 sudo tcpdump -i eth0 host 10.0.1.50
 
-## Filter by port
+# Filter by port
 sudo tcpdump -i eth0 port 5432
 sudo tcpdump -i eth0 port not 22   # exclude SSH noise
 
-## TCP traffic on common HTTP and HTTPS ports (TLS payload stays encrypted)
+# TCP traffic on common HTTP and HTTPS ports (TLS payload stays encrypted)
 sudo tcpdump -i eth0 -A 'tcp port 80 or tcp port 443'
 
-## Capture TCP RST packets; resets require context and are not all application failures
+# Capture TCP RST packets; resets require context and are not all application failures
 sudo tcpdump -i eth0 'tcp[13] & 4 != 0'
 
-## Capture SYN-bearing packets without FIN, including SYN-ACK handshake replies
+# Capture SYN-bearing packets without FIN, including SYN-ACK handshake replies
 sudo tcpdump -i eth0 'tcp[13] & 2 != 0 and tcp[13] & 1 = 0'
 
-## IPv4 ICMP packets, including echo and control/error messages
+# IPv4 ICMP packets, including echo and control/error messages
 sudo tcpdump -i eth0 icmp
 
-## Save 1000 packets, then analyze
+# Save 1000 packets, then analyze
 sudo tcpdump -i eth0 -c 1000 -w /tmp/capture.pcap
 tcpdump -r /tmp/capture.pcap 'tcp[13] & 4 != 0'   # read and filter RSTs
 ```
@@ -101,26 +101,26 @@ The three-way handshake above is normal. A reset following a SYN can indicate re
 `iperf3` measures the actual TCP/UDP bandwidth between two endpoints. Use it to verify network capacity between servers, diagnose slow inter-region transfers, or baseline a new network path before deploying a workload.
 
 ```bash
-## On the server (receiving end)
+# On the server (receiving end)
 iperf3 -s
-## Default port: 5201
+# Default port: 5201
 
-## On the client (sending end)
+# On the client (sending end)
 iperf3 -c server-ip
 
-## Extended test: 30 seconds, 8 parallel streams, report every 5 seconds
+# Extended test: 30 seconds, 8 parallel streams, report every 5 seconds
 iperf3 -c server-ip -t 30 -P 8 -i 5
 
-## Reverse test (server sends to client)
+# Reverse test (server sends to client)
 iperf3 -c server-ip -R
 
-## UDP test with specific bandwidth target (useful for packet loss measurement)
+# UDP test with specific bandwidth target (useful for packet loss measurement)
 iperf3 -c server-ip -u -b 1G -t 30
 
-## Test with specific TCP buffer size
+# Test with specific TCP buffer size
 iperf3 -c server-ip -w 256K
 
-## JSON output for monitoring
+# JSON output for monitoring
 iperf3 -c server-ip -J > /tmp/iperf-results.json
 ```
 
@@ -138,42 +138,42 @@ iperf3 -c server-ip -J > /tmp/iperf-results.json
 ```bash
 apt install nethogs
 
-## Show per-process bandwidth on all interfaces
+# Show per-process bandwidth on all interfaces
 sudo nethogs
 
-## Specific interface
+# Specific interface
 sudo nethogs eth0
 
-## Non-interactive (for scripting)
+# Non-interactive (for scripting)
 sudo nethogs -t eth0   # tracing-mode output
 
-## Keys in interactive mode:
-## m — switch between KB/s, KB, and B
-## r — sort by received
-## s — sort by sent
+# Keys in interactive mode:
+# m — switch between KB/s, KB, and B
+# r — sort by received
+# s — sort by sent
 ```
 
 nethogs answers "which process is using the most bandwidth right now." Use it alongside `iotop` when you have unexplained network load.
 
-## Diagnosing Retransmissions and Packet Loss
+## Diagnosing retransmissions and packet loss
 
 ```bash
-## Kernel TCP statistics — comprehensive counters
+# Kernel TCP statistics — comprehensive counters
 netstat -s | grep -E "retransmit|reorder|out-of-order|failed|reset"
 ss -s
 
-## Detailed TCP counters via /proc
+# Detailed TCP counters via /proc
 cat /proc/net/snmp | grep Tcp
 
-## Relevant counters:
-## RetransSegs — cumulative retransmissions; examine deltas and workload context
-## TCP loss counters are kernel-specific; inspect the installed kernel’s documented semantics
-## TCPTimeouts — TCP retransmission timeout events, not unique failed connections
+# Relevant counters:
+# RetransSegs — cumulative retransmissions; examine deltas and workload context
+# TCP loss counters are kernel-specific; inspect the installed kernel’s documented semantics
+# TCPTimeouts — TCP retransmission timeout events, not unique failed connections
 
-## Watch cumulative retransmission counters; compute deltas over measured intervals separately
+# Watch cumulative retransmission counters; compute deltas over measured intervals separately
 watch -n 5 'netstat -s | grep -i retransmit'
 
-## Per-connection retransmit info
+# Per-connection retransmit info
 ss -tinp | grep retrans
 ```
 
@@ -181,25 +181,25 @@ ss -tinp | grep retrans
 
 Inspect the current kernel documentation and effective values before changing buffers, backlogs, TCP Fast Open, or congestion control. Available algorithms and defaults depend on the kernel and distribution. There is no universal sysctl bundle that improves every workload; the worksheet below turns each change into a measurable experiment.
 
-## Diagnosing Connection Timeouts and Drops
+## Diagnosing connection timeouts and drops
 
 ```bash
-## Are connections being dropped by the kernel backlog?
+# Are connections being dropped by the kernel backlog?
 netstat -s | grep "SYNs to LISTEN"
-## Examine deltas and related listen counters; this is not a complete diagnosis
+# Examine deltas and related listen counters; this is not a complete diagnosis
 
-## Is iptables/nftables dropping packets?
+# Is iptables/nftables dropping packets?
 sudo iptables -L -v -n | grep -v "0     0"   # show rules with nonzero counters
 sudo nft list ruleset | grep counter
 
-## Interface errors
+# Interface errors
 ip -s link show eth0
-## Inspect RX/TX errors and drops; causes depend on driver and counter meaning
+# Inspect RX/TX errors and drops; causes depend on driver and counter meaning
 
-## Check NIC ring buffer drops
+# Check NIC ring buffer drops
 ethtool -S eth0 | grep -i "drop\|error\|miss"
 
-## Are UDP packets being dropped?
+# Are UDP packets being dropped?
 cat /proc/net/snmp | grep Udp
 netstat -suna | grep error
 ```

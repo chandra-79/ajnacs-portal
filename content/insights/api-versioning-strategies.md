@@ -66,8 +66,6 @@ The best versioning strategy is to need fewer version bumps. API design choices 
 
 **Avoid exposing internal structure**: an API that exposes your database schema directly will change every time your schema changes. APIs that model the domain (resources, actions, relationships) are more stable than APIs that expose implementation details.
 
-*Designing a versioning strategy for a new API or working through how to deprecate a version of an existing API? [Happy to think through the trade-offs for your specific consumer base.](/contact)*
-
 ## Specify the contract before selecting the version marker
 
 The version marker is a routing and negotiation mechanism. The contract includes much more: validation rules, defaults, ordering, pagination, authorization, error types, side effects, and event delivery. An implementation can keep the same JSON schema and still break clients by changing a default sort order or interpreting a timestamp in another timezone. Review behavior as well as field names.
@@ -103,6 +101,8 @@ Include events and webhook retries in the migration suite. A server upgrade may 
 Before removal, reconcile the consumer inventory, the communication record, and test evidence. Name the person accountable for unresolved cases and for the final decision. After retirement, remove obsolete routing, credentials, documentation links, and monitoring expectations. Preserve a concise historical record of the contract and its replacement so later incident investigation can interpret old records.
 
 Use a rehearsal with synthetic clients to verify the retirement response and support instructions. A completed version migration means that consumers have a supported path and the provider has removed the old obligations deliberately. Publishing a new endpoint alone does not establish that outcome.
+
+*Designing a versioning strategy for a new API or working through how to deprecate a version of an existing API? [Happy to think through the trade-offs for your specific consumer base.](/contact/)*
 
 ## Further reading and source boundaries
 

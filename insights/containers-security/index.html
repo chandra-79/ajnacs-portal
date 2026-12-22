@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="DevSecOps"><img data-article-art="containers-security" src="/assets/covers/containers-security.svg?v=63cfcfd228c2" width="1280" height="720" alt="Four complementary controls limit the container’s reach by restricting identity, runtime capabilities, root filesystem writes, and access to the host control socket." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-threat-model">The Threat Model</a></li><li><a href="#never-run-containers-as-root">Never Run Containers as Root</a></li><li><a href="#drop-all-capabilities-by-default">Drop All Capabilities by Default</a></li><li><a href="#read-only-root-filesystem">Read-Only Root Filesystem</a></li><li><a href="#never-mount-the-docker-socket">Never Mount the Docker Socket</a></li><li><a href="#image-scanning-in-ci">Image Scanning in CI</a></li><li><a href="#network-policies-in-kubernetes">Network Policies in Kubernetes</a></li><li><a href="#the-security-checklist">The Security Checklist</a></li><li><a href="#separate-the-controls-you-can-verify">Separate the controls you can verify</a></li><li><a href="#rehearse-policy-changes-with-controlled-fixtures">Rehearse policy changes with controlled fixtures</a></li><li><a href="#quantify-what-the-baseline-covers">Quantify what the baseline covers</a></li><li><a href="#match-runtime-isolation-to-the-workload">Match runtime isolation to the workload</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-threat-model">The threat model</a></li><li><a href="#never-run-containers-as-root">Never run containers as root</a></li><li><a href="#drop-all-capabilities-by-default">Drop all capabilities by default</a></li><li><a href="#read-only-root-filesystem">Read-only root filesystem</a></li><li><a href="#never-mount-the-docker-socket">Never mount the Docker socket</a></li><li><a href="#image-scanning-in-ci">Image scanning in CI</a></li><li><a href="#network-policies-in-kubernetes">Network policies in Kubernetes</a></li><li><a href="#the-security-checklist">The security checklist</a></li><li><a href="#separate-the-controls-you-can-verify">Separate the controls you can verify</a></li><li><a href="#rehearse-policy-changes-with-controlled-fixtures">Rehearse policy changes with controlled fixtures</a></li><li><a href="#quantify-what-the-baseline-covers">Quantify what the baseline covers</a></li><li><a href="#match-runtime-isolation-to-the-workload">Match runtime isolation to the workload</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Containerization from the Ground Up</p>
       <ol><li><a href="/insights/containers-what-they-actually-are/">What Containers Actually Are — Not the Marketing Version</a></li><li><a href="/insights/containers-production-dockerfiles/">Writing Production-Grade Dockerfiles: The Decisions That Actually Matter</a></li><li><a href="/insights/containers-networking/">Container Networking: How Containers Talk to Each Other and to the Outside World</a></li><li><a href="/insights/containers-kubernetes-fundamentals/">Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It</a></li><li aria-current="true"><a href="/insights/containers-security/">Container Security: The Specific Misconfigurations That Open Production Systems to Attack</a></li></ol>
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Signed image coverage at deployment.</strong> If 180 of 200 newly admitted workloads use a verified image digest, coverage is 90%. Count audit-only and denied admissions separately. Check exemptions and scan age before presenting a policy-enabled cluster as fully covered.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="the-threat-model"><a class="h-anchor" href="#the-threat-model" aria-hidden="true" tabindex="-1">#</a>The Threat Model</h2>
+<h2 id="the-threat-model"><a class="h-anchor" href="#the-threat-model" aria-hidden="true" tabindex="-1">#</a>The threat model</h2>
 <p>A container is a boundary, not a fortress. The threats it contains:</p>
 <ol>
 <li><strong>Application vulnerability leading to container compromise</strong>: an attacker exploits a bug in the application and gains code execution inside the container.</li>
@@ -132,14 +132,14 @@ d.setAttribute('data-theme',t);
 <li><strong>Supply chain</strong>: a malicious or vulnerable base image or dependency is pulled into the environment.</li>
 </ol>
 <p>The container security controls address each stage of this attack path.</p>
-<h2 id="never-run-containers-as-root"><a class="h-anchor" href="#never-run-containers-as-root" aria-hidden="true" tabindex="-1">#</a>Never Run Containers as Root</h2>
+<h2 id="never-run-containers-as-root"><a class="h-anchor" href="#never-run-containers-as-root" aria-hidden="true" tabindex="-1">#</a>Never run containers as root</h2>
 <p>The single most impactful configuration change. A container&#39;s root UID and the corresponding host identity depend on runtime configuration and user namespace mapping. Minimize privileges and assess host exposure separately.</p>
-<pre><code class="language-dockerfile">## In the Dockerfile:
+<pre><code class="language-dockerfile"># In the Dockerfile:
 RUN addgroup --system --gid 1001 appgroup &amp;&amp; \
     adduser --system --uid 1001 --ingroup appgroup appuser
 USER appuser
 </code></pre>
-<pre><code class="language-yaml">## In Kubernetes PodSpec:
+<pre><code class="language-yaml"># In Kubernetes PodSpec:
 spec:
   securityContext:
     runAsNonRoot: true
@@ -155,7 +155,7 @@ metadata:
   labels:
     pod-security.kubernetes.io/enforce: restricted
 </code></pre>
-<h2 id="drop-all-capabilities-by-default"><a class="h-anchor" href="#drop-all-capabilities-by-default" aria-hidden="true" tabindex="-1">#</a>Drop All Capabilities by Default</h2>
+<h2 id="drop-all-capabilities-by-default"><a class="h-anchor" href="#drop-all-capabilities-by-default" aria-hidden="true" tabindex="-1">#</a>Drop all capabilities by default</h2>
 <p>Linux capabilities break root&#39;s all-or-nothing privilege model into granular permissions. Containers inherit a default set of capabilities — many of which most applications do not need.</p>
 <pre><code class="language-yaml">spec:
   containers:
@@ -169,7 +169,7 @@ metadata:
                                    # (binding to ports &lt; 1024)
 </code></pre>
 <p>Most web applications need zero capabilities. APIs that do not bind to privileged ports need zero capabilities. The safest default is drop ALL, then consciously re-add what the specific application requires.</p>
-<h2 id="read-only-root-filesystem"><a class="h-anchor" href="#read-only-root-filesystem" aria-hidden="true" tabindex="-1">#</a>Read-Only Root Filesystem</h2>
+<h2 id="read-only-root-filesystem"><a class="h-anchor" href="#read-only-root-filesystem" aria-hidden="true" tabindex="-1">#</a>Read-only root filesystem</h2>
 <p>An attacker who has code execution inside a container and cannot write to the filesystem cannot install tools, write backdoors, or modify application binaries.</p>
 <pre><code class="language-yaml">spec:
   containers:
@@ -184,18 +184,18 @@ metadata:
     emptyDir:
       medium: Memory
 </code></pre>
-<h2 id="never-mount-the-docker-socket"><a class="h-anchor" href="#never-mount-the-docker-socket" aria-hidden="true" tabindex="-1">#</a>Never Mount the Docker Socket</h2>
+<h2 id="never-mount-the-docker-socket"><a class="h-anchor" href="#never-mount-the-docker-socket" aria-hidden="true" tabindex="-1">#</a>Never mount the Docker socket</h2>
 <p>Mounting <code>/var/run/docker.sock</code> into a container gives that container full control over the Docker daemon, which means full control over the host and all other containers. This is a container escape by design.</p>
-<pre><code class="language-yaml">## Do not do this:
+<pre><code class="language-yaml"># Do not do this:
 volumes:
 - hostPath:
     path: /var/run/docker.sock
   name: docker-socket
 </code></pre>
 <p>If a CI/CD system needs to build images inside a container, use a build tool that does not need the Docker socket, such as rootless Buildah or rootless BuildKit. The original kaniko project is <a href="https://github.com/GoogleContainerTools/kaniko" rel="noopener" target="_blank">archived and no longer maintained</a>.</p>
-<h2 id="image-scanning-in-ci"><a class="h-anchor" href="#image-scanning-in-ci" aria-hidden="true" tabindex="-1">#</a>Image Scanning in CI</h2>
+<h2 id="image-scanning-in-ci"><a class="h-anchor" href="#image-scanning-in-ci" aria-hidden="true" tabindex="-1">#</a>Image scanning in CI</h2>
 <p>Every image pushed to a registry should be scanned for known CVEs before deployment:</p>
-<pre><code class="language-yaml">## GitHub Actions example
+<pre><code class="language-yaml"># GitHub Actions example
 - name: Scan image for vulnerabilities
   uses: aquasecurity/trivy-action@master
   with:
@@ -204,15 +204,15 @@ volumes:
     exit-code: &quot;1&quot;       # fail the build on critical/high CVEs
 </code></pre>
 <p>Pin base images to specific digests rather than tags. Tags are mutable — <code>python:3.12-slim</code> today may reference a different image tomorrow:</p>
-<pre><code class="language-dockerfile">## Mutable — tag can be updated without your knowledge:
+<pre><code class="language-dockerfile"># Mutable — tag can be updated without your knowledge:
 FROM python:3.12-slim
 
-## Immutable — this specific image digest never changes:
+# Immutable — this specific image digest never changes:
 FROM python:3.12-slim@sha256:d5b63a0cda135bc60d5bdb7ea42fed3adf28a72c40ea1e8a73c6dc8e9d9ef6e9
 </code></pre>
-<h2 id="network-policies-in-kubernetes"><a class="h-anchor" href="#network-policies-in-kubernetes" aria-hidden="true" tabindex="-1">#</a>Network Policies in Kubernetes</h2>
+<h2 id="network-policies-in-kubernetes"><a class="h-anchor" href="#network-policies-in-kubernetes" aria-hidden="true" tabindex="-1">#</a>Network policies in Kubernetes</h2>
 <p>By default, every pod in a Kubernetes cluster can communicate with every other pod. This means a compromised pod has network access to every service in the cluster — databases, internal APIs, secrets stores.</p>
-<pre><code class="language-yaml">## Deny all ingress by default for a namespace
+<pre><code class="language-yaml"># Deny all ingress by default for a namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -223,7 +223,7 @@ spec:
   policyTypes:
   - Ingress
 
-## Allow only the API to reach the database
+# Allow only the API to reach the database
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -241,7 +241,7 @@ spec:
     ports:
     - port: 5432
 </code></pre>
-<h2 id="the-security-checklist"><a class="h-anchor" href="#the-security-checklist" aria-hidden="true" tabindex="-1">#</a>The Security Checklist</h2>
+<h2 id="the-security-checklist"><a class="h-anchor" href="#the-security-checklist" aria-hidden="true" tabindex="-1">#</a>The security checklist</h2>
 <p>Before any container workload reaches production:</p>
 <ul>
 <li>Non-root user in Dockerfile and enforced in PodSpec</li>

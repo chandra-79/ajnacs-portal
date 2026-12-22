@@ -36,7 +36,7 @@ A uniqueness assertion must name the key and scope. An order identifier may be u
 
 ### A hypothetical reconciliation with overlapping defects
 
-Suppose a fixture contains 1,000 records. Forty have invalid status values, thirty have missing required identifiers, and ten belong to both groups. The number with at least one of these defects is 40 +30 −10 =60, so 940 pass these two checks. The figure shows the two defect counts, their overlap and the distinct rejected population. Do not sum defect counters without accounting for overlap.
+Suppose a fixture contains 1,000 records. Forty have invalid status values, thirty have missing required identifiers, and ten belong to both groups. The number with at least one of these defects is 40 + 30 − 10 = 60, so 940 pass these two checks. The figure shows the two defect counts, their overlap and the distinct rejected population. Do not sum defect counters without accounting for overlap.
 
 These are synthetic records and do not establish a real error rate. A production report should distinguish row-level defect prevalence from the number of failed assertions and from affected business value. Ten malformed high-value invoices may matter more than a thousand harmless optional-field omissions. Severity should follow the affected decision and recovery obligation, not only the largest count.
 

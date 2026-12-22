@@ -57,8 +57,6 @@ Beyond enforcement at ingestion, contracts enable proactive monitoring:
 
 **Contract compliance reporting**: across all data products, what percentage are in compliance with their contracts right now? This is a useful operational metric that makes data platform health visible.
 
-*Introducing data contracts in a platform with many existing pipelines? The organizational change is usually harder than the technical implementation. [Happy to compare approaches.](/contact/)*
-
 ## Make the contract executable without tying it to one library
 
 Validation libraries change their APIs. A contract should preserve the business rule independently of a particular tool's configuration syntax. Record the required field, accepted type, unit, allowed states and failure action before encoding those rules in a framework. Pin and test the framework version in the implementation repository.
@@ -114,6 +112,8 @@ Choose thresholds based on consequences and the population. A null-rate threshol
 When a consumer reports a wrong result, trace representative records to the first stage where meaning changed. Record whether the contract omitted a rule, the implementation violated it or the consumer assumed something stronger. Repair the appropriate boundary and add the smallest fixture that reproduces the failure.
 
 Communicate how existing data is corrected. A producer fix affects future events but may leave historical reports wrong. A replay can repair those reports only if the transformation and sink handle duplicate processing correctly. Close the incident after the consumer can identify the corrected version and reconcile the affected population. This is how contracts become operating agreements rather than documents that only describe the happy path.
+
+*Introducing data contracts in a platform with many existing pipelines? The organizational change is usually harder than the technical implementation. [Happy to compare approaches.](/contact/)*
 
 ### Figure methodology
 

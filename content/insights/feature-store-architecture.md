@@ -10,7 +10,7 @@ Feature stores have been the subject of significant architectural enthusiasm ove
 
 The pattern they solve is real. The question worth asking before you invest in one: do you have the specific pain points that feature stores address? Because if you don't, a feature store adds infrastructure complexity without proportional benefit.
 
-## What Problem Feature Stores Actually Solve
+## What problem feature stores actually solve
 
 Feature stores exist because ML feature engineering at scale hits a set of recurring problems:
 
@@ -22,7 +22,7 @@ Feature stores exist because ML feature engineering at scale hits a set of recur
 
 **Operational feature serving**: serving precomputed features at low latency in production requires infrastructure that most teams don't want to build and maintain themselves — a low-latency online store with the right data model, SLA, and failover behavior.
 
-## When You Actually Need a Feature Store
+## When you actually need a feature store
 
 The signal that you're ready for a feature store:
 
@@ -31,7 +31,7 @@ The signal that you're ready for a feature store:
 - **Governance requirements for ML inputs**: regulated industries (BFSI, healthcare) often need to demonstrate that the data used to train a model can be reconstructed for audit purposes. Feature stores with time-travel queries address this.
 - **Real-time feature requirements**: models that need features computed from events in the last few seconds (fraud detection, recommendation with real-time session context) may benefit from an online serving architecture, whether provided by a feature store or a simpler pipeline.
 
-## When You Don't Need a Feature Store (Yet)
+## When you don't need a feature store (yet)
 
 - **One or two models**: multiple teams sharing features can make coordination benefits more apparent, but a single model may also need historical correctness or demanding online serving. Decide from the concrete requirement and operating cost rather than a model-count rule. For a small number of models, a well-maintained feature engineering library with versioned outputs is sufficient and significantly simpler.
 - **Batch-only inference**: if your models are scoring batches overnight, not serving real-time requests, you don't need a low-latency online store. The offline store component alone is less differentiated from a well-managed data lakehouse.
@@ -39,7 +39,7 @@ The signal that you're ready for a feature store:
 
 The default for teams starting ML infrastructure: a well-structured feature engineering codebase with versioned feature computation outputs stored in the data warehouse or lakehouse. Build the feature store when the coordination problems arrive, not in anticipation of them.
 
-## The Implementation Reality
+## The implementation reality
 
 For organizations that do invest in a feature store, the implementation challenges that catch people out:
 
@@ -52,8 +52,6 @@ For organizations that do invest in a feature store, the implementation challeng
 **Cost at scale**: managed feature stores (SageMaker, Vertex, Azure ML) have usage-based pricing that can become significant at high feature volumes and read rates. Model the cost before committing to a managed service at production scale.
 
 The teams that get the most value from feature stores are the ones who introduced them in response to a concrete pain point, not the ones who built them as part of a "mature ML platform" initiative before the pain arrived.
-
-*Evaluating feature store options for your ML platform, or dealing with training-serving skew? [Discuss the requirements and tradeoffs.](/contact)*
 
 ## Compare the coordination cost with the platform cost
 
@@ -100,6 +98,8 @@ Backfill a new feature for historical training and inspect resource use. A store
 Track reused features with active consumers, parity failures, freshness violations, time to reconstruct a training dataset and total operating effort. A large registered-feature count is not necessarily success; it may include abandoned or ambiguous definitions. Retire unused features and notify consumers before changing shared contracts.
 
 Review whether the platform reduced the original pain. If a shared library would now meet the workload more simply, that is a valid architectural conclusion. If the store supports critical reconstruction and serving requirements, maintain the tests and ownership that make those properties real. The investment earns its place through dependable behavior and reduced coordination cost, not through the label of a mature ML platform.
+
+*Evaluating feature store options for your ML platform, or dealing with training-serving skew? [Discuss the requirements and tradeoffs.](/contact/)*
 
 ## Sources and further study
 

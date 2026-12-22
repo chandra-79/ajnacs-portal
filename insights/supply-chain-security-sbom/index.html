@@ -131,30 +131,30 @@ d.setAttribute('data-theme',t);
 <p>Most software today ships without a published SBOM. The US Executive Order on Cybersecurity (May 2021) created requirements for software sold to the US federal government; this has accelerated adoption in commercial software as well.</p>
 <h2 id="generating-an-sbom"><a class="h-anchor" href="#generating-an-sbom" aria-hidden="true" tabindex="-1">#</a>Generating an SBOM</h2>
 <p>SBOM generation is now straightforward for most technology stacks:</p>
-<pre><code class="language-bash">## For container images using Syft
+<pre><code class="language-bash"># For container images using Syft
 syft ubuntu:latest -o cyclonedx-json &gt; sbom.json
 
-## For Node.js projects
+# For Node.js projects
 npx @cyclonedx/cyclonedx-npm --output-format JSON &gt; sbom.json
 
-## For Python projects
+# For Python projects
 pip-audit --format=cyclonedx-json &gt; sbom.json
 
-## For Java/Maven
+# For Java/Maven
 mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom
 </code></pre>
 <p>The SBOM should be generated as part of the build pipeline and stored alongside the artifact it describes. If you are releasing version 2.1.4 of your service, the corresponding SBOM should be retrievable for that specific version.</p>
 <h2 id="vulnerability-scanning-against-the-sbom"><a class="h-anchor" href="#vulnerability-scanning-against-the-sbom" aria-hidden="true" tabindex="-1">#</a>Vulnerability scanning against the SBOM</h2>
 <p>A generated SBOM is primarily useful for vulnerability scanning: cross-referencing the component list against known vulnerability databases (NVD, OSV, GHSA).</p>
-<pre><code class="language-bash">## Grype vulnerability scanner against a generated SBOM
+<pre><code class="language-bash"># Grype vulnerability scanner against a generated SBOM
 grype sbom:sbom.json
 
-## Or directly against an image
+# Or directly against an image
 grype my-app:latest
 </code></pre>
 <p>The important distinction: vulnerability presence is not the same as vulnerability exploitability. A critical CVE in a library is only exploitable if the vulnerable code path is reachable in your application. Grype and similar scanners report presence; determining exploitability requires more analysis. Start by prioritizing CVSS score above 7 and direct dependencies over transitive ones.</p>
 <p>Integrate scanning into CI:</p>
-<pre><code class="language-yaml">## GitHub Actions example
+<pre><code class="language-yaml"># GitHub Actions example
 - name: Scan for vulnerabilities
   uses: anchore/scan-action@v3
   with:
@@ -172,10 +172,10 @@ grype my-app:latest
 </ul>
 <p>In practice for most organizations: SLSA Level 2 provides meaningful protection. Build in a controlled CI environment (not developer laptops), sign artifacts cryptographically, and generate provenance attestation that records what source commit was built and by what build process.</p>
 <p>Sigstore/Cosign has become the standard toolchain for signing container images and recording provenance:</p>
-<pre><code class="language-bash">## Sign a container image
+<pre><code class="language-bash"># Sign a container image
 cosign sign --key cosign.key my-registry/my-app:v1.2.3
 
-## Verify a signed image
+# Verify a signed image
 cosign verify --key cosign.pub my-registry/my-app:v1.2.3
 </code></pre>
 <h2 id="dependency-management-hygiene"><a class="h-anchor" href="#dependency-management-hygiene" aria-hidden="true" tabindex="-1">#</a>Dependency management hygiene</h2>
@@ -185,7 +185,6 @@ cosign verify --key cosign.pub my-registry/my-app:v1.2.3
 <p><strong>Private package mirror with allowlist</strong>: mirror approved packages to an internal registry (JFrog Artifactory, AWS CodeArtifact, GitHub Packages). Builds pull from your mirror only. This blocks dependency confusion attacks and gives you a control point for new package approvals.</p>
 <p><strong>Automated dependency updates</strong>: tools like Dependabot and Renovate automatically open PRs when dependencies release new versions. Keeping dependencies current significantly reduces the window of exposure to known vulnerabilities.</p>
 <p>The supply chain security posture that matters: knowing what you&#39;re running, knowing whether it has known vulnerabilities, and having a process to respond when new vulnerabilities are disclosed for components you depend on.</p>
-<p><em>Building out a supply chain security program or integrating SBOM generation into an existing CI/CD pipeline? <a href="/contact/">Happy to share what the implementation looks like at scale.</a></em></p>
 <h2 id="bind-inventory-to-the-artifact-you-deploy"><a class="h-anchor" href="#bind-inventory-to-the-artifact-you-deploy" aria-hidden="true" tabindex="-1">#</a>Bind inventory to the artifact you deploy</h2>
 <p>Generate evidence for the artifact that leaves the release pipeline. A manifest describes intended dependencies. An inventory derived from the packaged artifact can observe libraries copied from another build stage and packages inherited from the base image. Those approaches answer different questions. If a build creates different outputs for different architectures, keep the applicable inventory and digest for each output. Preserve the link from the promoted artifact to the inventory, provenance statement, builder identity, and source revision. A registry tag is convenient for people, but a tag and a version string are insufficient to prove that the deployed bytes match the scanned artifact.</p>
 <p>Design verification to succeed outside the original CI job. Given just the deployed digest, an authorized responder should be able to identify the source revision and retrieve the applicable inventory. Try this with an older supported release. Verify that evidence remains accessible after a retention period or registry cleanup. If retained artifacts lose their evidence records, the team can be unable to investigate a newly published advisory even though the old release is still in use.</p>
@@ -199,6 +198,7 @@ cosign verify --key cosign.pub my-registry/my-app:v1.2.3
 <p>A scanner finding is a lead for investigation. Start with the affected inventory and identify which versions run where. Consider advisory confidence, exploitability in the intended configuration, data sensitivity, and the exposure of the affected workload. When claiming a component is not affected in a particular product, preserve the evidence for that conclusion and when it was reviewed. A vulnerability status can change when a feature is enabled or the deployment moves. CISA publishes <a href="https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf" rel="noopener" target="_blank">minimum requirements for vulnerability exploitability statements</a> as a reference for recording product-specific status and justification.</p>
 <p>Release remediation usually has more than one step. Identify a compatible replacement, build and test it, promote the exact verified digest, and prove that it displaced the old version in the relevant environment. A merged version bump does not prove replacement. Record when the issue was identified, when a responsible owner accepted it, and when the last affected production deployment was removed or explicitly excepted. Look for a recurrent delay such as waiting for upstream fixes or rebuilding images whose owners have moved. That evidence helps the team improve the bottleneck in the response process.</p>
 <p>Close the exercise by running a harmless advisory simulation on a component you own. Ask a responder to retrieve evidence using the deployed digest, map an affected component to the responsible service, and verify that a staged rollout ends with the expected new digest. If this cannot be done without the person who created the pipeline, the system still has an ownership and discoverability problem even when the inventory files are valid.</p>
+<p><em>Building out a supply chain security program or integrating SBOM generation into an existing CI/CD pipeline? <a href="/contact/">Happy to share what the implementation looks like at scale.</a></em></p>
 
       </div>
 <section class="field-worksheet worked-example" aria-labelledby="worked-example">

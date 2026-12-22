@@ -72,8 +72,6 @@ Teams that skip Wave 0 and start migrating workloads directly spend months retro
 
 **Treating cloud migration and application modernization as the same project**: these are different work with different timelines. Combining a refactor with migration can compound uncertainty and change the recovery path; no universal risk multiplier is established. Replatform first, stabilize in the cloud, then refactor with the improved operational capabilities available.
 
-*Working through a cloud migration strategy or portfolio assessment? [Happy to compare approaches and sequencing decisions.](/contact)*
-
 ## Use the Rs as decisions, not a sequence every application must follow
 
 Migration taxonomies vary. AWS's current large-migration guidance uses seven Rs, adding relocate to the six categories discussed here. The useful work is not memorizing a count; it is recording the intended change, the business reason and the evidence required to approve it. An application can also use different strategies for different components, such as retaining a database temporarily while replacing a reporting interface.
@@ -124,6 +122,8 @@ One useful final check is the decommission boundary. A migration that leaves dup
 | Retain | 3 |
 
 **Figure method.** Synthetic initial portfolio: 8 + 7 + 5 + 4 + 3 + 3 = 30. Separate first-wave effort = 4 × 12 + 2 × 20 + 20 foundation + 10 contingency = 118 engineer-days. Neither mix nor effort is a benchmark.
+
+*Working through a cloud migration strategy or portfolio assessment? [Happy to compare approaches and sequencing decisions.](/contact/)*
 
 ## Further reading
 

@@ -66,8 +66,6 @@ Total: about 11 minutes on the critical path, with most running in parallel. Fin
 
 That's the bar to aim for — not comprehensive coverage of every possible vulnerability class, but the right gates at the right stages with the right failure modes.
 
-*Reviewing your CI/CD security posture or building a pipeline from scratch? [Happy to compare configurations.](/contact)*
-
 ## Make the operating contract explicit
 
 A security gate should connect a finding to a decision. A scanner's severity is an input, not a complete release rule. Consider whether the affected component is present in the deployed artifact, reachable in the workload and exposed to the relevant threat. Also consider the cost and confidence of remediation. A known secret committed to a repository may require revocation even after the string is removed; the build result alone cannot establish that the credential is safe.
@@ -119,6 +117,8 @@ A fictional pipeline produces forty dependency findings. After artifact and reac
 3. **Change the deployed digest.** Reject a release artifact that differs from the reviewed artifact.
 
 4. **Rotate a leaked test credential.** Verify revocation at the authority, not just removal of its text from the repository.
+
+*Reviewing your CI/CD security posture or building a pipeline from scratch? [Happy to compare configurations.](/contact/)*
 
 ## Sources for the mechanisms
 

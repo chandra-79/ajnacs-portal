@@ -12,7 +12,7 @@ Another failure mode: governance so permissive that it provides no real protecti
 
 Threading the needle between these requires governance that's opinionated about the things that matter and invisible for the things that don't.
 
-## The Things That Actually Need Governance
+## The things that actually need governance
 
 Not everything in an AI workflow needs a governance layer. The areas that do:
 
@@ -24,7 +24,7 @@ Not everything in an AI workflow needs a governance layer. The areas that do:
 
 **Approved tool and model registry**: a maintained list of approved AI tools, LLMs, and vendors, with the data types each can process. This isn't about blocking all unapproved tools immediately — it's about creating clarity so engineers know what's allowed without asking.
 
-## The Things That Don't Need Heavy Governance
+## The things that don't need heavy governance
 
 **How engineers use approved tools**: if GitHub Copilot is on the approved list for code on non-sensitive repositories, engineers don't need approval for each use. The governance decision was made when the tool was approved.
 
@@ -32,7 +32,7 @@ Not everything in an AI workflow needs a governance layer. The areas that do:
 
 **Experimentation in sandboxes**: development and prototype environments with synthetic or sample data shouldn't require the same governance as production. Slow-moving approval processes for experimental work produce shadow adoption faster than any other governance failure.
 
-## The Approval Process That Doesn't Kill Velocity
+## The approval process that doesn't kill velocity
 
 The common mistake: requiring an approval for every AI project, with a centralized AI governance board that reviews each one. This creates a bottleneck that teams learn to route around.
 
@@ -46,7 +46,7 @@ How it works:
 
 This model means most AI work proceeds without a governance gate. Edge cases get reviewed efficiently. The governance team builds context that improves the framework iteratively.
 
-## The Data Boundary Map
+## The data boundary map
 
 Before any AI tool touches production, you need an explicit data boundary map. This doesn't need to be elaborate — a simple matrix works:
 
@@ -59,7 +59,7 @@ Before any AI tool touches production, you need an explicit data boundary map. T
 
 This illustrative table must be replaced by the organization's reviewed policy. It structures decisions about data handling that would otherwise be made informally, inconsistently, or not at all. Once it exists, it becomes a reference that engineering teams can use without asking the governance team every time.
 
-## Measuring Whether the Governance Is Working
+## Measuring whether the governance is working
 
 Most governance programs measure compliance inputs: number of reviews completed, percentage of AI projects registered. The output that matters is risk reduction: compliance incidents prevented, data boundary violations detected, PII exposure events.
 
@@ -69,8 +69,6 @@ Track:
 - Compliance incident rate — the actual outcome the governance is designed to prevent
 
 High exception rates, unregistered use and incidents require investigation. They can reflect unclear patterns, missing capabilities, weak enforcement or changing demand; the metrics alone do not establish which policy change is appropriate.
-
-*Building an AI governance program for an enterprise organization? [This conversation is worth having before the first incident.](/contact)*
 
 ## Define the boundary of a pre-approved pattern
 
@@ -121,6 +119,8 @@ Time-bound exceptions need owners and exit criteria. An exception without a revi
 Track time to a usable decision, findings discovered before release, unresolved high-consequence gaps, tested recovery coverage and user-reported problems. Incident counts alone cannot establish how many incidents were prevented. Describe prevention as a hypothesis supported by control evidence, not an observable counterfactual total.
 
 The program should help teams know what they can build, how to demonstrate readiness and where to get an answer when the pattern does not fit. Clear scope, reusable controls and proportionate review make that possible. A short framework that changes actual deployment behavior is more valuable than a comprehensive document whose requirements cannot be implemented or verified.
+
+*Building an AI governance program for an enterprise organization? [This conversation is worth having before the first incident.](/contact/)*
 
 ## Sources and further study
 

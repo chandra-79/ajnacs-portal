@@ -93,8 +93,6 @@ Terraform testing is less mature than application testing, but improving. The op
 
 The practical approach for most teams: `validate` + `plan` in CI for every PR, integration tests for core modules on a slower schedule (nightly or on merge to main), drift detection weekly.
 
-*Managing Terraform at scale or working through a codebase that has accumulated technical debt? The restructuring path depends heavily on the existing state topology. [Happy to compare approaches.](/contact)*
-
 ## Refactor addresses without confusing them with resource identity
 
 A Terraform configuration address identifies where an object is managed in the configuration and state. Renaming a resource or moving it into a module can change that address without requiring the real cloud resource to be replaced. Use supported refactoring mechanisms and inspect the plan rather than assuming every source reorganization is either harmless or necessarily destructive.
@@ -142,6 +140,8 @@ Close with the new ownership boundary and the evidence that it improves maintain
 | Intentional replacement | 1 |
 
 **Figure method.** Synthetic 48-object review: 44 + 3 + 1 = 48. One replacement is 1/48 ≈ 2.1%, but count is not risk. Separate scheduling example: 4 + 6 + 5 = 15 minutes sequential; max = 6 ideal parallel.
+
+*Managing Terraform at scale or working through a codebase that has accumulated technical debt? The restructuring path depends heavily on the existing state topology. [Happy to compare approaches.](/contact/)*
 
 ## Further reading
 

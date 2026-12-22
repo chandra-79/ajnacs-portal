@@ -10,7 +10,7 @@ format: article
 
 Most application programs run on top of an operating system; bare-metal and some embedded programs are important exceptions. The OS is not a background concern — it is the environment that determines what your code can do, how fast it runs, and what happens when it fails. Engineers who understand their OS write faster code, design better systems, and diagnose production issues that are invisible to engineers who treat the OS as a black box.
 
-## What an OS Manages
+## What an OS manages
 
 An operating system has one job: manage shared resources so that multiple programs can use them simultaneously without conflict.
 
@@ -26,7 +26,7 @@ The resources it manages:
 
 **Devices**: keyboards, displays, cameras, GPUs — the OS provides device drivers that abstract hardware differences into consistent interfaces programs can use.
 
-## The Kernel and User Space
+## The kernel and user space
 
 The OS is split into two layers:
 
@@ -48,7 +48,7 @@ Your Python program
 
 Many file and socket operations cross the system-call interface. Runtime allocators can satisfy many allocations from memory already obtained, and buffered reads can avoid a syscall for each application read. The actual path and device latency determine cost.
 
-## Why This Matters for Performance
+## Why this matters for performance
 
 The CPU-bound vs. I/O-bound distinction is an OS concept. A CPU-bound program spends most of its time executing instructions in user space. An I/O-bound program spends most of its time waiting for the kernel to complete system calls — reading from disk, writing to a database, waiting for network responses.
 
@@ -58,7 +58,7 @@ The distinction drives architecture decisions:
 
 In a conventional CPython build, waiting I/O can release the Global Interpreter Lock. Appropriate concurrency can overlap those waits; achievable request capacity still depends on workload, limits, and implementation.
 
-## Linux Is the Production OS
+## Linux is the production OS
 
 Linux is widely used in cloud systems. Windows and other operating systems also support production services; learn the resource model and diagnostic tools of your actual environment.
 

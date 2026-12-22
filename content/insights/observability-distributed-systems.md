@@ -60,8 +60,6 @@ A vendor-neutral instrumentation path can reduce reinstrumentation work, while b
 
 For new services, defaulting to OpenTelemetry instrumentation is a reasonable choice. For existing services with vendor-specific SDKs, the migration cost depends on how deeply embedded the vendor SDK is — evaluate incrementally rather than all at once.
 
-*Building out observability for a distributed system or evaluating tooling options? The architectural decisions (storage, query patterns, retention) matter as much as the instrumentation. [Happy to compare notes.](/contact)*
-
 ## Begin with a customer-visible event and its accounting
 
 Define the operation whose behavior needs explanation: a completed checkout, an accepted message or a report available before its deadline. Then identify how that event is represented across the client, gateway, services and asynchronous workers. Telemetry is useful when it preserves enough context to connect these observations without exposing unnecessary personal or secret data.
@@ -107,6 +105,8 @@ OpenTelemetry can reduce instrumentation coupling, but changing backends may sti
 | Result publication | 100 |
 
 **Figure method.** Synthetic nonoverlapping timeline: 700 + 200 + 100 = 1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way.
+
+*Building out observability for a distributed system or evaluating tooling options? The architectural decisions (storage, query patterns, retention) matter as much as the instrumentation. [Happy to compare notes.](/contact/)*
 
 ## Further reading
 

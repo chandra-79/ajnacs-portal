@@ -106,8 +106,6 @@ From experience, the most common causes of significant cost anomalies in the ord
 
 3. **Forgotten development resources**: a proof-of-concept cluster, a large development database, or a GPU instance that was started and not terminated. Check for resources without the `Environment: production` tag that have been running longer than expected.
 
-*Setting up cost anomaly detection or responding to an unexpected bill? [Happy to compare approaches.](/contact/)*
-
 ## Separate billing freshness from the event clock
 
 Store at least three timestamps for a detection. The usage timestamp describes when the activity happened. The first-seen export timestamp describes when the relevant row became observable to your pipeline. The alert timestamp describes when a rule made a decision. Record the owner acknowledgment time separately. You can reduce detector runtime and routing latency without changing the cloud provider's metering delay. [AWS Cost Explorer documentation](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-enable.html) describes updates, and its [anomaly detection guide](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) explains available monitor dimensions and impact fields.
@@ -145,3 +143,5 @@ Record the data age and resolution reason in each closed review. Compare alerts 
 ## Test the end of an incident
 
 Give each confirmed incident its own identifier and keep rule updates as entries on that incident. Multiple notifications for the same spend increase can inflate the apparent alert count. Close a case only when the owner explains what changed and states whether the cost has stabilized, returned to baseline, or entered an approved higher operating range. Replay the incident through your detector after adjusting routing. A useful fix should send the next similar case to the right responder without muting a different workload that shares the billing account.
+
+*Setting up cost anomaly detection or responding to an unexpected bill? [Happy to compare approaches.](/contact/)*

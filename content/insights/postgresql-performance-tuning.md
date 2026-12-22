@@ -100,8 +100,6 @@ Key things to look for:
 
 `pg_stat_statements` extension (enable in `shared_preload_libraries`) records query execution statistics across all connections. The query with the highest `total_exec_time` divided by `calls` is your first optimization target.
 
-*Working through a PostgreSQL performance problem or setting up a production database configuration? [Happy to look at specifics.](/contact/)*
-
 ## Establish a reproducible baseline before changing a knob
 
 Write down database version, dataset shape, concurrency, hardware limits, and the exact workload that produces the complaint. Capture two periods under comparable load. Count successful operations per interval, application p95 and p99, time spent waiting for a connection, and database execution or wait activity. A query that improves in isolation can still make the whole workload worse if a new index raises write latency or a larger memory setting squeezes unrelated sessions. Preserve the original configuration and statistics snapshot so a colleague can reproduce the decision rather than inferring it from one chart.
@@ -131,3 +129,5 @@ Collect a new workload window after the change and compare successful requests, 
 [PostgreSQL on using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html), [PostgreSQL routine vacuuming](https://www.postgresql.org/docs/18/routine-vacuuming.html), and [PgBouncer's feature matrix](https://www.pgbouncer.org/features)
 
 Keep maintenance and idle periods in the comparison set. A change tested only in a busy window can hide longer maintenance runtimes. Include an explain plan and workload summary from each condition in the evidence package used to approve the rollout.
+
+*Working through a PostgreSQL performance problem or setting up a production database configuration? [Happy to look at specifics.](/contact/)*

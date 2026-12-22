@@ -130,8 +130,6 @@ Monthly surprises are preventable. The mechanisms:
 
 **Anomaly alerts**: alert when any feature's daily token spend is more than 2x its 7-day average. Cost spikes are usually symptoms of bugs (infinite loops, runaway retries, prompt injection), not organic growth.
 
-*Building LLM-powered features and working through the cost architecture? The decisions made before launch are much cheaper to change than the ones discovered post-invoice. [Happy to compare approaches.](/contact/)*
-
 ## Decide which completed task belongs in the cost denominator
 
 For a document assistant, the unit might be a request with a cited answer accepted by a reviewer. For an agent that changes records, it could be a completed transaction with the required approval and verification. Register all admitted tasks with a stable identifier, and record a final state when they reach a fixed observation deadline. Track escalations, abandonment, timeouts and rework. Define what qualifies an output as accepted before collecting treatment data. If the population is mixed, publish a few stable work types separately and keep a combined result for capacity planning. [FinOps Foundation unit economics](https://www.finops.org/framework/capabilities/unit-economics/)
@@ -167,3 +165,5 @@ Version the shared prompt prefix and record its cache behavior alongside model v
 Review accepted outputs, unresolved tasks, p95 latency, escalation, and cost per accepted task together. Use a review cadence that matches the provider export and the pace of releases. Keep one accountable owner for the backtest and another to approve any change in quality gates. When a new team or feature joins the system, verify its allocation key and run it through the admission and settlement tests. A model price change should update the receipt calculation reproducibly, with earlier reports keeping their original pricing version.
 
 Publish cost findings with the observation period, usage categories, prices used, task rubric, and any missing export dimensions. Track how many responses were judged by a person, an automated check, or both. Readers should be able to tell which part of a reported gain comes from a lower price and which part depends on a change to the work being done.
+
+*Building LLM-powered features and working through the cost architecture? The decisions made before launch are much cheaper to change than the ones discovered post-invoice. [Happy to compare approaches.](/contact/)*

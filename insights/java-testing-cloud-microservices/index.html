@@ -190,19 +190,18 @@ class OrderRepositoryTest {
 <p>End-to-end tests that exercise the full system through its external API are valuable but expensive. Keep them few and focused on the critical paths: the user journeys that absolutely cannot be broken.</p>
 <p>Run these in a deployed environment (staging), not in CI unit test runs. They are too slow and too dependent on environment state to be reliable in standard CI runs.</p>
 <h2 id="the-ci-configuration-that-pulls-this-together"><a class="h-anchor" href="#the-ci-configuration-that-pulls-this-together" aria-hidden="true" tabindex="-1">#</a>The CI configuration that pulls this together</h2>
-<pre><code>## runs on every commit
+<pre><code># runs on every commit
 Unit tests:        mvn test -Dtest=&quot;*UnitTest&quot;        (~30s)
 Slice tests:       mvn test -Dtest=&quot;*SliceTest&quot;       (~2min)
 
-## runs on every PR
+# runs on every PR
 Integration tests: mvn test -Dtest=&quot;*IntegrationTest&quot; (~8min, parallel Testcontainers)
 Contract tests:    mvn pact:verify                    (~2min)
 
-## runs on merge to main
+# runs on merge to main
 E2E tests:         deploy to staging + run E2E suite  (~20min)
 </code></pre>
 <p>The goal: fast feedback on every commit, comprehensive verification before merge. Engineers see unit test failures in seconds; integration failures in minutes; end-to-end failures before anything reaches production.</p>
-<p><em>Building a test suite from scratch or restructuring an existing one? <a href="/contact/">Happy to think through the right layers.</a></em></p>
 <h2 id="choose-a-test-for-the-failure-you-need-to-catch"><a class="h-anchor" href="#choose-a-test-for-the-failure-you-need-to-catch" aria-hidden="true" tabindex="-1">#</a>Choose a test for the failure you need to catch</h2>
 <p>Consider a service that accepts order submissions, stores an order and an outbox row in PostgreSQL, and publishes the event asynchronously. A unit test should prove a pricing or duplicate-key decision with explicit input and an injected clock where time matters. A repository test should prove the order and outbox row commit together under the actual schema. A publisher integration test should prove an interrupted delivery can be retried with the same event identifier. A contract test should prove that a known downstream consumer can read the event. A short deployed smoke test should prove an accepted order can eventually be tracked through the running system.</p>
 <p>Write each case with a concrete assertion about a durable outcome. If the order request returns success but the outbox transaction rolls back, an assertion on HTTP status alone misses the failure. Likewise, publishing the event with the expected schema does not establish that a consumer can apply it idempotently. If two tests exercise the same path, record which different failure each would detect. That makes it easier to retire duplicate tests when CI gets slower.</p>
@@ -219,6 +218,7 @@ E2E tests:         deploy to staging + run E2E suite  (~20min)
 <p>Log test case identifiers, application revision, dependency versions, and whether each run passed on the first attempt. Group failures caused by provisioning, test assumptions, and observed application regressions. A test that passes on retry is useful evidence of a timing or environment problem. Preserve the initial failure and enough logs to reproduce it. Count some fraction of first-run failures explicitly in a weekly view, even if the merge gate temporarily allows a controlled rerun. Assign intermittent failures to an owner with a testable hypothesis, such as readiness racing with database migration or a test depending on the prior scenario’s records.</p>
 <p>When improving feedback time, inspect container startup and application context loading instead of guessing. Split long independent suites first, then compare longer-term costs of pulling images, maintaining shared workers, and reusing context configurations. Keep time-sensitive tests deterministic by controlling the clock, backing service, or test data rather than adding larger waits. Document how to run a failing test from a fresh checkout. A passing pipeline should show that the expected checks executed, including when a dependency is missing and a test might otherwise be skipped.</p>
 <p>Recheck observed timings on actual CI workers before choosing which runs block the merge. Container provisioning, image cache state, machine allocation and test selection all change the cost. The timings above illustrate a dependency structure and serve as starting estimates for measurement.</p>
+<p><em>Building a test suite from scratch or restructuring an existing one? <a href="/contact/">Happy to think through the right layers.</a></em></p>
 
       </div>
 <section class="field-worksheet worked-example" aria-labelledby="worked-example">

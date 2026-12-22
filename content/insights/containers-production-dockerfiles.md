@@ -16,21 +16,21 @@ Most Dockerfiles work. Few Dockerfiles are production-grade. The difference show
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## Start with the Right Base Image
+## Start with the right base image
 
 The base image determines your starting attack surface, your image size, and what package manager is available.
 
 ```dockerfile
-## Avoid: full OS images with unnecessary tools
+# Avoid: full OS images with unnecessary tools
 FROM ubuntu:22.04
 
-## Better: distribution-specific slim variants
+# Better: distribution-specific slim variants
 FROM python:3.12-slim
 
-## Best for most statically compiled apps: distroless (no shell, no package manager)
+# Best for most statically compiled apps: distroless (no shell, no package manager)
 FROM gcr.io/distroless/python3-debian12
 
-## For Go, Rust binaries: scratch (empty filesystem)
+# For Go, Rust binaries: scratch (empty filesystem)
 FROM scratch
 COPY my-binary /my-binary
 CMD ["/my-binary"]
@@ -40,12 +40,12 @@ CMD ["/my-binary"]
 
 **Distroless** images (from Google) contain only the runtime — no shell, no package manager, no system utilities. This dramatically reduces attack surface because there is nothing for an attacker to use inside the container. The trade-off: debugging requires running a debug-variant image.
 
-## Multi-Stage Builds: Separate Build from Runtime
+## Multi-stage builds: Separate build from runtime
 
 The build environment needs compilers, package managers, and build tools. The runtime environment does not. Multi-stage builds keep the build dependencies out of the production image.
 
 ```dockerfile
-## Stage 1: Build
+# Stage 1: Build
 FROM node:24-slim AS builder
 WORKDIR /app
 COPY package*.json ./
@@ -54,21 +54,21 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-## Stage 2: Install production dependencies from the same lockfile
+# Stage 2: Install production dependencies from the same lockfile
 FROM node:24-slim AS production-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-## Stage 3: Runtime
+# Stage 3: Runtime
 FROM node:24-slim AS runtime
 WORKDIR /app
 
-## Create non-root user
+# Create non-root user
 RUN addgroup --system --gid 1001 appgroup && \
     adduser --system --uid 1001 --gid 1001 appuser
 
-## Copy only what runtime needs
+# Copy only what runtime needs
 COPY --from=builder --chown=appuser:appgroup /app/dist ./dist
 COPY --from=production-deps --chown=appuser:appgroup /app/node_modules ./node_modules
 COPY --from=builder --chown=appuser:appgroup /app/package.json ./
@@ -80,17 +80,17 @@ CMD ["node", "dist/main.js"]
 
 Final image contains: Node.js runtime, production node_modules, compiled dist. No TypeScript compiler, no dev dependencies, no source files.
 
-## Layer Caching: Order Instructions by Change Frequency
+## Layer caching: Order instructions by change frequency
 
 A cache miss invalidates later instructions that depend on that result in the build stage. Independent stages follow their own dependencies. Order instructions from least-likely-to-change to most-likely-to-change:
 
 ```dockerfile
-## Bad: changes to requirements invalidate package install cache
+# Bad: changes to requirements invalidate package install cache
 FROM python:3.12-slim
 COPY . /app          # <-- changes every code edit
 RUN pip install -r /app/requirements.txt  # reinstalled every time
 
-## Good: dependencies installed before source code is copied
+# Good: dependencies installed before source code is copied
 FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt ./          # rarely changes
@@ -99,19 +99,19 @@ COPY . .                          # changes frequently; only this layer rebuilds
 CMD ["python", "main.py"]
 ```
 
-## Run as Non-Root
+## Run as non-root
 
 By default, containers run as root inside the container namespace. This is unnecessary for almost all applications and creates security risk.
 
 ```dockerfile
-## Create a system user and group
+# Create a system user and group
 RUN addgroup --system --gid 1001 appgroup && \
     adduser --system --uid 1001 --ingroup appgroup --no-create-home appuser
 
-## Own the application directory
+# Own the application directory
 RUN chown -R appuser:appgroup /app
 
-## Switch to non-root
+# Switch to non-root
 USER appuser
 ```
 
@@ -122,7 +122,7 @@ In Kubernetes, you can enforce this at the cluster level with PodSecurity admiss
 The build context (everything sent to the Docker daemon) should exclude files the image does not need:
 
 ```
-## .dockerignore
+# .dockerignore
 .git/
 .gitignore
 *.md
@@ -138,21 +138,21 @@ coverage/
 
 A missing `.dockerignore` on a large repository can send gigabytes of context to the Docker daemon on every build, even when no relevant file changed.
 
-## Useful Image Analysis
+## Useful image analysis
 
 ```bash
-## Analyze image layers and size contributions
+# Analyze image layers and size contributions
 docker history --no-trunc my-image:latest
 
-## Deep dive with dive (install separately)
+# Deep dive with dive (install separately)
 dive my-image:latest
 
-## Scan for known vulnerabilities
+# Scan for known vulnerabilities
 docker scout cves my-image:latest
 trivy image my-image:latest
 grype my-image:latest
 
-## Check image for non-root, read-only filesystem, dropped capabilities
+# Check image for non-root, read-only filesystem, dropped capabilities
 docker run --rm -it \
   --cap-drop ALL \
   --read-only \

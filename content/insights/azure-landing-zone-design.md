@@ -10,7 +10,7 @@ Microsoft's Cloud Adoption Framework (CAF) landing zone guidance is genuinely go
 
 What the documentation doesn't cover is the organizational friction, the implementation sequencing, and the decisions the framework deliberately leaves open that you need to close before you can ship.
 
-## The Core Pattern (and Why It Holds Up)
+## The core pattern (and why it holds up)
 
 The CAF landing zone uses a management group hierarchy to separate governance concerns:
 
@@ -22,7 +22,7 @@ This separation matters because Azure Policy assignments and RBAC roles scope to
 
 The hierarchy forces an organizational question most teams haven't answered: who owns the platform subscriptions? In practice this is the platform engineering team, the cloud center of excellence, or a dedicated cloud operations function. If the answer is "nobody, we'll figure it out," the landing zone will degrade into an ungoverned sprawl within 18 months.
 
-## The Hub-and-Spoke Networking Decision
+## The hub-and-spoke networking decision
 
 The most consequential early decision in an Azure landing zone isn't governance — it's networking. The two patterns:
 
@@ -34,7 +34,7 @@ For most enterprise patterns, hub-and-spoke with Azure Firewall gives you the co
 
 The decision has long-term consequences: changing your network topology after workloads are deployed is painful. Get this right in the design phase.
 
-## Azure Policy: The Implementation Gap
+## Azure Policy: The implementation gap
 
 Landing zone design always includes "implement governance with Azure Policy." What it glosses over: building, testing, and operating a policy set that covers your compliance requirements without breaking the engineering teams trying to deploy workloads.
 
@@ -44,7 +44,7 @@ The right approach: deploy policies in Audit mode first, run for 60–90 days, r
 
 The policies worth putting in Deny mode early (before the audit period) are the ones with no legitimate exceptions: no resources outside approved regions, no storage accounts with public blob access enabled, no VMs without disk encryption. These are safe to enforce immediately.
 
-## Identity and Access: Don't Underestimate This
+## Identity and access: Don't underestimate this
 
 Landing zone designs sometimes treat identity and access as a checkbox. It isn't — it's the surface area that most security incidents exploit.
 
@@ -56,7 +56,7 @@ The decisions that need to be explicit:
 
 **Service principal governance**: every automation workload should use a managed identity or a service principal with a documented owner, minimum-necessary permissions, and a credential rotation policy. Unowned service principals with Owner-level access are a persistent finding in landing zone reviews.
 
-## The Sequencing That Works
+## The sequencing that works
 
 From multiple landing zone implementations, the sequence that works:
 
@@ -69,8 +69,6 @@ From multiple landing zone implementations, the sequence that works:
 7. Additional workload landing zones — templated from the pilot
 
 Step 5 is where most implementations learn the most, fastest. The pilot workload surfaces all the gaps in the design that weren't apparent on paper.
-
-*Designing or implementing an Azure landing zone for enterprise? [Happy to compare notes.](/contact)*
 
 ## Make the operating contract explicit
 
@@ -128,6 +126,8 @@ A fictional onboarding request needs two hours for approved identity assignment,
 3. **Remove a platform dependency.** Observe which workload operations still work and which require recovery support.
 
 4. **Rebuild the foundation in a sandbox.** Compare configuration and evidence against the declared design rather than the console appearance.
+
+*Designing or implementing an Azure landing zone for enterprise? [Happy to compare notes.](/contact/)*
 
 ## Sources for the mechanisms
 

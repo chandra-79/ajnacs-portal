@@ -40,7 +40,7 @@ Single-table design can group related item types efficiently, but it is not mand
 
 ### A hypothetical filter-efficiency example
 
-Suppose a query's key condition identifies 1,000 items, but a filter expression returns only twenty. The returned fraction is 20/1,000 =2 percent. If a better key or appropriate index condition identifies exactly the twenty required items, the evaluated candidate count falls from 1,000 to twenty, a fiftyfold reduction in this constructed example. The chart compares evaluated candidates and returned results.
+Suppose a query's key condition identifies 1,000 items, but a filter expression returns only twenty. The returned fraction is 20/1,000 = 2 percent. If a better key or appropriate index condition identifies exactly the twenty required items, the evaluated candidate count falls from 1,000 to twenty, a fiftyfold reduction in this constructed example. The chart compares evaluated candidates and returned results.
 
 These counts do not directly specify billed read units: item sizes, consistency mode, request boundaries and minimum charges matter. DynamoDB applies filter expressions after reading the matching key population, so filtering is not a substitute for a selective access path. A page can return few or no items and still include a continuation key. Iterate until the API indicates completion, not until the filtered result happens to be empty.
 

@@ -12,7 +12,7 @@ Writing code gets most of the attention in programming education. It is the visi
 
 Reading code is a distinct skill from writing it. Here is how to practice it deliberately.
 
-## Start with the Entry Point
+## Start with the entry point
 
 Find the entry point for the behavior you are investigating. Applications can have several entry points, and framework initialization may execute before the handler you care about.
 
@@ -24,7 +24,7 @@ Find the entry point for the behavior you are investigating. Applications can ha
 
 The entry point tells you what the program does first. From there, you follow the execution path rather than reading files top to bottom. Top-to-bottom reading is how humans read prose. Code is not prose — it is a graph of execution, and you navigate it by following calls.
 
-## Read the Public Interface Before the Implementation
+## Read the public interface before the implementation
 
 Before reading a function's body, read its signature:
 
@@ -41,7 +41,7 @@ This tells you: what goes in, what comes out, and what the function needs to mak
 
 Read module-level or class-level documentation before function bodies. Read function signatures before function bodies. Read the high-level flow before the individual steps.
 
-## Follow One Path Completely
+## Follow one path completely
 
 Resist the urge to read everything. Instead, choose one execution path (one user action, one API call, one event), and follow it from entry to exit through every function call it makes.
 
@@ -51,7 +51,7 @@ HTTP request → route handler → validation → service layer → repository �
 
 Tracing one complete path gives you more understanding than skimming every file. You learn the layering, the data transformations, and the error handling in context rather than in isolation.
 
-## Build a Mental Map of the Data
+## Build a mental map of the data
 
 In any non-trivial program, the most important thing to understand is the data: what it is, where it comes from, how it transforms, and where it ends up.
 
@@ -63,7 +63,7 @@ As you read, track:
 
 When you understand the data flow, you understand the program. Functions are just the operations that transform the data.
 
-## Use the Tests as Documentation
+## Use the tests as documentation
 
 Tests describe intended behavior in executable form. They are useful executable evidence, but can remain green while requirements change or mocks diverge from reality. Read their assertions and assumptions critically.
 
@@ -83,7 +83,7 @@ def test_cost_allocation_excludes_shared_when_flagged():
 
 tells you more about what `calculate_cost_allocation` is supposed to do than the function body alone, because it shows the expected input-output relationship in a concrete, readable form.
 
-## Practice on Real Codebases
+## Practice on real codebases
 
 The skill compounds through practice on real code, not toy examples. Productive starting points:
 
@@ -130,6 +130,6 @@ Finish with a short explanation someone else can challenge: the request is ident
 
 ## Further reading and source boundaries
 
-- [Python developer guide: exploring CPython internals](https://devguide.python.org/internals/exploring/)
+- [Python developer guide: exploring CPython internals](https://devguide.python.org/internals/)
 - [Python: debugger](https://docs.python.org/3.12/library/pdb.html)
 - [Go: net/http reference and source links](https://pkg.go.dev/net/http)

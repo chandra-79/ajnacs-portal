@@ -65,8 +65,6 @@ For a cloud-native deployment:
 
 CI-platform encrypted secret storage is different from committing plaintext secrets to repository history. It remains a separate trust boundary with scoped access and lifecycle responsibilities. They work, but they're a different trust boundary than your production secrets manager. Treat them as a separate category with their own review cycle.
 
-*Migrating from environment variables to a proper secrets management setup? The migration is usually simpler than teams expect — [happy to talk through the approach.](/contact)*
-
 ## Model the whole credential lifecycle
 
 A secret store protects and distributes a value under an access policy. The consuming process still needs to keep that value out of logs, refresh it safely and stop using it when authorization ends. Moving a password from an environment variable to an SDK response does not remove the password from process memory or make a compromised application trustworthy.
@@ -114,6 +112,8 @@ The final result should be a tested lifecycle for each credential class, with ex
 | Still stale | 1 |
 
 **Figure method.** Synthetic twenty-instance rotation: 15 + 4 + 1 = 20; refreshed by five minutes = 19/20 = 95%. Groups are mutually exclusive. Overlap duration and revocation urgency are service-specific.
+
+*Migrating from environment variables to a proper secrets management setup? The migration is usually simpler than teams expect — [happy to talk through the approach.](/contact/)*
 
 ## Further reading
 

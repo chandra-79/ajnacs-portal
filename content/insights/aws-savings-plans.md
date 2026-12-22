@@ -65,8 +65,6 @@ The 3-year term makes most sense for: core infrastructure workloads that have be
 
 Most organizations use no-upfront or partial-upfront Savings Plans. The all-upfront discount rarely justifies the cash commitment for a 1-year term; it is more compelling for a 3-year term at scale.
 
-*Modeling Savings Plans or RI purchases for a significant AWS spend? The commitment analysis requires a solid understanding of your usage patterns over time. [Happy to walk through the approach.](/contact/)*
-
 ## Replay the plan one hour at a time
 
 Build a small simulation from an hourly cost export for the accounts and usage families the purchase could cover. Keep eligible demand at its On-Demand equivalent and convert each applicable line to plan-rate dollars before consuming the commitment. That conversion matters because a dollar of hourly commitment can cover more than a dollar of On-Demand spend. Keep the rest of the bill out of the simulation, then add it back unchanged when comparing whole-account totals.
@@ -92,3 +90,5 @@ Give the approver a short record with the export window, eligibility assumptions
 Separate the payment schedule from expected economic cost. An all-upfront quote includes an immediate cash outlay. Show that event and the per-period cost in different columns. Compare it with the no-upfront and partial-upfront alternatives using the same dates and term. End with a renewal owner, notice date, and a condition that would stop renewal. After purchase, use the observed benefit allocation in [Savings Plans monitoring reports](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-monitoring.html) to check whether it follows the simulation. A mismatch is a reason to inspect eligibility, sharing and rate assumptions before increasing the commitment. Compare unblended cash charges and unused commitments as separate rows so the explanation stays reproducible even if the finance report uses different amortization dates.
 
 Review one hourly record where the model predicts both unused commitment and uncovered spend. That combination can be legitimate if the uncovered service or rate is ineligible. A simultaneous surplus and shortfall on genuinely matching usage usually indicates that a rate, account boundary, or sharing preference was applied incorrectly. Trace the record from the underlying usage to the commitment and invoice, then turn that example into a reusable check for each future purchase.
+
+*Modeling Savings Plans or RI purchases for a significant AWS spend? The commitment analysis requires a solid understanding of your usage patterns over time. [Happy to walk through the approach.](/contact/)*

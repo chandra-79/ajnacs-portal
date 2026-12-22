@@ -10,7 +10,7 @@ format: article
 
 Memory failures can cause production incidents: out-of-memory kills, latency from reclaim or swapping, and leaks that exhaust a process budget. Understanding how the OS manages memory makes these failures easier to diagnose and helps identify which preventive controls are appropriate.
 
-## Virtual Memory: The Abstraction
+## Virtual memory: The abstraction
 
 Each process uses a virtual address space with regions for mappings such as executable code, libraries and allocated data. Many addresses can be unmapped or reserved; an address-space range does not imply that every address has physical backing. Physical RAM is shared across processes and can be much smaller than their combined virtual mappings.
 
@@ -21,7 +21,7 @@ Benefits of virtual memory:
 - **Flexibility**: physical memory can be non-contiguous; the process sees a contiguous address space anyway.
 - **Overcommit**: the OS can allocate more virtual memory than physical RAM exists, expecting that not all of it will be used simultaneously.
 
-## Page Faults: When the Mapping Does Not Exist
+## Page faults: When the mapping does not exist
 
 A page fault occurs when an access cannot proceed under the current page-table mapping or permissions. The OS may resolve it, for example by providing a page or handling copy-on-write, or reject an invalid access.
 
@@ -30,16 +30,16 @@ A page fault occurs when an access cannot proceed under the current page-table m
 **Major page fault**: the page is not in RAM — it is on disk (in the swap space or a memory-mapped file). The OS must read it from disk into a physical page and update the page table before execution can continue. Storage-backed faults can add latency. Major faults may involve file-backed pages as well as swap, so the fault count alone does not prove swap pressure.
 
 ```bash
-## Monitor system activity, including swap I/O
+# Monitor system activity, including swap I/O
 vmstat 1
-## Columns: si and so report swap activity; check the installed vmstat manual for units
-## Non-zero si values mean pages are being read from swap — a warning sign
+# Columns: si and so report swap activity; check the installed vmstat manual for units
+# Non-zero si values mean pages are being read from swap — a warning sign
 
-## Resident, swap and peak virtual memory (not page-fault counters)
+# Resident, swap and peak virtual memory (not page-fault counters)
 cat /proc/<PID>/status | grep -E "VmRSS|VmSwap|VmPeak"
 ```
 
-## Physical Memory Concepts
+## Physical memory concepts
 
 **RSS (Resident Set Size)**: the amount of physical RAM currently used by a process. RSS is useful, but shared pages, proportional attribution and cgroup accounting also matter. Virtual size answers a different question.
 
@@ -48,26 +48,26 @@ cat /proc/<PID>/status | grep -E "VmRSS|VmSwap|VmPeak"
 **Swap**: configured backing space that can hold eligible anonymous-memory pages outside ordinary resident RAM. Reclaim can begin before all RAM is exhausted. Clean file-backed cache pages can instead be discarded and reread from their files; not every reclaimed page is written to swap. The policy and cost depend on the system, and compressed swap arrangements also exist. A later access that requires storage I/O is a major fault.
 
 ```bash
-## Memory usage summary
+# Memory usage summary
 free -h
-## Watch for 'available' (not just 'free') — this includes reclaimable cache
+# Watch for 'available' (not just 'free') — this includes reclaimable cache
 
-## Per-process memory sorted by RSS
+# Per-process memory sorted by RSS
 ps aux --sort=-%mem | head -20
 
-## Detailed memory map for a process
+# Detailed memory map for a process
 pmap -x <PID>
 
-## System memory events (OOM kills, swap activity)
+# System memory events (OOM kills, swap activity)
 dmesg | grep -E "oom|Out of memory|Killed process"
 ```
 
-## Memory Leaks: What They Actually Are
+## Memory leaks: What they actually are
 
 A memory leak occurs when memory that is no longer useful is not reclaimed as intended. In a garbage-collected program, unnecessary references can keep objects reachable. In a manually managed program, losing the last usable pointer without freeing an allocation can also leak memory. Both require investigation of ownership and lifetime.
 
 ```python
-## Subtle Python memory leak: unbounded cache
+# Subtle Python memory leak: unbounded cache
 cache = {}
 
 def get_data(key: str) -> dict:
@@ -81,19 +81,19 @@ The cache grows without bound as new keys are requested. In a long-running servi
 **Detection**: graph RSS over time. Investigate growth after comparable work cycles. Caches, allocator retention and workload changes can also raise RSS, while some leaks grow in steps.
 
 ```bash
-## Watch RSS of a specific process over time
+# Watch RSS of a specific process over time
 while true; do
   ps -o rss= -p <PID>
   sleep 10
 done
 ```
 
-## OOM Killer: The Last Resort
+## OOM killer: The last resort
 
 Under unresolved system or cgroup memory pressure, Linux may invoke an OOM (Out-of-Memory) killer. A cgroup limit can be reached while the host still has available memory. Selection considers eligible tasks within the relevant memory domain, memory use and the configured `oom_score_adj`, with kernel-specific exclusions and policy. Ordinary CPU scheduling priority is not a reliable description of the current OOM selection rule.
 
 ```bash
-## Check if OOM killer has fired recently
+# Check if OOM killer has fired recently
 dmesg | grep "oom_kill"
 journalctl -k | grep "oom"
 ```

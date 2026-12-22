@@ -10,7 +10,7 @@ Sharding (partitioning one logical database across many independent nodes) is th
 
 ## Exhaust the alternatives first
 
-The pre-sharding checklist, in the order the envelope math recommends: **vertical headroom** (modern single nodes are enormous — the biggest cloud instances carry workloads that "needed" sharding a hardware generation ago; the single-node renaissance applies to the write path too), **read offload** (replicas plus the caching stack absorb the read-heavy majority of "database overload" — sharding can distribute writes, reads and working sets, and misdiagnosing a read problem as one is the classic error), **workload surgery** (the plan-reading and indexing disciplines; the archival tier moving cold data out per the retention economics — the table that's 90% history the application never touches; the queue absorbing write bursts per the messaging patterns), and **functional decomposition** (the modular-monolith data discipline: moving a bounded context's tables to its own database is *vertical* partitioning — potentially simpler when the domain boundary matches the workload, aligned with team boundaries, and frequently the actual answer to "our database is too big"). Sharding earns its complexity when a *single entity type's* write volume or working set exceeds one node, the genuine horizontal ceiling, and not before.
+The pre-sharding checklist, in the order the envelope math recommends: **vertical headroom** (modern single nodes are enormous — the biggest cloud instances carry workloads that "needed" sharding a hardware generation ago; the single-node renaissance applies to the write path too), **read offload** (replicas plus the caching stack absorb the read-heavy majority of "database overload" — sharding can also spread reads and working sets, but treating a read problem as a write ceiling is the classic misdiagnosis), **workload surgery** (the plan-reading and indexing disciplines; the archival tier moving cold data out per the retention economics — the table that's 90% history the application never touches; the queue absorbing write bursts per the messaging patterns), and **functional decomposition** (the modular-monolith data discipline: moving a bounded context's tables to its own database is *vertical* partitioning — potentially simpler when the domain boundary matches the workload, aligned with team boundaries, and frequently the actual answer to "our database is too big"). Sharding earns its complexity when a *single entity type's* write volume or working set exceeds one node, the genuine horizontal ceiling, and not before.
 
 ## The key decides everything
 
@@ -74,7 +74,7 @@ The decision record should name the measured limit that justified distribution, 
 
 ### Figure methodology
 
-Synthetic initial loads are 500,500,500 and 2,500 requests/s. Moving an independent 1,500-request/s tenant to a fifth shard leaves 500,500,500,1,000,1,500. Maximum drops 40%; no latency or uniform-capacity claim is implied.
+Synthetic initial loads are 500, 500, 500 and 2,500 requests/s. Moving an independent 1,500-request/s tenant to a fifth shard leaves loads of 500, 500, 500, 1,000 and 1,500. Maximum drops 40%; no latency or uniform-capacity claim is implied.
 
 | Worked observation | requests per second |
 | --- | ---: |

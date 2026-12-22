@@ -18,7 +18,7 @@ Cloud billing APIs tell you what a cluster costs. They tell you almost nothing a
 
 Further reading: [FinOps Foundation, State of FinOps 2026](https://data.finops.org/).
 
-## Why Standard Cloud Billing Falls Short
+## Why standard cloud billing falls short
 
 When you look at an EKS, AKS, or GKE line item in your billing dashboard, you see:
 - Node compute cost
@@ -34,7 +34,7 @@ What you don't see:
 
 Without that breakdown, cost attribution is at best approximate and at worst meaningless.
 
-## The Three Layers of Kubernetes Cost Visibility
+## The three layers of Kubernetes cost visibility
 
 **Layer 1: Cluster-level visibility**
 Node cost, managed control plane, storage, and egress — available from cloud billing APIs. This is table stakes and where most teams stop.
@@ -47,7 +47,7 @@ Cost attribution to individual deployments, with efficiency metrics — actual c
 
 Most organizations are at Layer 1. Some are at Layer 2. Very few have Layer 3 instrumented consistently.
 
-## The Common Over-Provisioning Pattern
+## The common over-provisioning pattern
 
 The single most common finding in Kubernetes cost reviews: resource requests set to worst-case historical peaks, across every workload in the cluster.
 
@@ -55,7 +55,7 @@ Why it happens: engineers set requests conservatively when they first deploy a w
 
 The fix isn't complicated: implement continuous rightsizing analysis (VPA in recommendation mode, or Kubecost's rightsizing recommendations), and build a quarterly review of resource requests into your platform engineering practice.
 
-## Namespace and Label Discipline
+## Namespace and label discipline
 
 The same principle that governs cloud cost tagging applies inside Kubernetes: you cannot attribute what you haven't labeled.
 
@@ -70,7 +70,7 @@ labels:
 
 Enforce label requirements at admission time using OPA/Gatekeeper or Kyverno. Without this discipline, namespace-level attribution is the best you'll achieve.
 
-## The Cluster Architecture Question
+## The cluster architecture question
 
 Beyond workload-level efficiency, the bigger cost question is often cluster architecture:
 
@@ -80,7 +80,7 @@ Beyond workload-level efficiency, the bigger cost question is often cluster arch
 
 These decisions have more impact than any workload-level optimization. The right cluster architecture for your workload mix is a FinOps conversation, not just an infrastructure one.
 
-## What a 90-Day FinOps Program for Kubernetes Looks Like
+## What a 90-day FinOps program for Kubernetes looks like
 
 Illustrative scenario. An AKS cluster runs 300 microservices with $180,000 in monthly spend. Use the following plan to investigate allocation and optimization. These numbers are inputs to the example.
 
@@ -91,8 +91,6 @@ Illustrative scenario. An AKS cluster runs 300 microservices with $180,000 in mo
 **Days 60–90**: Apply approved rightsizing to production. Consolidate underutilized node pools. Implement automated scaling policies for time-based load patterns.
 
 Define acceptance before rightsizing: compare allocation-adjusted cost and unit cost while monitoring eviction, throttling, saturation, and user-facing objectives. Record baseline and post-change windows using the same demand mix. Have owners reverse or revise changes when guardrails fail. Savings become a measured result only after that comparison.
-
-*Running Kubernetes at scale and struggling with cost visibility? [Worth a conversation.](/contact/)*
 
 ## Tie allocations to the bill without hiding idle capacity
 
@@ -121,3 +119,5 @@ A trial is successful when it keeps the same reliability target and either reduc
 For the next close, use unchanged ownership keys even if pods were replaced. Match costs to deployment or service identities and use dated rules when labels change. Publish both the result at the cluster boundary and the result per successful unit. Ask the owner to reproduce the figures from the invoice scope, the node inventory, and the workload outcomes. Investigate any difference before recommending the same request change across other namespaces.
 
 Keep one counterfactual for finance. If the existing fleet would have grown next month, record what triggered the expected purchase and which period it covered. Delayed growth is useful capacity planning evidence. The scope and resource price still need to match when validating the next forecast.
+
+*Running Kubernetes at scale and struggling with cost visibility? [Worth a conversation.](/contact/)*

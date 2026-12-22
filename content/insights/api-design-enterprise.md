@@ -123,8 +123,6 @@ OpenAPI (Swagger) specification as the source of truth, generated documentation 
 
 The documentation is the contract. When consumers build against the documentation, the documentation becomes the specification you're committed to maintaining.
 
-*Designing a new API or auditing an existing one for consistency and longevity? [Happy to compare approaches.](/contact/)*
-
 ## Test compatibility from both sides of the contract
 
 Build a compatibility suite with a previously published client and one new client. Exercise the response as a real consumer sees it, including wire types, missing values, headers, ordering and assumptions about maps or enums. A newly added enum value can break a generated client even when the JSON field still has its documented type. Run the old client against the new service and test failures as carefully as the happy path. For the public schema, document which fields and enumerations are open to future extension. [OpenAPI Specification 3.1.1](https://spec.openapis.org/oas/v3.1.1.html)
@@ -160,3 +158,5 @@ Track the proportion of requests clients reject locally, the fraction of mutatio
 Review the evidence with the support team that handles consumer incidents. For a hypothetical release, a team sees 10,000 attempted operations and 350 retries. Thirty retries return the existing result after a client timeout, while six produce a contract conflict. Those are different observations about the service. Investigate whether conflicts came from the same client submitting different payloads or from confusing guidance about when to generate a key. Fold the answer into a test case and improve the documentation if it would let readers distinguish when a new logical operation begins.
 
 Track each resulting documentation change.
+
+*Designing a new API or auditing an existing one for consistency and longevity? [Happy to compare approaches.](/contact/)*

@@ -16,7 +16,7 @@ Container security is not a single control — it is a set of decisions made at 
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Threat Model
+## The threat model
 
 A container is a boundary, not a fortress. The threats it contains:
 
@@ -27,19 +27,19 @@ A container is a boundary, not a fortress. The threats it contains:
 
 The container security controls address each stage of this attack path.
 
-## Never Run Containers as Root
+## Never run containers as root
 
 The single most impactful configuration change. A container's root UID and the corresponding host identity depend on runtime configuration and user namespace mapping. Minimize privileges and assess host exposure separately.
 
 ```dockerfile
-## In the Dockerfile:
+# In the Dockerfile:
 RUN addgroup --system --gid 1001 appgroup && \
     adduser --system --uid 1001 --ingroup appgroup appuser
 USER appuser
 ```
 
 ```yaml
-## In Kubernetes PodSpec:
+# In Kubernetes PodSpec:
 spec:
   securityContext:
     runAsNonRoot: true
@@ -59,7 +59,7 @@ metadata:
     pod-security.kubernetes.io/enforce: restricted
 ```
 
-## Drop All Capabilities by Default
+## Drop all capabilities by default
 
 Linux capabilities break root's all-or-nothing privilege model into granular permissions. Containers inherit a default set of capabilities — many of which most applications do not need.
 
@@ -78,7 +78,7 @@ spec:
 
 Most web applications need zero capabilities. APIs that do not bind to privileged ports need zero capabilities. The safest default is drop ALL, then consciously re-add what the specific application requires.
 
-## Read-Only Root Filesystem
+## Read-only root filesystem
 
 An attacker who has code execution inside a container and cannot write to the filesystem cannot install tools, write backdoors, or modify application binaries.
 
@@ -97,12 +97,12 @@ spec:
       medium: Memory
 ```
 
-## Never Mount the Docker Socket
+## Never mount the Docker socket
 
 Mounting `/var/run/docker.sock` into a container gives that container full control over the Docker daemon, which means full control over the host and all other containers. This is a container escape by design.
 
 ```yaml
-## Do not do this:
+# Do not do this:
 volumes:
 - hostPath:
     path: /var/run/docker.sock
@@ -111,12 +111,12 @@ volumes:
 
 If a CI/CD system needs to build images inside a container, use a build tool that does not need the Docker socket, such as rootless Buildah or rootless BuildKit. The original kaniko project is [archived and no longer maintained](https://github.com/GoogleContainerTools/kaniko).
 
-## Image Scanning in CI
+## Image scanning in CI
 
 Every image pushed to a registry should be scanned for known CVEs before deployment:
 
 ```yaml
-## GitHub Actions example
+# GitHub Actions example
 - name: Scan image for vulnerabilities
   uses: aquasecurity/trivy-action@master
   with:
@@ -128,19 +128,19 @@ Every image pushed to a registry should be scanned for known CVEs before deploym
 Pin base images to specific digests rather than tags. Tags are mutable — `python:3.12-slim` today may reference a different image tomorrow:
 
 ```dockerfile
-## Mutable — tag can be updated without your knowledge:
+# Mutable — tag can be updated without your knowledge:
 FROM python:3.12-slim
 
-## Immutable — this specific image digest never changes:
+# Immutable — this specific image digest never changes:
 FROM python:3.12-slim@sha256:d5b63a0cda135bc60d5bdb7ea42fed3adf28a72c40ea1e8a73c6dc8e9d9ef6e9
 ```
 
-## Network Policies in Kubernetes
+## Network policies in Kubernetes
 
 By default, every pod in a Kubernetes cluster can communicate with every other pod. This means a compromised pod has network access to every service in the cluster — databases, internal APIs, secrets stores.
 
 ```yaml
-## Deny all ingress by default for a namespace
+# Deny all ingress by default for a namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -151,7 +151,7 @@ spec:
   policyTypes:
   - Ingress
 
-## Allow only the API to reach the database
+# Allow only the API to reach the database
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -170,7 +170,7 @@ spec:
     - port: 5432
 ```
 
-## The Security Checklist
+## The security checklist
 
 Before any container workload reaches production:
 

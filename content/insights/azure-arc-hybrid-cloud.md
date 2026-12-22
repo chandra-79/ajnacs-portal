@@ -26,10 +26,10 @@ Arc extends Azure management to supported non-Azure infrastructure. Servers, Kub
 Review the documented agent and extension network requirements and measure overhead for the enabled features. The standard management connection uses outbound connectivity; additional features may have their own prerequisites.
 
 ```bash
-## Install Connected Machine agent on Linux (after downloading the install script)
+# Install Connected Machine agent on Linux (after downloading the install script)
 ./install_linux_azcmagent.sh
 
-## Connect to Azure
+# Connect to Azure
 azcmagent connect \
   --subscription-id "<sub-id>" \
   --resource-group "my-hybrid-rg" \
@@ -72,8 +72,6 @@ Arc is worth investing in when:
 - You're moving toward a hybrid cloud architecture over several years, with Azure as the control plane
 
 For organizations that are primarily cloud-native (Azure-only or multi-cloud without significant on-premises), the Arc investment may not produce enough value to justify the onboarding effort.
-
-*Evaluating Azure Arc for a hybrid environment or designing a multi-cloud management strategy? [Happy to compare what the implementation looks like at your scale.](/contact)*
 
 ## Separate enrollment from verified capability
 
@@ -118,6 +116,8 @@ Retain the tested support matrix and observation date alongside the decision so 
 | Stale connectivity | 8 |
 
 **Figure method.** Synthetic enrolled estate: 80 + 12 + 8 = 100 servers; verified capability coverage = 80%. Registration alone does not establish current control operation.
+
+*Evaluating Azure Arc for a hybrid environment or designing a multi-cloud management strategy? [Happy to compare what the implementation looks like at your scale.](/contact/)*
 
 ## Further reading
 

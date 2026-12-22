@@ -10,7 +10,7 @@ format: article
 
 The data structure is the decision that determines whether your program scales. An algorithm running against the right data structure is fast. A poor match can cause unnecessary work that grows faster than the available hardware budget. This lesson covers the structures you will use in almost every serious program, and the performance characteristics that determine which to choose.
 
-## Arrays and Lists: Sequential Storage
+## Arrays and lists: Sequential storage
 
 An array stores elements in contiguous memory locations, accessible by index in constant time — O(1). The index calculation is direct: `base_address + (index × element_size)`.
 
@@ -26,12 +26,12 @@ last = latencies[-1]    # O(1) — Python negative indexing
 
 **When to use**: any ordered collection where you access elements by position, iterate through all elements, or append frequently. This covers the majority of collection use cases.
 
-## Hash Maps: Key-Value Lookup
+## Hash maps: Key-value lookup
 
 A hash map (dictionary in Python, HashMap in Java, map in Go) stores key-value pairs with average O(1) lookup, insertion, and deletion.
 
 ```python
-## Service registry: name → endpoint
+# Service registry: name → endpoint
 registry = {
     "auth-service":    "https://auth.internal:8080",
     "billing-service": "https://billing.internal:8081",
@@ -49,7 +49,7 @@ endpoint = registry["auth-service"]    # O(1) average
 
 **When to use**: whenever lookup by a specific key matters more than ordering. For repeated equality lookups, a hash map is a candidate. Small collections, ordered queries, update costs and memory overhead can favor a different structure, so compare the actual operation mix.
 
-## Sets: Unique Membership
+## Sets: Unique membership
 
 A set stores unique values and supports fast membership testing.
 
@@ -65,7 +65,7 @@ for event in event_stream:
 
 **Use sets when**: deduplication, membership testing, and set operations (union, intersection, difference) are the primary operations. Backed by a hash table internally; the same performance characteristics apply.
 
-## Stacks and Queues: Ordered Processing
+## Stacks and queues: Ordered processing
 
 **A stack** is last-in, first-out (LIFO). Python lists work as stacks:
 
@@ -90,7 +90,7 @@ item = queue.popleft()        # dequeue — returns "request_1"
 
 Uses: task queues, breadth-first graph traversal, rate limiting, message buffering. The database work queue, the web server request queue, the Kafka consumer — all queues.
 
-## Trees: Hierarchical Structure
+## Trees: Hierarchical structure
 
 A rooted tree is a connected acyclic structure with one root. Each other node has exactly one parent, and every node has zero or more children. The connected and acyclic conditions exclude disconnected components and loops.
 
@@ -108,7 +108,7 @@ Searching for 60: start at 50, go right (60 > 50), arrive at 75, go left (60 < 7
 
 **Where trees appear in practice**: database indexes (B-trees and related structures are common relational-database indexes, alongside other index types), file systems (directory hierarchies), expression parsing, and routing tables.
 
-## The Decision Logic
+## The decision logic
 
 | If you need... | Use... |
 |---|---|

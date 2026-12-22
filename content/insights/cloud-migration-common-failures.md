@@ -61,8 +61,6 @@ Migrations that are underprepared for cutover often have not tested the cloud en
 
 A cutover without a tested rollback is not a deployment — it is a bet. Rollback procedures are worth as much investment as the forward migration.
 
-*Planning a cloud migration or troubleshooting one that is not going as expected? [Happy to share what the preparation phase should cover.](/contact/)*
-
 ## Classify dependencies by when they matter
 
 A service list is a starting point. For each confirmed dependency, add the direction of traffic, systems and service accounts involved, data classification, business consequence, and time pattern. A reporting job that runs at midnight and an authorization check in the purchase path should have separate entries even if they reach the same database. Capture their owners and observability signals. Record unknowns with a person and date for resolution. Service graphs gathered from one quiet period will miss dormant integrations. Compare flow evidence with firewall records, scheduled jobs, and an interview with the team that receives the results.
@@ -86,3 +84,5 @@ In an illustrative rehearsal, the database catches up in 16 minutes, the control
 Define enough checks for the application owner, operations owner, and compliance owner to make independent acceptance decisions. Test one representative read and one synthetic write through the normal user route, and reconcile what arrived at the system of record. Restore a test asset from the new backup so the team can verify access, content, and elapsed recovery. Open a controlled incident to exercise alert routing and how the owner establishes whether users are affected. The test should go to the same team expected to respond after the project closes.
 
 Record anything provisional at acceptance, including temporary network paths, additional on-call staffing, compatibility components, and manually monitored reconciliation jobs. Give each an owner and a reason it can be removed. Charge prolonged dual operation to the migration program until agreed exit criteria have passed. Keep the prior environment only as long as recovery, retention, and compliance requirements specify. A wave that is technically cut over but still relies on old operational personnel is not ready for closure. Confirm on the next business cycle that the new owners can carry the workload without the project team.
+
+*Planning a cloud migration or troubleshooting one that is not going as expected? [Happy to share what the preparation phase should cover.](/contact/)*

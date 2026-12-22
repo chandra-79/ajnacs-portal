@@ -57,8 +57,6 @@ The practices that work:
 
 **An SLA**: platform teams should publish and hold themselves to availability and response time commitments. Publish appropriate service objectives, support expectations, and escalation paths; contractual SLAs are a separate choice.
 
-*Restructuring a platform team or trying to improve the developer experience provided by an existing platform? [Happy to compare models and what the transition looks like.](/contact)*
-
 ## Define the platform's supported journey
 
 An internal platform is easier to evaluate when its promise is concrete. Choose a journey such as creating a service, obtaining approved identity, deploying a first version, and observing its behavior. Define the supported workload and the conditions outside that support. A platform designed for stateless HTTP services may not yet be appropriate for a stateful batch engine. An honest boundary prevents users from discovering limitations only after committing to adoption.
@@ -98,6 +96,8 @@ For one supported journey, record the user, desired outcome, eligibility conditi
 Pilot with a small set of representative teams. Include users who did not help build the platform. Ask whether they can understand the interface and recover from a common error using the documentation. Review both successful and failed attempts. If the platform requires an expert to explain every step, the issue may be the product surface rather than user resistance.
 
 The practical takeaway is to manage the platform as an ongoing promise to its users. Adoption, completion, reliability, support burden, and cost belong in the same discussion. A polished portal is useful only when the underlying journey works and the ownership model remains clear after the first deployment.
+
+*Restructuring a platform team or trying to improve the developer experience provided by an existing platform? [Happy to compare models and what the transition looks like.](/contact/)*
 
 ## Sources and further reading
 

@@ -50,7 +50,7 @@ Document which status codes trigger retries and for how long. Provider behavior 
 
 Consider one thousand hypothetical distinct events. Nine hundred succeed on the first attempt. Of the remaining one hundred, eighty succeed on the second, fifteen on the third, and five remain undelivered after the configured budget. The chart shows 900,80,15, and 5 events by outcome category. Delivered distinct events total 995, giving 99.5% delivery within this synthetic budget.
 
-The first three attempts generate 1,000 +100 +20 =1,120 HTTP attempts if every failed event reaches each successive attempt. That count includes the five still failing on the third attempt. It is different from the 995 delivered events and different again from the number of business effects applied by the consumer. A lost acknowledgment can cause an event already accepted by the consumer to appear unsuccessful to the provider.
+The first three attempts generate 1,000 + 100 + 20 = 1,120 HTTP attempts if every failed event reaches each successive attempt. That count includes the five still failing on the third attempt. It is different from the 995 delivered events and different again from the number of business effects applied by the consumer. A lost acknowledgment can cause an event already accepted by the consumer to appear unsuccessful to the provider.
 
 These values are invented for explaining denominators. A real report should define success, retry horizon, cohort start time, and observation cutoff. Events still within their retry window should not be mixed with terminal failures. Report latency and oldest undelivered age alongside the percentage; a high eventual delivery rate can coexist with unacceptable business delay.
 

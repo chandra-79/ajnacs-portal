@@ -8,21 +8,21 @@ format: article
 
 Private cloud remains a deployment option. A credible business case must include operating costs and the work required to deliver the agility teams expect. The technology works. The problem is almost always the assumptions that went into the decision.
 
-The enterprise that builds private cloud expecting the economics of public cloud, the flexibility of public cloud, and the control of on-premises infrastructure typically ends up with none of the three. Setting expectations correctly before the hardware order is placed is worth more than any architectural decision made afterwards.
+The enterprise that builds private cloud expecting the economics of public cloud, the flexibility of public cloud, and the control of on-premises infrastructure can easily end up with none of the three. Setting expectations correctly before the hardware order is placed is worth more than any architectural decision made afterwards.
 
-## When Private Cloud Actually Makes Sense
+## When private cloud actually makes sense
 
 Let me start here, because skipping this question is where most projects go wrong.
 
-**Data sovereignty and compliance** is the strongest argument. If your regulatory environment mandates data residency in jurisdictions where hyperscalers have no presence, or requires that encryption keys remain exclusively under your control with no cloud provider access even theoretically possible — the permitted deployment options must be assessed against the actual requirement; private infrastructure may be one appropriate solution.
+**Data sovereignty and compliance** is the strongest argument. If your regulatory environment mandates data residency in jurisdictions where hyperscalers have no presence, or requires that encryption keys remain exclusively under your control with no possibility of cloud provider access, assess the permitted deployment options against that exact requirement. Private infrastructure may be one appropriate solution.
 
-**Predictable, steady-state workloads at scale** is the second. The public cloud cost model is excellent for variable demand. A workload assumed to run at 80% utilization continuously for five years may improve capital amortization, but this alone does not establish that private infrastructure is cheaper. Compare equivalent workload performance, reserves, support, licensing, facilities and staffing; no universal percentage advantage over reserved public-cloud capacity is established.
+**Predictable, steady-state workloads at scale** is the second. The public cloud cost model is excellent for variable demand. Running a workload at a steady 80% utilization for five years spreads the capital cost well, but this alone does not establish that private infrastructure is cheaper. Compare equivalent workload performance, reserves, support, licensing, facilities and staffing; no universal percentage advantage over reserved public-cloud capacity is established.
 
 **HPC and telco** can have specialized hardware and latency requirements that deserve workload-specific evaluation. GPU-dense workloads with specific network fabric requirements (InfiniBand, RDMA), or carrier-grade network functions that can't tolerate hypervisor scheduling jitter — these have genuine technical requirements that private cloud satisfies better.
 
 Other constraints can also justify private infrastructure. Require a concrete workload, operating and economic case rather than assuming a universal deployment preference.
 
-## The Stranded Asset Problem
+## The stranded asset problem
 
 One failure mode to test is **capacity planning that doesn't account for demand variability**. You model steady-state utilization, add a growth buffer, procure hardware. Three years later, one business unit's workloads have grown 4x and another's have been migrated to SaaS. You're over-provisioned in compute, under-provisioned in storage, and the hardware refresh cycle is two years out.
 
@@ -30,15 +30,15 @@ Public cloud solves this with elasticity. Private-cloud workloads can scale with
 
 One possible mitigation is **a deliberately designed hybrid capacity path**: design your private cloud as the base tier for steady-state workloads, with explicit egress paths to public cloud for burst capacity. This requires API-compatible infrastructure — your applications need to be portable, not bound to private cloud-specific interfaces.
 
-## Architecture Principles That Hold
+## Architecture principles that hold
 
 **Treat it like a public cloud from the start.** The private clouds that work are the ones that enforce self-service provisioning, infrastructure-as-code, and API-first access from day one. The ones that fail are the ones where infrastructure teams still provision VMs by ticket, where there's no tagging policy, no cost visibility per team, and no decommission workflow. The technology can be OpenStack, Nutanix, VMware, or Harvester — the operational model is what determines success.
 
 **API compatibility matters more than feature completeness.** If your developers write code that assumes AWS S3 semantics, run a maintained object store with an S3-compatible API, such as Ceph. Check the project's status first: the [open source MinIO repository](https://github.com/minio/minio) was archived in April 2026. If automation depends on a provider API, test the required semantics against the proposed target. Superficial interface similarity does not establish compatibility or safe lifecycle behavior. Portability is a second-order resilience property: it means a stranded asset doesn't become a permanent lock-in.
 
-**Observability is not optional at launch.** Private cloud without a proper monitoring stack (Prometheus, Grafana, alerting, log aggregation) becomes an opaque system within six months. The institutional knowledge of what's running where lives in two people's heads, and those people will leave. Build the observability layer before you put production workloads on the platform.
+**Observability is not optional at launch.** Private cloud without a proper monitoring stack (Prometheus, Grafana, alerting, log aggregation) soon becomes an opaque system. The institutional knowledge of what's running where lives in two people's heads, and those people will leave. Build the observability layer before you put production workloads on the platform.
 
-## The Broadcom Problem
+## The Broadcom problem
 
 Any honest discussion of private cloud has to address VMware. Broadcom's acquisition and subsequent licensing restructuring has changed the economics for organizations running vSphere at medium scale. Obtain current product and support terms for the actual estate. Licensing changes can materially alter a comparison, but no universal customer price multiplier is established here.
 
@@ -51,15 +51,13 @@ Alternatives to assess against support, workload and operational requirements:
 
 The migration cost from VMware is real. Don't let vendor frustration drive you to underestimate it.
 
-## The First Six Months
+## The first six months
 
 The pattern that works: start small, enforce discipline early, expand based on demonstrated demand rather than projected need.
 
 Deploy your smallest production-viable cluster. Enforce IaC from the first VM. Establish cost visibility early and review allocations at a cadence suited to change. Forecast procurement lead time, growth and failure reserves before adding capacity; waiting for a utilization threshold alone may leave too little time to meet demand. Require a documented capacity case that distinguishes measured need from unexamined buffer.
 
 Private cloud can be excellent infrastructure. It rarely is by accident.
-
-*Planning a private cloud deployment or evaluating OpenStack alternatives? Happy to compare notes — [reach out](/contact).*
 
 ## Establish what the platform must provide before buying capacity
 
@@ -108,6 +106,8 @@ Finish the pilot with a decision record: the workloads the platform supports, th
 | Network | 50 |
 
 **Figure method.** Synthetic ratios: compute 240/400 = 60%; storage 60/80 TB = 75%; network 20/40 = 50%. Different raw units are normalized; reserve convention must be stated and counted once.
+
+*Planning a private cloud deployment or evaluating OpenStack alternatives? Happy to compare notes — [reach out](/contact/).*
 
 ## Further reading
 

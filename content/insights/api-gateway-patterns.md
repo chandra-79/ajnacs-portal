@@ -76,8 +76,6 @@ Better models:
 
 The governance challenge: self-service gateway config without sufficient guardrails leads to inconsistent security policies, missing observability, and non-standard rate limit configurations. The balance is templates and validation (service teams use approved templates, violations fail CI) rather than manual approval of every change.
 
-*Designing or migrating an API gateway layer for an enterprise microservices platform? The scope of responsibility assigned to the gateway has significant implications for operational complexity. [Happy to think through the trade-offs.](/contact)*
-
 ## Treat identity context as an authenticated boundary
 
 A gateway can validate a token and forward identity context, but downstream services must know why that context is trustworthy. Strip or overwrite caller-supplied identity headers, restrict direct access paths and authenticate the gateway-to-service connection using an appropriate mechanism. A plain `X-User-ID` header is not proof of identity if an external caller or another internal service can set it.
@@ -129,6 +127,8 @@ Keep gateway policies versioned and independently reviewable.
 | Remaining margin | 150 |
 
 **Figure method.** Synthetic 1,000 ms budget: 100 + 350 + 50 + 350 + 150 = 1,000. Backend allowance = 900; attempt sequence = 750. Queueing and connection setup must be assigned to explicit components.
+
+*Designing or migrating an API gateway layer for an enterprise microservices platform? The scope of responsibility assigned to the gateway has significant implications for operational complexity. [Happy to think through the trade-offs.](/contact/)*
 
 ## Further reading
 

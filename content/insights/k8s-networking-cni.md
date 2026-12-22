@@ -20,12 +20,12 @@ By default, every pod in a Kubernetes cluster can communicate with every other p
 
 Network Policies change this by defining allow-rules for pod-to-pod traffic. The default-deny-all policy, combined with explicit allow rules for required communication, is the correct posture for production clusters.
 
-## Network Policies
+## Network policies
 
 Network Policies are Kubernetes resources that specify which traffic is allowed to or from a set of pods. They work at the IP and port level.
 
 ```yaml
-## Default deny all ingress and egress for the production namespace
+# Default deny all ingress and egress for the production namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -37,7 +37,7 @@ spec:
   - Ingress
   - Egress
 
-## Allow the order service to receive traffic from the API gateway only
+# Allow the order service to receive traffic from the API gateway only
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -90,7 +90,7 @@ Services in Kubernetes are reached by DNS names (`order-service.production.svc.c
 Network policies can restrict DNS egress to CoreDNS only:
 
 ```yaml
-## Allow DNS to CoreDNS, nothing else, for production pods
+# Allow DNS to CoreDNS, nothing else, for production pods
 egress:
 - to:
   - namespaceSelector:
@@ -102,8 +102,6 @@ egress:
 ```
 
 This restricts direct egress to the matching resolver and allowed protocol when the implementation enforces the policy. The resolver may forward queries for external names. Match the actual resolver location and account for TCP DNS where the resolver and workload require it.
-
-*Reviewing Kubernetes network security or selecting a CNI for a new cluster? The security requirements should drive the CNI selection. [Happy to compare options for your specific deployment environment.](/contact/)*
 
 ## Start with a flow inventory your application owner recognizes
 
@@ -128,3 +126,5 @@ For latency tests, measure comparable same-node and cross-node calls across mult
 Version the permitted flow inventory and keep a repeatable test namespace created by the same automation as application namespaces. Exercise bootstrap, DNS, rolling replacement, node changes, and egress to a managed service under the candidate implementation. Keep expected enforcement as a release gate. A packet path can remain usable while a policy becomes ineffective, so a health check that covers only success paths is not enough. Document the cleanup and recovery path if an upgrade affects both application traffic and the platform that installs network rules.
 
 Confirm service-to-service encryption separately from the traffic allow matrix. Where a service mesh operates in permissive mode, some paths may still accept plaintext. Verify both the participating workloads and the listener policy using known test clients. If application TLS is in use, verify how callers authenticate peers and how the team rotates certificates. Apply the appropriate controls for names, reachability, and authentication, and capture separate evidence for each property.
+
+*Reviewing Kubernetes network security or selecting a CNI for a new cluster? The security requirements should drive the CNI selection. [Happy to compare options for your specific deployment environment.](/contact/)*

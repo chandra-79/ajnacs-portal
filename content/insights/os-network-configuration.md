@@ -17,7 +17,7 @@ Network configuration on Linux has evolved significantly. The `ifconfig` and `ro
 Objects: `link` (interfaces), `addr` (addresses), `route` (routing), `neigh` (IPv4 ARP and IPv6 neighbor table), `rule` (routing rules)
 
 ```bash
-## Network interfaces
+# Network interfaces
 ip link show                     # all interfaces with state
 ip link show eth0                # specific interface
 ip link set eth0 up              # bring interface up
@@ -25,14 +25,14 @@ ip link set eth0 down            # bring interface down
 ip link set eth0 promisc on      # accept additional frames delivered to this interface
 ip link set eth0 mtu 9000        # set MTU (jumbo frames)
 
-## IP addresses
+# IP addresses
 ip addr show                     # all addresses
 ip addr show eth0                # addresses on eth0
 ip addr add 192.168.1.100/24 dev eth0      # add address
 ip addr del 192.168.1.100/24 dev eth0      # remove address
 ip addr add 10.0.0.1/24 broadcast + dev eth0  # with auto-calculated broadcast
 
-## Routing
+# Routing
 ip route show                    # routing table
 ip route show table all          # all routing tables
 ip route add default via 192.168.1.1         # default gateway
@@ -40,16 +40,16 @@ ip route add 10.0.0.0/8 via 10.0.0.1        # static route
 ip route del 10.0.0.0/8                      # remove route
 ip route get 8.8.8.8                         # which route would be used?
 
-## ARP cache
+# ARP cache
 ip neigh show                    # IPv4 ARP and IPv6 neighbour entries
 ip neigh show nud failed         # inspect failed neighbour resolution
 
-## Statistics
+# Statistics
 ip -s link show eth0             # packet/byte/error counts per interface
 ip -s -s link show eth0          # more detailed stats
 ```
 
-## Network Interface Names
+## Network interface names
 
 Many distributions use predictable interface naming; policy and platform determine the actual names. Examples include:
 
@@ -64,27 +64,27 @@ Many distributions use predictable interface naming; policy and platform determi
 - **bondX**: bonded interfaces (link aggregation)
 
 ```bash
-## See all interfaces including virtual
+# See all interfaces including virtual
 ip link show
 ls /sys/class/net/               # list all network interfaces in the kernel
 
-## Interface details
+# Interface details
 ethtool eth0                     # speed, duplex, driver, link status
 ethtool -i eth0                  # driver information
 ethtool -S eth0                  # driver statistics
 
-## Check if interface is physically connected
+# Check if interface is physically connected
 cat /sys/class/net/eth0/carrier  # 1=connected, 0=disconnected
 ```
 
-## Persistent Network Configuration
+## Persistent network configuration
 
 Changes made with `ip` are temporary — lost on reboot. Persistence depends on the network manager in use.
 
 ### Netplan (Ubuntu 20.04+)
 
 ```yaml
-## /etc/netplan/01-network.yaml
+# /etc/netplan/01-network.yaml
 network:
   version: 2
   renderer: networkd    # or: NetworkManager
@@ -115,7 +115,7 @@ netplan get               # show current configuration
 ### systemd-networkd
 
 ```ini
-## /etc/systemd/network/20-wired.network
+# /etc/systemd/network/20-wired.network
 [Match]
 Name=eth0
 
@@ -136,12 +136,12 @@ sudo networkctl status eth0
 ### NetworkManager (RHEL/CentOS/desktop)
 
 ```bash
-## nmcli commands
+# nmcli commands
 nmcli device status               # interface status
 nmcli connection show             # all connections
 nmcli device show eth0
 
-## Configure a static IP
+# Configure a static IP
 nmcli connection modify "Wired connection 1" \
     ipv4.method manual \
     ipv4.addresses "192.168.1.100/24" \
@@ -150,11 +150,11 @@ nmcli connection modify "Wired connection 1" \
 
 nmcli connection up "Wired connection 1"
 
-## Add a DNS search domain
+# Add a DNS search domain
 nmcli connection modify "Wired connection 1" ipv4.dns-search "internal.company.com"
 ```
 
-## DNS Resolution
+## DNS resolution
 
 A common glibc/NSS resolution path has several layers; the configured NSS order and application resolver determine the actual path:
 
@@ -171,67 +171,67 @@ DNS server (specified in /etc/resolv.conf or via resolved)
 ```
 
 ```bash
-## /etc/nsswitch.conf — name resolution order
-## hosts: files dns myhostname
-## "files" = /etc/hosts  "dns" = query DNS  "myhostname" = resolve local hostname
+# /etc/nsswitch.conf — name resolution order
+# hosts: files dns myhostname
+# "files" = /etc/hosts  "dns" = query DNS  "myhostname" = resolve local hostname
 
-## /etc/hosts — static name-to-IP mappings
+# /etc/hosts — static name-to-IP mappings
 cat /etc/hosts
-## 127.0.0.1   localhost
-## 192.168.1.10   database.internal  db
+# 127.0.0.1   localhost
+# 192.168.1.10   database.internal  db
 
-## /etc/resolv.conf — DNS configuration
+# /etc/resolv.conf — DNS configuration
 cat /etc/resolv.conf
-## nameserver 8.8.8.8
-## nameserver 1.1.1.1
-## search internal.company.com    # appended to single-label hostnames
-## options timeout:2 attempts:3
+# nameserver 8.8.8.8
+# nameserver 1.1.1.1
+# search internal.company.com    # appended to single-label hostnames
+# options timeout:2 attempts:3
 
-## systemd-resolved (Ubuntu/modern systems)
+# systemd-resolved (Ubuntu/modern systems)
 resolvectl status              # resolver status per interface
 resolvectl query google.com    # query via resolved
 resolvectl statistics          # cache hit rates
 resolvectl flush-caches        # clear DNS cache
 ```
 
-## Routing and Policy Routing
+## Routing and policy routing
 
 ```bash
-## Show the main routing table
+# Show the main routing table
 ip route show
-## default via 192.168.1.1 dev eth0 proto dhcp src 192.168.1.100 metric 100
-## 192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.100
+# default via 192.168.1.1 dev eth0 proto dhcp src 192.168.1.100 metric 100
+# 192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.100
 
-## Multiple routing tables (for policy routing)
-## Table identifiers can extend beyond 255; main is conventionally table 254.
+# Multiple routing tables (for policy routing)
+# Table identifiers can extend beyond 255; main is conventionally table 254.
 ip route show table main
 ip route show table local     # local and broadcast addresses
 ip route show table all
 
-## Policy routing: route traffic based on source IP
-## Route traffic from 10.0.0.0/24 through a different gateway
+# Policy routing: route traffic based on source IP
+# Route traffic from 10.0.0.0/24 through a different gateway
 ip rule add from 10.0.0.0/24 table 100
 ip route add default via 10.0.0.1 table 100
 ip rule show
 
-## Useful diagnostic: trace the route a packet would take
+# Useful diagnostic: trace the route a packet would take
 ip route get 8.8.8.8
 ip route get 8.8.8.8 from 192.168.1.100
 
-## traceroute alternatives
+# traceroute alternatives
 traceroute 8.8.8.8
 mtr --report 8.8.8.8          # continuous traceroute with statistics
 tracepath 8.8.8.8             # no root required; shows MTU at each hop
 ```
 
-## Network Bonding and Bridging
+## Network bonding and bridging
 
 ```bash
-## Bonding (link aggregation): two physical interfaces as one logical interface
-## Modes: active-backup, balance-rr, 802.3ad (LACP), etc.
+# Bonding (link aggregation): two physical interfaces as one logical interface
+# Modes: active-backup, balance-rr, 802.3ad (LACP), etc.
 
-## With netplan:
-## /etc/netplan/01-bond.yaml
+# With netplan:
+# /etc/netplan/01-bond.yaml
 network:
   bonds:
     bond0:
@@ -241,8 +241,8 @@ network:
         primary: eth0
       dhcp4: true
 
-## Bridging (required for KVM/VM networking)
-## /etc/netplan/01-bridge.yaml
+# Bridging (required for KVM/VM networking)
+# /etc/netplan/01-bridge.yaml
 network:
   bridges:
     br0:
@@ -257,33 +257,33 @@ network:
         stp: false
 ```
 
-## Network Diagnostics Quick Reference
+## Network diagnostics quick reference
 
 ```bash
-## Connectivity
+# Connectivity
 ping -c 4 8.8.8.8                    # basic reachability
 ping -c 4 -I eth0 8.8.8.8            # via specific interface
 curl -sv https://api.service.internal # test HTTPS with full handshake details
 
-## Port and socket status
+# Port and socket status
 ss -tulnp                            # listening ports with process
 ss -tupna                            # all connections with process
 ss -s                                # summary statistics
 ss -tn dst :443                      # connections to port 443
 
-## DNS
+# DNS
 dig google.com                       # DNS lookup
 dig +short google.com                # just the answer
 dig @8.8.8.8 google.com              # use specific DNS server
 dig -x 8.8.8.8                       # reverse DNS lookup
 nslookup google.com                  # interactive or one-shot lookup
 
-## Bandwidth
+# Bandwidth
 iperf3 -s                            # server mode
 iperf3 -c server-ip                  # client: test throughput to server
 iperf3 -c server-ip -P 4             # 4 parallel streams
 
-## Interface statistics
+# Interface statistics
 cat /proc/net/dev                    # packets/bytes/errors per interface
 netstat -i                           # interface stats table
 sar -n DEV 1 5                       # 1-second samples, 5 iterations

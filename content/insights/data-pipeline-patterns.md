@@ -10,7 +10,7 @@ Data pipelines fail in patterns. Not random patterns — specific, recurring one
 
 The following patterns make those failure modes easier to detect and recover from.
 
-## Pattern 1: Treat Data Pipelines Like Production Services
+## Pattern 1: Treat data pipelines like production services
 
 A common design risk is pipelines treated as ETL scripts rather than production services.
 
@@ -23,7 +23,7 @@ What production service treatment means in practice:
 
 Pipelines that live in notebooks or cron jobs with no deployment process are a single point of failure that lives entirely in one engineer's head. That engineer leaving or being unavailable is a production incident.
 
-## Pattern 2: Idempotent Transforms as a Default
+## Pattern 2: Idempotent transforms as a default
 
 Pipelines fail. When they do, you need to be able to re-run the failed step without corrupting output data.
 
@@ -34,7 +34,7 @@ Idempotent processing: replaying the same logical operation does not create addi
 
 The pattern to avoid: incremental appends that can produce duplicates on re-run. These create data quality issues that are difficult to detect and expensive to remediate.
 
-## Pattern 3: Schema Evolution Planning
+## Pattern 3: Schema evolution planning
 
 Upstream data sources change schemas. This is a certainty, not a possibility. Pipelines that assume schema stability break unpredictably when a source adds a field, renames a column, or changes a type.
 
@@ -45,7 +45,7 @@ Defensive patterns:
 
 The cultural requirement: treat schema changes as deployments with backward-compatibility requirements. Data schemas are APIs. Breaking changes require migration.
 
-## Pattern 4: Deliberate Handling of Failed Records
+## Pattern 4: Deliberate handling of failed records
 
 A message-driven stage can encounter malformed input, unavailable reference data or a persistent processing failure. Choose whether the contract permits quarantine and continued processing, or requires the affected key or partition to pause. Dead-letter queues are one implementation; a durable error table or retained source log can support another. Skipping a record may violate ordering or completeness even if it keeps throughput high.
 
@@ -56,7 +56,7 @@ Where quarantine is allowed, configure it before launch. After a retry budget ch
 
 DLQ monitoring (alert when depth exceeds zero for more than a configurable period) is part of the same infrastructure. A DLQ that nobody watches is a silent data loss mechanism.
 
-## Pattern 5: Backfill and Replay as First-Class Capabilities
+## Pattern 5: Backfill and replay as first-class capabilities
 
 Every data pipeline will eventually need to be backfilled: re-processing historical data because a transform changed, a bug was fixed, or a new consumer needs data not captured before.
 
@@ -66,15 +66,13 @@ The pipelines that don't handle this well require one-off scripts written under 
 
 Design for backfill before you ship.
 
-## Pattern 6: Data Quality as a Pipeline Step
+## Pattern 6: Data quality as a pipeline step
 
 Data quality validation (completeness, conformance, consistency checks) should run as a pipeline stage, not as an after-the-fact monitoring exercise.
 
 Great Expectations, dbt tests, or custom validation logic embedded in the pipeline: validate before the data moves downstream. If validation fails, route to DLQ or halt the pipeline and alert — don't propagate bad data silently.
 
 The contracts with downstream consumers are only as trustworthy as your validation coverage. Building that validation into the pipeline, rather than bolting it on as a monitoring afterthought, is what makes downstream consumers able to rely on the data.
-
-*Building or scaling data pipelines in Azure or AWS? [Worth a conversation.](/contact/)*
 
 ## Define the output contract before the scheduler
 
@@ -113,6 +111,8 @@ Reconcile row counts and domain totals, such as quantities or monetary amounts, 
 Alert on failed publication, increasing freshness lag, contract violations and reconciliation mismatches. Include the affected dataset, time interval, downstream consumers and last known good version in the alert context. A runbook should say whether to pause readers, serve older data with a freshness notice, or continue with an explicitly incomplete result. That decision belongs to the product's reliability contract, not an improvised scheduler retry setting.
 
 Review the operational burden after incidents: manual replay steps, ambiguous ownership and recurring data repairs are candidates for improvement. Preserve lineage and revision history so downstream teams can identify what changed. Reliable pipelines make failure visible, recovery reproducible and the meaning of their outputs stable enough to build on.
+
+*Building or scaling data pipelines in Azure or AWS? [Worth a conversation.](/contact/)*
 
 ### Figure methodology
 

@@ -181,8 +181,6 @@ Grafana's Explore view allows correlating all three signals: start with a metric
 
 For teams at scale or with managed service requirements: Datadog, Honeycomb, and Grafana Cloud all support OTel natively — instrument once, use managed infrastructure.
 
-*Building observability for a new system or migrating from a vendor-specific instrumentation library? [Happy to compare approaches.](/contact/)*
-
 ## Follow one known request across all three signals
 
 Pick a route with a controlled slow or failed request in a test environment. Mark each run with a synthetic identifier and use a known sampling policy. Begin with a service metric grouped by the low-cardinality route template and outcome. From that dashboard, open a trace for the same interval and identify the expensive span. Open log records for that trace and verify that their service identity, timestamps and span identifiers match. Repeat across an asynchronous worker so the exercise includes context propagation across a queue. A clean chart gives little assurance when it cannot be connected to an actual operation.
@@ -218,3 +216,5 @@ Use separate credentials and restricted endpoints for ingestion and queries, and
 Invite someone who did not build the instrumentation to diagnose a simulated slow dependency. Give them the customer-visible symptom, approximate time and environment. Measure how long they take to identify the affected group, locate a representative trace, confirm the dependency and find a person who can act. Keep short notes on broken links and decisions requiring code access. Repeat after a collector change, deploy and mitigation drill. A working telemetry pipeline should help the next person answer the next question without relying on the authors’ memory of the configuration.
 
 Compare time to diagnosis with the previous instrumentation under the same exercise. Record which actions depended on logs, whether the trace crossed the complete application flow and which links were available from the alert itself. Keep high-volume maintenance traffic and synthetic traffic visibly distinguishable. When exporting to a second backend during a migration, compare signal units and route groupings, delivery totals, log-field masking and a handful of selected trace IDs. Dual export can raise collector load, so record resource use and repeat the failure exercise at anticipated volume before removing the original backend.
+
+*Building observability for a new system or migrating from a vendor-specific instrumentation library? [Happy to compare approaches.](/contact/)*

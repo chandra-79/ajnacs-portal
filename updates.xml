@@ -168,6 +168,14 @@
     <summary>I started running local LLMs as a cost experiment. It became a privacy practice, a performance benchmark, and an education in what language models actually need to function well. Here&#39;s the honest version of what I found.</summary>
   </entry>
   <entry>
+    <title>AWS Savings Plans vs Reserved Instances: Making the Commitment Decision</title>
+    <id>https://ajnacs.com/insights/aws-savings-plans/</id>
+    <link href="https://ajnacs.com/insights/aws-savings-plans/"/>
+    <published>2025-05-27T09:00:00.000Z</published>
+    <updated>2026-12-22T09:00:00.000Z</updated>
+    <summary>Savings Plans replaced most Reserved Instance use cases but not all of them. Understanding the difference determines whether you leave money on the table or over-commit to an inflexible discount structure.</summary>
+  </entry>
+  <entry>
     <title>Kubernetes Networking: CNI Plugins, Network Policies, and Why It Matters for Security</title>
     <id>https://ajnacs.com/insights/k8s-networking-cni/</id>
     <link href="https://ajnacs.com/insights/k8s-networking-cni/"/>
@@ -206,6 +214,22 @@
     <published>2025-01-14T09:00:00.000Z</published>
     <updated>2026-12-22T09:00:00.000Z</updated>
     <summary>Service meshes promise mTLS, traffic management, and observability without code changes. They deliver, but the operational overhead is real. Here&#39;s how to decide if a service mesh belongs in your architecture — and which one if so.</summary>
+  </entry>
+  <entry>
+    <title>Redis in Production: Patterns That Work and Anti-patterns That Will Break You</title>
+    <id>https://ajnacs.com/insights/redis-production-patterns/</id>
+    <link href="https://ajnacs.com/insights/redis-production-patterns/"/>
+    <published>2024-12-10T09:00:00.000Z</published>
+    <updated>2026-12-22T09:00:00.000Z</updated>
+    <summary>Redis is fast until it isn&#39;t. Here are the caching patterns, data structure choices, and operational decisions that determine whether Redis is a performance multiplier or a fragile dependency.</summary>
+  </entry>
+  <entry>
+    <title>Applying the Azure Well-Architected Framework: What the Pillars Look Like in Practice</title>
+    <id>https://ajnacs.com/insights/azure-well-architected-framework/</id>
+    <link href="https://ajnacs.com/insights/azure-well-architected-framework/"/>
+    <published>2024-11-13T09:00:00.000Z</published>
+    <updated>2026-12-22T09:00:00.000Z</updated>
+    <summary>The Azure Well-Architected Framework is a useful lens for reviewing cloud architectures. Here&#39;s how each pillar translates from documentation to concrete design decisions for enterprise workloads.</summary>
   </entry>
   <entry>
     <title>The Well-Architected Review: How to Run One That Actually Produces Improvements</title>
@@ -302,29 +326,5 @@
     <published>2026-11-25T09:00:00.000Z</published>
     <updated>2026-11-25T09:00:00.000Z</updated>
     <summary>Separate component experiments, logical-qubit evidence, application advantage, and cryptographic migration work.</summary>
-  </entry>
-  <entry>
-    <title>Python Packaging and Dependency Management in 2026: From requirements.txt Chaos to Reproducible Builds</title>
-    <id>https://ajnacs.com/insights/python-packaging-dependency-management/</id>
-    <link href="https://ajnacs.com/insights/python-packaging-dependency-management/"/>
-    <published>2026-11-23T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>The Python packaging story finally consolidated — pyproject.toml, lockfiles, and uv. What a modern, reproducible Python dependency setup looks like for teams, and how to migrate an estate of requirements.txt files without drama.</summary>
-  </entry>
-  <entry>
-    <title>Quantum Computing Milestones, 2019–2025: What the Evidence Shows</title>
-    <id>https://ajnacs.com/insights/quantum-computing-race-2025/</id>
-    <link href="https://ajnacs.com/insights/quantum-computing-race-2025/"/>
-    <published>2026-11-18T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>Distinguish demonstrations in random circuit sampling, quantum error correction, annealing, and experimental qubit architectures.</summary>
-  </entry>
-  <entry>
-    <title>Serverless vs Containers: An Honest Comparison for 2026</title>
-    <id>https://ajnacs.com/insights/serverless-vs-containers-2026/</id>
-    <link href="https://ajnacs.com/insights/serverless-vs-containers-2026/"/>
-    <published>2026-11-13T09:00:00.000Z</published>
-    <updated>2026-11-23T09:00:00.000Z</updated>
-    <summary>Neither is universally better. The answer depends on your workload profile, your team&#39;s operational maturity, and — honestly — your tolerance for cold starts.</summary>
   </entry>
 </feed>

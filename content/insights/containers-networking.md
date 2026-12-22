@@ -16,21 +16,21 @@ Container networking is the source of a disproportionate fraction of production 
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Bridge Network: Single-Host Networking
+## The bridge network: Single-host networking
 
 When Docker starts, it creates a default bridge network (`docker0`). Every container attached to this bridge gets a private IP address and can communicate with other containers on the same bridge.
 
 ```bash
-## Show Docker networks
+# Show Docker networks
 docker network ls
 
-## Inspect the default bridge
+# Inspect the default bridge
 docker network inspect bridge
 
-## Create a named bridge network (recommended over the default)
+# Create a named bridge network (recommended over the default)
 docker network create --driver bridge my-app-network
 
-## Run containers on the same network
+# Run containers on the same network
 docker run -d --name postgres --network my-app-network postgres:16
 docker run -d --name api --network my-app-network my-api:latest
 ```
@@ -38,12 +38,12 @@ docker run -d --name api --network my-app-network my-api:latest
 Containers on the same named bridge network can reach each other by container name — Docker's embedded DNS resolver handles the name-to-IP translation. `postgres` resolves to the Postgres container's IP. This is service discovery for single-host deployments.
 
 ```bash
-## Verify from inside a container
+# Verify from inside a container
 docker exec -it api ping postgres
 docker exec -it api nslookup postgres
 ```
 
-## Port Publishing: Letting Traffic In
+## Port publishing: Letting traffic in
 
 Containers are isolated in their own network namespace. To receive traffic from the host or the outside world, ports must be published:
 
@@ -53,13 +53,13 @@ docker run -d \
   --name api \
   my-api:latest
 
-## Multiple ports
+# Multiple ports
 docker run -d \
   -p 80:8080 \
   -p 443:8443 \
   my-service:latest
 
-## Bind to specific host interface only
+# Bind to specific host interface only
 docker run -d \
   -p 127.0.0.1:5432:5432 \
   postgres:16
@@ -68,28 +68,28 @@ docker run -d \
 Under the hood, Docker uses iptables rules to implement port publishing. When a packet arrives at the host on port 8080, iptables rewrites the destination IP and port to the container's internal address and port 3000.
 
 ```bash
-## See the iptables rules Docker created
+# See the iptables rules Docker created
 sudo iptables -t nat -L -n -v | grep DOCKER
 ```
 
-## DNS Resolution Inside Containers
+## DNS resolution inside containers
 
 Containers attached to Docker's default bridge receive a copy of the host's resolver configuration. Containers on custom networks use Docker's embedded DNS resolver, which forwards external lookups to the host's configured DNS servers. (`/etc/resolv.conf`). In production environments, this creates a common failure mode: the host is configured to use an internal DNS server that resolves private hostnames, but containers cannot reach that DNS server because of network namespace isolation or security group rules.
 
 ```bash
-## Inspect DNS configuration inside a container
+# Inspect DNS configuration inside a container
 docker exec -it my-container cat /etc/resolv.conf
 
-## Override DNS server for a container
+# Override DNS server for a container
 docker run --dns 1.1.1.1 my-image:latest
 
-## Set custom DNS search domains
+# Set custom DNS search domains
 docker run --dns-search internal.company.com my-image:latest
 ```
 
 In Kubernetes, the kube-dns or CoreDNS service handles DNS for all pods. Pods are configured with `nameserver <kube-dns-cluster-ip>` in `/etc/resolv.conf`. The DNS service resolves Kubernetes service names (`my-service.my-namespace.svc.cluster.local`) to cluster IP addresses.
 
-## Overlay Networks: Multi-Host Networking
+## Overlay networks: Multi-host networking
 
 A bridge network works on one host. Containers on different hosts need a routable path between those hosts. Overlay encapsulation and direct routing are different ways to provide it.
 
@@ -101,33 +101,33 @@ All overlay implementations face the same challenge: they must route traffic bet
 - **BGP** (used by Calico in BGP mode): distributes pod routes to all hosts via the Border Gateway Protocol. No encapsulation overhead; requires a BGP-capable network.
 - **eBPF** (used by Cilium): uses Linux eBPF programs to handle packet routing at the kernel level, without iptables. Lower overhead, better observability.
 
-## Diagnosing Container Network Issues
+## Diagnosing container network issues
 
 ```bash
-## Is the container running?
+# Is the container running?
 docker ps
 
-## What IP does the container have?
+# What IP does the container have?
 docker inspect my-container | grep IPAddress
 
-## Can the container reach the network?
+# Can the container reach the network?
 docker exec -it my-container ping 8.8.8.8
 
-## Can the container resolve DNS?
+# Can the container resolve DNS?
 docker exec -it my-container nslookup google.com
 docker exec -it my-container dig postgres  # resolve another container
 
-## Is the service inside the container listening?
+# Is the service inside the container listening?
 docker exec -it my-container ss -tulnp
 docker exec -it my-container netstat -tulnp
 
-## Can one container reach another?
+# Can one container reach another?
 docker exec -it api pg_isready -h postgres -p 5432
 
-## Port publishing working? From the host:
+# Port publishing working? From the host:
 curl -v http://localhost:8080/health
 
-## Capture traffic between containers (requires host-level access)
+# Capture traffic between containers (requires host-level access)
 sudo tcpdump -i docker0 -n host <container-ip>
 ```
 

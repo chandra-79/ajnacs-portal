@@ -31,16 +31,16 @@ Most software today ships without a published SBOM. The US Executive Order on Cy
 SBOM generation is now straightforward for most technology stacks:
 
 ```bash
-## For container images using Syft
+# For container images using Syft
 syft ubuntu:latest -o cyclonedx-json > sbom.json
 
-## For Node.js projects
+# For Node.js projects
 npx @cyclonedx/cyclonedx-npm --output-format JSON > sbom.json
 
-## For Python projects
+# For Python projects
 pip-audit --format=cyclonedx-json > sbom.json
 
-## For Java/Maven
+# For Java/Maven
 mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom
 ```
 
@@ -51,10 +51,10 @@ The SBOM should be generated as part of the build pipeline and stored alongside 
 A generated SBOM is primarily useful for vulnerability scanning: cross-referencing the component list against known vulnerability databases (NVD, OSV, GHSA).
 
 ```bash
-## Grype vulnerability scanner against a generated SBOM
+# Grype vulnerability scanner against a generated SBOM
 grype sbom:sbom.json
 
-## Or directly against an image
+# Or directly against an image
 grype my-app:latest
 ```
 
@@ -62,7 +62,7 @@ The important distinction: vulnerability presence is not the same as vulnerabili
 
 Integrate scanning into CI:
 ```yaml
-## GitHub Actions example
+# GitHub Actions example
 - name: Scan for vulnerabilities
   uses: anchore/scan-action@v3
   with:
@@ -86,10 +86,10 @@ In practice for most organizations: SLSA Level 2 provides meaningful protection.
 Sigstore/Cosign has become the standard toolchain for signing container images and recording provenance:
 
 ```bash
-## Sign a container image
+# Sign a container image
 cosign sign --key cosign.key my-registry/my-app:v1.2.3
 
-## Verify a signed image
+# Verify a signed image
 cosign verify --key cosign.pub my-registry/my-app:v1.2.3
 ```
 
@@ -106,8 +106,6 @@ SBOMs and scanning are detective controls. The preventive controls that reduce s
 **Automated dependency updates**: tools like Dependabot and Renovate automatically open PRs when dependencies release new versions. Keeping dependencies current significantly reduces the window of exposure to known vulnerabilities.
 
 The supply chain security posture that matters: knowing what you're running, knowing whether it has known vulnerabilities, and having a process to respond when new vulnerabilities are disclosed for components you depend on.
-
-*Building out a supply chain security program or integrating SBOM generation into an existing CI/CD pipeline? [Happy to share what the implementation looks like at scale.](/contact/)*
 
 ## Bind inventory to the artifact you deploy
 
@@ -134,3 +132,5 @@ A scanner finding is a lead for investigation. Start with the affected inventory
 Release remediation usually has more than one step. Identify a compatible replacement, build and test it, promote the exact verified digest, and prove that it displaced the old version in the relevant environment. A merged version bump does not prove replacement. Record when the issue was identified, when a responsible owner accepted it, and when the last affected production deployment was removed or explicitly excepted. Look for a recurrent delay such as waiting for upstream fixes or rebuilding images whose owners have moved. That evidence helps the team improve the bottleneck in the response process.
 
 Close the exercise by running a harmless advisory simulation on a component you own. Ask a responder to retrieve evidence using the deployed digest, map an affected component to the responsible service, and verify that a staged rollout ends with the expected new digest. If this cannot be done without the person who created the pipeline, the system still has an ownership and discoverability problem even when the inventory files are valid.
+
+*Building out a supply chain security program or integrating SBOM generation into an existing CI/CD pipeline? [Happy to share what the implementation looks like at scale.](/contact/)*

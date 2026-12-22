@@ -95,8 +95,6 @@ Every `terraform apply` should be preceded by a reviewed plan in CI. The pattern
 
 Tools that formalize this workflow: Atlantis (self-hosted), Terraform Cloud, Spacelift, Scalr. Any of these is better than a raw `terraform apply` in a CI script with no review.
 
-*Scaling your Terraform setup or untangling an existing codebase? [Happy to compare approaches.](/contact)*
-
 ## Design state boundaries around authority and change
 
 State maps configuration addresses to real objects; it is not a health database or complete account inventory. Choose state boundaries using ownership, credentials, lifecycle and dependencies. Splitting every resource into its own state can create a fragile coordination problem, while one estate-wide state can create excessive privilege and review scope. The objective is an explainable unit of change with a responsible owner.
@@ -140,6 +138,8 @@ Record the first integration test's actual resource cleanup and backend permissi
 | Application state | 100 |
 
 **Figure method.** Synthetic estate: 60 + 80 + 100 = 240 resources. Routine application scope is 100/240 = 41.7% of resource count; no proportional plan-duration improvement is assumed.
+
+*Scaling your Terraform setup or untangling an existing codebase? [Happy to compare approaches.](/contact/)*
 
 ## Further reading
 

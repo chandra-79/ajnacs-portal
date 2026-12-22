@@ -92,7 +92,7 @@ The Snowflake + dbt pattern:
 
 dbt targets specific warehouses for different model types:
 ```yaml
-## profiles.yml
+# profiles.yml
 my_project:
   outputs:
     prod:
@@ -102,8 +102,6 @@ my_project:
 ```
 
 Keep the dbt warehouse separate from the analyst and dashboard warehouses so transformation runs don't compete with query workloads.
-
-*Designing a Snowflake data platform architecture or optimizing an existing one for cost and performance? [Happy to compare approaches.](/contact/)*
 
 ## Measure the workload before assigning warehouses
 
@@ -150,6 +148,8 @@ For derived data, publish freshness and revision semantics. A consumer querying 
 Select three workloads and record their deadline, concurrency, scan profile and ownership. Propose a shared and a separated warehouse arrangement, then replay a representative load including a burst and an idle period. Compare completion times, queued requests and actual usage. Test a suspended warehouse, a resource-monitor action and a failed transformation restart.
 
 Keep the chosen settings, edition assumptions, measured query IDs and rollback in a short decision record. Revisit after a material workload change rather than automatically doubling warehouse size when a dashboard slows. The operating goal is a platform whose cost, freshness and performance can be explained from evidence.
+
+*Designing a Snowflake data platform architecture or optimizing an existing one for cost and performance? [Happy to compare approaches.](/contact/)*
 
 ### Figure methodology
 

@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="Data Engineering"><img data-article-art="enterprise-caching-architecture" src="/assets/covers/enterprise-caching-architecture.svg?v=4a41b997329b" width="1280" height="720" alt="A single-flight policy turns a burst of concurrent reads for one expired cache key into one origin fetch that supplies the waiting readers." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#why-caching-matters-more-than-most-people-plan-for">Why caching matters more than most people plan for</a></li><li><a href="#the-multi-tier-caching-model">The multi-tier caching model</a></li><li><a href="#oltp-vs-olap-different-workloads-different-strategies">OLTP vs OLAP — different workloads, different strategies</a></li><li><a href="#the-thundering-herd-problem">The Thundering Herd problem</a></li><li><a href="#the-metric-that-matters-cache-hit-ratio">The metric that matters: Cache Hit Ratio</a></li><li><a href="#hot-data-and-the-pareto-principle">Hot data and the Pareto Principle</a></li><li><a href="#things-i39ve-learned-from-production-issues">Things I&#39;ve learned from production issues</a></li><li><a href="#allocate-freshness-across-the-entire-request-path">Allocate freshness across the entire request path</a></li><li><a href="#decide-whether-a-refresh-protects-the-hot-path">Decide whether a refresh protects the hot path</a></li><li><a href="#rehearse-the-race-between-an-update-and-an-old-fill">Rehearse the race between an update and an old fill</a></li><li><a href="#publish-the-capacity-and-correctness-envelope">Publish the capacity and correctness envelope</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#why-caching-matters-more-than-most-people-plan-for">Why caching matters more than most people plan for</a></li><li><a href="#the-multi-tier-caching-model">The multi-tier caching model</a></li><li><a href="#oltp-vs-olap-different-workloads-different-strategies">OLTP vs OLAP — different workloads, different strategies</a></li><li><a href="#the-thundering-herd-problem">The thundering herd problem</a></li><li><a href="#the-metric-that-matters-cache-hit-ratio">The metric that matters: Cache Hit Ratio</a></li><li><a href="#hot-data-and-the-pareto-principle">Hot data and the Pareto principle</a></li><li><a href="#things-i39ve-learned-from-production-issues">Things I&#39;ve learned from production issues</a></li><li><a href="#allocate-freshness-across-the-entire-request-path">Allocate freshness across the entire request path</a></li><li><a href="#decide-whether-a-refresh-protects-the-hot-path">Decide whether a refresh protects the hot path</a></li><li><a href="#rehearse-the-race-between-an-update-and-an-old-fill">Rehearse the race between an update and an old fill</a></li><li><a href="#publish-the-capacity-and-correctness-envelope">Publish the capacity and correctness envelope</a></li></ol>
 </nav></div>
     <div class="article-copy">
       <div class="prose">
@@ -161,7 +161,7 @@ d.setAttribute('data-theme',t);
 <li>Historical/daily reports: 24-hour TTL</li>
 </ul>
 <p>The temptation in OLAP is to cache everything forever. Resist it — stale analytical data causes trust problems that are harder to fix than latency.</p>
-<h2 id="the-thundering-herd-problem"><a class="h-anchor" href="#the-thundering-herd-problem" aria-hidden="true" tabindex="-1">#</a>The Thundering Herd problem</h2>
+<h2 id="the-thundering-herd-problem"><a class="h-anchor" href="#the-thundering-herd-problem" aria-hidden="true" tabindex="-1">#</a>The thundering herd problem</h2>
 <p>This is the failure mode that takes down systems at scale.</p>
 <p>Without caching, a traffic spike translates 1:1 to database load. On Black Friday, your 1000 requests/second becomes 1000 database queries/second. The database saturates, response times climb, users retry, load doubles, the database crashes.</p>
 <p>With a Read-Through cache strategy:</p>
@@ -183,7 +183,7 @@ d.setAttribute('data-theme',t);
 <li><strong>Warm-up not done</strong>: cold start after a deployment or restart</li>
 </ol>
 <p>Monitor this metric in production. It&#39;s a leading indicator — a dropping hit ratio often predicts an upcoming incident before anything else does.</p>
-<h2 id="hot-data-and-the-pareto-principle"><a class="h-anchor" href="#hot-data-and-the-pareto-principle" aria-hidden="true" tabindex="-1">#</a>Hot data and the Pareto Principle</h2>
+<h2 id="hot-data-and-the-pareto-principle"><a class="h-anchor" href="#hot-data-and-the-pareto-principle" aria-hidden="true" tabindex="-1">#</a>Hot data and the Pareto principle</h2>
 <p>In almost every system I&#39;ve looked at, roughly 20% of the data accounts for 80% of the access requests. This is the &quot;hot data&quot; segment.</p>
 <p>Caching is most effective when you identify this segment deliberately rather than caching everything and hoping for the best.</p>
 <p>Practical approach:</p>

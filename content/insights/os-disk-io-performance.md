@@ -16,7 +16,7 @@ Disk I/O problems are the most deceptive category of Linux performance issues. A
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Storage Stack
+## The storage stack
 
 Before measuring, understand what you are measuring. A write from an application travels through:
 
@@ -31,21 +31,21 @@ Before measuring, understand what you are measuring. A write from an application
 ## iostat — device-level I/O statistics
 
 ```bash
-## Install
+# Install
 apt install sysstat
 
-## Basic: device utilization every 2 seconds
+# Basic: device utilization every 2 seconds
 iostat -d 2
 
-## Extended — the key diagnostic view
+# Extended — the key diagnostic view
 iostat -xz 2
-## -x: extended statistics
-## -z: omit devices with no activity
+# -x: extended statistics
+# -z: omit devices with no activity
 
-## Example output:
-## Device   r/s    w/s  rMB/s  wMB/s  rrqm/s  wrqm/s  %rrqm  %wrqm  r_await  w_await  aqu-sz  rareq-sz  wareq-sz  svctm  %util
-## nvme0n1  42.0  180.0   0.52   2.25     0.0    32.0    0.0   15.1     0.42    12.30    2.21      12.6      12.8    0.18   22.1
-## sdb       0.0    0.0    0.0    0.0     0.0     0.0    0.0    0.0     0.00     0.00    0.00       0.0       0.0    0.00    0.0
+# Example output:
+# Device   r/s    w/s  rMB/s  wMB/s  rrqm/s  wrqm/s  %rrqm  %wrqm  r_await  w_await  aqu-sz  rareq-sz  wareq-sz  svctm  %util
+# nvme0n1  42.0  180.0   0.52   2.25     0.0    32.0    0.0   15.1     0.42    12.30    2.21      12.6      12.8    0.18   22.1
+# sdb       0.0    0.0    0.0    0.0     0.0     0.0    0.0    0.0     0.00     0.00    0.00       0.0       0.0    0.00    0.0
 ```
 
 **Key columns**:
@@ -56,7 +56,7 @@ iostat -xz 2
 - `%util` — percentage of time the device had at least one request in flight. For HDDs, 100% = saturated. For SSDs and NVMe, 100% is less meaningful because they can service multiple requests in parallel (check `aqu-sz` instead).
 
 ```bash
-## Watch just the metrics that matter
+# Watch just the metrics that matter
 iostat -xz 1 | awk '/Device/{header=1} header && /nvme|sd/{print $1, "r/s="$2, "w/s="$3, "await_r="$10, "await_w="$11, "%util="$NF}'
 ```
 
@@ -65,16 +65,16 @@ iostat -xz 1 | awk '/Device/{header=1} header && /nvme|sd/{print $1, "r/s="$2, "
 ```bash
 apt install iotop
 
-## Interactive mode
+# Interactive mode
 sudo iotop
 
-## Non-interactive snapshot (useful in scripts)
+# Non-interactive snapshot (useful in scripts)
 sudo iotop -b -n 3 -o   # -b: batch, -n 3: 3 samples, -o: only processes with I/O
 
-## Keys in interactive mode:
-## o — toggle showing only processes with I/O
-## a — toggle accumulated vs current I/O
-## r — sort order
+# Keys in interactive mode:
+# o — toggle showing only processes with I/O
+# a — toggle accumulated vs current I/O
+# r — sort order
 ```
 
 iotop answers "which process is causing this I/O." This is the first question when `iostat` shows saturation but you do not know the culprit.
@@ -86,32 +86,32 @@ iotop answers "which process is causing this I/O." This is the first question wh
 ```bash
 apt install fio
 
-## Sequential read throughput (large file streaming, log reads)
+# Sequential read throughput (large file streaming, log reads)
 fio --name=seq-read --ioengine=libaio --direct=1 --rw=read \
     --bs=1M --size=4G --numjobs=1 --iodepth=32 \
     --filename=/data/fio-test --group_reporting
 
-## Sequential write throughput
+# Sequential write throughput
 fio --name=seq-write --ioengine=libaio --direct=1 --rw=write \
     --bs=1M --size=4G --numjobs=1 --iodepth=32 \
     --filename=/data/fio-test --group_reporting
 
-## Random read IOPS (database reads)
+# Random read IOPS (database reads)
 fio --name=rand-read --ioengine=libaio --direct=1 --rw=randread \
     --bs=4k --size=4G --numjobs=4 --iodepth=64 \
     --filename=/data/fio-test --group_reporting
 
-## Random write IOPS (database writes)
+# Random write IOPS (database writes)
 fio --name=rand-write --ioengine=libaio --direct=1 --rw=randwrite \
     --bs=4k --size=4G --numjobs=4 --iodepth=64 \
     --filename=/data/fio-test --group_reporting
 
-## Mixed 70/30 read/write — typical OLTP workload
+# Mixed 70/30 read/write — typical OLTP workload
 fio --name=mixed-oltp --ioengine=libaio --direct=1 --rw=randrw \
     --rwmixread=70 --bs=4k --size=4G --numjobs=4 --iodepth=64 \
     --filename=/data/fio-test --group_reporting
 
-## Latency test — 4K random reads, low queue depth (single-threaded app)
+# Latency test — 4K random reads, low queue depth (single-threaded app)
 fio --name=latency --ioengine=libaio --direct=1 --rw=randread \
     --bs=4k --size=512M --numjobs=1 --iodepth=1 \
     --filename=/data/fio-test --group_reporting --lat_percentiles=1
@@ -127,41 +127,41 @@ randread: (groupid=0, jobs=4): err= 0: pid=12345
 
 IOPS, bandwidth, and latency percentiles. The 99th and 99.9th latency percentiles matter more than averages for database workloads — those tail latencies are what users and queries experience.
 
-## The I/O Scheduler
+## The I/O scheduler
 
 The Linux block layer queues and reorders I/O requests before sending them to the device. The right scheduler depends on the device type.
 
 ```bash
-## Check the scheduler for each device
+# Check the scheduler for each device
 cat /sys/block/sda/queue/scheduler
-## [mq-deadline] kyber none   — the one in brackets is active
+# [mq-deadline] kyber none   — the one in brackets is active
 
-## Available schedulers:
-## none         — no scheduling, submit directly (best for NVMe SSDs)
-## mq-deadline  — deadline-based, good for HDDs and SSDs
-## kyber        — targets latency, better for SSDs under mixed load
-## bfq          — fairness, good for desktop/multi-tenant environments
+# Available schedulers:
+# none         — no scheduling, submit directly (best for NVMe SSDs)
+# mq-deadline  — deadline-based, good for HDDs and SSDs
+# kyber        — targets latency, better for SSDs under mixed load
+# bfq          — fairness, good for desktop/multi-tenant environments
 
-## Change scheduler
+# Change scheduler
 echo none | sudo tee /sys/block/nvme0n1/queue/scheduler      # NVMe — use none
 echo mq-deadline | sudo tee /sys/block/sda/queue/scheduler   # HDD — use deadline
 
-## Make persistent (udev rule)
-## /etc/udev/rules.d/60-scheduler.rules
+# Make persistent (udev rule)
+# /etc/udev/rules.d/60-scheduler.rules
 ACTION=="add|change", KERNEL=="nvme*", ATTR{queue/scheduler}="none"
 ACTION=="add|change", KERNEL=="sd*", ATTR{queue/scheduler}="mq-deadline"
 ```
 
-## Diagnosing Slow Write Performance
+## Diagnosing slow write performance
 
 ```bash
-## Is the page cache flushing to disk slowly?
+# Is the page cache flushing to disk slowly?
 cat /proc/meminfo | grep -E "Dirty|Writeback"
-## High Dirty (several GB) = writes are buffered but not flushed
-## High Writeback = currently flushing to disk
+# High Dirty (several GB) = writes are buffered but not flushed
+# High Writeback = currently flushing to disk
 
-## Tuning page cache flush behavior
-## /etc/sysctl.conf
+# Tuning page cache flush behavior
+# /etc/sysctl.conf
 vm.dirty_ratio = 10          # writing processes participate at 10% of eligible memory
 vm.dirty_background_ratio = 5  # background writeback threshold at 5% of eligible memory
 vm.dirty_expire_centisecs = 3000  # flush pages older than 30 seconds
@@ -169,12 +169,12 @@ vm.dirty_writeback_centisecs = 500  # check for dirty pages every 5 seconds
 
 sysctl -p   # apply immediately
 
-## Measure the database’s actual cache and durability behavior.
-## PostgreSQL uses shared buffers and can benefit from the operating system page cache.
-## Keep durability settings enabled and measure the end-to-end commit latency.
+# Measure the database’s actual cache and durability behavior.
+# PostgreSQL uses shared buffers and can benefit from the operating system page cache.
+# Keep durability settings enabled and measure the end-to-end commit latency.
 ```
 
-## Diagnosing I/O Latency Spikes
+## Diagnosing I/O latency spikes
 
 Latency spikes (not sustained high latency) are usually caused by:
 1. **Write-back flushes**: the page cache flushes a burst of dirty pages
@@ -183,11 +183,11 @@ Latency spikes (not sustained high latency) are usually caused by:
 4. **Network storage**: EBS, NFS, or iSCSI network hiccups
 
 ```bash
-## Capture per-request latency with blktrace
+# Capture per-request latency with blktrace
 sudo blktrace -d /dev/nvme0n1 -o trace -- sleep 10
 blkparse trace.blktrace.0 | grep "D A" | awk '{print $7}' | sort -n | tail -20
 
-## Per-request histogram with bpftrace (requires kernel 4.9+)
+# Per-request histogram with bpftrace (requires kernel 4.9+)
 sudo bpftrace -e '
   kprobe:blk_mq_start_request { @start[arg0] = nsecs; }
   kprobe:blk_account_io_done /@start[arg0]/ {

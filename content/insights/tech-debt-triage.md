@@ -70,8 +70,6 @@ The things that don't require separate allocation: debt that you address inciden
 
 The things that require explicit allocation: large refactorings, dependency upgrades, architectural changes. These won't happen organically. They need to be on the roadmap with committed capacity.
 
-*Building a tech debt strategy for an engineering organization or trying to make the case for debt investment? [Happy to compare approaches.](/contact)*
-
 ## Turn a debt label into an observable condition
 
 A useful debt item describes a mechanism and consequence. “The billing module is messy” does not establish a priority. “Adding a tax rule requires changing four duplicated implementations, and two recent changes left them inconsistent” identifies a concrete problem. Link the relevant changes, tests, or incidents. Separate the observed consequence from a forecast of what might happen next.
@@ -109,6 +107,8 @@ Assign an accountable owner and reserve actual capacity. A high-priority item wi
 Improving nearby code while making a feature change can be sensible, but it is not free. A broad refactor can obscure the behavior being reviewed and make rollback harder. Separate mechanical restructuring from functional changes where that improves understanding. Keep tests and review focused on the invariants at risk.
 
 The practical takeaway is to prioritize a specific cost or risk, not the emotional weight of the word debt. Preserve evidence, distinguish mandatory controls from discretionary improvements, and verify the result. A smaller backlog of well-defined decisions is more useful than hundreds of complaints carrying a numerical score nobody trusts.
+
+*Building a tech debt strategy for an engineering organization or trying to make the case for debt investment? [Happy to compare approaches.](/contact/)*
 
 ## Sources and further reading
 

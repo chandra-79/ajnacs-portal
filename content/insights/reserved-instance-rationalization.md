@@ -78,8 +78,6 @@ The cloud providers' own tools (AWS Cost Explorer's RI recommendations, Azure Ad
 
 If you have Reserved Instances you're not using, AWS's Reserved Instance Marketplace allows you to sell them to other AWS customers. The discount from the original purchase may be partially recovered. This is worth knowing about before you commit to a 3-year Reserved Instance for a workload you're not fully confident about — an exit exists, but it's not guaranteed (demand in the marketplace varies by instance type and region).
 
-*Building a commitment strategy for your cloud spend? The right cadence and analytical approach matter more than any individual tool. [Happy to think through your specific situation.](/contact/)*
-
 ## Build a portfolio replay before buying another commitment
 
 Build the replay from an hourly usage window and dated purchase inventory. For each commitment, record scope, effective and expiry dates, eligible resource configuration, term, payment option, current rates, and any sharing policy. For each hour, price the same workload under the On-Demand reference, the current portfolio, and each proposed portfolio. Compare exactly the same usage with and without the purchase. The system must know when one benefit has already applied so another cannot be credited for covering it.
@@ -111,3 +109,5 @@ A prepaid commitment can make one invoice spike even though its consumption econ
 After a purchase, measure the portfolio against the model when the first close is ready. Review saved spend after unused commitments and compare the underlying service outcome to the baseline. Lower spend from a service that stopped running is a usage change, not evidence that the selected reservation was a good one. In a renewal review, keep the existing portfolio distinct from the next commitment. The fact that a contract expires next month says nothing about whether its original workload still qualifies.
 
 Set an explicit counterfactual for proposed reservations that also simplify disaster recovery planning. Test whether placement succeeds in the intended zone when the workload restarts, and price the capacity guarantee separately from the billing benefit. If the placement requirement disappears after a redesign, a technically successful purchase can still become the wrong choice at renewal. Keep those observations in the same approval record as the costs.
+
+*Building a commitment strategy for your cloud spend? The right cadence and analytical approach matter more than any individual tool. [Happy to think through your specific situation.](/contact/)*

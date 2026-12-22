@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="DevSecOps"><img data-article-art="containers-networking" src="/assets/covers/containers-networking.svg?v=8a9c3eae7e4f" width="1280" height="720" alt="A published host port forwards external traffic to a container on a local bridge, where peers can find named services through Docker DNS." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-bridge-network-single-host-networking">The Bridge Network: Single-Host Networking</a></li><li><a href="#port-publishing-letting-traffic-in">Port Publishing: Letting Traffic In</a></li><li><a href="#dns-resolution-inside-containers">DNS Resolution Inside Containers</a></li><li><a href="#overlay-networks-multi-host-networking">Overlay Networks: Multi-Host Networking</a></li><li><a href="#diagnosing-container-network-issues">Diagnosing Container Network Issues</a></li><li><a href="#draw-the-path-from-the-caller39s-point-of-view">Draw the path from the caller&#39;s point of view</a></li><li><a href="#distinguish-a-successful-connection-from-a-healthy-request">Distinguish a successful connection from a healthy request</a></li><li><a href="#collect-a-small-matrix-before-changing-the-network">Collect a small matrix before changing the network</a></li><li><a href="#record-where-naming-ends-and-routing-starts">Record where naming ends and routing starts</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-bridge-network-single-host-networking">The bridge network: Single-host networking</a></li><li><a href="#port-publishing-letting-traffic-in">Port publishing: Letting traffic in</a></li><li><a href="#dns-resolution-inside-containers">DNS resolution inside containers</a></li><li><a href="#overlay-networks-multi-host-networking">Overlay networks: Multi-host networking</a></li><li><a href="#diagnosing-container-network-issues">Diagnosing container network issues</a></li><li><a href="#draw-the-path-from-the-caller39s-point-of-view">Draw the path from the caller&#39;s point of view</a></li><li><a href="#distinguish-a-successful-connection-from-a-healthy-request">Distinguish a successful connection from a healthy request</a></li><li><a href="#collect-a-small-matrix-before-changing-the-network">Collect a small matrix before changing the network</a></li><li><a href="#record-where-naming-ends-and-routing-starts">Record where naming ends and routing starts</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Containerization from the Ground Up</p>
       <ol><li><a href="/insights/containers-what-they-actually-are/">What Containers Actually Are — Not the Marketing Version</a></li><li><a href="/insights/containers-production-dockerfiles/">Writing Production-Grade Dockerfiles: The Decisions That Actually Matter</a></li><li aria-current="true"><a href="/insights/containers-networking/">Container Networking: How Containers Talk to Each Other and to the Outside World</a></li><li><a href="/insights/containers-kubernetes-fundamentals/">Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It</a></li><li><a href="/insights/containers-security/">Container Security: The Specific Misconfigurations That Open Production Systems to Attack</a></li></ol>
@@ -123,61 +123,61 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Latency and packet loss along the same path.</strong> Compare identical same-node and cross-node requests at a controlled payload and load. If p99 goes from 4 ms to 12 ms, isolate DNS, service routing, encapsulation and policy handling before blaming container networking in general.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="the-bridge-network-single-host-networking"><a class="h-anchor" href="#the-bridge-network-single-host-networking" aria-hidden="true" tabindex="-1">#</a>The Bridge Network: Single-Host Networking</h2>
+<h2 id="the-bridge-network-single-host-networking"><a class="h-anchor" href="#the-bridge-network-single-host-networking" aria-hidden="true" tabindex="-1">#</a>The bridge network: Single-host networking</h2>
 <p>When Docker starts, it creates a default bridge network (<code>docker0</code>). Every container attached to this bridge gets a private IP address and can communicate with other containers on the same bridge.</p>
-<pre><code class="language-bash">## Show Docker networks
+<pre><code class="language-bash"># Show Docker networks
 docker network ls
 
-## Inspect the default bridge
+# Inspect the default bridge
 docker network inspect bridge
 
-## Create a named bridge network (recommended over the default)
+# Create a named bridge network (recommended over the default)
 docker network create --driver bridge my-app-network
 
-## Run containers on the same network
+# Run containers on the same network
 docker run -d --name postgres --network my-app-network postgres:16
 docker run -d --name api --network my-app-network my-api:latest
 </code></pre>
 <p>Containers on the same named bridge network can reach each other by container name — Docker&#39;s embedded DNS resolver handles the name-to-IP translation. <code>postgres</code> resolves to the Postgres container&#39;s IP. This is service discovery for single-host deployments.</p>
-<pre><code class="language-bash">## Verify from inside a container
+<pre><code class="language-bash"># Verify from inside a container
 docker exec -it api ping postgres
 docker exec -it api nslookup postgres
 </code></pre>
-<h2 id="port-publishing-letting-traffic-in"><a class="h-anchor" href="#port-publishing-letting-traffic-in" aria-hidden="true" tabindex="-1">#</a>Port Publishing: Letting Traffic In</h2>
+<h2 id="port-publishing-letting-traffic-in"><a class="h-anchor" href="#port-publishing-letting-traffic-in" aria-hidden="true" tabindex="-1">#</a>Port publishing: Letting traffic in</h2>
 <p>Containers are isolated in their own network namespace. To receive traffic from the host or the outside world, ports must be published:</p>
 <pre><code class="language-bash">docker run -d \
   -p 8080:3000 \
   --name api \
   my-api:latest
 
-## Multiple ports
+# Multiple ports
 docker run -d \
   -p 80:8080 \
   -p 443:8443 \
   my-service:latest
 
-## Bind to specific host interface only
+# Bind to specific host interface only
 docker run -d \
   -p 127.0.0.1:5432:5432 \
   postgres:16
 </code></pre>
 <p>Under the hood, Docker uses iptables rules to implement port publishing. When a packet arrives at the host on port 8080, iptables rewrites the destination IP and port to the container&#39;s internal address and port 3000.</p>
-<pre><code class="language-bash">## See the iptables rules Docker created
+<pre><code class="language-bash"># See the iptables rules Docker created
 sudo iptables -t nat -L -n -v | grep DOCKER
 </code></pre>
-<h2 id="dns-resolution-inside-containers"><a class="h-anchor" href="#dns-resolution-inside-containers" aria-hidden="true" tabindex="-1">#</a>DNS Resolution Inside Containers</h2>
+<h2 id="dns-resolution-inside-containers"><a class="h-anchor" href="#dns-resolution-inside-containers" aria-hidden="true" tabindex="-1">#</a>DNS resolution inside containers</h2>
 <p>Containers attached to Docker&#39;s default bridge receive a copy of the host&#39;s resolver configuration. Containers on custom networks use Docker&#39;s embedded DNS resolver, which forwards external lookups to the host&#39;s configured DNS servers. (<code>/etc/resolv.conf</code>). In production environments, this creates a common failure mode: the host is configured to use an internal DNS server that resolves private hostnames, but containers cannot reach that DNS server because of network namespace isolation or security group rules.</p>
-<pre><code class="language-bash">## Inspect DNS configuration inside a container
+<pre><code class="language-bash"># Inspect DNS configuration inside a container
 docker exec -it my-container cat /etc/resolv.conf
 
-## Override DNS server for a container
+# Override DNS server for a container
 docker run --dns 1.1.1.1 my-image:latest
 
-## Set custom DNS search domains
+# Set custom DNS search domains
 docker run --dns-search internal.company.com my-image:latest
 </code></pre>
 <p>In Kubernetes, the kube-dns or CoreDNS service handles DNS for all pods. Pods are configured with <code>nameserver &lt;kube-dns-cluster-ip&gt;</code> in <code>/etc/resolv.conf</code>. The DNS service resolves Kubernetes service names (<code>my-service.my-namespace.svc.cluster.local</code>) to cluster IP addresses.</p>
-<h2 id="overlay-networks-multi-host-networking"><a class="h-anchor" href="#overlay-networks-multi-host-networking" aria-hidden="true" tabindex="-1">#</a>Overlay Networks: Multi-Host Networking</h2>
+<h2 id="overlay-networks-multi-host-networking"><a class="h-anchor" href="#overlay-networks-multi-host-networking" aria-hidden="true" tabindex="-1">#</a>Overlay networks: Multi-host networking</h2>
 <p>A bridge network works on one host. Containers on different hosts need a routable path between those hosts. Overlay encapsulation and direct routing are different ways to provide it.</p>
 <p>Docker Swarm uses overlay networks natively. Kubernetes uses a CNI (Container Network Interface) plugin (Flannel, Calico or Cilium, for example) to connect pods across nodes, using an overlay or direct routing.</p>
 <p>All overlay implementations face the same challenge: they must route traffic between containers on different hosts, which have different physical network addresses. The approaches differ:</p>
@@ -186,31 +186,31 @@ docker run --dns-search internal.company.com my-image:latest
 <li><strong>BGP</strong> (used by Calico in BGP mode): distributes pod routes to all hosts via the Border Gateway Protocol. No encapsulation overhead; requires a BGP-capable network.</li>
 <li><strong>eBPF</strong> (used by Cilium): uses Linux eBPF programs to handle packet routing at the kernel level, without iptables. Lower overhead, better observability.</li>
 </ul>
-<h2 id="diagnosing-container-network-issues"><a class="h-anchor" href="#diagnosing-container-network-issues" aria-hidden="true" tabindex="-1">#</a>Diagnosing Container Network Issues</h2>
-<pre><code class="language-bash">## Is the container running?
+<h2 id="diagnosing-container-network-issues"><a class="h-anchor" href="#diagnosing-container-network-issues" aria-hidden="true" tabindex="-1">#</a>Diagnosing container network issues</h2>
+<pre><code class="language-bash"># Is the container running?
 docker ps
 
-## What IP does the container have?
+# What IP does the container have?
 docker inspect my-container | grep IPAddress
 
-## Can the container reach the network?
+# Can the container reach the network?
 docker exec -it my-container ping 8.8.8.8
 
-## Can the container resolve DNS?
+# Can the container resolve DNS?
 docker exec -it my-container nslookup google.com
 docker exec -it my-container dig postgres  # resolve another container
 
-## Is the service inside the container listening?
+# Is the service inside the container listening?
 docker exec -it my-container ss -tulnp
 docker exec -it my-container netstat -tulnp
 
-## Can one container reach another?
+# Can one container reach another?
 docker exec -it api pg_isready -h postgres -p 5432
 
-## Port publishing working? From the host:
+# Port publishing working? From the host:
 curl -v http://localhost:8080/health
 
-## Capture traffic between containers (requires host-level access)
+# Capture traffic between containers (requires host-level access)
 sudo tcpdump -i docker0 -n host &lt;container-ip&gt;
 </code></pre>
 <p>The most common root causes of container networking failures:</p>

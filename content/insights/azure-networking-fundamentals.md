@@ -75,8 +75,6 @@ Azure Network Watcher provides connectivity, capture and flow-visibility capabil
 
 Design flow-log collection, storage and analysis using the currently supported virtual-network logging path and verify its scope and retention. Alerts on anomalous patterns (unusual egress volume, unexpected port scanning, unauthorized cross-environment traffic) are built from this data.
 
-*Designing Azure networking architecture for a new environment or reviewing an existing topology for security and cost? [Happy to compare approaches for your specific scale and requirements.](/contact)*
-
 ## Separate DNS, routing and authorization evidence
 
 A private address is only one part of a working connection. The client must resolve the intended service name, have a valid route, pass network controls, negotiate the protocol and present an authorized identity. Testing those layers separately prevents a DNS issue from being misdiagnosed as a permission problem or an application denial from being “fixed” by opening a subnet.
@@ -119,6 +117,8 @@ Retain resolver configuration, effective routes and denied-path evidence with th
 | Authorization | 1 |
 
 **Figure method.** Synthetic 20-path inventory: 12 + 4 + 3 + 1 = 20. Classification uses the first failing layer; retest after repair. This inventory does not estimate production availability.
+
+*Designing Azure networking architecture for a new environment or reviewing an existing topology for security and cost? [Happy to compare approaches for your specific scale and requirements.](/contact/)*
 
 ## Further reading
 

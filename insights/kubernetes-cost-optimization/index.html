@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="FinOps"><img data-article-art="kubernetes-cost-optimization" src="/assets/covers/kubernetes-cost-optimization.svg?v=fcf2a9c7593d" width="1280" height="720" alt="Node costs, including idle capacity, are reconciled with pod allocation and normalized by the number of successful jobs." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#why-standard-cloud-billing-falls-short">Why Standard Cloud Billing Falls Short</a></li><li><a href="#the-three-layers-of-kubernetes-cost-visibility">The Three Layers of Kubernetes Cost Visibility</a></li><li><a href="#the-common-over-provisioning-pattern">The Common Over-Provisioning Pattern</a></li><li><a href="#namespace-and-label-discipline">Namespace and Label Discipline</a></li><li><a href="#the-cluster-architecture-question">The Cluster Architecture Question</a></li><li><a href="#what-a-90-day-finops-program-for-kubernetes-looks-like">What a 90-Day FinOps Program for Kubernetes Looks Like</a></li><li><a href="#tie-allocations-to-the-bill-without-hiding-idle-capacity">Tie allocations to the bill without hiding idle capacity</a></li><li><a href="#model-the-scheduling-constraint-behind-a-large-node-pool">Model the scheduling constraint behind a large node pool</a></li><li><a href="#test-interaction-with-the-autoscaler">Test interaction with the autoscaler</a></li><li><a href="#confirm-that-the-trial-actually-releases-spend">Confirm that the trial actually releases spend</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#why-standard-cloud-billing-falls-short">Why standard cloud billing falls short</a></li><li><a href="#the-three-layers-of-kubernetes-cost-visibility">The three layers of Kubernetes cost visibility</a></li><li><a href="#the-common-over-provisioning-pattern">The common over-provisioning pattern</a></li><li><a href="#namespace-and-label-discipline">Namespace and label discipline</a></li><li><a href="#the-cluster-architecture-question">The cluster architecture question</a></li><li><a href="#what-a-90-day-finops-program-for-kubernetes-looks-like">What a 90-day FinOps program for Kubernetes looks like</a></li><li><a href="#tie-allocations-to-the-bill-without-hiding-idle-capacity">Tie allocations to the bill without hiding idle capacity</a></li><li><a href="#model-the-scheduling-constraint-behind-a-large-node-pool">Model the scheduling constraint behind a large node pool</a></li><li><a href="#test-interaction-with-the-autoscaler">Test interaction with the autoscaler</a></li><li><a href="#confirm-that-the-trial-actually-releases-spend">Confirm that the trial actually releases spend</a></li></ol>
 </nav></div>
     <div class="article-copy">
       <div class="prose">
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <p class="depth-reading"><a href="/deep-dives/finops/cost-per-successful-order/">Level 2 · Build a unit-cost denominator that survives an audit</a></p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
 <p>Further reading: <a href="https://data.finops.org/" rel="noopener" target="_blank">FinOps Foundation, State of FinOps 2026</a>.</p>
-<h2 id="why-standard-cloud-billing-falls-short"><a class="h-anchor" href="#why-standard-cloud-billing-falls-short" aria-hidden="true" tabindex="-1">#</a>Why Standard Cloud Billing Falls Short</h2>
+<h2 id="why-standard-cloud-billing-falls-short"><a class="h-anchor" href="#why-standard-cloud-billing-falls-short" aria-hidden="true" tabindex="-1">#</a>Why standard cloud billing falls short</h2>
 <p>When you look at an EKS, AKS, or GKE line item in your billing dashboard, you see:</p>
 <ul>
 <li>Node compute cost</li>
@@ -139,7 +139,7 @@ d.setAttribute('data-theme',t);
 <li>Whether your cluster has 40% idle capacity across node pools</li>
 </ul>
 <p>Without that breakdown, cost attribution is at best approximate and at worst meaningless.</p>
-<h2 id="the-three-layers-of-kubernetes-cost-visibility"><a class="h-anchor" href="#the-three-layers-of-kubernetes-cost-visibility" aria-hidden="true" tabindex="-1">#</a>The Three Layers of Kubernetes Cost Visibility</h2>
+<h2 id="the-three-layers-of-kubernetes-cost-visibility"><a class="h-anchor" href="#the-three-layers-of-kubernetes-cost-visibility" aria-hidden="true" tabindex="-1">#</a>The three layers of Kubernetes cost visibility</h2>
 <p><strong>Layer 1: Cluster-level visibility</strong>
 Node cost, managed control plane, storage, and egress — available from cloud billing APIs. This is table stakes and where most teams stop.</p>
 <p><strong>Layer 2: Namespace-level visibility</strong>
@@ -147,11 +147,11 @@ Proportional allocation of node cost to namespaces, based on request/limit ratio
 <p><strong>Layer 3: Workload-level visibility</strong>
 Cost attribution to individual deployments, with efficiency metrics — actual consumption vs. requested resources, rightsizing recommendations, idle workload detection. This is where the actionable insight lives.</p>
 <p>Most organizations are at Layer 1. Some are at Layer 2. Very few have Layer 3 instrumented consistently.</p>
-<h2 id="the-common-over-provisioning-pattern"><a class="h-anchor" href="#the-common-over-provisioning-pattern" aria-hidden="true" tabindex="-1">#</a>The Common Over-Provisioning Pattern</h2>
+<h2 id="the-common-over-provisioning-pattern"><a class="h-anchor" href="#the-common-over-provisioning-pattern" aria-hidden="true" tabindex="-1">#</a>The common over-provisioning pattern</h2>
 <p>The single most common finding in Kubernetes cost reviews: resource requests set to worst-case historical peaks, across every workload in the cluster.</p>
 <p>Why it happens: engineers set requests conservatively when they first deploy a workload, because OOMKilled pods are painful. Nobody revisits them. Two years later, a workload that peaks at 400m CPU has a 2000m request. Multiply that across 50 workloads and you&#39;ve paid for a significantly larger cluster than your actual demands require.</p>
 <p>The fix isn&#39;t complicated: implement continuous rightsizing analysis (VPA in recommendation mode, or Kubecost&#39;s rightsizing recommendations), and build a quarterly review of resource requests into your platform engineering practice.</p>
-<h2 id="namespace-and-label-discipline"><a class="h-anchor" href="#namespace-and-label-discipline" aria-hidden="true" tabindex="-1">#</a>Namespace and Label Discipline</h2>
+<h2 id="namespace-and-label-discipline"><a class="h-anchor" href="#namespace-and-label-discipline" aria-hidden="true" tabindex="-1">#</a>Namespace and label discipline</h2>
 <p>The same principle that governs cloud cost tagging applies inside Kubernetes: you cannot attribute what you haven&#39;t labeled.</p>
 <p>Standard labels that enable cost attribution:</p>
 <pre><code class="language-yaml">labels:
@@ -161,7 +161,7 @@ Cost attribution to individual deployments, with efficiency metrics — actual c
   cost-centre: business-unit
 </code></pre>
 <p>Enforce label requirements at admission time using OPA/Gatekeeper or Kyverno. Without this discipline, namespace-level attribution is the best you&#39;ll achieve.</p>
-<h2 id="the-cluster-architecture-question"><a class="h-anchor" href="#the-cluster-architecture-question" aria-hidden="true" tabindex="-1">#</a>The Cluster Architecture Question</h2>
+<h2 id="the-cluster-architecture-question"><a class="h-anchor" href="#the-cluster-architecture-question" aria-hidden="true" tabindex="-1">#</a>The cluster architecture question</h2>
 <p>Beyond workload-level efficiency, the bigger cost question is often cluster architecture:</p>
 <ul>
 <li><strong>Single large cluster vs. multiple smaller clusters</strong>: single clusters have better bin-packing but worse isolation and noisy-neighbor risk</li>
@@ -169,13 +169,12 @@ Cost attribution to individual deployments, with efficiency metrics — actual c
 <li><strong>Node pool composition</strong>: right-sizing node types to workload profiles rather than running everything on general-purpose compute</li>
 </ul>
 <p>These decisions have more impact than any workload-level optimization. The right cluster architecture for your workload mix is a FinOps conversation, not just an infrastructure one.</p>
-<h2 id="what-a-90-day-finops-program-for-kubernetes-looks-like"><a class="h-anchor" href="#what-a-90-day-finops-program-for-kubernetes-looks-like" aria-hidden="true" tabindex="-1">#</a>What a 90-Day FinOps Program for Kubernetes Looks Like</h2>
+<h2 id="what-a-90-day-finops-program-for-kubernetes-looks-like"><a class="h-anchor" href="#what-a-90-day-finops-program-for-kubernetes-looks-like" aria-hidden="true" tabindex="-1">#</a>What a 90-day FinOps program for Kubernetes looks like</h2>
 <p>Illustrative scenario. An AKS cluster runs 300 microservices with $180,000 in monthly spend. Use the following plan to investigate allocation and optimization. These numbers are inputs to the example.</p>
 <p><strong>Days 1–30</strong>: Deploy Kubecost, establish namespace-level attribution, identify top 10 most expensive workloads and their actual vs. requested resource ratios.</p>
 <p><strong>Days 30–60</strong>: Apply rightsizing recommendations to development and staging clusters first. Validate no regressions. Migrate spot node pools for non-production workloads.</p>
 <p><strong>Days 60–90</strong>: Apply approved rightsizing to production. Consolidate underutilized node pools. Implement automated scaling policies for time-based load patterns.</p>
 <p>Define acceptance before rightsizing: compare allocation-adjusted cost and unit cost while monitoring eviction, throttling, saturation, and user-facing objectives. Record baseline and post-change windows using the same demand mix. Have owners reverse or revise changes when guardrails fail. Savings become a measured result only after that comparison.</p>
-<p><em>Running Kubernetes at scale and struggling with cost visibility? <a href="/contact/">Worth a conversation.</a></em></p>
 <h2 id="tie-allocations-to-the-bill-without-hiding-idle-capacity"><a class="h-anchor" href="#tie-allocations-to-the-bill-without-hiding-idle-capacity" aria-hidden="true" tabindex="-1">#</a>Tie allocations to the bill without hiding idle capacity</h2>
 <p>Choose a reporting interval and classify the costs that support the cluster. Attribute persistent volumes and workload-specific network charges with clear owners where the export supports it. Build a node-hour pool for capacity. Separate infrastructure overhead, shared system workloads, and unused node capacity. If you redistribute the latter two to teams, publish that rule and show the undistributed amounts somewhere a reviewer can inspect.</p>
 <p>Use an illustrative $120 node pool for one interval. Workload A is assigned $44 of capacity, workload B $36, and platform components $10. The difference from $120 is $30 of idle asset cost, or 25% of the pool. Cluster cost did not decline when you allocated those dollars. If the two workloads must absorb idle proportionally to their already assigned capacity, A receives $16.50 and B receives $13.50. The original $30 should remain available as a separate dimension even after it is attributed for showback. The <a href="https://opencost.io/docs/specification/" rel="noopener" target="_blank">OpenCost specification</a> separates these ideas and describes several methods for distributing overhead.</p>
@@ -190,6 +189,7 @@ Cost attribution to individual deployments, with efficiency metrics — actual c
 <p>A trial is successful when it keeps the same reliability target and either reduces the effective bill, delays a planned capacity purchase, or frees clearly measured headroom for another workload. Avoid combining those outcomes into a single savings claim. Record the unit, timing, and evidence for each. A decision to retain safe idle capacity can be appropriate if the estate is about to hit a demand peak or if autoscaling cannot react within the service&#39;s latency budget.</p>
 <p>For the next close, use unchanged ownership keys even if pods were replaced. Match costs to deployment or service identities and use dated rules when labels change. Publish both the result at the cluster boundary and the result per successful unit. Ask the owner to reproduce the figures from the invoice scope, the node inventory, and the workload outcomes. Investigate any difference before recommending the same request change across other namespaces.</p>
 <p>Keep one counterfactual for finance. If the existing fleet would have grown next month, record what triggered the expected purchase and which period it covered. Delayed growth is useful capacity planning evidence. The scope and resource price still need to match when validating the next forecast.</p>
+<p><em>Running Kubernetes at scale and struggling with cost visibility? <a href="/contact/">Worth a conversation.</a></em></p>
 
       </div>
 <section class="field-worksheet worked-example" aria-labelledby="worked-example">

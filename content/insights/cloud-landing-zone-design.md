@@ -56,8 +56,6 @@ Before the first production workload is deployed. The cost of designing a landin
 
 Retrofitting a baseline can require migration, compatibility work and remediation around existing workloads. Estimate that effort from the estate rather than assuming a universal multiplier; an incremental baseline can still be appropriate when requirements are evolving.
 
-*Designing a cloud landing zone for a new cloud environment or retrofitting governance into an existing one? [Happy to compare approaches for your specific provider and scale.](/contact)*
-
 ## Treat the baseline as a versioned service contract
 
 A landing zone is consumed by workload teams, so its contract should distinguish what a new account receives from what the application team must supply. Central teams can provide identity integration, protected audit delivery, network allocation and policy boundaries. They cannot determine every workload's business recovery objective or retention requirement without that workload's owner. Document those handoffs alongside the technical configuration.
@@ -97,6 +95,8 @@ Track failed onboarding, unresolved exception age and time to repair alongside s
 | Initial automation | 48 |
 
 **Figure method.** Synthetic 24-account quarter: manual = 24 × 6 = 144 hours; automated path = 24 × 1 + 48 = 72. Difference = 72 hours. Maintenance, exceptions and elapsed approval waits excluded.
+
+*Designing a cloud landing zone for a new cloud environment or retrofitting governance into an existing one? [Happy to compare approaches for your specific provider and scale.](/contact/)*
 
 ## Further reading
 

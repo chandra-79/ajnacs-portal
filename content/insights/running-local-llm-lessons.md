@@ -16,7 +16,7 @@ The short version: local LLMs are genuinely useful for a specific set of tasks, 
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Tooling That Actually Works
+## The tooling that actually works
 
 **Ollama** is where most people should start. It handles model downloads, quantization selection, and an OpenAI-compatible API endpoint that means your existing integrations often just work with a URL swap. The developer experience is clean:
 
@@ -33,7 +33,7 @@ The native Ollama API exposes `/api/chat` and `/api/generate`. Tools expecting a
 
 For production-style deployments where you need inference server semantics (batching, concurrent requests, metrics), **llama.cpp server** or **vLLM** (if you have a GPU) are the serious options. Llama.cpp's server mode serves a subset of the OpenAI API and handles multiple concurrent users reasonably well on CPU-only hardware.
 
-## What Hardware You Actually Need
+## What hardware you actually need
 
 The honest answer: less than the internet will tell you, but more than you might have.
 
@@ -43,7 +43,7 @@ CPU-only inference can be useful for batch or lower-volume workloads. Benchmark 
 
 GPU acceleration can change throughput and concurrency. Size memory for weights and the KV cache together, and verify the deployed runtime’s support for your hardware and operators.
 
-## The Models Worth Running Locally
+## The models worth running locally
 
 Not every model is worth the weight. My practical shortlist is below. Open-weight models are replaced quickly, so check for a newer release in the same family before you download one:
 
@@ -57,7 +57,7 @@ Not every model is worth the weight. My practical shortlist is below. Open-weigh
 
 **DeepSeek-R1 distillations**: if you need chain-of-thought reasoning locally, the distilled versions of DeepSeek-R1 (7B and 14B) bring step-by-step reasoning to consumer hardware.
 
-## The Enterprise Case That's Being Underweighted
+## The enterprise case that's being underweighted
 
 The privacy argument is obvious — data that doesn't leave your network can't be logged, trained on, or breached at the provider level. But there are stronger enterprise arguments that get less attention.
 
@@ -67,7 +67,7 @@ The privacy argument is obvious — data that doesn't leave your network can't b
 
 **Cost at scale.** Estimate effective cost per accepted result across expected load. Include idle capacity, the host, maintenance and the quality effects of quantization. A break-even point requires measured utilization and quality, and depends on the alternative service price.
 
-## What Local LLMs Still Can't Do Well
+## What local LLMs still can't do well
 
 Honesty requires balance. Local models lag hosted frontier models on:
 
@@ -77,8 +77,6 @@ Honesty requires balance. Local models lag hosted frontier models on:
 - Context windows beyond 128K without significant memory investment
 
 The right framing is not "local vs. cloud" but "which tasks warrant local and which warrant cloud." Routine, high-volume, latency-sensitive tasks with data sensitivity concerns → local. Novel, complex reasoning tasks where quality is the primary constraint → cloud. Most organizations need both.
-
-*Running local inference in production or evaluating it for an enterprise use case? I'm interested in comparing notes — [get in touch](/contact/).*
 
 ## Describe what fills memory while the model is running
 
@@ -109,3 +107,5 @@ For an illustrative ten-minute trial, run ten short extractions and ten complex 
 Pick the smallest configuration that clears the task rubric and keeps enough headroom for realistic concurrency. Test what you will do when it cannot finish, whether that means scheduling batch work later, reducing context while retaining critical evidence, or sending the request through an approved separate workflow. A practical evaluation ends with a stable run configuration and a documented fallback that serves the team on the busiest day.
 
 Record load time from a cold process separately from the warm runs and include any model eviction. A machine used for editing and inference can have the same average tokens per second in two setups while one causes long pauses whenever the model must be loaded again.
+
+*Running local inference in production or evaluating it for an enterprise use case? I'm interested in comparing notes — [get in touch](/contact/).*

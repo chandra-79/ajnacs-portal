@@ -16,7 +16,7 @@ Neural networks have produced most of the significant AI results of the last dec
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Basic Unit: The Artificial Neuron
+## The basic unit: The artificial neuron
 
 An artificial neuron performs a simple computation: it takes multiple input values, multiplies each by a weight, sums the weighted inputs, adds a bias, and passes the result through an activation function.
 
@@ -32,7 +32,7 @@ Where:
 
 The weights and bias are parameters that training adjusts. A single neuron followed by a threshold can represent a linear decision boundary. A network with nonlinear activations can represent more complex boundaries, depending on its architecture and training.
 
-## Why Activation Functions Matter
+## Why activation functions matter
 
 A stack composed only of affine layers, each with weights and a bias, still computes one affine transformation. Nonlinear activations allow layers to represent more complex relationships.
 
@@ -44,7 +44,7 @@ A stack composed only of affine layers, each with weights and a bias, still comp
 
 **GELU** (Gaussian Error Linear Unit): used in transformer models (GPT, BERT). Smoother than ReLU; empirically performs better for language tasks.
 
-## Layers: Organizing Neurons into Networks
+## Layers: Organizing neurons into networks
 
 Neurons are organized into layers:
 
@@ -55,7 +55,7 @@ Neurons are organized into layers:
 A "deep" neural network simply has multiple hidden layers. The depth allows the network to learn hierarchical representations: early layers learn simple patterns (edges in images, common word patterns in text), later layers compose these into complex concepts.
 
 ```python
-## A simple neural network in PyTorch
+# A simple neural network in PyTorch
 import torch
 import torch.nn as nn
 
@@ -74,7 +74,7 @@ class SimpleNetwork(nn.Module):
         return self.layers(x)
 ```
 
-## How Learning Works: Loss, Gradient Descent, Backpropagation
+## How learning works: Loss, gradient descent, backpropagation
 
 Training adjusts the weights and biases to minimize prediction error. The process:
 
@@ -94,10 +94,10 @@ new_weight = old_weight - learning_rate × gradient
 
 **5. Repeat**: for many examples, many times (multiple epochs). The network gradually learns to minimize prediction error.
 
-## What "Training" Looks Like Operationally
+## What "training" looks like operationally
 
 ```python
-## Training loop skeleton
+# Training loop skeleton
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 loss_function = nn.CrossEntropyLoss()
 
@@ -119,7 +119,7 @@ for epoch in range(num_epochs):
     print(f"Epoch {epoch}: loss = {loss.item():.4f}")
 ```
 
-## Why Neural Networks Generalize
+## Why neural networks generalize
 
 The universal approximation theorem shows that a sufficiently large neural network can approximate any continuous function. But approximating the training data is easy — the interesting question is why neural networks often generalize well to new data.
 

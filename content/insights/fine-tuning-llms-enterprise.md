@@ -54,8 +54,6 @@ If fine-tuning is warranted:
 
 Start with a task-appropriate baseline and choose adaptation only when its measured benefit justifies the additional lifecycle.
 
-*Evaluating whether your enterprise AI use case needs fine-tuning or can be solved with RAG? The right answer depends on specific requirements. [Happy to think through the evaluation.](/contact)*
-
 ## Diagnose the failure before choosing adaptation
 
 A wrong answer can arise because the model lacks current evidence, misunderstands the task, uses the wrong output structure or encounters an ambiguous request. These failures suggest different interventions. Retrieval supplies selected evidence. Constrained generation and validation improve structural reliability. Fine-tuning changes learned behavior. Combining them can be appropriate, but the experiment should reveal which mechanism is needed.
@@ -95,6 +93,8 @@ For each error, choose the smallest plausible remedy: fix a label, supply missin
 Before a real training run, declare a stop condition. For example, the adapted configuration must improve the target subgroup without weakening critical refusal or authorization behavior and must fit the serving budget. The exact threshold is a product decision. A failed experiment can still be valuable if it rules out an expensive path with a clear explanation of why.
 
 Finally, keep the non-adapted baseline available. New base models, changed category definitions or new data rules can alter the tradeoff. Fine-tuning is a maintained dependency, not a one-time badge of maturity. Its value is established by the task outcomes it improves under a reproducible comparison.
+
+*Evaluating whether your enterprise AI use case needs fine-tuning or can be solved with RAG? The right answer depends on specific requirements. [Happy to think through the evaluation.](/contact/)*
 
 ## Sources and further study
 

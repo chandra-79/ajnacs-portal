@@ -12,7 +12,7 @@ The practical reality: the architecture decision is still context-dependent, and
 
 Here's what I look at when this decision comes up.
 
-## Start With the Team, Not the System
+## Start with the team, not the system
 
 The most reliable predictor of microservices success isn't the technical characteristics of the system — it's the organizational characteristics of the team.
 
@@ -28,9 +28,9 @@ It works poorly when:
 - The operational burden of running many services is concentrated in one platform team
 - Cross-service changes are frequent and require coordinated deployments
 
-The second condition (cross-service changes requiring coordinated deployments) is the clearest signal of a distributed monolith. If you're deploying service A, B, and C together because a change to A requires simultaneous changes to B and C, you have the operational cost of microservices without the benefit.
+The last condition (cross-service changes requiring coordinated deployments) is the clearest signal of a distributed monolith. If you're deploying service A, B, and C together because a change to A requires simultaneous changes to B and C, you have the operational cost of microservices without the benefit.
 
-## The Modular Monolith Is Often the Right Middle Ground
+## The modular monolith is often the right middle ground
 
 A well-structured monolith with clear module boundaries is not a compromise position. For many organizations and workloads, it's the correct architecture:
 
@@ -43,7 +43,7 @@ The failure mode of monoliths is architectural decay: module boundaries erode, c
 
 When to extract a service from a monolith: when a component has genuinely different scaling requirements, different deployment cadences, different team ownership, or different runtime requirements than the rest of the system. Not because the module is large, not because it would be "cleaner" as a service.
 
-## The Distributed Systems Tax
+## The distributed systems tax
 
 Every service boundary introduces distributed systems complexity that didn't exist before:
 - Network calls that can fail, timeout, or return partial results
@@ -56,7 +56,7 @@ This complexity is a real cost. It's worth paying when the independence benefit 
 
 The teams that suffer most from microservices are often those that decomposed early, before they had traffic to justify the operational complexity, and before they understood their domain well enough to draw service boundaries that didn't cut across natural seams.
 
-## When Microservices Are Clearly Right
+## When microservices are clearly right
 
 - **Fundamentally different scaling requirements**: a document rendering service that needs to scale to 100x during batch periods, independent of the rest of the system
 - **Different technology requirements**: a compute-intensive ML inference service needs GPU compute, while the rest of the system runs on standard compute — separate deployment makes sense
@@ -65,15 +65,13 @@ The teams that suffer most from microservices are often those that decomposed ea
 
 The common thread is specificity. "Microservices because modern architecture" is not a reason. "Microservices because this specific component has these specific characteristics that make independence valuable" is.
 
-## The Migration Direction
+## The migration direction
 
 One practical note: starting with a modular monolith and extracting services when the need becomes clear is significantly easier than building microservices that you later need to consolidate.
 
 Extraction is surgical — you identify the service boundary, extract the code, add the network boundary, migrate consumers. Consolidation is messy — you're unwinding distributed systems assumptions, reconciling data models, and merging deployment pipelines.
 
 If you're making this decision for a new system: default to a well-structured monolith. Extract services when you can articulate a specific reason that justifies the operational cost. The system will be easier to build, easier to operate, and easier to evolve.
-
-*Working through a microservices architecture decision or a monolith migration? [Compare the design and operating trade-offs.](/contact)*
 
 ## Make the operating contract explicit
 
@@ -133,6 +131,8 @@ A hypothetical checkout request makes four sequential remote calls. Their budget
 3. **Lose one dependency.** Measure which business capabilities remain available and which fail explicitly.
 
 4. **Reverse the extraction.** Sketch the data and routing steps needed to reintegrate the capability if its operating cost exceeds the benefit.
+
+*Working through a microservices architecture decision or a monolith migration? [Compare the design and operating trade-offs.](/contact/)*
 
 ## Sources for the mechanisms
 

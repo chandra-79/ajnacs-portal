@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="Programming"><img data-article-art="os-kernel-tuning-sysctl" src="/assets/covers/os-kernel-tuning-sysctl.svg?v=7f7aee6c2018" width="1280" height="720" alt="A sysctl change is recorded and tested at runtime against a repeatable baseline before it is persisted or reverted." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#sysctl-basics">sysctl Basics</a></li><li><a href="#virtual-memory-tuning">Virtual Memory Tuning</a></li><li><a href="#transparent-huge-pages">Transparent Huge Pages</a></li><li><a href="#file-descriptor-and-process-limits">File Descriptor and Process Limits</a></li><li><a href="#network-stack-tuning">Network Stack Tuning</a></li><li><a href="#kernel-profiling-for-tuning-validation">Kernel Profiling for Tuning Validation</a></li><li><a href="#numa-awareness">NUMA Awareness</a></li><li><a href="#capture-both-the-active-value-and-its-source">Capture both the active value and its source</a></li><li><a href="#separate-reclaim-stalls-from-writeback-bursts">Separate reclaim stalls from writeback bursts</a></li><li><a href="#identify-the-tcp-queue-where-the-symptom-occurs">Identify the TCP queue where the symptom occurs</a></li><li><a href="#locate-limits-before-granting-more-headroom">Locate limits before granting more headroom</a></li><li><a href="#check-huge-page-policy-on-the-running-system">Check huge-page policy on the running system</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#sysctl-basics">sysctl basics</a></li><li><a href="#virtual-memory-tuning">Virtual memory tuning</a></li><li><a href="#transparent-huge-pages">Transparent huge pages</a></li><li><a href="#file-descriptor-and-process-limits">File descriptor and process limits</a></li><li><a href="#network-stack-tuning">Network stack tuning</a></li><li><a href="#kernel-profiling-for-tuning-validation">Kernel profiling for tuning validation</a></li><li><a href="#numa-awareness">NUMA awareness</a></li><li><a href="#capture-both-the-active-value-and-its-source">Capture both the active value and its source</a></li><li><a href="#separate-reclaim-stalls-from-writeback-bursts">Separate reclaim stalls from writeback bursts</a></li><li><a href="#identify-the-tcp-queue-where-the-symptom-occurs">Identify the TCP queue where the symptom occurs</a></li><li><a href="#locate-limits-before-granting-more-headroom">Locate limits before granting more headroom</a></li><li><a href="#check-huge-page-policy-on-the-running-system">Check huge-page policy on the running system</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Linux: A Complete Practical Course</p>
       <ol><li><a href="/insights/os-storage-management/">Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting</a></li><li><a href="/insights/os-disk-io-performance/">Disk I/O Performance Analysis on Linux</a></li><li aria-current="true"><a href="/insights/os-kernel-tuning-sysctl/">Kernel Tuning with sysctl: Memory, Networking, and I/O</a></li><li><a href="/insights/os-namespaces-cgroups/">Linux Namespaces and cgroups: The Foundation of Containers</a></li></ol>
@@ -123,103 +123,103 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>One parameter per controlled comparison.</strong> Change one setting at a time, repeat the same traffic, and record p99 latency, queue drops and CPU. If 500 of 1,000,000 connections fail before a change and 200 fail after, the observed rates are 0.05% and 0.02%; repeat to rule out load variation.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="sysctl-basics"><a class="h-anchor" href="#sysctl-basics" aria-hidden="true" tabindex="-1">#</a>sysctl Basics</h2>
-<pre><code class="language-bash">## Read a parameter
+<h2 id="sysctl-basics"><a class="h-anchor" href="#sysctl-basics" aria-hidden="true" tabindex="-1">#</a>sysctl basics</h2>
+<pre><code class="language-bash"># Read a parameter
 sysctl vm.swappiness
 sysctl -a | grep tcp_rmem   # search across all parameters
 
-## Set a parameter (immediate, non-persistent)
+# Set a parameter (immediate, non-persistent)
 sysctl -w net.ipv4.tcp_syncookies=1
 
-## Make it persistent (survives reboot)
-## Create a file in /etc/sysctl.d/
+# Make it persistent (survives reboot)
+# Create a file in /etc/sysctl.d/
 echo &quot;net.ipv4.tcp_syncookies = 1&quot; | sudo tee /etc/sysctl.d/99-custom.conf
 
-## Apply all files in /etc/sysctl.d/ immediately
+# Apply all files in /etc/sysctl.d/ immediately
 sysctl -p /etc/sysctl.d/99-custom.conf
 sysctl --system   # apply all sysctl files
 
-## See which file a parameter comes from
+# See which file a parameter comes from
 sysctl --system -a --deprecate 2&gt;&amp;1 | grep vm.swappiness
 </code></pre>
-<h2 id="virtual-memory-tuning"><a class="h-anchor" href="#virtual-memory-tuning" aria-hidden="true" tabindex="-1">#</a>Virtual Memory Tuning</h2>
+<h2 id="virtual-memory-tuning"><a class="h-anchor" href="#virtual-memory-tuning" aria-hidden="true" tabindex="-1">#</a>Virtual memory tuning</h2>
 <p>Use the <a href="https://docs.kernel.org/admin-guide/sysctl/vm.html#swappiness" rel="noopener" target="_blank">kernel virtual memory sysctl reference</a> and verify the running host’s values before proposing a change.</p>
-<pre><code class="language-bash">## /etc/sysctl.d/99-vm.conf
+<pre><code class="language-bash"># /etc/sysctl.d/99-vm.conf
 
-## ── vm.swappiness ──
-## Relative I/O cost of swapping versus filesystem paging (0–200).
-## 60 is a common upstream default. This is not a RAM percentage.
-## Zero changes when swap is considered. It does not disable it.
-## Preserve the host setting until the workload has been tested.
-## vm.swappiness = 60
+# ── vm.swappiness ──
+# Relative I/O cost of swapping versus filesystem paging (0–200).
+# 60 is a common upstream default. This is not a RAM percentage.
+# Zero changes when swap is considered. It does not disable it.
+# Preserve the host setting until the workload has been tested.
+# vm.swappiness = 60
 
-## ── vm.dirty_ratio and vm.dirty_background_ratio ──
-## dirty_ratio: total dirty page threshold — kernel blocks writes at this point
-## dirty_background_ratio: start background flushing at this point
-## The percentage base is the memory eligible for dirty pages. Check current values.
-## For write-heavy databases (they handle their own fsync): lower to reduce spikes
+# ── vm.dirty_ratio and vm.dirty_background_ratio ──
+# dirty_ratio: total dirty page threshold — kernel blocks writes at this point
+# dirty_background_ratio: start background flushing at this point
+# The percentage base is the memory eligible for dirty pages. Check current values.
+# For write-heavy databases (they handle their own fsync): lower to reduce spikes
 vm.dirty_ratio = 10
 vm.dirty_background_ratio = 3
-## Measure stalls and writeback behavior before changing either threshold.
+# Measure stalls and writeback behavior before changing either threshold.
 
-## ── vm.vfs_cache_pressure ──
-## How aggressively kernel reclaims inode/dentry cache vs page cache
-## Lower = keep more inode cache (good for file servers with many small files)
-## Higher = reclaim inode cache aggressively
-## Default: 100. For file servers: 50-70
+# ── vm.vfs_cache_pressure ──
+# How aggressively kernel reclaims inode/dentry cache vs page cache
+# Lower = keep more inode cache (good for file servers with many small files)
+# Higher = reclaim inode cache aggressively
+# Default: 100. For file servers: 50-70
 vm.vfs_cache_pressure = 50
 
-## ── Transparent Huge Pages ──
-## Covered in its own section below
+# ── Transparent Huge Pages ──
+# Covered in its own section below
 
-## ── Overcommit policy ──
-## 0 (default) = heuristic overcommit — kernel decides
-## 1 = always allow overcommit — never fail malloc()
-## 2 = disable overcommit — fail if not enough physical + swap
-## For Redis: use overcommit_memory=1 (Redis forks for persistence)
-## For conservative production: leave at 0
+# ── Overcommit policy ──
+# 0 (default) = heuristic overcommit — kernel decides
+# 1 = always allow overcommit — never fail malloc()
+# 2 = disable overcommit — fail if not enough physical + swap
+# For Redis: use overcommit_memory=1 (Redis forks for persistence)
+# For conservative production: leave at 0
 vm.overcommit_memory = 0
 vm.overcommit_ratio = 50   # with overcommit=2: max commit = swap + 50% of RAM
 </code></pre>
-<h2 id="transparent-huge-pages"><a class="h-anchor" href="#transparent-huge-pages" aria-hidden="true" tabindex="-1">#</a>Transparent Huge Pages</h2>
+<h2 id="transparent-huge-pages"><a class="h-anchor" href="#transparent-huge-pages" aria-hidden="true" tabindex="-1">#</a>Transparent huge pages</h2>
 <p>Transparent Huge Pages (THP) maps memory in 2MB pages instead of 4KB. This reduces TLB pressure for large memory applications but causes latency spikes during huge page compaction.</p>
-<pre><code class="language-bash">## Check current THP setting
+<pre><code class="language-bash"># Check current THP setting
 cat /sys/kernel/mm/transparent_hugepage/enabled
-## [always] madvise never
+# [always] madvise never
 
-## Options:
-## always   = THP on for everything (default on RHEL/Ubuntu servers)
-## madvise  = THP only when application explicitly requests via madvise()
-## never    = THP disabled
+# Options:
+# always   = THP on for everything (default on RHEL/Ubuntu servers)
+# madvise  = THP only when application explicitly requests via madvise()
+# never    = THP disabled
 
-## For databases (PostgreSQL, MySQL, MongoDB, Redis): disable or set madvise
-## These databases manage their own memory allocation and THP causes latency spikes
+# For databases (PostgreSQL, MySQL, MongoDB, Redis): disable or set madvise
+# These databases manage their own memory allocation and THP causes latency spikes
 echo madvise | sudo tee /sys/kernel/mm/transparent_hugepage/enabled
 echo defer+madvise | sudo tee /sys/kernel/mm/transparent_hugepage/defrag
 
-## Make persistent
-## /etc/rc.local or a systemd unit
-## Or on RHEL via /etc/tuned/no-thp/tuned.conf (tuned profile)
+# Make persistent
+# /etc/rc.local or a systemd unit
+# Or on RHEL via /etc/tuned/no-thp/tuned.conf (tuned profile)
 
-## Also disable THP compaction (the source of latency spikes)
+# Also disable THP compaction (the source of latency spikes)
 echo 0 | sudo tee /sys/kernel/mm/transparent_hugepage/khugepaged/defrag
 </code></pre>
-<h2 id="file-descriptor-and-process-limits"><a class="h-anchor" href="#file-descriptor-and-process-limits" aria-hidden="true" tabindex="-1">#</a>File Descriptor and Process Limits</h2>
-<pre><code class="language-bash">## System-wide file descriptor limit
+<h2 id="file-descriptor-and-process-limits"><a class="h-anchor" href="#file-descriptor-and-process-limits" aria-hidden="true" tabindex="-1">#</a>File descriptor and process limits</h2>
+<pre><code class="language-bash"># System-wide file descriptor limit
 sysctl -w fs.file-max=2000000
-## Check current usage
+# Check current usage
 cat /proc/sys/fs/file-nr   # allocated, freed, max
 
-## Inotify limits (required for systems monitoring many files — Kubernetes, Prometheus)
+# Inotify limits (required for systems monitoring many files — Kubernetes, Prometheus)
 sysctl -w fs.inotify.max_user_watches=524288
 sysctl -w fs.inotify.max_user_instances=512
 
-## Maximum number of PIDs
+# Maximum number of PIDs
 sysctl -w kernel.pid_max=4194304   # default 32768, too low for containers
 
-## Per-process ulimits — /etc/security/limits.conf or systemd unit settings
-## For a web server or database:
-## /etc/security/limits.d/99-production.conf
+# Per-process ulimits — /etc/security/limits.conf or systemd unit settings
+# For a web server or database:
+# /etc/security/limits.d/99-production.conf
 *    soft    nofile    65536
 *    hard    nofile    65536
 *    soft    nproc     32768
@@ -227,8 +227,8 @@ sysctl -w kernel.pid_max=4194304   # default 32768, too low for containers
 root soft    nofile    65536
 root hard    nofile    65536
 
-## For a systemd service (overrides /etc/security/limits.conf)
-## /etc/systemd/system/myapp.service.d/override.conf
+# For a systemd service (overrides /etc/security/limits.conf)
+# /etc/systemd/system/myapp.service.d/override.conf
 [Service]
 LimitNOFILE=65536
 LimitNPROC=32768
@@ -236,18 +236,18 @@ LimitNPROC=32768
 systemctl daemon-reload
 systemctl restart myapp
 
-## Check current limits for a running process
+# Check current limits for a running process
 cat /proc/&lt;PID&gt;/limits
 </code></pre>
-<h2 id="network-stack-tuning"><a class="h-anchor" href="#network-stack-tuning" aria-hidden="true" tabindex="-1">#</a>Network Stack Tuning</h2>
-<pre><code class="language-bash">## /etc/sysctl.d/99-network.conf
+<h2 id="network-stack-tuning"><a class="h-anchor" href="#network-stack-tuning" aria-hidden="true" tabindex="-1">#</a>Network stack tuning</h2>
+<pre><code class="language-bash"># /etc/sysctl.d/99-network.conf
 
-## ── Connection capacity ──
+# ── Connection capacity ──
 net.core.somaxconn = 65535            # max backlog per socket (listen queue)
 net.ipv4.tcp_max_syn_backlog = 65535  # max half-open connections
 net.core.netdev_max_backlog = 5000    # queue length before dropping at NIC
 
-## ── Socket buffers ──
+# ── Socket buffers ──
 net.core.rmem_default = 262144
 net.core.rmem_max = 134217728
 net.core.wmem_default = 262144
@@ -255,67 +255,67 @@ net.core.wmem_max = 134217728
 net.ipv4.tcp_rmem = 4096 87380 134217728
 net.ipv4.tcp_wmem = 4096 65536 134217728
 
-## ── TIME_WAIT handling ──
+# ── TIME_WAIT handling ──
 net.ipv4.tcp_tw_reuse = 1         # reuse TIME_WAIT sockets for new outbound connections
 net.ipv4.tcp_fin_timeout = 15     # reduce FIN_WAIT2 timeout (default 60s)
 net.ipv4.tcp_max_tw_buckets = 1440000  # max TIME_WAIT sockets
 
-## ── Ephemeral ports (source ports for outbound connections) ──
+# ── Ephemeral ports (source ports for outbound connections) ──
 net.ipv4.ip_local_port_range = 1024 65535  # default: 32768-60999
-## If you are opening &gt;28K connections from one server, expand this range
+# If you are opening &gt;28K connections from one server, expand this range
 
-## ── Keepalive settings ──
+# ── Keepalive settings ──
 net.ipv4.tcp_keepalive_time = 300       # send keepalive after 5 minutes idle
 net.ipv4.tcp_keepalive_intvl = 30       # probe interval
 net.ipv4.tcp_keepalive_probes = 5       # give up after 5 failed probes
 
-## ── SYN protection ──
+# ── SYN protection ──
 net.ipv4.tcp_syncookies = 1             # enable SYN cookies
 net.ipv4.tcp_syn_retries = 2            # reduce retry count (faster failure)
 
-## ── BBR congestion control (for inter-datacenter or cloud networking) ──
+# ── BBR congestion control (for inter-datacenter or cloud networking) ──
 net.core.default_qdisc = fq
 net.ipv4.tcp_congestion_control = bbr
 </code></pre>
-<h2 id="kernel-profiling-for-tuning-validation"><a class="h-anchor" href="#kernel-profiling-for-tuning-validation" aria-hidden="true" tabindex="-1">#</a>Kernel Profiling for Tuning Validation</h2>
+<h2 id="kernel-profiling-for-tuning-validation"><a class="h-anchor" href="#kernel-profiling-for-tuning-validation" aria-hidden="true" tabindex="-1">#</a>Kernel profiling for tuning validation</h2>
 <p>After applying tuning, verify it had the intended effect:</p>
-<pre><code class="language-bash">## Confirm sysctl values are active
+<pre><code class="language-bash"># Confirm sysctl values are active
 sysctl net.ipv4.tcp_congestion_control
 sysctl vm.swappiness
 
-## Memory reclaim activity
+# Memory reclaim activity
 vmstat -s | grep -E &quot;swap|paged&quot;
 sar -B 1 5   # pgscank/s, pgscand/s, %vmeff (scan and scan efficiency)
 
-## Network buffer effectiveness — check for pruned send/receive queues
+# Network buffer effectiveness — check for pruned send/receive queues
 netstat -s | grep -E &quot;pruned|collapsed|overflow&quot;
-## Any pruned sockets = buffers were too small
+# Any pruned sockets = buffers were too small
 
-## File descriptor usage
+# File descriptor usage
 cat /proc/sys/fs/file-nr
-## If allocated approaches max: increase fs.file-max
+# If allocated approaches max: increase fs.file-max
 
-## Port exhaustion check
+# Port exhaustion check
 ss -s | grep TIME-WAIT
 netstat -s | grep &quot;TCP sockets finished time wait&quot;
-## Rising rapidly = ip_local_port_range too narrow or tcp_tw_reuse needed
+# Rising rapidly = ip_local_port_range too narrow or tcp_tw_reuse needed
 </code></pre>
-<h2 id="numa-awareness"><a class="h-anchor" href="#numa-awareness" aria-hidden="true" tabindex="-1">#</a>NUMA Awareness</h2>
+<h2 id="numa-awareness"><a class="h-anchor" href="#numa-awareness" aria-hidden="true" tabindex="-1">#</a>NUMA awareness</h2>
 <p>On multi-socket servers (two physical CPUs), NUMA (Non-Uniform Memory Access) matters significantly. Memory on the remote node takes longer to reach. The penalty depends on the processor and the load, so measure it on your hardware. The distance table from <code>numactl --hardware</code> gives a relative guide, not a latency.</p>
-<pre><code class="language-bash">## Check NUMA topology
+<pre><code class="language-bash"># Check NUMA topology
 numactl --hardware
 numastat   # per-node memory statistics
 
-## Check NUMA miss rate (remote memory accesses)
+# Check NUMA miss rate (remote memory accesses)
 numastat -p &lt;PID&gt;
 
-## Run a process bound to a specific NUMA node
+# Run a process bound to a specific NUMA node
 numactl --cpunodebind=0 --membind=0 myapp
-## Bind to CPU node 0 and allocate memory only from node 0
+# Bind to CPU node 0 and allocate memory only from node 0
 
-## For JVM applications (Java/Scala/Kotlin)
-## Set heap size to fit within one NUMA node to avoid remote allocation
-## -XX:+UseNUMA JVM flag enables automatic NUMA-aware memory allocation
+# For JVM applications (Java/Scala/Kotlin)
+# Set heap size to fit within one NUMA node to avoid remote allocation
+# -XX:+UseNUMA JVM flag enables automatic NUMA-aware memory allocation
 </code></pre>
 <p>NUMA tuning makes the most difference for in-memory databases (Redis, Elasticsearch, large PostgreSQL shared_buffers) and any workload with large working sets. The numastat numbers tell you whether it is worth investigating.</p>
 <h2 id="capture-both-the-active-value-and-its-source"><a class="h-anchor" href="#capture-both-the-active-value-and-its-source" aria-hidden="true" tabindex="-1">#</a>Capture both the active value and its source</h2>
