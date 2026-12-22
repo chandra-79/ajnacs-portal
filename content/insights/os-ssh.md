@@ -10,7 +10,7 @@ format: article
 
 SSH (Secure Shell) is the primary protocol for remote Linux system management. A basic SSH login is only one part of operating remote access well. Understanding SSH keys, the client config file, tunneling, and server hardening turns SSH from a login tool into a powerful, secure infrastructure primitive.
 
-## How SSH Authentication Works
+## How SSH authentication works
 
 SSH supports several authentication methods. The two you care about for production systems:
 
@@ -23,33 +23,33 @@ SSH supports several authentication methods. The two you care about for producti
 4. The server verifies that signature and checks whether the public key is authorized
 5. The private key is not transmitted; stolen credentials and weak account controls remain risks
 
-## Generating and Managing Keys
+## Generating and managing keys
 
 ```bash
-## Generate an Ed25519 key where supported by platform and policy
+# Generate an Ed25519 key where supported by platform and policy
 ssh-keygen -t ed25519 -C "chandra@workstation-$(date +%Y)"
-## Creates: ~/.ssh/id_ed25519 (private) and ~/.ssh/id_ed25519.pub (public)
+# Creates: ~/.ssh/id_ed25519 (private) and ~/.ssh/id_ed25519.pub (public)
 
-## RSA is still widely compatible (use when Ed25519 isn't supported)
+# RSA is still widely compatible (use when Ed25519 isn't supported)
 ssh-keygen -t rsa -b 4096 -C "chandra@workstation"
 
-## Use a passphrase for an interactive user key; protect automated signing separately
-## A passphrase protects the stored key; access still depends on server authorization and other controls
+# Use a passphrase for an interactive user key; protect automated signing separately
+# A passphrase protects the stored key; access still depends on server authorization and other controls
 
-## Generate a key for a specific purpose (service account, deploy key)
+# Generate a key for a specific purpose (service account, deploy key)
 ssh-keygen -t ed25519 -f ~/.ssh/id_deploy_prod -C "deploy@production-$(date +%Y)"
-## This prompts for a passphrase. Prefer controlled agents or workload-specific signing for automation.
+# This prompts for a passphrase. Prefer controlled agents or workload-specific signing for automation.
 
-## Show key fingerprint (to verify you're using the right key)
+# Show key fingerprint (to verify you're using the right key)
 ssh-keygen -l -f ~/.ssh/id_ed25519
 ssh-keygen -lv -f ~/.ssh/id_ed25519.pub   # visual fingerprint
 
-## Copy public key to a server
+# Copy public key to a server
 ssh-copy-id -i ~/.ssh/id_ed25519.pub user@server
-## Manually if ssh-copy-id unavailable:
+# Manually if ssh-copy-id unavailable:
 cat ~/.ssh/id_ed25519.pub | ssh user@server "umask 077; mkdir -p ~/.ssh; chmod 700 ~/.ssh; cat >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys"
 
-## Restrictive example permissions; ownership and parent-directory checks also matter
+# Restrictive example permissions; ownership and parent-directory checks also matter
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/id_ed25519          # private key: owner read/write
 chmod 644 ~/.ssh/id_ed25519.pub      # public key: world readable is fine
@@ -57,39 +57,39 @@ chmod 600 ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/config
 ```
 
-## The SSH Agent
+## The SSH agent
 
 An SSH agent provides signing operations for loaded keys or supported hardware-backed identities. Software keys may remain unlocked until removal, expiry, or agent termination; this is not necessarily the same as one login session.
 
 ```bash
-## Start the agent (usually auto-started by desktop environments)
+# Start the agent (usually auto-started by desktop environments)
 eval "$(ssh-agent -s)"
 
-## Add a key (prompts for passphrase)
+# Add a key (prompts for passphrase)
 ssh-add ~/.ssh/id_ed25519
 ssh-add ~/.ssh/id_deploy_prod
 
-## List keys loaded in the agent
+# List keys loaded in the agent
 ssh-add -l
 
-## Remove all keys from agent
+# Remove all keys from agent
 ssh-add -D
 
-## Remove a specific key
+# Remove a specific key
 ssh-add -d ~/.ssh/id_ed25519
 
-## Add a key with a timeout (auto-removed after 4 hours)
+# Add a key with a timeout (auto-removed after 4 hours)
 ssh-add -t 14400 ~/.ssh/id_ed25519
 ```
 
-## The SSH Client Config File
+## The SSH client config file
 
 `~/.ssh/config` lets you define per-host options and aliases, eliminating the need to remember hostnames, usernames, ports, and key files.
 
 ```
-## ~/.ssh/config
+# ~/.ssh/config
 
-## Production web servers — accessed via jump host
+# Production web servers — accessed via jump host
 Host prod-web-*
     User deploy
     IdentityFile ~/.ssh/id_deploy_prod
@@ -101,7 +101,7 @@ Host bastion.company.com
     Port 22
     IdentityFile ~/.ssh/id_ed25519
 
-## Specific server with alias
+# Specific server with alias
 Host db-prod
     HostName 10.0.1.50
     User postgres
@@ -109,14 +109,14 @@ Host db-prod
     IdentityFile ~/.ssh/id_ed25519
     ForwardAgent no                  # never forward agent to untrusted hosts
 
-## Upgrade legacy servers instead of enabling obsolete signatures by default
+# Upgrade legacy servers instead of enabling obsolete signatures by default
 
-## Development environment
+# Development environment
 Host dev
     HostName dev.company.internal
     User chandra
     ForwardAgent no                  # prefer destination-scoped credentials
-## Global defaults
+# Global defaults
 Host *
     AddKeysToAgent yes
     IdentityFile ~/.ssh/id_ed25519
@@ -131,132 +131,132 @@ Host *
 ```
 
 ```bash
-## With this config:
+# With this config:
 ssh prod-web-01           # connects as deploy via bastion
 ssh db-prod               # connects as postgres to 10.0.1.50
 ssh dev                   # connects to dev.company.internal
 ```
 
-## SSH Tunneling and Port Forwarding
+## SSH tunneling and port forwarding
 
 SSH tunnels route TCP connections through an encrypted SSH channel.
 
 ```bash
-## LOCAL port forwarding: access a remote service as if it were local
-## "Forward my local port 5432 to the postgres server's port 5432 via the bastion"
+# LOCAL port forwarding: access a remote service as if it were local
+# "Forward my local port 5432 to the postgres server's port 5432 via the bastion"
 ssh -L 127.0.0.1:5432:db-internal:5432 bastion.company.com -N -f
-## -N: don't execute a command (tunnel only)
-## -f: go to background after authentication
+# -N: don't execute a command (tunnel only)
+# -f: go to background after authentication
 
-## Now on your laptop:
+# Now on your laptop:
 psql -h localhost -p 5432 -U postgres mydb
-## SSH encrypts the client-to-bastion segment; separately protect the bastion-to-database connection.
+# SSH encrypts the client-to-bastion segment; separately protect the bastion-to-database connection.
 
-## REMOTE port forwarding: expose a local port on the remote server
-## "Make my laptop's port 3000 accessible on the remote server's port 8080"
+# REMOTE port forwarding: expose a local port on the remote server
+# "Make my laptop's port 3000 accessible on the remote server's port 8080"
 ssh -R 127.0.0.1:8080:localhost:3000 server.company.com -N
-## Useful for demos: share a local dev server with someone on the server
+# Useful for demos: share a local dev server with someone on the server
 
-## DYNAMIC port forwarding: SOCKS5 proxy
-## Proxy eligible browser TCP connections through the remote server
+# DYNAMIC port forwarding: SOCKS5 proxy
+# Proxy eligible browser TCP connections through the remote server
 ssh -D 127.0.0.1:1080 bastion.company.com -N -f
-## Configure browser to use SOCKS5 proxy: localhost:1080
-## Only proxied traffic uses the bastion; configure DNS behavior and test for bypasses.
+# Configure browser to use SOCKS5 proxy: localhost:1080
+# Only proxied traffic uses the bastion; configure DNS behavior and test for bypasses.
 
-## Jump host (ProxyJump): connect to a host via an intermediate
+# Jump host (ProxyJump): connect to a host via an intermediate
 ssh -J bastion.company.com internal-server.company.com
-## Or with the config file (ProxyJump bastion.company.com)
+# Or with the config file (ProxyJump bastion.company.com)
 ```
 
-## SSH Server Hardening
+## SSH server hardening
 
 Review the distribution defaults and your access requirements before changing the server. The following is an illustrative policy, not a universal production configuration:
 
 ```text
-## /etc/ssh/sshd_config — illustrative hardening; review for the actual access model
+# /etc/ssh/sshd_config — illustrative hardening; review for the actual access model
 
-## Disable root login
+# Disable root login
 PermitRootLogin no
 
-## Disable password authentication — keys only
+# Disable password authentication — keys only
 PasswordAuthentication no
 PubkeyAuthentication yes
 AuthenticationMethods publickey
 
-## Disable unused authentication methods
+# Disable unused authentication methods
 PermitEmptyPasswords no
 KbdInteractiveAuthentication no
 KerberosAuthentication no
 GSSAPIAuthentication no
 
-## Restrict who can log in
+# Restrict who can log in
 AllowUsers deploy chandra
-## Alternative group restriction, after creating and validating membership:
+# Alternative group restriction, after creating and validating membership:
 # AllowGroups sshusers
-## If both AllowUsers and AllowGroups are set, the account must satisfy both.
+# If both AllowUsers and AllowGroups are set, the account must satisfy both.
 
-## Use modern ciphers only
+# Use modern ciphers only
 # Retain maintained vendor algorithm defaults unless an approved policy requires changes.
 
-## Limit connection attempts
+# Limit connection attempts
 MaxAuthTries 3
 MaxSessions 10
 LoginGraceTime 30
 
-## Detect unresponsive clients; this is not a user-idle timeout
+# Detect unresponsive clients; this is not a user-idle timeout
 ClientAliveInterval 300
 ClientAliveCountMax 2
 
-## Disable X11 forwarding (unless needed)
+# Disable X11 forwarding (unless needed)
 X11Forwarding no
 
-## Disable TCP forwarding if not needed (or restrict by user)
+# Disable TCP forwarding if not needed (or restrict by user)
 AllowTcpForwarding no    # set to yes if you need tunneling
 AllowStreamLocalForwarding no
 
-## Log level for audit purposes
+# Log level for audit purposes
 LogLevel VERBOSE
 
-## Custom port (obscures from automated scanners — not real security, but reduces noise)
+# Custom port (obscures from automated scanners — not real security, but reduces noise)
 # Port 2222  # optional; update clients and firewall together if changing it
 
-## Restrict to IPv4 if IPv6 is not needed
+# Restrict to IPv4 if IPv6 is not needed
 # AddressFamily inet  # optional; assess IPv6 requirements before restricting
 ```
 
 ```bash
-## Validate syntax before reloading; this alone does not prevent access lockout
+# Validate syntax before reloading; this alone does not prevent access lockout
 sudo sshd -t
 echo $?     # 0 = valid config
 
-## Keep an existing session and independent console available; test a new login.
-## Service unit names vary: ssh or sshd depending on distribution.
+# Keep an existing session and independent console available; test a new login.
+# Service unit names vary: ssh or sshd depending on distribution.
 sudo systemctl reload sshd    # reload config, keep existing sessions
-## Only restart in an approved change if reload is insufficient and console access works
+# Only restart in an approved change if reload is insufficient and console access works
 sudo systemctl restart sshd
 
-## Monitor failed auth attempts
+# Monitor failed auth attempts
 journalctl -u ssh -f | grep "Failed"
 grep "Failed password" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | sort -rn
 ```
 
-## SSH Certificate Authority
+## SSH certificate authority
 
 For organizations with many servers, managing `authorized_keys` files individually is fragile. SSH certificates allow a central CA to sign user keys, and servers validate certificates against the CA and applicable principals, validity, and policy.
 
 ```bash
-## Generate a CA key pair (store offline, use carefully)
+# Generate a CA key pair (store offline, use carefully)
 ssh-keygen -t ed25519 -f /secure-offline-storage/ssh_ca -C "SSH Certificate Authority 2026"
 
-## Sign a user's public key with the CA
+# Sign a user's public key with the CA
 ssh-keygen -s /secure-offline-storage/ssh_ca \
     -I "chandra-workstation-2026" \
     -n "chandra" \
     -V +8h \
     ~/.ssh/id_ed25519.pub
-## Creates: ~/.ssh/id_ed25519-cert.pub
+# Creates: ~/.ssh/id_ed25519-cert.pub
 
-## Show certificate details
+# Show certificate details
 ssh-keygen -L -f ~/.ssh/id_ed25519-cert.pub
 ```
 

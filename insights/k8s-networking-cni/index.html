@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="DevSecOps"><img data-article-art="k8s-networking-cni" src="/assets/covers/k8s-networking-cni.svg?v=96eedb779d67" width="1280" height="720" alt="A policy-enforcing Kubernetes CNI uses the order service as a target, allowing an API gateway caller and denying an unapproved pod." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-default-no-isolation">The default: no isolation</a></li><li><a href="#network-policies">Network Policies</a></li><li><a href="#cni-plugin-selection">CNI plugin selection</a></li><li><a href="#the-east-west-traffic-concern">The east-west traffic concern</a></li><li><a href="#dns-based-communication-and-its-security-implications">DNS-based communication and its security implications</a></li><li><a href="#start-with-a-flow-inventory-your-application-owner-recognize">Start with a flow inventory your application owner recognizes</a></li><li><a href="#validate-positive-and-negative-cases-from-controlled-workloa">Validate positive and negative cases from controlled workloads</a></li><li><a href="#locate-failure-before-changing-the-policy">Locate failure before changing the policy</a></li><li><a href="#verify-an-upgrade-as-a-change-to-the-runtime-contract">Verify an upgrade as a change to the runtime contract</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-default-no-isolation">The default: no isolation</a></li><li><a href="#network-policies">Network policies</a></li><li><a href="#cni-plugin-selection">CNI plugin selection</a></li><li><a href="#the-east-west-traffic-concern">The east-west traffic concern</a></li><li><a href="#dns-based-communication-and-its-security-implications">DNS-based communication and its security implications</a></li><li><a href="#start-with-a-flow-inventory-your-application-owner-recognize">Start with a flow inventory your application owner recognizes</a></li><li><a href="#validate-positive-and-negative-cases-from-controlled-workloa">Validate positive and negative cases from controlled workloads</a></li><li><a href="#locate-failure-before-changing-the-policy">Locate failure before changing the policy</a></li><li><a href="#verify-an-upgrade-as-a-change-to-the-runtime-contract">Verify an upgrade as a change to the runtime contract</a></li></ol>
 </nav></div>
     <div class="article-copy">
       <div class="prose">
@@ -123,9 +123,9 @@ d.setAttribute('data-theme',t);
 <h2 id="the-default-no-isolation"><a class="h-anchor" href="#the-default-no-isolation" aria-hidden="true" tabindex="-1">#</a>The default: no isolation</h2>
 <p>By default, every pod in a Kubernetes cluster can communicate with every other pod, across namespaces. There are no firewall rules between pods. A compromised pod in the <code>dev</code> namespace can reach pods in the <code>production</code> namespace on any port. This is the default, and it is not appropriate for most production environments.</p>
 <p>Network Policies change this by defining allow-rules for pod-to-pod traffic. The default-deny-all policy, combined with explicit allow rules for required communication, is the correct posture for production clusters.</p>
-<h2 id="network-policies"><a class="h-anchor" href="#network-policies" aria-hidden="true" tabindex="-1">#</a>Network Policies</h2>
+<h2 id="network-policies"><a class="h-anchor" href="#network-policies" aria-hidden="true" tabindex="-1">#</a>Network policies</h2>
 <p>Network Policies are Kubernetes resources that specify which traffic is allowed to or from a set of pods. They work at the IP and port level.</p>
-<pre><code class="language-yaml">## Default deny all ingress and egress for the production namespace
+<pre><code class="language-yaml"># Default deny all ingress and egress for the production namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -137,7 +137,7 @@ spec:
   - Ingress
   - Egress
 
-## Allow the order service to receive traffic from the API gateway only
+# Allow the order service to receive traffic from the API gateway only
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -174,7 +174,7 @@ spec:
 <h2 id="dns-based-communication-and-its-security-implications"><a class="h-anchor" href="#dns-based-communication-and-its-security-implications" aria-hidden="true" tabindex="-1">#</a>DNS-based communication and its security implications</h2>
 <p>Services in Kubernetes are reached by DNS names (<code>order-service.production.svc.cluster.local</code>). The cluster DNS resolver (CoreDNS) answers these queries. A compromised pod could attempt DNS poisoning or query internal service names to enumerate the cluster topology.</p>
 <p>Network policies can restrict DNS egress to CoreDNS only:</p>
-<pre><code class="language-yaml">## Allow DNS to CoreDNS, nothing else, for production pods
+<pre><code class="language-yaml"># Allow DNS to CoreDNS, nothing else, for production pods
 egress:
 - to:
   - namespaceSelector:
@@ -185,7 +185,6 @@ egress:
     port: 53
 </code></pre>
 <p>This restricts direct egress to the matching resolver and allowed protocol when the implementation enforces the policy. The resolver may forward queries for external names. Match the actual resolver location and account for TCP DNS where the resolver and workload require it.</p>
-<p><em>Reviewing Kubernetes network security or selecting a CNI for a new cluster? The security requirements should drive the CNI selection. <a href="/contact/">Happy to compare options for your specific deployment environment.</a></em></p>
 <h2 id="start-with-a-flow-inventory-your-application-owner-recognize"><a class="h-anchor" href="#start-with-a-flow-inventory-your-application-owner-recognize" aria-hidden="true" tabindex="-1">#</a>Start with a flow inventory your application owner recognizes</h2>
 <p>Model actual requests instead of starting with pod addresses. For each caller and receiver, identify its workload labels, namespace, serving port, transport, and the user journey that needs the connection. Separate internal calls through a Service from incoming traffic through the gateway and outbound traffic to managed services. Include workload startup and background tasks. A service can answer a health probe while a queue worker remains unable to resolve its broker. Ask which parts of the workflow someone would notice if a connection stopped working and which team would restore it.</p>
 <p>Pod policy is directional. Test both the sending workload&#39;s egress and the receiver&#39;s ingress when both are isolated. Standard policy allow rules are additive within a direction. A more narrowly written policy does not subtract permission that a different selected policy already allows. In a peer, a namespace selector and a pod selector in the same list entry select their intersection. If expressed as separate entries, they allow the union. The API gateway example above uses only the pod selector, so it selects source Pods in the policy&#39;s namespace. Use both selectors together when allowing a specific gateway in a separate namespace. Verify the labels rather than assuming the namespace name is automatically a label with your preferred key. See the <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/" rel="noopener" target="_blank">Kubernetes Network Policies reference</a>.</p>
@@ -198,6 +197,7 @@ egress:
 <h2 id="verify-an-upgrade-as-a-change-to-the-runtime-contract"><a class="h-anchor" href="#verify-an-upgrade-as-a-change-to-the-runtime-contract" aria-hidden="true" tabindex="-1">#</a>Verify an upgrade as a change to the runtime contract</h2>
 <p>Version the permitted flow inventory and keep a repeatable test namespace created by the same automation as application namespaces. Exercise bootstrap, DNS, rolling replacement, node changes, and egress to a managed service under the candidate implementation. Keep expected enforcement as a release gate. A packet path can remain usable while a policy becomes ineffective, so a health check that covers only success paths is not enough. Document the cleanup and recovery path if an upgrade affects both application traffic and the platform that installs network rules.</p>
 <p>Confirm service-to-service encryption separately from the traffic allow matrix. Where a service mesh operates in permissive mode, some paths may still accept plaintext. Verify both the participating workloads and the listener policy using known test clients. If application TLS is in use, verify how callers authenticate peers and how the team rotates certificates. Apply the appropriate controls for names, reachability, and authentication, and capture separate evidence for each property.</p>
+<p><em>Reviewing Kubernetes network security or selecting a CNI for a new cluster? The security requirements should drive the CNI selection. <a href="/contact/">Happy to compare options for your specific deployment environment.</a></em></p>
 
       </div>
 <section class="field-worksheet worked-example" aria-labelledby="worked-example">

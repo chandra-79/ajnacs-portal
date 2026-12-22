@@ -8,7 +8,7 @@ format: article
 
 The FinOps Foundation's Crawl/Walk/Run maturity model is one of the cleaner frameworks in the space, but it obscures more than it reveals about where programs get stuck.
 
-## Stage 1 — Crawl: The Dashboard Phase
+## Stage 1 — Crawl: The dashboard phase
 
 Most organizations enter FinOps with a visibility problem. They can't see what they're spending. An initial visibility effort may include:
 
@@ -20,7 +20,7 @@ This stage feels like progress because visibility is genuinely valuable. The ris
 
 One possible barrier is that FinOps is owned by a centralized platform or finance team, with no engineering accountability mechanism.
 
-## Stage 2 — Walk: Where Most Programs Actually Stall
+## Stage 2 — Walk: Where most programs actually stall
 
 The Walk stage is where FinOps becomes genuinely difficult — not technically, but organizationally.
 
@@ -32,7 +32,7 @@ Walking requires:
 
 The fix is ownership, not tooling. You need cost as a first-class engineering metric — same status as latency, availability, and error rate. Until it is, Walking stays theoretical.
 
-## Stage 3 — Run: The Discipline of Continuous Optimization
+## Stage 3 — Run: The discipline of continuous optimization
 
 Running organizations treat FinOps as a living practice, not a program. What distinguishes them:
 
@@ -41,15 +41,13 @@ Running organizations treat FinOps as a living practice, not a program. What dis
 - **FinOps in the architecture review process**: cost modeling at design time, not post-deployment
 - **Feedback loops**: engineers see cost effects with a documented reporting delay
 
-## The Transition That Matters Most
+## The transition that matters most
 
 One useful transition to examine is the move from visibility (Crawl) to ownership (Walk).
 
 The technical work is tractable. The harder problem is cultural: persuading engineering teams that cloud cost is their problem, not finance's, and that solving it makes their systems better, not just cheaper.
 
 That argument is easiest to make when you can show what over-provisioned infrastructure delays: deployment speed, incident response, architectural flexibility. Cost efficiency and operational excellence are usually the same conversation.
-
-*Questions about building a FinOps practice that sticks? [Let's talk.](/contact/)*
 
 ## Assess a capability rather than awarding a company label
 
@@ -82,6 +80,8 @@ Include exception handling. A shared recovery service may remain deliberately ov
 Select one service and three capabilities. For each, bring an actual recent decision, the evidence used, the person accountable and the observed result. Identify one failure or delay in that chain. Write an improvement that removes that specific obstacle, estimate the work and define how the next decision will be better.
 
 Review the proposed work with people who consume the output. A more detailed report is not useful if it arrives after a budget decision or cannot be reconciled to the invoice. A sophisticated optimization engine is not useful if its recommendations lack a safe implementation path. The workshop should finish with a short investment decision and a measurement plan, not an average maturity score detached from outcomes.
+
+*Questions about building a FinOps practice that sticks? [Let's talk.](/contact/)*
 
 ### Figure methodology
 

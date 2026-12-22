@@ -8,19 +8,19 @@ format: article
 
 One of the first questions in any FinOps engagement is whether to implement showback or chargeback. It sounds like a technical decision. It isn't. It's an organizational one, and the answer reveals a lot about the culture you're working in.
 
-## What the Difference Actually Means
+## What the difference actually means
 
 **Showback**: Teams can see their cloud spend attributed to them. Costs are reported for visibility and decisions without automatically posting internal charges.
 
 **Chargeback**: Cloud spend is allocated back to business units or cost centers as actual financial charges. The number affects the team's budget.
 
-## Why Showback Often Doesn't Change Behavior
+## Why showback often doesn't change behavior
 
 Showback assumes that visibility alone is sufficient to motivate cost discipline. Sometimes it is. More often, it produces awareness without accountability.
 
 Visibility without consequences is a polite suggestion.
 
-## Why Chargeback Often Fails
+## Why chargeback often fails
 
 Chargeback introduces consequences, but often the wrong ones. The failure modes:
 
@@ -30,7 +30,7 @@ Chargeback introduces consequences, but often the wrong ones. The failure modes:
 
 **Political friction.** Chargeback requires finance, platform, and engineering to agree on allocation models. That alignment is hard to achieve and harder to maintain as the architecture evolves.
 
-## The Model That Actually Works
+## The model that actually works
 
 Practically: each squad sees their cost metrics — weekly, in the same dashboard as reliability metrics. Cost efficiency targets are set quarterly as part of OKRs. There are no financial penalties, but cost discipline is visible to engineering leads and feeds into quarterly planning.
 
@@ -38,7 +38,7 @@ This works because it separates two things chargeback conflates: **financial acc
 
 Engineers who see cost efficiency as part of how their work is evaluated behave differently from engineers who see it as finance's problem. That shift doesn't require chargeback — it requires leadership that treats cost as a first-class engineering metric.
 
-## The Tagging Foundation Underneath All of This
+## The tagging foundation underneath all of this
 
 Credible reporting requires allocation evidence; resource tags are one input alongside accounts, projects, ownership registries and shared-cost rules.
 
@@ -51,8 +51,6 @@ Mandatory tags at provisioning time:
 Validate supported ownership metadata in provisioning and monitor resources whose creation paths do not support the same controls. Retroactive ownership reconstruction can be incomplete and should retain explicit uncertainty.
 
 Ownership metadata needs ongoing maintenance as resources and teams change. Everything downstream depends on it.
-
-*Building a cost ownership model for your engineering organization? [I'd like to hear where you're at.](/contact/)*
 
 ## Design the reconciliation before the dashboard
 
@@ -85,6 +83,8 @@ Chargeback can also discourage experimentation if migration costs hit one team's
 Choose two volunteer services and one shared platform. Reproduce a complete month from billing exports and an ownership registry. Ask each owner to identify at least one inaccurate mapping and one decision the report enables. Resolve discrepancies, then repeat for a second month with the same published rules. The goal is not an arbitrary number of months of showback; it is evidence that owners understand and can reproduce the allocation.
 
 Before applying actual charges, rehearse a disputed bill, a late credit and a service changing owners midperiod. Check that finance and engineering agree on the outcome. Define a threshold for escalating material errors and a fallback when the data feed is incomplete. A chargeback process is ready when it handles exceptions predictably, not merely when the happy-path dashboard looks polished.
+
+*Building a cost ownership model for your engineering organization? [I'd like to hear where you're at.](/contact/)*
 
 ### Figure methodology
 

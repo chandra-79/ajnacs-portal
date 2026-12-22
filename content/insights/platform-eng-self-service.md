@@ -18,12 +18,12 @@ Self-service infrastructure is the mechanism that makes platform engineering sca
 
 Further reading: [DORA’s software delivery performance metrics](https://dora.dev/guides/dora-metrics/).
 
-## What Self-Service Infrastructure Looks Like in Practice
+## What self-service infrastructure looks like in practice
 
 The experience from the developer's perspective should be as simple as possible:
 
 ```bash
-## Request a new PostgreSQL instance for a service
+# Request a new PostgreSQL instance for a service
 platform db create \
   --service billing-service \
   --engine postgres \
@@ -31,25 +31,25 @@ platform db create \
   --size small \
   --env staging
 
-## Output:
-## Creating PostgreSQL instance for billing-service in staging...
-## ✓ Instance provisioned: billing-db-staging (10.0.1.45:5432)
-## ✓ Connection string added to billing-service secrets
-## ✓ Network policy created: billing-service → billing-db-staging
-## ✓ Backup policy applied: daily, 14-day retention
-## ✓ Monitoring dashboard created: grafana.internal/d/billing-db-staging
-## # Your database is ready. Connection details available via:
-## platform secret get billing-service/db-connection-string
+# Output:
+# Creating PostgreSQL instance for billing-service in staging...
+# ✓ Instance provisioned: billing-db-staging (10.0.1.45:5432)
+# ✓ Connection string added to billing-service secrets
+# ✓ Network policy created: billing-service → billing-db-staging
+# ✓ Backup policy applied: daily, 14-day retention
+# ✓ Monitoring dashboard created: grafana.internal/d/billing-db-staging
+# # Your database is ready. Connection details available via:
+# platform secret get billing-service/db-connection-string
 ```
 
 Behind that command: the platform applies a Terraform module that provisions the database with the organization's standard configuration — encryption at rest, automated backups, the correct network policies, monitoring setup, and secrets stored in the approved secrets manager. The developer gets a working database; the platform team gets consistent, policy-compliant infrastructure.
 
-## Infrastructure Templates: The Technical Foundation
+## Infrastructure templates: The technical foundation
 
 Terraform modules and Helm charts are the building blocks of self-service infrastructure. Each template encodes one approved pattern:
 
 ```hcl
-## modules/postgresql/main.tf — approved PostgreSQL pattern
+# modules/postgresql/main.tf — approved PostgreSQL pattern
 
 module "postgresql" {
   source = "../../modules/postgresql"
@@ -70,7 +70,7 @@ module "postgresql" {
 
 The module exposes the parameters that legitimately vary (service name, size, environment). It enforces everything that should be the same for all instances. A developer invoking the module cannot accidentally create an unencrypted database or a database accessible from everywhere.
 
-## Scaffolding New Services
+## Scaffolding new services
 
 New service creation is the highest-value self-service capability. A scaffolding tool generates everything a new service needs:
 
@@ -80,35 +80,35 @@ platform service create payment-processor \
   --language python \
   --owner payments-team
 
-## Generates:
-## payment-processor/
-## ├── .github/workflows/
-## │   ├── ci.yml              # Testing, linting, security scanning
-## │   └── deploy.yml          # Staged deployment pipeline
-## ├── kubernetes/
-## │   ├── deployment.yaml     # Standard deployment template
-## │   ├── service.yaml
-## │   └── hpa.yaml            # Horizontal pod autoscaler
-## ├── monitoring/
-## │   └── alerts.yaml         # Default SLO-based alerts
-## ├── src/
-## │   └── main.py             # Application entrypoint with health check
-## ├── tests/
-## ├── Dockerfile              # Production-ready, non-root, multi-stage
-## ├── catalog-info.yaml       # Backstage registration
-## └── README.md               # Service documentation template
+# Generates:
+# payment-processor/
+# ├── .github/workflows/
+# │   ├── ci.yml              # Testing, linting, security scanning
+# │   └── deploy.yml          # Staged deployment pipeline
+# ├── kubernetes/
+# │   ├── deployment.yaml     # Standard deployment template
+# │   ├── service.yaml
+# │   └── hpa.yaml            # Horizontal pod autoscaler
+# ├── monitoring/
+# │   └── alerts.yaml         # Default SLO-based alerts
+# ├── src/
+# │   └── main.py             # Application entrypoint with health check
+# ├── tests/
+# ├── Dockerfile              # Production-ready, non-root, multi-stage
+# ├── catalog-info.yaml       # Backstage registration
+# └── README.md               # Service documentation template
 ```
 
 The generated service is immediately deployable, monitored, and compliant. The developer starts writing business logic immediately.
 
-## Approval Workflows: When to Require Human Judgment
+## Approval workflows: When to require human judgment
 
 Not everything should be fully automated. Production database creation, external network exposure, and elevated IAM permissions benefit from a lightweight approval step — not as a bottleneck, but as a human review that catches mistakes.
 
 The design principle: approvals should be fast (minutes, not days) and targeted (specific risk, specific reviewer, clear criteria for approval).
 
 ```yaml
-## Self-service request requiring approval
+# Self-service request requiring approval
 request:
   type: external-endpoint
   service: billing-service
@@ -121,16 +121,16 @@ reviewers:
   - billing-team-lead
 approval-sla: 4 hours   # platform commitment to review time
 
-## Approval criteria (shown to reviewers):
-## 1. Is the exposed service the correct one for this use case?
-## 2. Is TLS termination configured?
-## 3. Is authentication documented in the request?
-## 4. Has the external IP range been verified as the partner's?
+# Approval criteria (shown to reviewers):
+# 1. Is the exposed service the correct one for this use case?
+# 2. Is TLS termination configured?
+# 3. Is authentication documented in the request?
+# 4. Has the external IP range been verified as the partner's?
 ```
 
 The approval workflow should document what reviewers are checking so the review is consistent and not dependent on individual knowledge.
 
-## Measuring Self-Service Adoption
+## Measuring self-service adoption
 
 Self-service success is measured by:
 

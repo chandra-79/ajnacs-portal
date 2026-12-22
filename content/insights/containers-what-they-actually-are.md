@@ -18,7 +18,7 @@ The most common misconception about containers: they are lightweight virtual mac
 
 Further reading: [CNCF’s 2025 Annual Cloud Native Survey](https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025-cncf-annual-cloud-native-survey/).
 
-## Virtual Machines vs Containers: The Actual Difference
+## Virtual machines vs containers: The actual difference
 
 A virtual machine (VM) includes a full guest operating system — its own kernel, its own init process, its own drivers. The hypervisor (VMware, KVM, Hyper-V) runs below all guest OS instances and provides the illusion of dedicated hardware to each. The guest kernel is fully isolated from the host kernel.
 
@@ -47,7 +47,7 @@ Virtual Machine:                Container:
 - Containers have a smaller attack surface than VMs in some respects, but they share the host kernel, which means a kernel vulnerability affects all containers on the host
 - You cannot run a Windows container on a Linux host (different kernels), but you can run multiple Linux distributions as containers on a Linux host (they share the kernel; the user-space libraries differ)
 
-## The Two Linux Features That Make Containers Work
+## The two Linux features that make containers work
 
 Containers are built on two Linux kernel features:
 
@@ -66,20 +66,20 @@ Containers are built on two Linux kernel features:
 **Cgroups** (control groups) enforce resource limits — preventing one container from consuming all available CPU or RAM.
 
 ```bash
-## A container is just a process with namespaces applied
-## You can create one manually without Docker:
+# A container is just a process with namespaces applied
+# You can create one manually without Docker:
 unshare --pid --mount --net --fork bash
-## Now you're in an isolated PID and network namespace
+# Now you're in an isolated PID and network namespace
 
-## Docker does the same thing, plus:
-## - Image layer management
-## - Network bridge setup
-## - Volume mounting
-## - cgroup limits
-## - A pleasant API
+# Docker does the same thing, plus:
+# - Image layer management
+# - Network bridge setup
+# - Volume mounting
+# - cgroup limits
+# - A pleasant API
 ```
 
-## Container Images: Layered Filesystems
+## Container images: Layered filesystems
 
 A container image is a layered filesystem. Instructions that change the filesystem can introduce filesystem layers. Instructions such as CMD record configuration metadata.
 
@@ -96,19 +96,19 @@ CMD ["python3", "/app/main.py"]
 When a container runs, a thin writable layer is added on top. Any writes go to this writable layer — the underlying layers remain unchanged. This is why multiple containers from the same image share the read-only layers in storage but have independent writable state.
 
 ```bash
-## Inspect an image's layers
+# Inspect an image's layers
 docker history my-image:latest
 
-## See disk usage by images and containers
+# See disk usage by images and containers
 docker system df -v
 ```
 
-## What Docker Actually Does
+## What Docker actually does
 
 Docker is a tool that wraps all of the above (namespace creation, cgroup configuration, image layer management, networking) into a usable interface. It is not the only container runtime: containerd, CRI-O, and podman are alternatives that Kubernetes commonly uses directly.
 
 ```bash
-## Run a container with explicit resource limits
+# Run a container with explicit resource limits
 docker run \
   --cpus="2"                    # max 2 CPU cores via cgroups
   --memory="512m"               # max 512MB RAM via cgroups
@@ -117,13 +117,13 @@ docker run \
   -p 8080:8080 \               # port mapping via iptables
   my-service:latest
 
-## Inspect the actual namespaces and cgroups for a running container
+# Inspect the actual namespaces and cgroups for a running container
 docker inspect my-service
 Locate the workload's control group and identify the cgroup version first. On cgroup v2, inspect memory.max at its discovered path. Older cgroup v1 memory controllers expose memory.limit_in_bytes.
 ls /proc/<container-pid>/ns/
 ```
 
-## Why This Matters for Production
+## Why this matters for production
 
 The kernel-sharing model has security implications. If a container runs as root, and a kernel vulnerability allows privilege escalation, the attacker has root on the host — affecting all other containers. This is why:
 

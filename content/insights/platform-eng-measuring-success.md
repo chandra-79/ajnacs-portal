@@ -18,7 +18,7 @@ Platform engineering teams face a measurement challenge: their output is other t
 
 Further reading: [DORA’s software delivery performance metrics](https://dora.dev/guides/dora-metrics/).
 
-## The Primary Metric: Developer Productivity
+## The primary metric: Developer productivity
 
 The platform exists to make application developers more productive. Productivity is multidimensional, but three signals are reliable:
 
@@ -44,7 +44,7 @@ A platform that is working should improve these metrics over time. If deployment
 
 The questions should be specific enough that scores are actionable. "Are you satisfied with the platform?" is too broad.
 
-## Cognitive Load as a Leading Indicator
+## Cognitive load as a leading indicator
 
 Cognitive load, the mental effort required to do a task, is difficult to measure directly but has observable proxies.
 
@@ -54,7 +54,7 @@ Cognitive load, the mental effort required to do a task, is difficult to measure
 
 **Time spent on infrastructure vs product**: a rough measure from developer surveys. "Approximately what percentage of your last sprint did you spend on infrastructure, tooling, or platform issues rather than product features?" A platform that is working should drive this number down over time.
 
-## Platform Health Metrics
+## Platform health metrics
 
 The platform itself needs to be operated reliably. The metrics for platform health:
 
@@ -69,7 +69,7 @@ The platform itself needs to be operated reliably. The metrics for platform heal
 
 **Toil reduction**: track the time the platform team spends on manual, repetitive tasks. As automation matures, this number should fall. If it is not falling, the platform is not automating its own operations effectively.
 
-## What Not to Measure
+## What not to measure
 
 **Platform team velocity**: measuring the platform team's sprint velocity incentivizes delivering features regardless of adoption or impact. A platform feature that is delivered but not adopted is not a success.
 
@@ -77,7 +77,7 @@ The platform itself needs to be operated reliably. The metrics for platform heal
 
 **Uptime in isolation**: a platform that is 100% available but developers are not using is not a healthy platform. Availability is necessary but not sufficient.
 
-## Reporting to Leadership
+## Reporting to leadership
 
 Platform engineering investment requires ongoing justification to engineering leadership and business stakeholders. A useful reporting frame:
 

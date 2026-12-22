@@ -53,8 +53,6 @@ Roadmaps are also a communication tool. Engineering should be able to say: here 
 
 The failure mode is when engineering builds the roadmap in isolation and presents it as a fait accompli. Stakeholder input (from product, finance, operations, and executive leadership) should shape the roadmap before it is finalized, not after. Involving stakeholders early can expose constraints and improve shared understanding.
 
-*Building or overhauling your technical roadmap planning process? The structure and cadence that works depends significantly on organization size and maturity. [Happy to compare approaches.](/contact)*
-
 ## Distinguish an outcome, an initiative, and a commitment
 
 An outcome describes a change that matters, such as a new service reaching its first safe deployment without manual platform intervention. An initiative is a proposed way to achieve it, such as a service template and onboarding workflow. A commitment is an agreement to deliver specified scope under stated conditions. Keeping these separate allows a team to change the implementation when evidence shows a better path without quietly changing the promised outcome.
@@ -92,6 +90,8 @@ At each review, ask what changed in the problem, evidence, capacity, or dependen
 Preserve prior versions and explain material changes. If scope was removed to meet a date, identify the remaining obligation and any temporary risk. If a new incident changes priority, show the capacity tradeoff explicitly. A roadmap should support coordination through change rather than punish teams for acknowledging it.
 
 The practical takeaway is a plan with a small number of understandable bets, visible constraints, and decision points. It should tell engineers what problem they are solving and tell stakeholders what evidence and capacity the commitment rests on. Review cadence and document format can vary; clarity about those relationships is the durable requirement.
+
+*Building or overhauling your technical roadmap planning process? The structure and cadence that works depends significantly on organization size and maturity. [Happy to compare approaches.](/contact/)*
 
 ## Sources and further reading
 

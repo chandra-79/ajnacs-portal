@@ -53,8 +53,6 @@ Patterns that may warrant further investigation:
 
 **Make post-mortems searchable**: a post-mortem archive is an organizational memory for failure modes. Before implementing a new system or process, search the post-mortem archive. Many failure modes recur; previous incidents can inform current design decisions.
 
-*Building or improving an incident response culture? The process design is less important than whether the environment supports honest review. [Happy to share what works and what doesn't.](/contact)*
-
 ## Reconstruct what was knowable at the time
 
 An incident review should distinguish the information available during the event from information discovered afterward. A failed deployment may look obviously dangerous once its consequence is known, while the operator saw a green check and an apparently routine change. Record what the interface showed, which alerts had fired, and what the runbook said. This does not excuse every action; it makes the investigation capable of explaining behavior rather than merely judging it with hindsight.
@@ -94,6 +92,8 @@ Prepare a concise record containing impact, timeline, evidence links, contributi
 Choose a review time that preserves useful memory while respecting responder recovery and evidence collection. A rigid deadline can be counterproductive after an exhausting event. Follow up on actions according to their risk and dependencies. The person accountable for progress may coordinate several contributors; ownership should clarify responsibility without implying that one person must do every task.
 
 Search prior reviews for the same mechanism, then ask whether previous actions addressed it, were never completed, or were bypassed by a new path. Repeated incidents do not automatically mean people ignored the lesson. They may reveal that the original model was incomplete. The goal is a learning system that changes its explanations when new evidence arrives and verifies whether chosen improvements work.
+
+*Building or improving an incident response culture? The process design is less important than whether the environment supports honest review. [Happy to share what works and what doesn't.](/contact/)*
 
 ## Sources and further reading
 

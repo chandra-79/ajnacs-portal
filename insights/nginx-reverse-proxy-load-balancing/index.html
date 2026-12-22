@@ -171,7 +171,7 @@ d.setAttribute('data-theme',t);
     }
 }
 
-## Redirect HTTP to HTTPS
+# Redirect HTTP to HTTPS
 server {
     listen 80;
     server_name yourdomain.com;
@@ -237,7 +237,7 @@ server {
 <p>The built-in HTTP active health-check module is a commercial NGINX Plus feature. An open-source deployment can use passive checks or a separately designed external controller; do not imply that an external probe automatically changes upstream routing.</p>
 <h2 id="rate-limiting"><a class="h-anchor" href="#rate-limiting" aria-hidden="true" tabindex="-1">#</a>Rate limiting</h2>
 <p>One of NGINX&#39;s more useful features for protecting backends:</p>
-<pre><code class="language-nginx">## Define a rate limit zone: 10 requests/second per IP, 10MB memory for tracking
+<pre><code class="language-nginx"># Define a rate limit zone: 10 requests/second per IP, 10MB memory for tracking
 limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
 
 server {
@@ -261,7 +261,7 @@ proxy_buffers 4 16k;
 proxy_busy_buffers_size 32k;
 </code></pre>
 <p><strong>URI replacement.</strong> In the ordinary prefix-location examples below, a proxy_pass URI replaces the matched normalized location prefix. Without a URI, the original or changed request URI is forwarded according to the documented rules. Regex locations, variables, and rewrite directives require separate handling. This causes subtle routing bugs that take time to diagnose.</p>
-<pre><code class="language-nginx">## These behave differently:
+<pre><code class="language-nginx"># These behave differently:
 location /api/ { proxy_pass http://backend/; }   # /api/users → /users
 location /api/ { proxy_pass http://backend; }     # /api/users → /api/users
 </code></pre>

@@ -100,8 +100,6 @@ The workflow that works:
 
 The review-via-PR approach has a practical benefit: GitHub's PR comment threads are an excellent place for architectural discussion, and the final merged ADR contains the decision with all context, while the PR discussion contains the full debate. Both are preserved.
 
-*Building documentation practices for an engineering team or trying to capture institutional knowledge? [Happy to compare approaches.](/contact)*
-
 ## Make the decision boundary explicit
 
 An architecture decision record works best when it answers one consequential question. “Modernize the platform” is too broad. “Use a transactional outbox to connect order commits with event publication” is narrow enough to describe constraints and alternatives. If several decisions depend on each other, link separate records rather than compressing every tradeoff into one large document.
@@ -141,6 +139,8 @@ When a decision is superseded, link the old and new records in both directions a
 Maintain an index organized by system or decision area as well as by number. Sequential identifiers help reference records, but a newcomer usually searches by a problem such as identity, storage, or deployment. Link ADRs from the code and operational documentation where the rationale matters. A well-written record that nobody can find provides little practical protection against rediscovery.
 
 The takeaway is to preserve reasoning and its limits. An ADR is valuable when it explains why a choice was sensible under stated conditions, what obligations it created, and what evidence could justify changing it. That makes architecture easier to evolve without treating past decisions as either unquestionable law or inexplicable mistakes.
+
+*Building documentation practices for an engineering team or trying to capture institutional knowledge? [Happy to compare approaches.](/contact/)*
 
 ## Sources and further reading
 

@@ -10,7 +10,7 @@ An LLM feature can reach staging before its team has defined quality monitoring,
 
 The following operating practices make those responsibilities explicit.
 
-## The Observability Gap
+## The observability gap
 
 Traditional application observability (latency, error rate, throughput) is necessary but insufficient for an LLM-integrated system. You can have perfect p99 latency and a system that's producing harmful, incorrect, or off-brand outputs at a significant rate.
 
@@ -24,7 +24,7 @@ The observability layer for LLM production systems needs to track:
 
 **Model version tracking**: when you upgrade a model (or a model provider updates their base model), you need to know which model version produced which outputs. This matters for debugging regressions and for compliance documentation.
 
-## Prompt Engineering Is Engineering
+## Prompt engineering is engineering
 
 A common mistake in LLM system design: treating prompt design as a one-time task rather than a software engineering practice.
 
@@ -39,7 +39,7 @@ Prompt changes that look minor can have significant effects on output quality. "
 
 The teams doing this well maintain a prompt evaluation harness: a set of representative inputs with expected output characteristics, run automatically against every prompt change. The signal is relative ("this version produces better outputs on our test set than the previous version") not absolute, because LLM output is probabilistic.
 
-## Context Window Management
+## Context window management
 
 Large context windows (128K+ tokens in current frontier models) create a tempting engineering pattern: stuff everything into the context and let the model figure it out. This pattern produces:
 - Unpredictable costs (token count directly determines cost)
@@ -54,7 +54,7 @@ Effective context management for production systems:
 
 **Context compression**: for multi-turn conversations, previous turn summarization rather than full history accumulation. The conversation history from turn 1 doesn't need to be in full detail by turn 20.
 
-## Fallback and Degradation Design
+## Fallback and degradation design
 
 LLM APIs fail. They return errors, they time out under load, they occasionally return nonsensical outputs. Production systems need explicit fallback behavior for each failure mode:
 
@@ -65,7 +65,7 @@ LLM APIs fail. They return errors, they time out under load, they occasionally r
 
 The fallback design question is the same one that applies to any external dependency: "what does graceful degradation look like?" Deciding this before the first production incident is significantly cheaper than deciding it during one.
 
-## The Cost Model
+## The cost model
 
 LLM operating costs are different from traditional compute costs. A few things that catch teams off guard:
 
@@ -76,8 +76,6 @@ LLM operating costs are different from traditional compute costs. A few things t
 **Latency and cost are correlated**: longer context and longer outputs take more time and cost more. Optimizing for cost usually improves latency, and vice versa.
 
 Build a unit economics model for your LLM features before production launch. Cost per request × expected request volume should be a number your engineering and product leads have seen and agreed to.
-
-*Building LLM-integrated features for enterprise production? [Discuss the operating requirements.](/contact)*
 
 ## Define a deployable configuration
 
@@ -122,6 +120,8 @@ Watch quality by task type and outcome, not only token volume. A higher abstenti
 Use a change log that describes user-visible behavior and the evidence behind the release decision. Avoid treating every prompt edit as equally risky, but require appropriate regression checks when it affects claims, tool use or output contracts. Lightweight review is still review when it asks the right question.
 
 Retire stale configurations and revoke unused credentials. Preserve the artifacts needed for legitimate historical investigation while respecting retention requirements. The result is an LLM service that can be operated like other consequential software: its dependencies are known, changes are testable, failures are recoverable and its cost is connected to accepted work.
+
+*Building LLM-integrated features for enterprise production? [Discuss the operating requirements.](/contact/)*
 
 ## Sources and further study
 

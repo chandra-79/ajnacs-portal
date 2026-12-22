@@ -10,7 +10,7 @@ A container-security program often begins with image scanning. Trivy or Snyk in 
 
 Both can contribute to a container-security program, but neither alone establishes the required posture. The gap between what they cover and what enterprise container security requires deserves explicit testing.
 
-## What Scanners Cover — and What They Don't
+## What scanners cover — and what they don't
 
 Trivy-class scanners catch:
 - Known CVEs in OS packages and application dependencies
@@ -47,7 +47,7 @@ Containers running with `privileged: true` for reasons that were valid during in
 
 Where are images coming from? Are base images pulled from verified registries? Is there an SBOM for container images in production? This is where the Log4Shell class of vulnerabilities lives — transitive dependencies you didn't know you had, in images you thought were clean.
 
-## Building a Container Security Baseline
+## Building a container security baseline
 
 A practical starting baseline for a container security program:
 
@@ -60,15 +60,13 @@ A practical starting baseline for a container security program:
 
 Not all of this needs to be in place on day one. Prioritize admission, provenance, network and runtime controls against the workload's threat model and operating capacity; no universal incident-frequency or cost ranking is established here.
 
-## The Human Side
+## The human side
 
 Technical controls without the operational knowledge to respond to them are incomplete.
 
 If your Falco alerts fire but nobody knows what to do, they create noise rather than signal. The response runbook for "Falco alert: unexpected outbound connection from production pod" needs to exist before the alert fires, not after.
 
 Build the detection and the response together. That's the part of container security that vendors don't sell you.
-
-*Evaluating your container security posture or building a Kubernetes security program? [Happy to dig into specifics.](/contact)*
 
 ## Separate image properties from runtime permissions
 
@@ -108,6 +106,8 @@ Close the review with specific controls, tested exceptions and known gaps. Prior
 | Needs investigation | 3 |
 
 **Figure method.** Synthetic 40-workload review: 28 + 5 + 4 + 3 = 40; selected baseline pass = 28/40 = 70%. Categories use first findings and do not establish absence of other risks.
+
+*Evaluating your container security posture or building a Kubernetes security program? [Happy to dig into specifics.](/contact/)*
 
 ## Further reading
 

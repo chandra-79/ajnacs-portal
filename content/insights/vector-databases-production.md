@@ -92,8 +92,6 @@ Questions worth answering before committing:
 
 These questions have good answers for PostgreSQL/pgvector (years of operational practice), reasonable answers for Qdrant and Weaviate (active development, documented procedures), and service-specific answers that must be checked for the selected managed offering.
 
-*Choosing or migrating a vector database for a production AI application? The right answer depends heavily on your existing stack and operational model. [Happy to think through the specific trade-offs.](/contact/)*
-
 ## Define recall against an exact filtered reference
 
 An approximate nearest-neighbor index trades some retrieval completeness for resource and latency benefits. Evaluate it against an exact search over the same eligible population using the same distance metric. For a tenant-restricted query, the reference set must contain only records that tenant is authorized to access. Comparing filtered approximate results with unfiltered exact results measures a different problem.
@@ -143,6 +141,8 @@ Add a failure case: restart a node or interrupt an indexing job in a disposable 
 Hybrid retrieval can improve exact-term queries, but fusion and reranking need their own evaluation. Keep lexical and vector candidate sets, fusion parameters and reranker versions reproducible. Test proper names, codes, ambiguous terms and questions with no answer in the corpus. A high-scoring passage is not proof that it supports the final answer.
 
 Publish the methodology and limitations with any performance chart. Distinguish synthetic fixtures from measured deployments and avoid turning a local benchmark into a universal product ranking. The durable selection criteria are correct eligible results, useful relevance, predictable operations and a recoverable data lifecycle.
+
+*Choosing or migrating a vector database for a production AI application? The right answer depends heavily on your existing stack and operational model. [Happy to think through the specific trade-offs.](/contact/)*
 
 ### Figure methodology
 

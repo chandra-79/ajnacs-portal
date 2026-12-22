@@ -78,8 +78,6 @@ Questions to answer before configuring replication:
 
 The answers map to a specific configuration. A workload requiring zero data loss and sub-minute failover needs synchronous replication with automated failover. A workload with heavy read traffic and tolerance for 1-2 second replication lag is a candidate for async read replicas.
 
-*Designing database replication for a new system or reviewing an existing configuration against availability requirements? [Happy to compare approaches.](/contact/)*
-
 ## Follow a write through the replication pipeline
 
 Write down the guarantee for each read path before drawing the topology. A catalog can show a price from a few seconds ago if the checkout rechecks it. An account screen reached directly after a password change has a different requirement. It may need to observe that specific transaction even when the usual replica is behind. A reporting query may allow ten minutes of staleness but must reconcile totals against a named cutoff. These are three different routing decisions even when the same database fleet supports them.
@@ -111,3 +109,5 @@ Start the recovery clock when customers first lose the promised service. Stop it
 Keep charts from both sides of the switchover. The former writer's final observations may disappear just when they become essential. Capture which standby was eligible, why the control plane chose it and how quickly the application abandoned old connections. Repeat with the previously preferred standby unavailable.
 
 Include write throughput during recovery.
+
+*Designing database replication for a new system or reviewing an existing configuration against availability requirements? [Happy to compare approaches.](/contact/)*

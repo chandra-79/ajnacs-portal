@@ -63,8 +63,6 @@ A useful default: start synchronous, add asynchronous messaging where you have a
 
 If none of these apply, a direct API call is probably the right choice.
 
-*Designing the integration strategy for a microservices system or evaluating a transition from synchronous to event-driven? The data model and consistency requirements shape the answer significantly. [Happy to think through the specifics.](/contact)*
-
 ## Define what the producer is allowed to promise
 
 An order-accepted event and an order-confirmed event can imply different business commitments. If stock must be reserved before confirmation, emitting an event does not remove that obligation. The user-visible state may need to remain pending until the reservation succeeds. Choose event names and API responses that communicate the actual state rather than making eventual work sound complete.
@@ -104,6 +102,8 @@ Use one row per event type: producer, authoritative entity, semantic meaning, sc
 Run the workflow with the broker unavailable, the relay stopped, and a consumer offline in a disposable environment. Confirm which requests can still be accepted and where durable work accumulates. Then restore each component and measure catch-up without overwhelming dependencies. A system that survives an outage but collapses during replay has not completed its recovery design.
 
 Use events where these obligations earn their cost: independent consumers, asynchronous work, durable processing intent, or explicit replay requirements. Keep synchronous interactions where the caller genuinely needs an immediate authoritative decision. A system can use both, with each boundary chosen for a clear reason.
+
+*Designing the integration strategy for a microservices system or evaluating a transition from synchronous to event-driven? The data model and consistency requirements shape the answer significantly. [Happy to think through the specifics.](/contact/)*
 
 ## Further reading and source boundaries
 

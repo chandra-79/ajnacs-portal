@@ -48,7 +48,7 @@ Initial snapshots can impose material source load and may hold locks or snapshot
 
 ### A hypothetical catch-up budget
 
-Suppose a source emits 2,000 changes per second and a consumer can apply 3,000 per second. During a ten-minute consumer outage, the backlog grows by 2,000 ×600 =1,200,000 changes. After restart, the net drain rate is 3,000 −2,000 =1,000 per second, so catching up takes 1,200 seconds, or twenty minutes. The chart shows backlog at restart, after ten minutes of recovery and after twenty: 1.2 million, 600,000 and zero.
+Suppose a source emits 2,000 changes per second and a consumer can apply 3,000 per second. During a ten-minute consumer outage, the backlog grows by 2,000 × 600 = 1,200,000 changes. After restart, the net drain rate is 3,000 − 2,000 = 1,000 per second, so catching up takes 1,200 seconds, or twenty minutes. The chart shows backlog at restart, after ten minutes of recovery and after twenty: 1.2 million, 600,000 and zero.
 
 These rates are synthetic and assume constant arrival and apply capacity, no further failures and retained source history. If apply throughput only equals incoming throughput, the backlog never shrinks. If the connector loses required log history, a new snapshot or other recovery path may be necessary. Capacity headroom and retention are therefore part of the freshness objective.
 

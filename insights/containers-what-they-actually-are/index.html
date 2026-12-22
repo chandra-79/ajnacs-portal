@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="DevSecOps"><img data-article-art="containers-what-they-actually-are" src="/assets/covers/containers-what-they-actually-are.svg?v=a5695d48bf91" width="1280" height="720" alt="Separate groups of processes use namespaces and cgroups for isolation and resource limits while sharing one host kernel." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#virtual-machines-vs-containers-the-actual-difference">Virtual Machines vs Containers: The Actual Difference</a></li><li><a href="#the-two-linux-features-that-make-containers-work">The Two Linux Features That Make Containers Work</a></li><li><a href="#container-images-layered-filesystems">Container Images: Layered Filesystems</a></li><li><a href="#what-docker-actually-does">What Docker Actually Does</a></li><li><a href="#why-this-matters-for-production">Why This Matters for Production</a></li><li><a href="#draw-the-boundary-from-the-process-outward">Draw the boundary from the process outward</a></li><li><a href="#distinguish-contention-from-enforcement">Distinguish contention from enforcement</a></li><li><a href="#check-startup-readiness-and-shutdown-separately">Check startup, readiness, and shutdown separately</a></li><li><a href="#compare-options-using-equal-workload-assumptions">Compare options using equal workload assumptions</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#virtual-machines-vs-containers-the-actual-difference">Virtual machines vs containers: The actual difference</a></li><li><a href="#the-two-linux-features-that-make-containers-work">The two Linux features that make containers work</a></li><li><a href="#container-images-layered-filesystems">Container images: Layered filesystems</a></li><li><a href="#what-docker-actually-does">What Docker actually does</a></li><li><a href="#why-this-matters-for-production">Why this matters for production</a></li><li><a href="#draw-the-boundary-from-the-process-outward">Draw the boundary from the process outward</a></li><li><a href="#distinguish-contention-from-enforcement">Distinguish contention from enforcement</a></li><li><a href="#check-startup-readiness-and-shutdown-separately">Check startup, readiness, and shutdown separately</a></li><li><a href="#compare-options-using-equal-workload-assumptions">Compare options using equal workload assumptions</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Containerization from the Ground Up</p>
       <ol><li aria-current="true"><a href="/insights/containers-what-they-actually-are/">What Containers Actually Are — Not the Marketing Version</a></li><li><a href="/insights/containers-production-dockerfiles/">Writing Production-Grade Dockerfiles: The Decisions That Actually Matter</a></li><li><a href="/insights/containers-networking/">Container Networking: How Containers Talk to Each Other and to the Outside World</a></li><li><a href="/insights/containers-kubernetes-fundamentals/">Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It</a></li><li><a href="/insights/containers-security/">Container Security: The Specific Misconfigurations That Open Production Systems to Attack</a></li></ol>
@@ -124,7 +124,7 @@ d.setAttribute('data-theme',t);
 <p><strong>Start latency and memory at equivalent load.</strong> Start the same service in a container and a VM using identical application versions. Measure time from launch to a healthy request and memory at steady state. Separate warm-start and cold-start results instead of averaging them together.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
 <p>Further reading: <a href="https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025-cncf-annual-cloud-native-survey/" rel="noopener" target="_blank">CNCF’s 2025 Annual Cloud Native Survey</a>.</p>
-<h2 id="virtual-machines-vs-containers-the-actual-difference"><a class="h-anchor" href="#virtual-machines-vs-containers-the-actual-difference" aria-hidden="true" tabindex="-1">#</a>Virtual Machines vs Containers: The Actual Difference</h2>
+<h2 id="virtual-machines-vs-containers-the-actual-difference"><a class="h-anchor" href="#virtual-machines-vs-containers-the-actual-difference" aria-hidden="true" tabindex="-1">#</a>Virtual machines vs containers: The actual difference</h2>
 <p>A virtual machine (VM) includes a full guest operating system — its own kernel, its own init process, its own drivers. The hypervisor (VMware, KVM, Hyper-V) runs below all guest OS instances and provides the illusion of dedicated hardware to each. The guest kernel is fully isolated from the host kernel.</p>
 <p>A container includes only the application and its dependencies — no kernel. The container shares the host OS kernel. It is isolated at the process level, not the kernel level.</p>
 <pre><code>Virtual Machine:                Container:
@@ -149,25 +149,25 @@ d.setAttribute('data-theme',t);
 <li>Containers have a smaller attack surface than VMs in some respects, but they share the host kernel, which means a kernel vulnerability affects all containers on the host</li>
 <li>You cannot run a Windows container on a Linux host (different kernels), but you can run multiple Linux distributions as containers on a Linux host (they share the kernel; the user-space libraries differ)</li>
 </ul>
-<h2 id="the-two-linux-features-that-make-containers-work"><a class="h-anchor" href="#the-two-linux-features-that-make-containers-work" aria-hidden="true" tabindex="-1">#</a>The Two Linux Features That Make Containers Work</h2>
+<h2 id="the-two-linux-features-that-make-containers-work"><a class="h-anchor" href="#the-two-linux-features-that-make-containers-work" aria-hidden="true" tabindex="-1">#</a>The two Linux features that make containers work</h2>
 <p>Containers are built on two Linux kernel features:</p>
 <p><strong>Namespaces</strong> provide isolation — making processes believe they have exclusive access to a resource. The following Linux namespace types are common in container discussions. Modern Linux also has the time namespace.</p>
 <p class="depth-reading"><a href="/deep-dives/networks/network-policy-verification/">Level 3 · Verify a workload isolation policy with a traffic matrix</a></p>
 <div class="table-wrap"><table><thead><tr><th>Namespace</th><th>What It Isolates</th></tr></thead><tbody><tr><td>PID</td><td>Process IDs — container processes start at PID 1</td></tr><tr><td>Network</td><td>Network interfaces, IP addresses, routing tables</td></tr><tr><td>Mount</td><td>Filesystem mount points</td></tr><tr><td>UTS</td><td>Hostname and domain name</td></tr><tr><td>IPC</td><td>Inter-process communication (shared memory, semaphores)</td></tr><tr><td>User</td><td>User and group IDs</td></tr><tr><td>Cgroup</td><td>Control group hierarchy</td></tr></tbody></table></div>
 <p><strong>Cgroups</strong> (control groups) enforce resource limits — preventing one container from consuming all available CPU or RAM.</p>
-<pre><code class="language-bash">## A container is just a process with namespaces applied
-## You can create one manually without Docker:
+<pre><code class="language-bash"># A container is just a process with namespaces applied
+# You can create one manually without Docker:
 unshare --pid --mount --net --fork bash
-## Now you&#39;re in an isolated PID and network namespace
+# Now you&#39;re in an isolated PID and network namespace
 
-## Docker does the same thing, plus:
-## - Image layer management
-## - Network bridge setup
-## - Volume mounting
-## - cgroup limits
-## - A pleasant API
+# Docker does the same thing, plus:
+# - Image layer management
+# - Network bridge setup
+# - Volume mounting
+# - cgroup limits
+# - A pleasant API
 </code></pre>
-<h2 id="container-images-layered-filesystems"><a class="h-anchor" href="#container-images-layered-filesystems" aria-hidden="true" tabindex="-1">#</a>Container Images: Layered Filesystems</h2>
+<h2 id="container-images-layered-filesystems"><a class="h-anchor" href="#container-images-layered-filesystems" aria-hidden="true" tabindex="-1">#</a>Container images: Layered filesystems</h2>
 <p>A container image is a layered filesystem. Instructions that change the filesystem can introduce filesystem layers. Instructions such as CMD record configuration metadata.</p>
 <pre><code class="language-dockerfile">FROM ubuntu:22.04        # Base layer from Ubuntu image
 RUN apt-get update \     # New layer: updated package lists
@@ -178,15 +178,15 @@ COPY app/ /app/          # New layer: your application code
 CMD [&quot;python3&quot;, &quot;/app/main.py&quot;]
 </code></pre>
 <p>When a container runs, a thin writable layer is added on top. Any writes go to this writable layer — the underlying layers remain unchanged. This is why multiple containers from the same image share the read-only layers in storage but have independent writable state.</p>
-<pre><code class="language-bash">## Inspect an image&#39;s layers
+<pre><code class="language-bash"># Inspect an image&#39;s layers
 docker history my-image:latest
 
-## See disk usage by images and containers
+# See disk usage by images and containers
 docker system df -v
 </code></pre>
-<h2 id="what-docker-actually-does"><a class="h-anchor" href="#what-docker-actually-does" aria-hidden="true" tabindex="-1">#</a>What Docker Actually Does</h2>
+<h2 id="what-docker-actually-does"><a class="h-anchor" href="#what-docker-actually-does" aria-hidden="true" tabindex="-1">#</a>What Docker actually does</h2>
 <p>Docker is a tool that wraps all of the above (namespace creation, cgroup configuration, image layer management, networking) into a usable interface. It is not the only container runtime: containerd, CRI-O, and podman are alternatives that Kubernetes commonly uses directly.</p>
-<pre><code class="language-bash">## Run a container with explicit resource limits
+<pre><code class="language-bash"># Run a container with explicit resource limits
 docker run \
   --cpus=&quot;2&quot;                    # max 2 CPU cores via cgroups
   --memory=&quot;512m&quot;               # max 512MB RAM via cgroups
@@ -195,12 +195,12 @@ docker run \
   -p 8080:8080 \               # port mapping via iptables
   my-service:latest
 
-## Inspect the actual namespaces and cgroups for a running container
+# Inspect the actual namespaces and cgroups for a running container
 docker inspect my-service
 Locate the workload&#39;s control group and identify the cgroup version first. On cgroup v2, inspect memory.max at its discovered path. Older cgroup v1 memory controllers expose memory.limit_in_bytes.
 ls /proc/&lt;container-pid&gt;/ns/
 </code></pre>
-<h2 id="why-this-matters-for-production"><a class="h-anchor" href="#why-this-matters-for-production" aria-hidden="true" tabindex="-1">#</a>Why This Matters for Production</h2>
+<h2 id="why-this-matters-for-production"><a class="h-anchor" href="#why-this-matters-for-production" aria-hidden="true" tabindex="-1">#</a>Why this matters for production</h2>
 <p>The kernel-sharing model has security implications. If a container runs as root, and a kernel vulnerability allows privilege escalation, the attacker has root on the host — affecting all other containers. This is why:</p>
 <ol>
 <li>Never run containers as root when avoidable</li>

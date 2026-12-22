@@ -79,8 +79,6 @@ GameDays are planned chaos engineering exercises run as team events — a time-b
 
 GameDays build confidence in system resilience and build team capability to handle incidents. Engineers who have practiced responding to injected failures respond more effectively to real ones.
 
-*Introducing chaos engineering to a reliability program or planning a first GameDay? The experiment design depends on the specific failure modes you most need to validate. [Happy to think through the approach.](/contact/)*
-
 ## Turn the experiment into a decision
 
 Choose a decision that the team will make from the evidence. If a payment dependency goes slow, the decision may be whether the service can retry within its existing deadline or needs to switch to a pending workflow. Use a representative test environment and a dependency with a controllable simulator for first runs. Define the system and data included in the exercise and the operator who can end it. The principles of chaos engineering describe steady-state behavior through measurable outputs and emphasize minimizing the effect of an experiment on customers. [Principles of Chaos Engineering](https://principlesofchaos.org/)
@@ -108,3 +106,5 @@ Validate side effects using accepted request IDs, compare the ledger and work qu
 Publish the baseline, exact test boundary, start and abort times, request count, thresholds and outcomes. If the exercise exposes a gap, nominate the owner, make one behavioral change and rerun the same comparison before exercising a second fault. For example, if pending orders cause retry pressure after recovery, validate that progress reporting and retry limits improve together. Include conditions this result leaves open, such as a longer outage, different traffic mix, or a simultaneous dependency failure. That list lets a future reader tell which next experiment is justified by the evidence.
 
 Keep the dashboard queries and exercise inputs under version control beside the result. An incident reviewer should be able to identify which build, simulator configuration and workload produced the charts. Timestamp manual observations separately so delays in recording an event do not shift the measured timeline.
+
+*Introducing chaos engineering to a reliability program or planning a first GameDay? The experiment design depends on the specific failure modes you most need to validate. [Happy to think through the approach.](/contact/)*

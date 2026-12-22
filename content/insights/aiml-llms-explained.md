@@ -16,7 +16,7 @@ Large language models are the most consequential technology development in AI si
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Transformer: The Architecture That Changed Everything
+## The transformer: The architecture that changed everything
 
 Every major language model (GPT, Claude, Llama, Gemini, Mistral) is built on the transformer architecture, introduced in the 2017 paper "Attention Is All You Need" by Vaswani et al.
 
@@ -30,7 +30,7 @@ The transformer has two main components:
 
 GPT, Claude, and most modern LLMs are decoder-only transformers.
 
-## Pretraining: What LLMs Actually Learn
+## Pretraining: What LLMs actually learn
 
 LLMs are pretrained on massive text corpora — trillions of tokens of web text, books, code, and scientific papers. The training objective is simple: predict the next token.
 
@@ -40,7 +40,7 @@ The result is a model with broad world knowledge and language capability encoded
 
 **Scale matters dramatically**: GPT-2 (2019, 1.5B parameters) could write coherent paragraphs. GPT-3 (2020, 175B parameters) could translate, answer questions and attempt simple code from a few examples in the prompt. Reliable instruction following came later, through the fine-tuning described below. Later proprietary models improved on selected evaluations. Compare published tasks, controls, and contamination checks. The GPT-4 report does not publish its parameter count.
 
-## Fine-Tuning and RLHF: From Predictor to Assistant
+## Fine-tuning and RLHF: From predictor to assistant
 
 A pretrained LLM predicts next tokens — it does not reliably follow instructions, maintain safe behavior, or produce helpful responses. Two additional training stages address this:
 
@@ -48,7 +48,7 @@ A pretrained LLM predicts next tokens — it does not reliably follow instructio
 
 **RLHF (Reinforcement Learning from Human Feedback)**: human raters evaluate model outputs for helpfulness, harmlessness, and honesty. A reward model is trained to predict human preferences. The LLM is then fine-tuned using reinforcement learning to maximize the reward model's score. This is the technique that produced the leap from GPT-3 to ChatGPT in terms of usability.
 
-## What LLMs Cannot Do: The Architectural Limits
+## What LLMs cannot do: The architectural limits
 
 Understanding limitations is more important than understanding capabilities for production decision-making.
 

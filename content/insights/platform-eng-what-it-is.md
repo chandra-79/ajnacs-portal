@@ -18,7 +18,7 @@ Platform engineering is one of the most discussed topics in enterprise technolog
 
 Further reading: [DORA’s software delivery performance metrics](https://dora.dev/guides/dora-metrics/).
 
-## Why Platform Engineering Emerged
+## Why platform engineering emerged
 
 The DevOps movement succeeded in establishing that development and operations should not be siloed functions. It did not fully answer the question of how to scale operational excellence across dozens or hundreds of application teams.
 
@@ -42,7 +42,7 @@ What an IDP typically provides:
 
 **Networking and security**: service mesh configuration, network policies, and certificate management that comply with security requirements automatically.
 
-## Platform Engineering vs DevOps vs SRE
+## Platform engineering vs DevOps vs SRE
 
 The distinctions that matter:
 
@@ -54,7 +54,7 @@ The distinctions that matter:
 
 An organization can have all three. Platform engineering provides the infrastructure and tooling; SRE provides the reliability standards and incident response; DevOps describes the cultural operating model connecting all of it.
 
-## The Product Mindset Distinction
+## The product mindset distinction
 
 The phrase "treat the platform as a product" appears in every platform engineering discussion. Here is what it means in practice:
 

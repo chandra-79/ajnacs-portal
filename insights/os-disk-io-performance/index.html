@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="Programming"><img data-article-art="os-disk-io-performance" src="/assets/covers/os-disk-io-performance.svg?v=37d82d7c27c1" width="1280" height="720" alt="A fixed-block-size Linux storage test relates queue depth to completed operations and tail latency." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-storage-stack">The Storage Stack</a></li><li><a href="#iostat-device-level-io-statistics">iostat — device-level I/O statistics</a></li><li><a href="#iotop-which-process-is-doing-the-io">iotop — which process is doing the I/O</a></li><li><a href="#fio-benchmarking-actual-storage-performance">fio — benchmarking actual storage performance</a></li><li><a href="#the-io-scheduler">The I/O Scheduler</a></li><li><a href="#diagnosing-slow-write-performance">Diagnosing Slow Write Performance</a></li><li><a href="#diagnosing-io-latency-spikes">Diagnosing I/O Latency Spikes</a></li><li><a href="#start-with-the-time-the-application-actually-waits">Start with the time the application actually waits</a></li><li><a href="#interpret-queue-depth-as-a-workload-measurement">Interpret queue depth as a workload measurement</a></li><li><a href="#use-pressure-data-to-confirm-impact-on-work">Use pressure data to confirm impact on work</a></li><li><a href="#design-a-storage-test-that-reproduces-the-production-constra">Design a storage test that reproduces the production constraint</a></li><li><a href="#require-a-falsifiable-explanation-for-a-change">Require a falsifiable explanation for a change</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-storage-stack">The storage stack</a></li><li><a href="#iostat-device-level-io-statistics">iostat — device-level I/O statistics</a></li><li><a href="#iotop-which-process-is-doing-the-io">iotop — which process is doing the I/O</a></li><li><a href="#fio-benchmarking-actual-storage-performance">fio — benchmarking actual storage performance</a></li><li><a href="#the-io-scheduler">The I/O scheduler</a></li><li><a href="#diagnosing-slow-write-performance">Diagnosing slow write performance</a></li><li><a href="#diagnosing-io-latency-spikes">Diagnosing I/O latency spikes</a></li><li><a href="#start-with-the-time-the-application-actually-waits">Start with the time the application actually waits</a></li><li><a href="#interpret-queue-depth-as-a-workload-measurement">Interpret queue depth as a workload measurement</a></li><li><a href="#use-pressure-data-to-confirm-impact-on-work">Use pressure data to confirm impact on work</a></li><li><a href="#design-a-storage-test-that-reproduces-the-production-constra">Design a storage test that reproduces the production constraint</a></li><li><a href="#require-a-falsifiable-explanation-for-a-change">Require a falsifiable explanation for a change</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Linux: A Complete Practical Course</p>
       <ol><li><a href="/insights/os-storage-management/">Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting</a></li><li aria-current="true"><a href="/insights/os-disk-io-performance/">Disk I/O Performance Analysis on Linux</a></li><li><a href="/insights/os-kernel-tuning-sysctl/">Kernel Tuning with sysctl: Memory, Networking, and I/O</a></li><li><a href="/insights/os-namespaces-cgroups/">Linux Namespaces and cgroups: The Foundation of Containers</a></li></ol>
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>IOPS and p99 at a fixed queue depth.</strong> At a fixed 4 KiB block size and queue depth, record IOPS, throughput and p99 latency. At 25,000 operations/s, throughput is about 102 MB/s in decimal units. A higher queue depth can increase throughput and worsen tails simultaneously.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="the-storage-stack"><a class="h-anchor" href="#the-storage-stack" aria-hidden="true" tabindex="-1">#</a>The Storage Stack</h2>
+<h2 id="the-storage-stack"><a class="h-anchor" href="#the-storage-stack" aria-hidden="true" tabindex="-1">#</a>The storage stack</h2>
 <p>Before measuring, understand what you are measuring. A write from an application travels through:</p>
 <ol>
 <li>Application buffer (write() call)</li>
@@ -134,21 +134,21 @@ d.setAttribute('data-theme',t);
 </ol>
 <p><code>iostat</code> and <code>iotop</code> observe traffic at the block device layer (between 3 and 4). They do not distinguish between page cache hits and actual device I/O. If your application has high throughput but low <code>iostat</code> numbers, the page cache is absorbing the writes.</p>
 <h2 id="iostat-device-level-io-statistics"><a class="h-anchor" href="#iostat-device-level-io-statistics" aria-hidden="true" tabindex="-1">#</a>iostat — device-level I/O statistics</h2>
-<pre><code class="language-bash">## Install
+<pre><code class="language-bash"># Install
 apt install sysstat
 
-## Basic: device utilization every 2 seconds
+# Basic: device utilization every 2 seconds
 iostat -d 2
 
-## Extended — the key diagnostic view
+# Extended — the key diagnostic view
 iostat -xz 2
-## -x: extended statistics
-## -z: omit devices with no activity
+# -x: extended statistics
+# -z: omit devices with no activity
 
-## Example output:
-## Device   r/s    w/s  rMB/s  wMB/s  rrqm/s  wrqm/s  %rrqm  %wrqm  r_await  w_await  aqu-sz  rareq-sz  wareq-sz  svctm  %util
-## nvme0n1  42.0  180.0   0.52   2.25     0.0    32.0    0.0   15.1     0.42    12.30    2.21      12.6      12.8    0.18   22.1
-## sdb       0.0    0.0    0.0    0.0     0.0     0.0    0.0    0.0     0.00     0.00    0.00       0.0       0.0    0.00    0.0
+# Example output:
+# Device   r/s    w/s  rMB/s  wMB/s  rrqm/s  wrqm/s  %rrqm  %wrqm  r_await  w_await  aqu-sz  rareq-sz  wareq-sz  svctm  %util
+# nvme0n1  42.0  180.0   0.52   2.25     0.0    32.0    0.0   15.1     0.42    12.30    2.21      12.6      12.8    0.18   22.1
+# sdb       0.0    0.0    0.0    0.0     0.0     0.0    0.0    0.0     0.00     0.00    0.00       0.0       0.0    0.00    0.0
 </code></pre>
 <p><strong>Key columns</strong>:</p>
 <ul>
@@ -158,54 +158,54 @@ iostat -xz 2
 <li><code>aqu-sz</code>: average queue depth. Read this alongside throughput and tail latency for the same request mix. Parallel devices can sustain multiple outstanding operations.</li>
 <li><code>%util</code> — percentage of time the device had at least one request in flight. For HDDs, 100% = saturated. For SSDs and NVMe, 100% is less meaningful because they can service multiple requests in parallel (check <code>aqu-sz</code> instead).</li>
 </ul>
-<pre><code class="language-bash">## Watch just the metrics that matter
+<pre><code class="language-bash"># Watch just the metrics that matter
 iostat -xz 1 | awk &#39;/Device/{header=1} header &amp;&amp; /nvme|sd/{print $1, &quot;r/s=&quot;$2, &quot;w/s=&quot;$3, &quot;await_r=&quot;$10, &quot;await_w=&quot;$11, &quot;%util=&quot;$NF}&#39;
 </code></pre>
 <h2 id="iotop-which-process-is-doing-the-io"><a class="h-anchor" href="#iotop-which-process-is-doing-the-io" aria-hidden="true" tabindex="-1">#</a>iotop — which process is doing the I/O</h2>
 <pre><code class="language-bash">apt install iotop
 
-## Interactive mode
+# Interactive mode
 sudo iotop
 
-## Non-interactive snapshot (useful in scripts)
+# Non-interactive snapshot (useful in scripts)
 sudo iotop -b -n 3 -o   # -b: batch, -n 3: 3 samples, -o: only processes with I/O
 
-## Keys in interactive mode:
-## o — toggle showing only processes with I/O
-## a — toggle accumulated vs current I/O
-## r — sort order
+# Keys in interactive mode:
+# o — toggle showing only processes with I/O
+# a — toggle accumulated vs current I/O
+# r — sort order
 </code></pre>
 <p>iotop answers &quot;which process is causing this I/O.&quot; This is the first question when <code>iostat</code> shows saturation but you do not know the culprit.</p>
 <h2 id="fio-benchmarking-actual-storage-performance"><a class="h-anchor" href="#fio-benchmarking-actual-storage-performance" aria-hidden="true" tabindex="-1">#</a>fio — benchmarking actual storage performance</h2>
 <p><code>fio</code> (Flexible I/O Tester) lets you measure what your storage can deliver, and test specific access patterns before deploying a workload.</p>
 <pre><code class="language-bash">apt install fio
 
-## Sequential read throughput (large file streaming, log reads)
+# Sequential read throughput (large file streaming, log reads)
 fio --name=seq-read --ioengine=libaio --direct=1 --rw=read \
     --bs=1M --size=4G --numjobs=1 --iodepth=32 \
     --filename=/data/fio-test --group_reporting
 
-## Sequential write throughput
+# Sequential write throughput
 fio --name=seq-write --ioengine=libaio --direct=1 --rw=write \
     --bs=1M --size=4G --numjobs=1 --iodepth=32 \
     --filename=/data/fio-test --group_reporting
 
-## Random read IOPS (database reads)
+# Random read IOPS (database reads)
 fio --name=rand-read --ioengine=libaio --direct=1 --rw=randread \
     --bs=4k --size=4G --numjobs=4 --iodepth=64 \
     --filename=/data/fio-test --group_reporting
 
-## Random write IOPS (database writes)
+# Random write IOPS (database writes)
 fio --name=rand-write --ioengine=libaio --direct=1 --rw=randwrite \
     --bs=4k --size=4G --numjobs=4 --iodepth=64 \
     --filename=/data/fio-test --group_reporting
 
-## Mixed 70/30 read/write — typical OLTP workload
+# Mixed 70/30 read/write — typical OLTP workload
 fio --name=mixed-oltp --ioengine=libaio --direct=1 --rw=randrw \
     --rwmixread=70 --bs=4k --size=4G --numjobs=4 --iodepth=64 \
     --filename=/data/fio-test --group_reporting
 
-## Latency test — 4K random reads, low queue depth (single-threaded app)
+# Latency test — 4K random reads, low queue depth (single-threaded app)
 fio --name=latency --ioengine=libaio --direct=1 --rw=randread \
     --bs=4k --size=512M --numjobs=1 --iodepth=1 \
     --filename=/data/fio-test --group_reporting --lat_percentiles=1
@@ -217,35 +217,35 @@ fio --name=latency --ioengine=libaio --direct=1 --rw=randread \
     lat (usec): 95.00th=[1221], 99.00th=[1533], 99.50th=[1713], 99.90th=[2212]
 </code></pre>
 <p>IOPS, bandwidth, and latency percentiles. The 99th and 99.9th latency percentiles matter more than averages for database workloads — those tail latencies are what users and queries experience.</p>
-<h2 id="the-io-scheduler"><a class="h-anchor" href="#the-io-scheduler" aria-hidden="true" tabindex="-1">#</a>The I/O Scheduler</h2>
+<h2 id="the-io-scheduler"><a class="h-anchor" href="#the-io-scheduler" aria-hidden="true" tabindex="-1">#</a>The I/O scheduler</h2>
 <p>The Linux block layer queues and reorders I/O requests before sending them to the device. The right scheduler depends on the device type.</p>
-<pre><code class="language-bash">## Check the scheduler for each device
+<pre><code class="language-bash"># Check the scheduler for each device
 cat /sys/block/sda/queue/scheduler
-## [mq-deadline] kyber none   — the one in brackets is active
+# [mq-deadline] kyber none   — the one in brackets is active
 
-## Available schedulers:
-## none         — no scheduling, submit directly (best for NVMe SSDs)
-## mq-deadline  — deadline-based, good for HDDs and SSDs
-## kyber        — targets latency, better for SSDs under mixed load
-## bfq          — fairness, good for desktop/multi-tenant environments
+# Available schedulers:
+# none         — no scheduling, submit directly (best for NVMe SSDs)
+# mq-deadline  — deadline-based, good for HDDs and SSDs
+# kyber        — targets latency, better for SSDs under mixed load
+# bfq          — fairness, good for desktop/multi-tenant environments
 
-## Change scheduler
+# Change scheduler
 echo none | sudo tee /sys/block/nvme0n1/queue/scheduler      # NVMe — use none
 echo mq-deadline | sudo tee /sys/block/sda/queue/scheduler   # HDD — use deadline
 
-## Make persistent (udev rule)
-## /etc/udev/rules.d/60-scheduler.rules
+# Make persistent (udev rule)
+# /etc/udev/rules.d/60-scheduler.rules
 ACTION==&quot;add|change&quot;, KERNEL==&quot;nvme*&quot;, ATTR{queue/scheduler}=&quot;none&quot;
 ACTION==&quot;add|change&quot;, KERNEL==&quot;sd*&quot;, ATTR{queue/scheduler}=&quot;mq-deadline&quot;
 </code></pre>
-<h2 id="diagnosing-slow-write-performance"><a class="h-anchor" href="#diagnosing-slow-write-performance" aria-hidden="true" tabindex="-1">#</a>Diagnosing Slow Write Performance</h2>
-<pre><code class="language-bash">## Is the page cache flushing to disk slowly?
+<h2 id="diagnosing-slow-write-performance"><a class="h-anchor" href="#diagnosing-slow-write-performance" aria-hidden="true" tabindex="-1">#</a>Diagnosing slow write performance</h2>
+<pre><code class="language-bash"># Is the page cache flushing to disk slowly?
 cat /proc/meminfo | grep -E &quot;Dirty|Writeback&quot;
-## High Dirty (several GB) = writes are buffered but not flushed
-## High Writeback = currently flushing to disk
+# High Dirty (several GB) = writes are buffered but not flushed
+# High Writeback = currently flushing to disk
 
-## Tuning page cache flush behavior
-## /etc/sysctl.conf
+# Tuning page cache flush behavior
+# /etc/sysctl.conf
 vm.dirty_ratio = 10          # writing processes participate at 10% of eligible memory
 vm.dirty_background_ratio = 5  # background writeback threshold at 5% of eligible memory
 vm.dirty_expire_centisecs = 3000  # flush pages older than 30 seconds
@@ -253,11 +253,11 @@ vm.dirty_writeback_centisecs = 500  # check for dirty pages every 5 seconds
 
 sysctl -p   # apply immediately
 
-## Measure the database’s actual cache and durability behavior.
-## PostgreSQL uses shared buffers and can benefit from the operating system page cache.
-## Keep durability settings enabled and measure the end-to-end commit latency.
+# Measure the database’s actual cache and durability behavior.
+# PostgreSQL uses shared buffers and can benefit from the operating system page cache.
+# Keep durability settings enabled and measure the end-to-end commit latency.
 </code></pre>
-<h2 id="diagnosing-io-latency-spikes"><a class="h-anchor" href="#diagnosing-io-latency-spikes" aria-hidden="true" tabindex="-1">#</a>Diagnosing I/O Latency Spikes</h2>
+<h2 id="diagnosing-io-latency-spikes"><a class="h-anchor" href="#diagnosing-io-latency-spikes" aria-hidden="true" tabindex="-1">#</a>Diagnosing I/O latency spikes</h2>
 <p>Latency spikes (not sustained high latency) are usually caused by:</p>
 <ol>
 <li><strong>Write-back flushes</strong>: the page cache flushes a burst of dirty pages</li>
@@ -265,11 +265,11 @@ sysctl -p   # apply immediately
 <li><strong>Snapshots</strong>: LVM/EBS snapshots causing copy-on-write delays</li>
 <li><strong>Network storage</strong>: EBS, NFS, or iSCSI network hiccups</li>
 </ol>
-<pre><code class="language-bash">## Capture per-request latency with blktrace
+<pre><code class="language-bash"># Capture per-request latency with blktrace
 sudo blktrace -d /dev/nvme0n1 -o trace -- sleep 10
 blkparse trace.blktrace.0 | grep &quot;D A&quot; | awk &#39;{print $7}&#39; | sort -n | tail -20
 
-## Per-request histogram with bpftrace (requires kernel 4.9+)
+# Per-request histogram with bpftrace (requires kernel 4.9+)
 sudo bpftrace -e &#39;
   kprobe:blk_mq_start_request { @start[arg0] = nsecs; }
   kprobe:blk_account_io_done /@start[arg0]/ {

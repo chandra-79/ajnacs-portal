@@ -12,13 +12,13 @@ Every programming language is a set of agreements between you and the machine �
 
 Before picking a language, it is worth spending an hour with the model that all languages share.
 
-## What a CPU Actually Does
+## What a CPU actually does
 
 A sequential instruction stream is a useful introductory model. Modern CPUs can overlap, speculate on, and reorder internal execution while preserving the architecture's required observable behavior. Examples include moving values, arithmetic, comparisons and branches. This is an introductory subset: real instruction sets also include operations such as floating-point computation, vector processing and atomic memory access, with architecture-specific semantics.
 
 Everything a program does (displaying a web page, training a machine learning model, running a database query) is built from combinations of those primitive operations. The programming language is what lets you describe complex behavior without writing every primitive operation by hand.
 
-## Memory: The Two Models
+## Memory: The two models
 
 The most consequential thing a programming language decides is how it manages memory: where data lives and who is responsible for reclaiming it when it is no longer needed.
 
@@ -31,7 +31,7 @@ Languages differ fundamentally in how they handle this:
 - **Java, Python, Go, JavaScript**: a garbage collector manages heap memory automatically. Runtime management changes allocation and reclamation costs; actual performance depends on implementation and workload.
 - **Rust**: safe Rust uses ownership and borrowing rules to provide memory-safety guarantees without requiring a tracing garbage collector. Unsafe code and foreign interfaces carry additional obligations, and memory leaks are still possible. Runtime performance depends on the program.
 
-## Types: What the Language Knows About Your Data
+## Types: What the language knows about your data
 
 Every value in a program has a type — an integer, a string of characters, a floating-point number, a boolean, a more complex data structure. Languages differ in when they check types:
 
@@ -41,7 +41,7 @@ Every value in a program has a type — an integer, a string of characters, a fl
 
 Neither is universally better. Static checking can catch useful classes of mistakes in shared codebases, while dynamically typed languages also support substantial production systems.
 
-## Compiled vs Interpreted
+## Compiled vs interpreted
 
 **Ahead-of-time compilation**, commonly used for C, C++, Go and Rust, translates a program before execution, often to machine code. It changes startup and optimization opportunities, but does not guarantee that an arbitrary program is fast.
 
@@ -49,7 +49,7 @@ Neither is universally better. Static checking can catch useful classes of mista
 
 **Just-in-time compilation** produces machine code during execution. Common JVM and JavaScript engine configurations combine interpretation and compilation, but implementations and modes differ, including ahead-of-time options. Warm-up and optimization can affect measured performance.
 
-## Why This Matters Before You Start
+## Why this matters before you start
 
 Knowing this model helps explain why Python-level loops can incur more runtime overhead than comparable compiled loops, while work delegated to native libraries may behave differently. It also explains why object representation affects memory use and why an invalid memory access in a C program may cause a segmentation fault. That context turns error messages from frustrating noise into diagnostic information.
 

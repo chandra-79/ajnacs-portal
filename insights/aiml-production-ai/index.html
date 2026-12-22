@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="aiml-production-ai" src="/assets/covers/aiml-production-ai.svg?v=f438d4971d7d" width="1280" height="720" alt="A production AI score counts an answer as accepted only if it passes a quality rubric and arrives within the serving latency objective." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#model-serving-the-inference-infrastructure">Model Serving: The Inference Infrastructure</a></li><li><a href="#latency-optimization">Latency Optimization</a></li><li><a href="#cost-management-at-scale">Cost Management at Scale</a></li><li><a href="#monitoring-in-production">Monitoring in Production</a></li><li><a href="#governance-the-non-negotiable-foundation">Governance: The Non-Negotiable Foundation</a></li><li><a href="#give-the-service-an-end-to-end-deadline">Give the service an end-to-end deadline</a></li><li><a href="#measure-cost-against-accepted-work">Measure cost against accepted work</a></li><li><a href="#decide-how-the-system-pauses-and-recovers">Decide how the system pauses and recovers</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#model-serving-the-inference-infrastructure">Model serving: The inference infrastructure</a></li><li><a href="#latency-optimization">Latency optimization</a></li><li><a href="#cost-management-at-scale">Cost management at scale</a></li><li><a href="#monitoring-in-production">Monitoring in production</a></li><li><a href="#governance-the-non-negotiable-foundation">Governance: The non-negotiable foundation</a></li><li><a href="#give-the-service-an-end-to-end-deadline">Give the service an end-to-end deadline</a></li><li><a href="#measure-cost-against-accepted-work">Measure cost against accepted work</a></li><li><a href="#decide-how-the-system-pauses-and-recovers">Decide how the system pauses and recovers</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">AI, ML, LLMs, and Neural Networks: A Practitioner&#39;s Introduction</p>
       <ol><li><a href="/insights/aiml-what-is-machine-learning/">What Machine Learning Actually Is — Before the Hype and After the Buzzwords</a></li><li><a href="/insights/aiml-neural-networks/">Neural Networks Explained: What They Are, How They Learn, and Why They Work</a></li><li><a href="/insights/aiml-llms-explained/">Large Language Models: What They Are, How They Are Built, and What They Cannot Do</a></li><li><a href="/insights/aiml-rag-and-prompting/">RAG, Prompting, and Building Applications on LLMs: The Practitioner&#39;s Guide</a></li><li aria-current="true"><a href="/insights/aiml-production-ai/">Putting AI in Production: What Enterprise AI Deployment Actually Requires</a></li></ol>
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Quality at production latency.</strong> Count responses that pass your evaluation rubric and meet the latency objective. If 920 of 1,000 traffic-representative requests do both, the joint pass rate is 92%. Keep quality failures, timeouts and failed fallbacks visible as separate counts.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="model-serving-the-inference-infrastructure"><a class="h-anchor" href="#model-serving-the-inference-infrastructure" aria-hidden="true" tabindex="-1">#</a>Model Serving: The Inference Infrastructure</h2>
+<h2 id="model-serving-the-inference-infrastructure"><a class="h-anchor" href="#model-serving-the-inference-infrastructure" aria-hidden="true" tabindex="-1">#</a>Model serving: The inference infrastructure</h2>
 <p>Inference (using the model to make predictions) in production is different from inference in development:</p>
 <ul>
 <li><strong>Latency requirements</strong>: a user-facing application may require &lt; 500ms end-to-end. A batch analytics job may tolerate hours.</li>
@@ -133,15 +133,15 @@ d.setAttribute('data-theme',t);
 <p><strong>Self-hosted models</strong>: for cost-sensitive or privacy-sensitive workloads, running open-weight models (Llama, Mistral, Qwen) on your own GPU infrastructure can reduce per-result costs at sufficient utilization and acceptable quality, while adding infrastructure and operational work. Typical serving stack: vLLM or TGI (Text Generation Inference) running on NVIDIA A100s or H100s.</p>
 <p><strong>API-based models</strong> move inference infrastructure to a provider. The application still owns service integration, reliability and access controls. Compare observed charges, data residency and service limits for the intended workload.</p>
 <p><strong>Hybrid</strong>: use API-based models for low-volume, high-quality use cases; self-hosted models for high-volume, cost-sensitive workloads.</p>
-<h2 id="latency-optimization"><a class="h-anchor" href="#latency-optimization" aria-hidden="true" tabindex="-1">#</a>Latency Optimization</h2>
-<pre><code class="language-python">## Key levers for LLM latency:
+<h2 id="latency-optimization"><a class="h-anchor" href="#latency-optimization" aria-hidden="true" tabindex="-1">#</a>Latency optimization</h2>
+<pre><code class="language-python"># Key levers for LLM latency:
 
-## 1. Reduce prompt size
-## Every token in = latency + cost
-## Compress system prompts; don&#39;t include unnecessary context
+# 1. Reduce prompt size
+# Every token in = latency + cost
+# Compress system prompts; don&#39;t include unnecessary context
 
-## 2. Streaming responses
-## Stream tokens as they are generated rather than waiting for completion
+# 2. Streaming responses
+# Stream tokens as they are generated rather than waiting for completion
 import anthropic
 
 client = anthropic.Anthropic()
@@ -153,13 +153,13 @@ with client.messages.stream(
     for text in stream.text_stream:
         yield text   # send to user immediately
 
-## 3. Caching
-## Cache embeddings and responses for repeated queries
-## Semantic caching: cache responses for semantically similar queries
-## (GPTCache, Momento, Redis with embedding-based lookup)
+# 3. Caching
+# Cache embeddings and responses for repeated queries
+# Semantic caching: cache responses for semantically similar queries
+# (GPTCache, Momento, Redis with embedding-based lookup)
 
-## 4. Parallel retrieval
-## Run RAG retrieval in parallel with model warm-up
+# 4. Parallel retrieval
+# Run RAG retrieval in parallel with model warm-up
 import asyncio
 
 async def handle_request(query: str):
@@ -167,14 +167,14 @@ async def handle_request(query: str):
     # ... other prep work ...
     documents = await retrieval_task
 </code></pre>
-<h2 id="cost-management-at-scale"><a class="h-anchor" href="#cost-management-at-scale" aria-hidden="true" tabindex="-1">#</a>Cost Management at Scale</h2>
+<h2 id="cost-management-at-scale"><a class="h-anchor" href="#cost-management-at-scale" aria-hidden="true" tabindex="-1">#</a>Cost management at scale</h2>
 <p>LLM costs are token costs. The inputs (prompt + context) and outputs (generated tokens) are both billed.</p>
-<pre><code class="language-python">## Cost estimation before you scale
+<pre><code class="language-python"># Cost estimation before you scale
 input_tokens_per_request = 2000   # system prompt + context + user query
 output_tokens_per_request = 500   # generated response
 requests_per_day = 100_000
 
-## Illustrative rates for the worksheet, independent of any provider price
+# Illustrative rates for the worksheet, independent of any provider price
 input_cost_per_1k = 0.005
 output_cost_per_1k = 0.015
 
@@ -185,7 +185,7 @@ daily_cost = (
 
 monthly_cost = daily_cost * 30
 print(f&quot;Estimated monthly: ${monthly_cost:,.0f}&quot;)
-## With these numbers: $52,500 over 30 days
+# With these numbers: $52,500 over 30 days
 </code></pre>
 <p><strong>Cost reduction approaches</strong>:</p>
 <ul>
@@ -195,7 +195,7 @@ print(f&quot;Estimated monthly: ${monthly_cost:,.0f}&quot;)
 <li>Self-hosted open-weight models for high-volume workloads</li>
 <li>Output length limits (set <code>max_tokens</code> aggressively for tasks where short answers are correct)</li>
 </ul>
-<h2 id="monitoring-in-production"><a class="h-anchor" href="#monitoring-in-production" aria-hidden="true" tabindex="-1">#</a>Monitoring in Production</h2>
+<h2 id="monitoring-in-production"><a class="h-anchor" href="#monitoring-in-production" aria-hidden="true" tabindex="-1">#</a>Monitoring in production</h2>
 <p>AI systems need a monitoring layer beyond standard application metrics:</p>
 <p><strong>Output quality monitoring</strong>:</p>
 <ul>
@@ -214,7 +214,7 @@ print(f&quot;Estimated monthly: ${monthly_cost:,.0f}&quot;)
 - Error rate
 - Cache hit rate
 </code></pre>
-<h2 id="governance-the-non-negotiable-foundation"><a class="h-anchor" href="#governance-the-non-negotiable-foundation" aria-hidden="true" tabindex="-1">#</a>Governance: The Non-Negotiable Foundation</h2>
+<h2 id="governance-the-non-negotiable-foundation"><a class="h-anchor" href="#governance-the-non-negotiable-foundation" aria-hidden="true" tabindex="-1">#</a>Governance: The non-negotiable foundation</h2>
 <p>Enterprise AI systems require governance that most PoC projects do not have:</p>
 <p><strong>Data boundary definition</strong>: what data can be sent to which model providers? Internal customer data may be prohibited from external API models under GDPR, HIPAA, or internal policy. Define this before building.</p>
 <p><strong>Access controls</strong>: not all users should have access to all AI capabilities. Role-based access at the AI API layer.</p>

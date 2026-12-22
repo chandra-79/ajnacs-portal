@@ -118,8 +118,6 @@ db.createCollection("orders", {
 
 This isn't a substitute for application validation, but it's a last line of defense against malformed data entering your collections.
 
-*Reviewing a MongoDB schema design or migrating from relational to document? [Happy to walk through the trade-offs.](/contact/)*
-
 ## Model the update boundary before choosing the shape
 
 Embedding is valuable when data has a shared lifecycle and a bounded size. Referencing is useful when independent access, growth or update ownership makes one document an awkward boundary. A schema review should therefore list the reads and writes, not just draw a hierarchy. Two values that appear together in a screen do not necessarily belong to the same mutation or retention boundary.
@@ -163,6 +161,8 @@ Multi-document transactions can be the correct design when the invariant spans i
 Take one workflow and write three alternatives: embed everything, reference independent entities, and embed only an immutable snapshot with a live reference. For each, list the number of reads, required atomic changes, expected size growth and correction mechanism. Add one hot customer, one unusually large order and one independent product update to the fixture.
 
 Implement the smallest representative slice and measure latency, document size and write conflicts. Test schema evolution and recovery from a timeout after a possible commit. Document the choice with its rejected alternatives and the threshold that would trigger a redesign. A good schema is one whose boundaries continue to match the product's invariants as data grows, not one that avoids joins or transactions at any cost.
+
+*Reviewing a MongoDB schema design or migrating from relational to document? [Happy to walk through the trade-offs.](/contact/)*
 
 ### Figure methodology
 

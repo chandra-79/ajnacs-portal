@@ -19,7 +19,7 @@ The audit subsystem has three parts:
 3. **audit tools**: `auditctl` (rule management), `ausearch` (querying logs), `aureport` (summarizing), `audit2allow`/`audit2why` (SELinux integration)
 
 ```bash
-## Install and start
+# Install and start
 apt install auditd audispd-plugins   # Debian/Ubuntu
 dnf install audit                     # RHEL/Fedora
 
@@ -27,41 +27,41 @@ systemctl enable auditd
 # Start using the service procedure supported by the distribution.
 # On RHEL, consult its auditd service-management guidance.
 
-## Check status
+# Check status
 auditctl -s
-## Shows: enabled state, pid, rate limit, backlog
+# Shows: enabled state, pid, rate limit, backlog
 
-## View current rules
+# View current rules
 auditctl -l
 ```
 
-## Writing Audit Rules
+## Writing audit rules
 
 Rules tell the kernel what to log. They are defined in `/etc/audit/rules.d/` (persistent) or added live with `auditctl` (not persistent across reboot unless included in the configured rule-loading process).
 
 ```text
-## /etc/audit/rules.d/99-production.rules
+# /etc/audit/rules.d/99-production.rules
 
-## Optional final rule only after validation: lock configuration until reboot
-## (comment out during initial setup, enable for production)
-## -e 2
+# Optional final rule only after validation: lock configuration until reboot
+# (comment out during initial setup, enable for production)
+# -e 2
 
-## ── Syscall rules ──
+# ── Syscall rules ──
 
-## Observe selected executable launches with effective UID zero
+# Observe selected executable launches with effective UID zero
 -a always,exit -F arch=b64 -F euid=0 -S execve -k root-commands
 
-## Observe execve calls for any user (potentially high volume)
+# Observe execve calls for any user (potentially high volume)
 -a always,exit -F arch=b64 -S execve -k all-commands
 
-## Log privilege escalation (sudo, su)
+# Log privilege escalation (sudo, su)
 -w /usr/bin/sudo -p x -k privilege-escalation
 -w /usr/bin/su -p x -k privilege-escalation
 
-## ── File watch rules (-w = watch) ──
-## -p: rwxa — read, write, execute, attribute change
+# ── File watch rules (-w = watch) ──
+# -p: rwxa — read, write, execute, attribute change
 
-## Critical config files
+# Critical config files
 -w /etc/passwd -p wa -k identity
 -w /etc/shadow -p wa -k identity
 -w /etc/group -p wa -k identity
@@ -69,29 +69,29 @@ Rules tell the kernel what to log. They are defined in `/etc/audit/rules.d/` (pe
 -w /etc/sudoers -p wa -k privilege-escalation
 -w /etc/sudoers.d/ -p wa -k privilege-escalation
 
-## SSH configuration changes
+# SSH configuration changes
 -w /etc/ssh/sshd_config -p wa -k ssh-config
 -w /root/.ssh/ -p wa -k ssh-keys
 
-## Network configuration
+# Network configuration
 -w /etc/hosts -p wa -k network-config
 -w /etc/network/ -p wa -k network-config
 
-## Crontab modifications (persistence mechanism)
+# Crontab modifications (persistence mechanism)
 -w /etc/cron.d/ -p wa -k cron
 -w /var/spool/cron/ -p wa -k cron
 -w /etc/crontab -p wa -k cron
 
-## Kernel module activity (one signal, not complete rootkit detection)
+# Kernel module activity (one signal, not complete rootkit detection)
 -w /sbin/insmod -p x -k kernel-modules
 -w /sbin/rmmod -p x -k kernel-modules
 -a always,exit -F arch=b64 -S init_module -S finit_module -S delete_module -k kernel-modules
 
-## Failed file access attempts (reconnaissance detection)
+# Failed file access attempts (reconnaissance detection)
 -a always,exit -F arch=b64 -S open -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access-denied
 -a always,exit -F arch=b64 -S open -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access-denied
 
-## Mount and unmount (detecting unauthorised storage)
+# Mount and unmount (detecting unauthorised storage)
 -a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k mounts
 -a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=unset -k mounts
 
@@ -104,31 +104,31 @@ augenrules --load   # loads all files in /etc/audit/rules.d/
 auditctl -l         # verify loaded
 ```
 
-## Querying Audit Logs
+## Querying audit logs
 
 ```bash
-## Search by key (the -k tag from your rules)
+# Search by key (the -k tag from your rules)
 ausearch -k identity              # changes to /etc/passwd etc.
 ausearch -k privilege-escalation  # sudo/su usage
 ausearch -k root-commands         # commands run as root
 
-## Search by key with time filter
+# Search by key with time filter
 ausearch -k identity -ts yesterday -te today
 
-## Search by user
+# Search by user
 ausearch -ua 1000    # by UID
 ausearch -ua john    # by username
 
-## Search for specific executable
+# Search for specific executable
 ausearch -x /bin/bash
 
-## Search for login failures
+# Search for login failures
 ausearch -m USER_LOGIN --success no
 
-## Pipe to aureport for summary
+# Pipe to aureport for summary
 ausearch -k root-commands | aureport -x --summary
 
-## Standard report formats
+# Standard report formats
 aureport                             # overall summary
 aureport -l                          # login report
 aureport -x                          # executable report
@@ -139,28 +139,28 @@ aureport --failed                    # failed events only
 aureport -l --failed -ts last-week   # failed logins last week
 ```
 
-## Reading Raw Audit Events
+## Reading raw audit events
 
 ```bash
-## Illustrative raw event fields, not a captured customer record:
-## type=SYSCALL msg=audit(1717495200.123:4521): arch=c000003e syscall=59
-## success=yes exit=0 a0=7f1234 a1=7f5678 a2=7f9abc a3=0
-## items=3 ppid=12345 pid=12346 auid=1000 uid=0 gid=0 euid=0
-## suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=42
-## comm="sudo" exe="/usr/bin/sudo" key="privilege-escalation"
+# Illustrative raw event fields, not a captured customer record:
+# type=SYSCALL msg=audit(1717495200.123:4521): arch=c000003e syscall=59
+# success=yes exit=0 a0=7f1234 a1=7f5678 a2=7f9abc a3=0
+# items=3 ppid=12345 pid=12346 auid=1000 uid=0 gid=0 euid=0
+# suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=42
+# comm="sudo" exe="/usr/bin/sudo" key="privilege-escalation"
 
-## Fields:
-## auid  = audit UID — the original login user (does not change with sudo)
-## uid   = real UID; euid is the effective UID
-## exe   = path of the executable
-## comm  = command name
-## key   = the -k tag from your rule
+# Fields:
+# auid  = audit UID — the original login user (does not change with sudo)
+# uid   = real UID; euid is the effective UID
+# exe   = path of the executable
+# comm  = command name
+# key   = the -k tag from your rule
 
-## Translate UIDs to names in ausearch output
+# Translate UIDs to names in ausearch output
 ausearch -k root-commands --interpret   # -i shorthand
 ```
 
-## Centralizing Logs and Protecting Them
+## Centralizing logs and protecting them
 
 Audit logs on the local machine can be tampered with by a root-level attacker. Forward them to an external SIEM or log aggregator immediately.
 
@@ -175,15 +175,15 @@ admin_space_left_action = suspend
 
 Email requires working notification delivery. Suspending logging loses coverage; a different policy may sacrifice service availability instead. Define and test thresholds, notification recipients, retention, and the acceptable failure response. Kernel rate limits belong in audit rules (`-r`), not a `rate_limit` entry in `auditd.conf`; a nonzero limit can discard evidence and must not be treated as harmless flood protection.
 
-## Immutable Rules
+## Immutable rules
 
 Where the approved control design requires it, immutable mode can prevent audit-rule changes until reboot. It is not a universal certification requirement, and reboot evidence itself depends on collection coverage.
 
 ```text
-## Last line of /etc/audit/rules.d/99-production.rules
+# Last line of /etc/audit/rules.d/99-production.rules
 -e 2
-## This makes the rule list locked until reboot
-## Attempts to change locked rules are denied until reboot
+# This makes the rule list locked until reboot
+# Attempts to change locked rules are denied until reboot
 
 ```
 
@@ -191,7 +191,7 @@ Verify from a shell:
 
 ```bash
 auditctl -s | grep "enabled"
-## enabled 2 = immutable mode active
+# enabled 2 = immutable mode active
 ```
 
 ## Map evidence to an explicit control objective

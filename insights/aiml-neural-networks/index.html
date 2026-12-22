@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="aiml-neural-networks" src="/assets/covers/aiml-neural-networks.svg?v=5c0faef9b187" width="1280" height="720" alt="One training update makes a prediction, compares it to its target, propagates gradients backward, and updates weights before repeating." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-basic-unit-the-artificial-neuron">The Basic Unit: The Artificial Neuron</a></li><li><a href="#why-activation-functions-matter">Why Activation Functions Matter</a></li><li><a href="#layers-organizing-neurons-into-networks">Layers: Organizing Neurons into Networks</a></li><li><a href="#how-learning-works-loss-gradient-descent-backpropagation">How Learning Works: Loss, Gradient Descent, Backpropagation</a></li><li><a href="#what-quottrainingquot-looks-like-operationally">What &quot;Training&quot; Looks Like Operationally</a></li><li><a href="#why-neural-networks-generalize">Why Neural Networks Generalize</a></li><li><a href="#follow-one-training-update-all-the-way-through">Follow one training update all the way through</a></li><li><a href="#match-the-output-head-to-the-target">Match the output head to the target</a></li><li><a href="#check-that-the-implementation-can-learn-before-tuning-it">Check that the implementation can learn before tuning it</a></li><li><a href="#use-error-inspection-to-decide-what-to-change">Use error inspection to decide what to change</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-basic-unit-the-artificial-neuron">The basic unit: The artificial neuron</a></li><li><a href="#why-activation-functions-matter">Why activation functions matter</a></li><li><a href="#layers-organizing-neurons-into-networks">Layers: Organizing neurons into networks</a></li><li><a href="#how-learning-works-loss-gradient-descent-backpropagation">How learning works: Loss, gradient descent, backpropagation</a></li><li><a href="#what-quottrainingquot-looks-like-operationally">What &quot;training&quot; looks like operationally</a></li><li><a href="#why-neural-networks-generalize">Why neural networks generalize</a></li><li><a href="#follow-one-training-update-all-the-way-through">Follow one training update all the way through</a></li><li><a href="#match-the-output-head-to-the-target">Match the output head to the target</a></li><li><a href="#check-that-the-implementation-can-learn-before-tuning-it">Check that the implementation can learn before tuning it</a></li><li><a href="#use-error-inspection-to-decide-what-to-change">Use error inspection to decide what to change</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">AI, ML, LLMs, and Neural Networks: A Practitioner&#39;s Introduction</p>
       <ol><li><a href="/insights/aiml-what-is-machine-learning/">What Machine Learning Actually Is — Before the Hype and After the Buzzwords</a></li><li aria-current="true"><a href="/insights/aiml-neural-networks/">Neural Networks Explained: What They Are, How They Learn, and Why They Work</a></li><li><a href="/insights/aiml-llms-explained/">Large Language Models: What They Are, How They Are Built, and What They Cannot Do</a></li><li><a href="/insights/aiml-rag-and-prompting/">RAG, Prompting, and Building Applications on LLMs: The Practitioner&#39;s Guide</a></li><li><a href="/insights/aiml-production-ai/">Putting AI in Production: What Enterprise AI Deployment Actually Requires</a></li></ol>
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Generalization gap.</strong> Use disjoint training and validation sets. An accuracy of 96% on training data and 84% on validation data gives a 12-percentage-point gap. Compare both against a simple baseline and inspect class-level errors before changing the network.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="the-basic-unit-the-artificial-neuron"><a class="h-anchor" href="#the-basic-unit-the-artificial-neuron" aria-hidden="true" tabindex="-1">#</a>The Basic Unit: The Artificial Neuron</h2>
+<h2 id="the-basic-unit-the-artificial-neuron"><a class="h-anchor" href="#the-basic-unit-the-artificial-neuron" aria-hidden="true" tabindex="-1">#</a>The basic unit: The artificial neuron</h2>
 <p>An artificial neuron performs a simple computation: it takes multiple input values, multiplies each by a weight, sums the weighted inputs, adds a bias, and passes the result through an activation function.</p>
 <pre><code>output = activation_function(w1*x1 + w2*x2 + w3*x3 + ... + bias)
 </code></pre>
@@ -135,13 +135,13 @@ d.setAttribute('data-theme',t);
 <li><code>activation_function</code> introduces non-linearity</li>
 </ul>
 <p>The weights and bias are parameters that training adjusts. A single neuron followed by a threshold can represent a linear decision boundary. A network with nonlinear activations can represent more complex boundaries, depending on its architecture and training.</p>
-<h2 id="why-activation-functions-matter"><a class="h-anchor" href="#why-activation-functions-matter" aria-hidden="true" tabindex="-1">#</a>Why Activation Functions Matter</h2>
+<h2 id="why-activation-functions-matter"><a class="h-anchor" href="#why-activation-functions-matter" aria-hidden="true" tabindex="-1">#</a>Why activation functions matter</h2>
 <p>A stack composed only of affine layers, each with weights and a bias, still computes one affine transformation. Nonlinear activations allow layers to represent more complex relationships.</p>
 <p><strong>ReLU</strong> (Rectified Linear Unit): <code>f(x) = max(0, x)</code>. The most commonly used activation in hidden layers. Simple, computationally cheap, and empirically effective.</p>
 <p><strong>Sigmoid</strong>: <code>f(x) = 1 / (1 + e^(-x))</code>. Squashes output to (0, 1). Used in binary classification output layers.</p>
 <p><strong>Softmax</strong>: normalizes a vector of values to probabilities that sum to 1. Used in multi-class classification output layers.</p>
 <p><strong>GELU</strong> (Gaussian Error Linear Unit): used in transformer models (GPT, BERT). Smoother than ReLU; empirically performs better for language tasks.</p>
-<h2 id="layers-organizing-neurons-into-networks"><a class="h-anchor" href="#layers-organizing-neurons-into-networks" aria-hidden="true" tabindex="-1">#</a>Layers: Organizing Neurons into Networks</h2>
+<h2 id="layers-organizing-neurons-into-networks"><a class="h-anchor" href="#layers-organizing-neurons-into-networks" aria-hidden="true" tabindex="-1">#</a>Layers: Organizing neurons into networks</h2>
 <p>Neurons are organized into layers:</p>
 <ul>
 <li><strong>Input layer</strong>: one node per input feature (or per pixel for image input)</li>
@@ -149,7 +149,7 @@ d.setAttribute('data-theme',t);
 <li><strong>Output layer</strong>: produces the prediction (one node for regression, N nodes for N-class classification)</li>
 </ul>
 <p>A &quot;deep&quot; neural network simply has multiple hidden layers. The depth allows the network to learn hierarchical representations: early layers learn simple patterns (edges in images, common word patterns in text), later layers compose these into complex concepts.</p>
-<pre><code class="language-python">## A simple neural network in PyTorch
+<pre><code class="language-python"># A simple neural network in PyTorch
 import torch
 import torch.nn as nn
 
@@ -167,7 +167,7 @@ class SimpleNetwork(nn.Module):
     def forward(self, x):
         return self.layers(x)
 </code></pre>
-<h2 id="how-learning-works-loss-gradient-descent-backpropagation"><a class="h-anchor" href="#how-learning-works-loss-gradient-descent-backpropagation" aria-hidden="true" tabindex="-1">#</a>How Learning Works: Loss, Gradient Descent, Backpropagation</h2>
+<h2 id="how-learning-works-loss-gradient-descent-backpropagation"><a class="h-anchor" href="#how-learning-works-loss-gradient-descent-backpropagation" aria-hidden="true" tabindex="-1">#</a>How learning works: Loss, gradient descent, backpropagation</h2>
 <p>Training adjusts the weights and biases to minimize prediction error. The process:</p>
 <p><strong>1. Forward pass</strong>: run the input through the network, get a prediction.</p>
 <p><strong>2. Calculate loss</strong>: measure how wrong the prediction was. Common loss functions:</p>
@@ -180,8 +180,8 @@ class SimpleNetwork(nn.Module):
 <pre><code>new_weight = old_weight - learning_rate × gradient
 </code></pre>
 <p><strong>5. Repeat</strong>: for many examples, many times (multiple epochs). The network gradually learns to minimize prediction error.</p>
-<h2 id="what-quottrainingquot-looks-like-operationally"><a class="h-anchor" href="#what-quottrainingquot-looks-like-operationally" aria-hidden="true" tabindex="-1">#</a>What &quot;Training&quot; Looks Like Operationally</h2>
-<pre><code class="language-python">## Training loop skeleton
+<h2 id="what-quottrainingquot-looks-like-operationally"><a class="h-anchor" href="#what-quottrainingquot-looks-like-operationally" aria-hidden="true" tabindex="-1">#</a>What &quot;training&quot; looks like operationally</h2>
+<pre><code class="language-python"># Training loop skeleton
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 loss_function = nn.CrossEntropyLoss()
 
@@ -202,7 +202,7 @@ for epoch in range(num_epochs):
 
     print(f&quot;Epoch {epoch}: loss = {loss.item():.4f}&quot;)
 </code></pre>
-<h2 id="why-neural-networks-generalize"><a class="h-anchor" href="#why-neural-networks-generalize" aria-hidden="true" tabindex="-1">#</a>Why Neural Networks Generalize</h2>
+<h2 id="why-neural-networks-generalize"><a class="h-anchor" href="#why-neural-networks-generalize" aria-hidden="true" tabindex="-1">#</a>Why neural networks generalize</h2>
 <p>The universal approximation theorem shows that a sufficiently large neural network can approximate any continuous function. But approximating the training data is easy — the interesting question is why neural networks often generalize well to new data.</p>
 <p>The empirical answer: neural networks, when trained correctly with regularization (dropout, weight decay), tend to learn compressed, generalizable representations of patterns rather than memorizing specific examples. The large parameter count is offset by the regularization pressure and the gradient descent dynamics that favor smooth, generalizable solutions over sharp, overfit ones.</p>
 <p>Understanding this tension (between fitting the training data and generalizing to new data) is the central challenge of every supervised learning project. The next lesson applies these foundations to the architecture that produced the current generation of AI systems: the transformer.</p>

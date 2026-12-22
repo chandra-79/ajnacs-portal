@@ -66,8 +66,6 @@ If steps 7 and 8 are omitted, changes in retrieval and answer quality can remain
 
 RAG is a useful pattern for making LLMs work on enterprise knowledge, but the gap between a prototype and a production system that users rely on is significant. The architecture is the easy part. The document processing, evaluation discipline, and monitoring are where the real work is.
 
-*Building a RAG system or evaluating your current one? [Happy to talk through the specifics.](/contact/)*
-
 ## Establish the document contract first
 
 A knowledge base needs rules for which source is authoritative, which version applies and who may read it. A polished answer cannot resolve an undocumented conflict between two policies. Before indexing, identify document owners, effective dates, replacement relationships and access labels. Keep drafts separate from approved material unless the product explicitly supports searching drafts with clear status.
@@ -123,6 +121,8 @@ Embedding changes require a migration plan. Vectors from different models or inc
 Monitor ingestion lag, failed extraction, stale documents, access-filter errors, retrieval coverage and answer support. A service returning fast answers can still be wrong because the latest policy never reached the index. Assign owners for source quality as well as application uptime; the software team cannot repair an undocumented policy conflict alone.
 
 Publish the methodology behind quality claims: corpus scope, question sampling, answerability rules, review process and exclusions. A transparent evaluation helps readers understand what the system can reliably answer and when they should inspect the original source. That is the foundation of a useful enterprise knowledge service, beyond the initial demonstration of fluent text.
+
+*Building a RAG system or evaluating your current one? [Happy to talk through the specifics.](/contact/)*
 
 ## Sources and further study
 

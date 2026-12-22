@@ -57,8 +57,6 @@ The conversation that gets debt prioritized is not "this code is messy and it bo
 
 This is a business argument, not a technical one. It has a cost, a benefit, and a timeline. It is the kind of argument that engineering managers and product leaders can evaluate on its merits.
 
-*Prioritizing a technical debt backlog or making the case for remediation work to non-technical stakeholders? [Happy to compare approaches for your specific context.](/contact)*
-
 ## Measure the mechanism before assigning a price
 
 A comparison between a difficult legacy service and a simple new service does not isolate technical debt. The systems may have different requirements, traffic, risk, and team experience. Start with a specific repeated activity in the same area: adding a validation rule, upgrading a dependency, or recovering a failed job. Record the extra steps believed to arise from the debt and the evidence supporting that interpretation.
@@ -98,6 +96,8 @@ Record the recurring task, observed frequency, active effort, elapsed delay, pro
 Review outcomes after a representative period. Compare like-for-like tasks and explain changes in work mix. If the benefit did not materialize, investigate rather than quietly changing the baseline. The original estimate can still be useful if it reveals which assumption was wrong. That learning improves the next investment decision.
 
 The practical takeaway is to make debt discussions specific enough to be challenged. A transparent model with modest, verified benefits is more persuasive than a large savings claim built from incomparable systems or invented incident avoidance. Prioritization improves when engineering can explain both the cost of carrying a constraint and the cost of changing it.
+
+*Prioritizing a technical debt backlog or making the case for remediation work to non-technical stakeholders? [Happy to compare approaches for your specific context.](/contact/)*
 
 ## Sources and further reading
 

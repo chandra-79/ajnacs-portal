@@ -122,8 +122,6 @@ The rollback plan that hasn't been tested is not a rollback plan. Before any sig
 
 The most common rollback failure mode: the rollback assumes the old schema still exists, but the contract phase already removed it.
 
-*Working through a database migration with a tight cutover constraint? The sequencing of expand/contract phases is where most of the risk sits. [Happy to think through the specific trade-offs.](/contact/)*
-
 ## Define a migration unit that can be reconciled
 
 Start with a bounded table, key range, or tenant cohort and document who can write to it during each step. For example, an order migration could leave payment state, customer records, and fulfillment in their established systems while moving only the order representation. Use immutable order identifiers to compare outcomes. State which fields permit a deliberate transformation, which fields must be equal, and which non-row outcomes must also agree. A notification or inventory reservation is an effect that row equality alone cannot prove. Include updates, deletions, changes arriving out of order, and records with no matching source object in the reconciliation design.
@@ -153,3 +151,5 @@ Record the last point where traffic can be routed back without reconciliation. A
 [PostgreSQL transaction management in PL/pgSQL](https://www.postgresql.org/docs/18/plpgsql-transactions.html) and [PostgreSQL 18 logical replication restrictions](https://www.postgresql.org/docs/18/logical-replication-restrictions.html)
 
 For follow-up, order the verification queries by cost. A lightweight count can run every minute during replay. A full comparison that competes with replication can wait until the expected source and target cut is stable. Write the schedule into the runbook and set realistic time limits on the verification steps themselves.
+
+*Working through a database migration with a tight cutover constraint? The sequencing of expand/contract phases is where most of the risk sits. [Happy to think through the specific trade-offs.](/contact/)*

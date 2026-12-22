@@ -56,8 +56,6 @@ A fully embedded model is one organizational option, not a mandatory consequence
 
 No implementation gets the organizational design right immediately. Building in review mechanisms (quarterly assessment of the model, explicit feedback channels from both domain data engineers and the platform team) is more important than picking the perfect structure at the start.
 
-*Evaluating data mesh adoption or working through how to restructure data ownership in a growing organization? The organizational decisions are usually more consequential than the technology choices. [Happy to compare notes.](/contact/)*
-
 ## A data product is a supported interface
 
 A domain-owned table is not automatically a data product. Specify the consumer problem, declared grain, schema, semantic definitions, access route, freshness objective and support owner. Include examples that distinguish common mistakes: an order-created event is not an order-paid fact, and a current customer record is not necessarily the customer state at purchase time. A catalog entry should help a reader decide whether the product answers their question.
@@ -103,6 +101,8 @@ Rehearse a breaking schema change and a data-quality incident. Have the producer
 Track time to first valid use, recurring support effort, freshness failures, unresolved ownership and successful reuse by additional consumers. Do not treat the number of catalog entries as success: an abandoned dataset can inflate that metric. Keep operating cost visible, including the time domain engineers spend maintaining their products and the platform work required to support them.
 
 At a review, compare the pilot with its documented baseline and ask what improved, what became more expensive and which responsibilities remain ambiguous. Expand only when the operating model can be repeated by another domain. A credible adoption path produces a small number of dependable interfaces first, then grows from evidence that producers and consumers can sustain them.
+
+*Evaluating data mesh adoption or working through how to restructure data ownership in a growing organization? The organizational decisions are usually more consequential than the technology choices. [Happy to compare notes.](/contact/)*
 
 ### Figure methodology
 

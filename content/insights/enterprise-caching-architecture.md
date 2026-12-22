@@ -81,7 +81,7 @@ Store the output of expensive `GROUP BY` and aggregation queries. A monthly reve
 
 The temptation in OLAP is to cache everything forever. Resist it — stale analytical data causes trust problems that are harder to fix than latency.
 
-## The Thundering Herd problem
+## The thundering herd problem
 
 This is the failure mode that takes down systems at scale.
 
@@ -111,7 +111,7 @@ Below 80%, your caching strategy probably needs rethinking. The most common caus
 
 Monitor this metric in production. It's a leading indicator — a dropping hit ratio often predicts an upcoming incident before anything else does.
 
-## Hot data and the Pareto Principle
+## Hot data and the Pareto principle
 
 In almost every system I've looked at, roughly 20% of the data accounts for 80% of the access requests. This is the "hot data" segment.
 

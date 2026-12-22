@@ -80,8 +80,6 @@ For engineers already certified on AWS or Azure:
 
 When reviewing practice questions, explain which architecture meets the constraints and why the other options fail. Verify question count and duration with Oracle for your specific booked exam.
 
-*Preparing for OCI certification alongside other cloud certs? [Happy to share what's worked.](/contact/)*
-
 ## Start every practice design with identity, scope and evidence
 
 Set aside a disposable compartment in an authorized learning tenancy and document its owner, approved region and cleanup window. Write the expected permissions before creating anything. Give the human learner and the sample workload distinct identities. With a synthetic object in an approved bucket, ask the learner to explain which identity can read the object and which can modify the configuration. Verify the expected behavior using scoped permissions and a permitted test identity, then record the result, the resource location and the policy revision. Waiting for policy changes or confusing identities can obscure the first test, so capture both the attempted operation and the principal that made it.
@@ -116,3 +114,5 @@ Create a worksheet with one row for each current blueprint area and links to the
 A useful rotation includes an IAM boundary, one private network path, object lifecycle and access, storage recovery, and a failover dependency inventory. At the end of the week review failed checks by domain and prioritize repeat trials that require understanding, such as explaining a routing decision or identifying the actual identity. Review costs and quotas before each lab. Some exercises can be done with configuration planning or service limits documentation without leaving billable compute running. Save only synthetic output, record when you verified the guidance, and return to Oracle University for the official exam content and booking details. [Oracle University OCI Architect Associate learning path](https://learn.oracle.com/ols/learning-path/become-an-oci-architect-associate/163512/162234)
 
 Build a small peer review into the rotation. Hand a colleague a single diagram and ask them to predict the outcome of one authorized storage read and one blocked configuration change. If they cannot identify the principal and destination from the diagram, revise those labels first. Capture any assumptions about regional availability and resource limits directly beside the verified practice result.
+
+*Preparing for OCI certification alongside other cloud certs? [Happy to share what's worked.](/contact/)*

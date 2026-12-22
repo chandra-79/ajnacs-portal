@@ -10,7 +10,7 @@ format: article
 
 A Linux host needs an explicit network trust boundary, implemented through the appropriate host, network, and platform controls. Understanding how Linux packet filtering works at the netfilter level, not just which tool to run, lets you write correct rules, diagnose unexpected packet drops, and understand what Docker or Kubernetes is doing when they add rules automatically.
 
-## netfilter: The Kernel Packet Filter
+## netfilter: The kernel packet filter
 
 Linux packet filtering is implemented in the kernel by **netfilter**. It intercepts packets at specific hook points in the network stack:
 
@@ -32,7 +32,7 @@ POSTROUTING
 
 `iptables` is the traditional tool to configure netfilter rules. `nftables` is the modern replacement. `ufw` and `firewalld` are management layers whose backends depend on the installed version and distribution configuration.
 
-## iptables: Tables and Chains
+## iptables: Tables and chains
 
 iptables organizes rules into **tables** (what kind of action) and **chains** (at what hook point):
 
@@ -43,17 +43,17 @@ iptables organizes rules into **tables** (what kind of action) and **chains** (a
 - `raw`: connection tracking bypass
 
 ```bash
-## View rules
+# View rules
 sudo iptables -L                          # filter table, all chains
 sudo iptables -L INPUT -v -n              # INPUT chain, verbose, numeric IPs
 sudo iptables -t nat -L -v -n            # NAT table
 sudo iptables -L --line-numbers           # show rule numbers
 
-## Save and restore rules
+# Save and restore rules
 sudo iptables-save | sudo tee /etc/iptables/rules.v4 >/dev/null
 sudo iptables-restore < /etc/iptables/rules.v4
 
-## Persistent across reboots (Debian/Ubuntu)
+# Persistent across reboots (Debian/Ubuntu)
 sudo apt install iptables-persistent
 sudo netfilter-persistent save
 ```
@@ -61,54 +61,54 @@ sudo netfilter-persistent save
 ### Writing iptables Rules
 
 ```bash
-## Basic structure:
-## iptables -[A/I/D] CHAIN [-i/-o interface] [-p protocol]
-## [-s source] [-d destination] [--dport/--sport port]
-## -j TARGET
-## # Targets: ACCEPT, DROP, REJECT, LOG, DNAT, SNAT, MASQUERADE
+# Basic structure:
+# iptables -[A/I/D] CHAIN [-i/-o interface] [-p protocol]
+# [-s source] [-d destination] [--dport/--sport port]
+# -j TARGET
+# # Targets: ACCEPT, DROP, REJECT, LOG, DNAT, SNAT, MASQUERADE
 
-## --- Illustrative IPv4 rules, not a complete host policy ---
+# --- Illustrative IPv4 rules, not a complete host policy ---
 
-## Learning syntax only: use an isolated network namespace.
-## Do not flush a managed host or container platform ruleset.
-## Load a reviewed complete policy with a tested recovery route.
+# Learning syntax only: use an isolated network namespace.
+# Do not flush a managed host or container platform ruleset.
+# Load a reviewed complete policy with a tested recovery route.
 
-## 2. Default policies: drop everything, then allow explicitly
+# 2. Default policies: drop everything, then allow explicitly
 sudo iptables -P INPUT DROP
 sudo iptables -P FORWARD DROP
 sudo iptables -P OUTPUT ACCEPT           # outbound: allow all (can restrict later)
 
-## 3. Allow established connections (stateful firewall — the most important rule)
+# 3. Allow established connections (stateful firewall — the most important rule)
 sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
-## 4. Allow loopback
+# 4. Allow loopback
 sudo iptables -A INPUT -i lo -j ACCEPT
 
-## 5. Allow SSH
+# 5. Allow SSH
 sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-## 6. Allow HTTP and HTTPS
+# 6. Allow HTTP and HTTPS
 sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
 sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
 
-## 7. Allow ICMP (ping)
+# 7. Allow ICMP (ping)
 sudo iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 
-## 8. Rate-limit diagnostic logging before the final drop
+# 8. Rate-limit diagnostic logging before the final drop
 sudo iptables -A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables-DROP: " --log-level 4
 sudo iptables -A INPUT -j DROP
 
-## --- Port forwarding ---
-## Forward port 80 on the host to port 8080 on 192.168.1.10
+# --- Port forwarding ---
+# Forward port 80 on the host to port 8080 on 192.168.1.10
 sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j DNAT --to-destination 192.168.1.10:8080
 sudo iptables -A FORWARD -p tcp -d 192.168.1.10 --dport 8080 -j ACCEPT
 
-## --- NAT masquerade (outbound NAT for a LAN) ---
-## Packets from 192.168.1.0/24 going out eth0 are NATted
+# --- NAT masquerade (outbound NAT for a LAN) ---
+# Packets from 192.168.1.0/24 going out eth0 are NATted
 sudo iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j MASQUERADE
 sudo sysctl -w net.ipv4.ip_forward=1      # enable IP forwarding
 
-## --- Rate limiting SSH: place before a broad SSH ACCEPT rule ---
+# --- Rate limiting SSH: place before a broad SSH ACCEPT rule ---
 sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW \
     -m recent --set --name SSH
 sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW \
@@ -116,18 +116,18 @@ sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW \
     -j DROP    # drop if more than 3 new connections in 60 seconds
 ```
 
-## nftables: The Modern Replacement
+## nftables: The modern replacement
 
 `nftables` replaces iptables, ip6tables, arptables, and ebtables with a single, consistent framework.
 
 ```bash
-## View current nftables rules
+# View current nftables rules
 sudo nft list ruleset
 
-## nftables syntax is cleaner and more expressive
-## Tables contain chains; chains contain rules
+# nftables syntax is cleaner and more expressive
+# Tables contain chains; chains contain rules
 
-## Isolated-lab example; not a complete production web policy
+# Isolated-lab example; not a complete production web policy
 sudo nft -f - <<'NFTEOF'
 table inet filter {
     chain input {
@@ -165,117 +165,117 @@ table inet filter {
 }
 NFTEOF
 
-## Port forwarding with nftables
+# Port forwarding with nftables
 sudo nft add table ip nat
 sudo nft add chain ip nat prerouting { type nat hook prerouting priority -100\; }
 sudo nft add chain ip nat postrouting { type nat hook postrouting priority 100\; }
 sudo nft add rule ip nat prerouting tcp dport 80 dnat to 192.168.1.10:8080
 sudo nft add rule ip nat postrouting ip saddr 192.168.1.0/24 oif eth0 masquerade
 
-## Save nftables rules
+# Save nftables rules
 sudo nft list ruleset | sudo tee /etc/nftables.conf >/dev/null
 sudo systemctl enable nftables
 ```
 
-## ufw: Uncomplicated Firewall (Ubuntu)
+## ufw: Uncomplicated firewall (Ubuntu)
 
 ufw is a frontend for iptables with a simple interface, designed for straightforward firewall management.
 
 ```bash
-## Check status
+# Check status
 sudo ufw status verbose
 sudo ufw status numbered          # with rule numbers
 
-## Enable/disable
+# Enable/disable
 sudo ufw enable
 sudo ufw disable
 sudo ufw reset                    # reset to defaults
 
-## Default policies
+# Default policies
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 
-## Allow services
+# Allow services
 sudo ufw allow ssh                # by service name (looks up /etc/services)
 sudo ufw allow 22/tcp             # explicit port/protocol
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 sudo ufw allow 'Nginx Full'       # ufw app profile
 
-## Allow from specific IP
+# Allow from specific IP
 sudo ufw allow from 192.168.1.0/24
 sudo ufw allow from 192.168.1.100 to any port 5432
 
-## Deny
+# Deny
 sudo ufw deny 25/tcp
 
-## Delete a rule
+# Delete a rule
 sudo ufw delete allow 80/tcp
 sudo ufw delete 3                 # by rule number
 
-## Rate limiting
+# Rate limiting
 sudo ufw limit ssh                # inspect the installed version’s rate-limit policy
 ```
 
 ## firewalld (RHEL/CentOS)
 
 ```bash
-## Check status
+# Check status
 sudo firewall-cmd --state
 sudo firewall-cmd --list-all
 sudo firewall-cmd --list-all --zone=public
 
-## Zones (contexts that apply different rule sets)
+# Zones (contexts that apply different rule sets)
 firewall-cmd --get-zones
 firewall-cmd --get-active-zones
 firewall-cmd --get-default-zone
 
-## Add rules (--permanent persists after reload)
+# Add rules (--permanent persists after reload)
 sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --permanent --add-service=https
 sudo firewall-cmd --permanent --add-port=8080/tcp
 
-## Remove rules
+# Remove rules
 sudo firewall-cmd --permanent --remove-service=http
 
-## Port forwarding
+# Port forwarding
 sudo firewall-cmd --permanent --add-forward-port=port=80:proto=tcp:toport=8080:toaddr=192.168.1.10
 
-## Apply permanent changes
+# Apply permanent changes
 sudo firewall-cmd --reload
 
-## Rich rules (complex rules)
+# Rich rules (complex rules)
 sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" service name="ssh" accept'
 sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="10.0.0.0/8" service name="https" accept'
 ```
 
-## Diagnosing Firewall Issues
+## Diagnosing firewall issues
 
 ```bash
-## Is a packet being dropped by iptables?
+# Is a packet being dropped by iptables?
 sudo iptables -L -v -n | grep -v "0     0"     # rules with non-zero counters
 
-## Isolated lab: log a bounded sample from the documentation test source
-## This shows packets reaching this rule, not proof that they are later dropped.
+# Isolated lab: log a bounded sample from the documentation test source
+# This shows packets reaching this rule, not proof that they are later dropped.
 sudo iptables -I INPUT 1 -s 192.0.2.10 -p tcp --dport 8080 -m limit --limit 2/second --limit-burst 4 -j LOG --log-prefix "DEBUG-INPUT: " --log-level 7
 journalctl -f | grep "DEBUG-INPUT"
-## Remove this exact owned rule rather than assuming its line number is unchanged
+# Remove this exact owned rule rather than assuming its line number is unchanged
 sudo iptables -D INPUT -s 192.0.2.10 -p tcp --dport 8080 -m limit --limit 2/second --limit-burst 4 -j LOG --log-prefix "DEBUG-INPUT: " --log-level 7
 
-## Watch iptables counters update in real time
+# Watch iptables counters update in real time
 watch -n 1 'iptables -L INPUT -v -n'
 
-## nftables tracing (more powerful)
+# nftables tracing (more powerful)
 sudo nft insert rule inet filter input tcp dport 22 meta nftrace set 1 # remove by recorded handle
 sudo nft monitor trace
 
-## Check if connection tracking is the issue
+# Check if connection tracking is the issue
 sudo conntrack -L                  # current connection tracking table
 sudo conntrack -L | grep ESTABLISHED | wc -l
 cat /proc/sys/net/netfilter/nf_conntrack_count   # current tracked connections
 cat /proc/sys/net/netfilter/nf_conntrack_max     # maximum tracked connections
-## Investigate allocation failures, timeout policy, and memory before tuning.
-## Do not increase limits solely because usage is close to the current maximum.
+# Investigate allocation failures, timeout policy, and memory before tuning.
+# Do not increase limits solely because usage is close to the current maximum.
 ```
 
 Understanding the netfilter architecture (hooks, tables, chains) means you can read and write firewall rules at the level where they work, diagnose unexpected drops, and understand the rules that Docker, Kubernetes, and cloud agents add automatically to your system.

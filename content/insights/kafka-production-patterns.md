@@ -57,8 +57,6 @@ Enforce schema registration in your CI pipeline, not just at runtime. Catching s
 
 **Measure the bottleneck**: Kafka can be limited by storage, networking, CPU, replication or client behavior. Undersized disks cause broker slowdowns that manifest as producer timeouts and consumer lag increases. Monitor broker disk utilization; reserve measured headroom for retention, replica recovery and operational changes.
 
-*Running Kafka at scale or designing an event streaming architecture? The early decisions around partitioning and schema management compound over time. [Happy to compare approaches.](/contact/)*
-
 ## Name the processing boundary before choosing guarantees
 
 Kafka durability, consumer progress and an application's external effects are separate concerns. Producer acknowledgments, replication settings and failure assumptions determine what an acknowledged append means. Offset commits determine where a consumer resumes. A database update or HTTP request performed by the consumer needs its own correctness protocol. No delivery label removes the need to inspect all three boundaries.
@@ -100,6 +98,8 @@ Build a disposable producer-consumer fixture with stable event identifiers. Inte
 For Kafka-to-Kafka processing, evaluate transactions and read-committed consumption where atomic state/output behavior is required. For external sinks, use a supported connector protocol or an application transaction that records effect and deduplication/progress coherently. Measure overhead under the real workload; do not apply a generic percentage penalty.
 
 The handoff should name durability settings, key contract, schema policy, lag objectives, retention, replay procedure and ownership. Include alerts for failed production, replica health, disk pressure and sink failure. A useful operational dashboard explains whether the system is accepting durable records, keeping up and completing the intended effects.
+
+*Running Kafka at scale or designing an event streaming architecture? The early decisions around partitioning and schema management compound over time. [Happy to compare approaches.](/contact/)*
 
 ### Figure methodology
 

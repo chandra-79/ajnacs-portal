@@ -10,53 +10,53 @@ format: article
 
 Security hardening is not a one-time event. It is a posture — a set of decisions made deliberately, documented, and maintained. This lesson covers a baseline review to adapt to the distribution, workload, and threat model. More specialized controls (SELinux, AppArmor, audit framework) are covered in subsequent lessons.
 
-## Start with a Minimal Install
+## Start with a minimal install
 
 Removing unused software can reduce the maintenance and attack surface. Every package is a potential vulnerability surface.
 
 ```bash
-## List installed packages and review
+# List installed packages and review
 dpkg -l | grep "^ii" | wc -l     # Debian/Ubuntu
 rpm -qa | wc -l                   # RHEL/Fedora
 
-## Find packages not needed for your workload
+# Find packages not needed for your workload
 apt list --installed | grep -v "automatic"
 
-## Remove unnecessary packages
+# Remove unnecessary packages
 apt-get --simulate remove cups bluetooth avahi-daemon
 # Review dependencies and workload requirements before an approved removal.
-## cups = printing service; some server workloads legitimately need it
-## bluetooth = obvious
-## avahi-daemon = mDNS/Bonjour — usually not needed
+# cups = printing service; some server workloads legitimately need it
+# bluetooth = obvious
+# avahi-daemon = mDNS/Bonjour — usually not needed
 ```
 
-## User and Privilege Management
+## User and privilege management
 
 ```bash
-## Inspect candidate accounts before changing their authentication or service use.
+# Inspect candidate accounts before changing their authentication or service use.
 getent passwd games ftp lp mail news uucp
-## Password locking alone does not revoke SSH keys or terminate existing sessions.
-## Apply account retirement only after checking services and alternate authentication.
+# Password locking alone does not revoke SSH keys or terminate existing sessions.
+# Apply account retirement only after checking services and alternate authentication.
 
-## Find accounts with empty passwords (security risk)
+# Find accounts with empty passwords (security risk)
 awk -F: '($2 == "" ) {print $1}' /etc/shadow
 
-## Find UID-zero accounts other than the named root account
+# Find UID-zero accounts other than the named root account
 awk -F: '($3 == "0" && $1 != "root") {print $1}' /etc/passwd
 
-## Inspect account aging under your approved identity policy
+# Inspect account aging under your approved identity policy
 chage -l username
 # Do not mandate arbitrary periodic password changes as a universal rule.
 
-## Create a service account with no login shell
+# Create a service account with no login shell
 useradd --system --shell /sbin/nologin --home /opt/myapp myapp
-## --system: UID in system range, no password, no home dir by default
+# --system: UID in system range, no password, no home dir by default
 
-## Restrict su access to wheel group members only
-## /etc/pam.d/su
-## Uncomment: auth required pam_wheel.so use_uid
+# Restrict su access to wheel group members only
+# /etc/pam.d/su
+# Uncomment: auth required pam_wheel.so use_uid
 
-## Ensure /etc/sudoers is valid before saving
+# Ensure /etc/sudoers is valid before saving
 visudo -c
 ```
 
@@ -65,7 +65,7 @@ visudo -c
 Already covered in L15, but critical enough to list here as a checklist:
 
 ```bash
-## Illustrative sshd policy; retain tested console access and validate account names.
+# Illustrative sshd policy; retain tested console access and validate account names.
 PermitRootLogin no
 PasswordAuthentication no
 PubkeyAuthentication yes
@@ -83,27 +83,27 @@ X11Forwarding no
 Syntax validation is necessary but does not establish that the intended account can log in. Keep a recovery session, inspect effective Match rules, and test a new connection. The service unit may be named ssh rather than sshd.
 
 ```bash
-## Validate and reload in an approved change
+# Validate and reload in an approved change
 sudo sshd -t && sudo systemctl reload sshd
 ```
 
-## Firewall Configuration
+## Firewall configuration
 
 Define host and network filtering according to the workload and threat model. Private addressing does not by itself establish a trusted boundary. Choose the firewall implementation used by the distribution rather than applying both examples.
 
 ```bash
-## UFW (Ubuntu) — minimal web server firewall
+# UFW (Ubuntu) — minimal web server firewall
 ufw default deny incoming
 ufw default allow outgoing
 ufw allow 22/tcp comment "SSH"
 ufw allow 443/tcp comment "HTTPS"
 ufw allow 80/tcp comment "HTTP"
-## For a database server — only allow from app server subnet
+# For a database server — only allow from app server subnet
 ufw allow from 10.0.1.0/24 to any port 5432 proto tcp
 ufw enable
 ufw status verbose
 
-## firewalld (RHEL/Fedora)
+# firewalld (RHEL/Fedora)
 firewall-cmd --get-active-zones
 # Configure the actual zone and interface; retain tested management access.
 firewall-cmd --permanent --zone=public --add-service=ssh
@@ -112,50 +112,50 @@ firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" sourc
 firewall-cmd --reload
 ```
 
-## Kernel Parameter Hardening
+## Kernel parameter hardening
 
 ```ini
-## /etc/sysctl.d/99-security.conf
+# /etc/sysctl.d/99-security.conf
 
-## ── Network hardening ──
-## Disable forwarding only if the host does not route, bridge required container traffic, or provide NAT.
+# ── Network hardening ──
+# Disable forwarding only if the host does not route, bridge required container traffic, or provide NAT.
 net.ipv4.ip_forward = 0
 net.ipv6.conf.all.forwarding = 0
 
-## Prevent source routing (attacker-controlled routing)
+# Prevent source routing (attacker-controlled routing)
 net.ipv4.conf.all.accept_source_route = 0
 net.ipv4.conf.default.accept_source_route = 0
 
-## Ignore ICMP redirects (prevent routing table poisoning)
+# Ignore ICMP redirects (prevent routing table poisoning)
 net.ipv4.conf.all.accept_redirects = 0
 net.ipv4.conf.default.accept_redirects = 0
 net.ipv6.conf.all.accept_redirects = 0
 
-## Enable SYN cookies as a fallback defense; not complete DDoS protection
+# Enable SYN cookies as a fallback defense; not complete DDoS protection
 net.ipv4.tcp_syncookies = 1
 
-## Ignore ICMP broadcast (smurf attack)
+# Ignore ICMP broadcast (smurf attack)
 net.ipv4.icmp_echo_ignore_broadcasts = 1
 
-## Log martian packets (packets with impossible source IPs)
+# Log martian packets (packets with impossible source IPs)
 net.ipv4.conf.all.log_martians = 1
 
-## ── Kernel hardening ──
-## Disable kernel core dumps for setuid programs
+# ── Kernel hardening ──
+# Disable kernel core dumps for setuid programs
 fs.suid_dumpable = 0
 
-## Restrict ptrace according to Yama policy; verify debugger requirements
+# Restrict ptrace according to Yama policy; verify debugger requirements
 kernel.yama.ptrace_scope = 1
 
-## Enable ASLR (address space layout randomisation)
+# Enable ASLR (address space layout randomisation)
 kernel.randomize_va_space = 2
 
-## Restrict kernel logs to root
+# Restrict kernel logs to root
 kernel.dmesg_restrict = 1
 kernel.kptr_restrict = 2
 
-## Restrict /proc to own processes
-## Evaluate the procfs hidepid mount option and monitoring requirements separately.
+# Restrict /proc to own processes
+# Evaluate the procfs hidepid mount option and monitoring requirements separately.
 
 ```
 
@@ -165,17 +165,17 @@ Apply the reviewed configuration from a shell in the approved environment:
 sysctl -p /etc/sysctl.d/99-security.conf
 ```
 
-## File System Hardening
+## File system hardening
 
 ```text
-## /etc/fstab hardening — mount options for security-sensitive filesystems
-## /tmp options must be tested; noexec is not a complete code-execution boundary
+# /etc/fstab hardening — mount options for security-sensitive filesystems
+# /tmp options must be tested; noexec is not a complete code-execution boundary
 tmpfs /tmp tmpfs defaults,rw,nosuid,nodev,noexec,size=2G 0 0
 
-## /var/tmp normally preserves temporary files across reboot.
-## Do not replace it with volatile tmpfs without checking application semantics.
+# /var/tmp normally preserves temporary files across reboot.
+# Do not replace it with volatile tmpfs without checking application semantics.
 
-## /dev/shm
+# /dev/shm
 tmpfs /dev/shm tmpfs defaults,nosuid,nodev,noexec 0 0
 
 ```
@@ -183,14 +183,14 @@ tmpfs /dev/shm tmpfs defaults,nosuid,nodev,noexec 0 0
 The preceding lines are illustrative fstab entries, not shell commands. Avoid duplicate mounts and validate boot, application, and recovery behavior before changing them. The following read-only searches can be expensive on a large filesystem; scope them to an approved mount where practical.
 
 ```bash
-## Check world-write mode bits; effective access also depends on directories, ACLs and MAC.
+# Check world-write mode bits; effective access also depends on directories, ACLs and MAC.
 find / -path /proc -prune -o -path /sys -prune -o -type f -perm -0002 -print
 
-## Check for SUID/SGID binaries (escalation risk)
+# Check for SUID/SGID binaries (escalation risk)
 find / -path /proc -prune -o \( -perm -4000 -o -perm -2000 \) -type f -print
 
-## Review each privileged executable against package metadata and workload needs.
-## Prefer an approved package or policy change; blanket bit removal can break supported behavior.
+# Review each privileged executable against package metadata and workload needs.
+# Prefer an approved package or policy change; blanket bit removal can break supported behavior.
 ```
 
 ## fail2ban — automated intrusion prevention
@@ -202,7 +202,7 @@ apt install fail2ban
 Example `/etc/fail2ban/jail.local` content; verify the packaged filter and backend support:
 
 ```ini
-## /etc/fail2ban/jail.local (overrides jail.conf)
+# /etc/fail2ban/jail.local (overrides jail.conf)
 [DEFAULT]
 # Ban for one hour
 bantime = 3600
@@ -217,7 +217,7 @@ port    = 22
 # The systemd backend uses journal matching from the installed filter.
 maxretry = 3
 
-## Add only tested, narrowly scoped jails; shared source addresses can cause lockouts.
+# Add only tested, narrowly scoped jails; shared source addresses can cause lockouts.
 
 ```
 
@@ -227,14 +227,14 @@ fail2ban-client status sshd       # view current bans and stats
 fail2ban-client set sshd unbanip 192.0.2.10   # unban if you locked yourself out
 ```
 
-## Package Updates and Patch Management
+## Package updates and patch management
 
 ```bash
-## Check for security updates
+# Check for security updates
 apt list --upgradable
 # Verify security status through distribution advisories and package tooling.
 
-## Apply security updates only (Debian/Ubuntu)
+# Apply security updates only (Debian/Ubuntu)
 apt install unattended-upgrades
 dpkg-reconfigure unattended-upgrades   # enable automatic security updates
 
@@ -243,7 +243,7 @@ dpkg-reconfigure unattended-upgrades   # enable automatic security updates
 Configuration fragment for `/etc/apt/apt.conf.d/50unattended-upgrades`:
 
 ```text
-## /etc/apt/apt.conf.d/50unattended-upgrades
+# /etc/apt/apt.conf.d/50unattended-upgrades
 // Example: handle required reboots through a separate approved process.
 Unattended-Upgrade::Automatic-Reboot "false";
 Unattended-Upgrade::Mail "ops@company.com";
@@ -251,59 +251,59 @@ Unattended-Upgrade::Mail "ops@company.com";
 ```
 
 ```bash
-## RHEL/Fedora: verify supported timer names and update_type in its configuration.
+# RHEL/Fedora: verify supported timer names and update_type in its configuration.
 dnf install dnf-automatic
 systemctl enable --now dnf-automatic-install.timer
 ```
 
-## Security Scanning
+## Security scanning
 
 ```bash
-## Lynis — comprehensive security audit tool
+# Lynis — comprehensive security audit tool
 apt install lynis
 sudo lynis audit system
-## Produces a score and prioritized list of findings
+# Produces a score and prioritized list of findings
 
-## rkhunter — rootkit detection
+# rkhunter — rootkit detection
 apt install rkhunter
 sudo rkhunter --update
 sudo rkhunter --check
-## Signature checks are incomplete detection; review findings and baseline integrity.
+# Signature checks are incomplete detection; review findings and baseline integrity.
 
-## Check for open ports (confirm against expected)
+# Check for open ports (confirm against expected)
 ss -lntp
 nmap -sV -p- localhost   # full port scan of localhost
 ```
 
-## Hardening Verification Checklist
+## Hardening verification checklist
 
 Run this after any new server provisioning:
 
 ```bash
-## 1. Root SSH disabled
+# 1. Root SSH disabled
 sudo sshd -T | grep permitrootlogin
 
-## 2. Password auth disabled
+# 2. Password auth disabled
 sudo sshd -T | grep passwordauthentication
 
-## 3. Firewall active
+# 3. Firewall active
 ufw status          # Ubuntu
 firewall-cmd --state  # RHEL
 
-## 4. No empty passwords
+# 4. No empty passwords
 awk -F: '($2 == "") {print $1}' /etc/shadow
 
-## 5. ASLR enabled
+# 5. ASLR enabled
 cat /proc/sys/kernel/randomize_va_space   # should be 2
 
-## 6. fail2ban running
+# 6. fail2ban running
 systemctl is-active fail2ban
 
-## 7. Auto security updates configured
+# 7. Auto security updates configured
 systemctl list-timers --all | grep -E "apt-daily|dnf-automatic"
-## Also inspect allowed origins/update type and actual execution logs.
+# Also inspect allowed origins/update type and actual execution logs.
 
-## 8. Lynis score
+# 8. Lynis score
 sudo lynis audit system --quiet | grep "Hardening index"
 ```
 

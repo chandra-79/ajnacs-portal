@@ -10,7 +10,7 @@ format: article
 
 Performance analysis is not about running a tool and reading a number. It is about building a mental model of what the system is doing, then confirming or refuting that model with data. Linux exposes extensive host, process, and control-group instrumentation. The tools in this lesson expose complementary evidence (from CPU scheduling to kernel memory reclaim) with sampling and scope limits that the investigation must record.
 
-## The USE Method
+## The USE method
 
 Before opening any tool, know what you are measuring. Brendan Gregg's USE Method gives a framework:
 
@@ -24,15 +24,15 @@ Interpret utilization together with runnable work, effective CPU entitlement, pe
 
 ```bash
 top
-## Keys during interactive mode:
-## 1     — show per-CPU stats
-## M     — sort by memory
-## P     — sort by CPU (default)
-## c     — show full command line
-## u     — filter by user
-## q     — quit
-## H     — show threads instead of processes
-## V     — forest view (parent/child tree)
+# Keys during interactive mode:
+# 1     — show per-CPU stats
+# M     — sort by memory
+# P     — sort by CPU (default)
+# c     — show full command line
+# u     — filter by user
+# q     — quit
+# H     — show threads instead of processes
+# V     — forest view (parent/child tree)
 ```
 
 Reading the top header:
@@ -61,17 +61,17 @@ MiB Swap:   2048.0 total,   1024.0 free,   1024.0 used.   6891.0 avail Mem
 
 ```bash
 vmstat 2 10
-## Output every 2 seconds, 10 times
+# Output every 2 seconds, 10 times
 
-## Output columns:
-## r  — runnable processes, including those running or waiting for CPU
-## b  — processes in uninterruptible sleep (usually waiting for I/O)
-## swpd — swap in use
-## free — free memory
-## si/so — swap in/out per second; correlate sustained activity with pressure and latency
-## bi/bo — blocks in/out (disk I/O in blocks/sec)
-## cs — context switches per second
-## us/sy/id/wa/st — CPU percentages
+# Output columns:
+# r  — runnable processes, including those running or waiting for CPU
+# b  — processes in uninterruptible sleep (usually waiting for I/O)
+# swpd — swap in use
+# free — free memory
+# si/so — swap in/out per second; correlate sustained activity with pressure and latency
+# bi/bo — blocks in/out (disk I/O in blocks/sec)
+# cs — context switches per second
+# us/sy/id/wa/st — CPU percentages
 ```
 
 ```
@@ -86,16 +86,16 @@ Sustained runnable work above available CPU capacity suggests contention. Blocke
 ## htop — interactive and visual
 
 ```bash
-## Install if not present
+# Install if not present
 apt install htop   # Debian/Ubuntu
 dnf install htop   # RHEL/Fedora
 
 htop
-## F5  — tree view
-## F6  — sort
-## F9  — kill (sends signal)
-## F4  — filter by process name
-## t   — tree view toggle
+# F5  — tree view
+# F6  — sort
+# F9  — kill (sends signal)
+# F4  — filter by process name
+# t   — tree view toggle
 ```
 
 htop adds: per-CPU bars, per-process memory details, tree view showing parent/child relationships, and cleaner display of CPU steal and IO wait. On a multi-core server, immediately press `1` in top or switch to htop to see whether load is concentrated on one core (usually means single-threaded code or IRQ affinity problems).
@@ -107,23 +107,23 @@ htop adds: per-CPU bars, per-process memory details, tree view showing parent/ch
 ```bash
 apt install sysstat   # Debian/Ubuntu
 
-## CPU utilization for today
+# CPU utilization for today
 sar -u 1 10         # current, 1-second intervals, 10 samples
 sar -u -f /var/log/sysstat/sa$(date +%d)   # today's historical data
 
-## Memory
+# Memory
 sar -r 1 10
 
-## Disk I/O
+# Disk I/O
 sar -d 1 10
 
-## Network
+# Network
 sar -n DEV 1 10
 
-## Context switches and interrupts
+# Context switches and interrupts
 sar -w 1 10
 
-## All of the above for yesterday
+# All of the above for yesterday
 sar -A -f /var/log/sysstat/sa$(date -d yesterday +%d)
 ```
 
@@ -132,119 +132,119 @@ sar -A -f /var/log/sysstat/sa$(date -d yesterday +%d)
 `perf` is a Linux kernel profiler. It records CPU counter data (cache misses, branch mispredictions, cycles) and can produce flame graphs.
 
 ```bash
-## Install
+# Install
 apt install linux-perf   # Debian; Ubuntu commonly packages perf in matching linux-tools packages
 dnf install perf          # RHEL/Fedora
 
-## Record a 30-second CPU profile of everything
+# Record a 30-second CPU profile of everything
 sudo perf record -g -a -F 99 -- sleep 30
-## -g: capture call graph
-## -a: all CPUs
-## -F 99: 99 samples per second (avoids lock-step with 100Hz timer)
+# -g: capture call graph
+# -a: all CPUs
+# -F 99: 99 samples per second (avoids lock-step with 100Hz timer)
 
-## View the report
+# View the report
 sudo perf report
 
-## Profile a specific process (PID)
+# Profile a specific process (PID)
 sudo perf record -g -p 1234 -- sleep 30
 
-## Count hardware events for a command
+# Count hardware events for a command
 perf stat ls -la /usr
 
-## One-liner CPU hotspot from all processes
+# One-liner CPU hotspot from all processes
 sudo perf top   # live, shows which functions are hot
 ```
 
-## Diagnosing High CPU
+## Diagnosing high CPU
 
 ```bash
-## Step 1: which process?
+# Step 1: which process?
 top -b -n 1 | head -20
 
-## Step 2: what is it doing?
+# Step 2: what is it doing?
 ps -eo pid,ppid,cmd,%cpu,%mem --sort=-%cpu | head
 
-## Step 3: is it one thread or all threads?
+# Step 3: is it one thread or all threads?
 top -H -p <PID>    # H = show threads
 
-## Step 4: is it in user space or kernel?
-## High %us = application code, profile with perf or strace
-## High %sy can involve syscalls or other kernel work; use a bounded profile to distinguish them
-## High %si includes softirq work; correlate network counters before attributing it to networking
+# Step 4: is it in user space or kernel?
+# High %us = application code, profile with perf or strace
+# High %sy can involve syscalls or other kernel work; use a bounded profile to distinguish them
+# High %si includes softirq work; correlate network counters before attributing it to networking
 
-## Step 5: what CPU is it on? (NUMA, IRQ affinity issues)
+# Step 5: what CPU is it on? (NUMA, IRQ affinity issues)
 cat /proc/<PID>/status | grep Cpus_allowed
 ```
 
-## Diagnosing Memory Pressure
+## Diagnosing memory pressure
 
 ```bash
-## Inspect retained kernel messages, then restrict journal records to the last hour
+# Inspect retained kernel messages, then restrict journal records to the last hour
 dmesg | grep -i "oom\|killed process" | tail -20
 journalctl -k --since "1 hour ago" | grep -i "oom\|out of memory"
 
-## What is using memory?
+# What is using memory?
 ps -eo pid,rss,vsz,comm --sort=-rss | head -20
-## rss = resident set size (physical RAM in use)
-## vsz = virtual size (mapped, not necessarily in RAM)
+# rss = resident set size (physical RAM in use)
+# vsz = virtual size (mapped, not necessarily in RAM)
 
-## Memory breakdown by category
+# Memory breakdown by category
 cat /proc/meminfo
 
-## Key fields in /proc/meminfo:
-## MemAvailable  — estimate available without swapping; not a cgroup-specific allocation promise
-## Cached        — page cache (files cached in RAM)
-## Slab          — kernel data structure cache
-## SwapCached    — pages in both swap and RAM (recently swapped back)
-## Dirty         — pages that need writing to disk
-## Mapped        — files mapped into process address space
+# Key fields in /proc/meminfo:
+# MemAvailable  — estimate available without swapping; not a cgroup-specific allocation promise
+# Cached        — page cache (files cached in RAM)
+# Slab          — kernel data structure cache
+# SwapCached    — pages in both swap and RAM (recently swapped back)
+# Dirty         — pages that need writing to disk
+# Mapped        — files mapped into process address space
 
-## Check for memory-hungry slab caches
+# Check for memory-hungry slab caches
 slabtop -s c   # sort by cache size
 
-## Check swap activity
+# Check swap activity
 vmstat -s | grep -i swap
 cat /proc/vmstat | grep pgpg   # pgpgin/pgpgout describe paging I/O; use pswpin/pswpout for swap-page counters
 ```
 
-## Diagnosing OOM Situations Before They Kill Your Process
+## Diagnosing OOM situations before they kill your process
 
 The OOM killer picks a process to terminate based on an `oom_score`. You can influence this:
 
 ```bash
-## See the OOM score for a process (higher = more likely to be killed)
+# See the OOM score for a process (higher = more likely to be killed)
 cat /proc/<PID>/oom_score
 
-## Protect a process from the OOM killer (score adjustment)
+# Protect a process from the OOM killer (score adjustment)
 echo -1000 > /proc/<PID>/oom_score_adj    # minimum = exempt from OOM victim selection; do not apply casually
 echo 1000  > /proc/<PID>/oom_score_adj    # maximum adjustment; selection still depends on scope and eligibility
 
-## For a service managed by systemd
-## /etc/systemd/system/myapp.service.d/override.conf
+# For a service managed by systemd
+# /etc/systemd/system/myapp.service.d/override.conf
 [Service]
 OOMScoreAdjust=-900
 ```
 
-## CPU Throttling and Frequency Scaling
+## CPU throttling and frequency scaling
 
 On cloud VMs and laptops, CPU throttling causes mysterious latency spikes.
 
 ```bash
-## Check current CPU frequency
+# Check current CPU frequency
 cat /proc/cpuinfo | grep "cpu MHz"
 
-## Check thermal throttling events (cloud VMs often don't expose this)
+# Check thermal throttling events (cloud VMs often don't expose this)
 sudo dmesg | grep -i "throttl"
 
-## Check turbo boost and frequency governors
+# Check turbo boost and frequency governors
 cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-## Governor behavior depends on the CPU driver and hardware.
-## Names alone do not establish frequency or latency behavior.
+# Governor behavior depends on the CPU driver and hardware.
+# Names alone do not establish frequency or latency behavior.
 
-## Set all CPUs to performance mode
+# Set all CPUs to performance mode
 echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 
-## Check CPU steal (VMs); a nonzero value alone does not establish hypervisor overload
+# Check CPU steal (VMs); a nonzero value alone does not establish hypervisor overload
 awk '/^cpu / {print "steal ticks:", $9}' /proc/stat
 vmstat 1 10 | awk 'NR>2{print $17}'   # st in this common layout; inspect header
 ```

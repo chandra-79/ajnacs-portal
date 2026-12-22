@@ -10,7 +10,7 @@ format: article
 
 When a process misbehaves and you cannot read its source code, or when documentation and logs give you nothing, strace lets you see exactly what the process is asking the kernel to do. Selected system calls and signals can be observed within the attached process scope and tracing permissions. Filters, attachment timing, child-process coverage and other limits affect what the capture establishes. This lesson covers strace, ltrace, and perf trace, and the practical patterns for diagnosing real production problems.
 
-## How System Call Tracing Works
+## How system call tracing works
 
 Every interaction between a user-space process and the kernel happens via system calls. Reading a file calls `read()`. Creating a socket calls `socket()`. A runtime may obtain memory with calls such as `mmap()` or `brk()`, but many allocations are satisfied without a new syscall. strace intercepts these calls using the `ptrace` mechanism and logs them with arguments and return values.
 
@@ -19,26 +19,26 @@ Tracing can materially perturb a process. The overhead is workload- and configur
 ## strace basics
 
 ```bash
-## Trace a new command
+# Trace a new command
 strace ls -la /tmp
 
-## Trace a running process by PID
+# Trace a running process by PID
 sudo strace -p 1234
 
-## Trace with timestamps (absolute time)
+# Trace with timestamps (absolute time)
 strace -t ls /tmp
 
-## Trace with high-resolution timestamps (relative from start)
+# Trace with high-resolution timestamps (relative from start)
 strace -T ls /tmp    # -T: show time spent in each syscall
 
-## Summary statistics; interrupt after a short authorized observation
+# Summary statistics; interrupt after a short authorized observation
 strace -c -p 1234
-## Shows: syscall counts, time in each call, error counts
+# Shows: syscall counts, time in each call, error counts
 
-## Follow child processes (important for multi-process servers)
+# Follow child processes (important for multi-process servers)
 strace -f ls /tmp
 
-## Trace all threads of a process
+# Trace all threads of a process
 strace -fp 1234
 ```
 
@@ -47,22 +47,22 @@ strace -fp 1234
 Full strace output is overwhelming. Filter to what you need.
 
 ```bash
-## Trace only file operations
+# Trace only file operations
 strace -e trace=open,openat,read,write,close,stat,lstat ls /tmp
 
-## Trace only network operations
+# Trace only network operations
 strace -e trace=%network curl --max-time 5 https://example.com
 
-## Trace only process/signal operations
+# Trace only process/signal operations
 strace -e trace=%process,%signal ls
 
-## Using categories (shorthand)
+# Using categories (shorthand)
 strace -e trace=file   ls /tmp    # all file-related syscalls
 strace -e trace=network curl ...  # all network-related syscalls
 strace -e trace=process ls        # all process-related syscalls
 strace -e trace=ipc    ...        # IPC: pipe, socket, mq_*
 
-## Trace with output to file (avoids mixing with application output)
+# Trace with output to file (avoids mixing with application output)
 strace -o /tmp/trace.txt -p 1234
 ```
 
@@ -71,13 +71,13 @@ strace -o /tmp/trace.txt -p 1234
 **Why is this process slow to start?**
 ```bash
 strace -T -e trace=openat -o trace.txt command
-## Inspect the duration in angle brackets; sorting by return value is not timing
+# Inspect the duration in angle brackets; sorting by return value is not timing
 ```
 
 **What files is this process reading?**
 ```bash
 strace -e trace=openat,read -p 1234 2>&1 | grep '"/'
-## Shows all absolute paths being opened
+# Shows all absolute paths being opened
 ```
 
 **Why is the application failing to connect?**
@@ -87,21 +87,21 @@ strace -e trace=network,socket curl http://internal-service:8080 2>&1 | grep -E 
 
 **What is blocking this process?** (sleeping on a syscall)
 ```bash
-## Find what syscall a process is currently blocked in
+# Find what syscall a process is currently blocked in
 cat /proc/1234/wchan
-## Shows the kernel function where the process is sleeping
+# Shows the kernel function where the process is sleeping
 
-## More detail
+# More detail
 cat /proc/1234/status | grep State
-## State: S (sleeping) — waiting on something
-## State: D (uninterruptible sleep) — waiting on I/O or kernel lock
-## D state: check iostat for I/O saturation, or look for lock contention
+# State: S (sleeping) — waiting on something
+# State: D (uninterruptible sleep) — waiting on I/O or kernel lock
+# D state: check iostat for I/O saturation, or look for lock contention
 ```
 
 **Which config file is being read?**
 ```bash
 strace -e trace=openat nginx -t 2>&1 | grep -v ENOENT | grep '"/'
-## ENOENT = file not found; filter those out to see files that were actually opened
+# ENOENT = file not found; filter those out to see files that were actually opened
 ```
 
 ## Reading strace output
@@ -129,16 +129,16 @@ Return values:
 Where strace shows kernel calls, ltrace shows calls to shared libraries (libc, libssl, etc.).
 
 ```bash
-## Trace library calls for a command
+# Trace library calls for a command
 ltrace ls /tmp
 
-## Trace a running process
+# Trace a running process
 sudo ltrace -p 1234
 
-## Summary (counts and time)
+# Summary (counts and time)
 ltrace -c ls /tmp
 
-## Show both syscalls and library calls
+# Show both syscalls and library calls
 ltrace -S ls /tmp
 ```
 
@@ -149,48 +149,48 @@ ltrace is useful for diagnosing issues in applications where the problem is in a
 Traditional strace tracing uses ptrace stops. perf trace uses performance-event facilities and can have different overhead. Validate the chosen mode, event rate and data exposure before production use.
 
 ```bash
-## GNU timeout bounds an existing-PID capture; measure overhead
+# GNU timeout bounds an existing-PID capture; measure overhead
 sudo timeout 10s perf trace -p 1234
 
-## Trace only specific syscalls
+# Trace only specific syscalls
 sudo timeout 10s perf trace -e openat,read,write -p 1234
 
-## Summary statistics; measure overhead for the chosen event volume
+# Summary statistics; measure overhead for the chosen event volume
 sudo timeout 30s perf trace -s -p 1234
 
-## System-wide capture: use only in an authorized disposable lab
+# System-wide capture: use only in an authorized disposable lab
 sudo timeout 10s perf trace -a -o perf-trace.log
-## timeout normally exits 124 when its time limit stops the capture
+# timeout normally exits 124 when its time limit stops the capture
 ```
 
 ## Diagnosing a real scenario: application hangs
 
 ```bash
-## Step 1: find the PID
+# Step 1: find the PID
 pgrep -l myapp
 
-## Step 2: what state is it in?
+# Step 2: what state is it in?
 cat /proc/<PID>/status | grep State
-## D = uninterruptible sleep: waiting on I/O or kernel lock
-## S = sleeping: blocked on a syscall
+# D = uninterruptible sleep: waiting on I/O or kernel lock
+# S = sleeping: blocked on a syscall
 
-## Step 3: what syscall is it blocked on?
+# Step 3: what syscall is it blocked on?
 cat /proc/<PID>/syscall
-## Output: syscall_number arg0 arg1 ... sp pc
-## First number is the syscall number
+# Output: syscall_number arg0 arg1 ... sp pc
+# First number is the syscall number
 
-## Look up the syscall number
+# Look up the syscall number
 ausyscall --dump | grep "^<number>"
 
-## Step 4: what is the call stack?
+# Step 4: what is the call stack?
 cat /proc/<PID>/stack   # kernel stack
-## Requires CONFIG_STACKTRACE=y in kernel
+# Requires CONFIG_STACKTRACE=y in kernel
 
-## Step 5: if it is in a read() or write(), what fd?
+# Step 5: if it is in a read() or write(), what fd?
 ls -la /proc/<PID>/fd   # see all open file descriptors
-## fd 7 -> /data/large-file.dat: probably waiting on a slow NFS read
+# fd 7 -> /data/large-file.dat: probably waiting on a slow NFS read
 
-## Step 6: correlate with iostat to confirm I/O wait
+# Step 6: correlate with iostat to confirm I/O wait
 iostat -xz 1 5
 ```
 

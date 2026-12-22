@@ -10,7 +10,7 @@ format: article
 
 Package management is how software gets onto Linux systems, and how it stays current, consistent, and removable. Understanding how package managers work, not just which commands to run, lets you diagnose installation failures, manage dependency conflicts, and maintain clean systems at scale.
 
-## How Package Management Works
+## How package management works
 
 A package is an archive containing software binaries, configuration files, documentation, and metadata — the package name, version, maintainer, and most importantly, its dependencies (other packages it requires to function).
 
@@ -23,22 +23,22 @@ The **package repository** is a server that hosts packages and their metadata. T
 `apt` is the high-level interface. `dpkg` is the low-level tool that installs `.deb` files.
 
 ```bash
-## Update package index (always do this before installing)
+# Update package index (always do this before installing)
 sudo apt update
 
-## Upgrade installed packages
+# Upgrade installed packages
 sudo apt upgrade                  # upgrade with no removals
 sudo apt full-upgrade             # upgrade, allowing removals (dist-upgrade)
 sudo apt-get dist-upgrade         # older alias for full-upgrade
 
-## Install and remove
+# Install and remove
 sudo apt install nginx
 sudo apt install nginx=<available-version>   # select a version shown by apt-cache policy
 sudo apt remove nginx             # remove, keep config files
 sudo apt purge nginx              # remove including config files
 sudo apt autoremove               # remove orphaned dependencies
 
-## Search and inspect
+# Search and inspect
 apt search "web server"
 apt show nginx                    # detailed package info
 apt list --installed              # all installed packages
@@ -47,26 +47,26 @@ dpkg -l nginx                     # dpkg status of a package
 dpkg -L nginx                     # files installed by a package
 dpkg -S /usr/sbin/nginx           # which package owns a file
 
-## Hold a package at its current version (prevent upgrades)
+# Hold a package at its current version (prevent upgrades)
 sudo apt-mark hold nginx
 sudo apt-mark unhold nginx
 apt-mark showhold                 # list held packages
 ```
 
-## Managing Repositories
+## Managing repositories
 
 ```bash
-## View configured repos
+# View configured repos
 cat /etc/apt/sources.list
 ls /etc/apt/sources.list.d/
 
-## Add a PPA (Ubuntu-specific)
+# Add a PPA (Ubuntu-specific)
 sudo add-apt-repository ppa:ondrej/php
 sudo apt update
 
-## Add a third-party repo (modern way: signed-by)
-## Historical repository syntax illustration, not a current install recipe.
-## Check upstream instructions for the actual distribution and architecture.
+# Add a third-party repo (modern way: signed-by)
+# Historical repository syntax illustration, not a current install recipe.
+# Check upstream instructions for the actual distribution and architecture.
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
     | sudo gpg --dearmor -o /usr/share/keyrings/docker.gpg
 
@@ -77,7 +77,7 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker.gpg] \
 sudo apt update
 sudo apt install docker-ce
 
-## Remove a repository
+# Remove a repository
 sudo add-apt-repository --remove ppa:ondrej/php
 sudo rm /etc/apt/sources.list.d/docker.list
 ```
@@ -85,17 +85,17 @@ sudo rm /etc/apt/sources.list.d/docker.list
 ## RHEL/CentOS/Fedora: dnf (and the older yum)
 
 ```bash
-## Update
+# Update
 sudo dnf check-update
 sudo dnf upgrade
 
-## Install and remove
+# Install and remove
 sudo dnf install nginx
 sudo dnf install nginx-<available-version>  # illustrative placeholder
 sudo dnf remove nginx
 sudo dnf autoremove
 
-## Search and inspect
+# Search and inspect
 dnf search nginx
 dnf info nginx
 dnf list installed
@@ -103,38 +103,38 @@ dnf provides /usr/sbin/nginx      # which package provides a file
 rpm -ql nginx                     # files installed by package
 rpm -qf /usr/sbin/nginx           # which package owns a file
 
-## Repository management
+# Repository management
 dnf repolist                      # list enabled repos
 sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 sudo dnf config-manager --disable repo-name
 
-## Groups: install multiple related packages
+# Groups: install multiple related packages
 dnf group list
 sudo dnf group install "Development Tools"
 ```
 
-## Package Pinning and Locking
+## Package pinning and locking
 
 Production updates need an explicit policy for compatibility, security response, restarts, and recovery. Holds and automation are tools within that policy:
 
 ```bash
-## apt: hold individual packages
+# apt: hold individual packages
 sudo apt-mark hold kubernetes-cni kubelet kubeadm kubectl
 
-## apt: unattended-upgrades for security patches only
+# apt: unattended-upgrades for security patches only
 sudo apt install unattended-upgrades
 sudo dpkg-reconfigure -plow unattended-upgrades
-## Configure: /etc/apt/apt.conf.d/50unattended-upgrades
-## Allow: "${distro_id}:${distro_codename}-security";
-## Disallow: "${distro_id}:${distro_codename}";  (no general upgrades)
+# Configure: /etc/apt/apt.conf.d/50unattended-upgrades
+# Allow: "${distro_id}:${distro_codename}-security";
+# Disallow: "${distro_id}:${distro_codename}";  (no general upgrades)
 
-## dnf: version locking plugin
+# dnf: version locking plugin
 sudo dnf install python3-dnf-plugin-versionlock
 sudo dnf versionlock add nginx
 sudo dnf versionlock list
 ```
 
-## snap and flatpak: Universal Packages
+## snap and flatpak: Universal packages
 
 **snap** (Canonical/Ubuntu): self-contained packages with bundled dependencies that run in a sandbox.
 
@@ -145,23 +145,23 @@ snap list                           # installed snaps
 snap refresh                        # update all snaps
 snap info code                      # package details
 
-## Snaps run confined by default
-## --classic flag disables confinement (full system access)
-## --devmode for development, --jailmode for strict confinement
+# Snaps run confined by default
+# --classic flag disables confinement (full system access)
+# --devmode for development, --jailmode for strict confinement
 ```
 
 **When to use snap**: when the upstream provides a snap (often more current than distro packages), or when you need multiple versions of a tool side-by-side.
 
 **What to assess**: startup behavior for the actual application, confinement requirements, update policy, and availability in restricted networks. Measure rather than assuming every snap has unsuitable performance.
 
-## Building from Source
+## Building from source
 
 Sometimes a package is unavailable, the packaged version is too old, or you need custom compile flags.
 
 ```bash
-## Historical configure/make syntax illustration.
-## Do not install this old example over a managed production package.
-## Use a currently supported release and isolated build prefix.
+# Historical configure/make syntax illustration.
+# Do not install this old example over a managed production package.
+# Use a currently supported release and isolated build prefix.
 sudo apt install build-essential   # gcc, g++, make, etc.
 sudo apt install autoconf automake libtool
 
@@ -177,46 +177,46 @@ cd nginx-1.26.0
     --with-http_v2_module
 
 make -j$(nproc)          # build using all CPU cores
-## Install only into an isolated staging prefix after verification
-## make DESTDIR="$staging_dir" install
+# Install only into an isolated staging prefix after verification
+# make DESTDIR="$staging_dir" install
 
-## CMake projects
+# CMake projects
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
 make -j$(nproc)
-## Install only into an isolated staging prefix after verification
-## make DESTDIR="$staging_dir" install
+# Install only into an isolated staging prefix after verification
+# make DESTDIR="$staging_dir" install
 
-## Python packages (use virtual environments — never system pip)
+# Python packages (use virtual environments — never system pip)
 python3 -m venv /opt/myapp/venv
 source /opt/myapp/venv/bin/activate
 pip install -r requirements.txt
 
-## Go binaries
+# Go binaries
 go build -o /usr/local/bin/mytool ./cmd/mytool
 ```
 
-## Practical: Maintaining a Clean System
+## Practical: Maintaining a clean system
 
 ```bash
-## Disk space used by package caches
+# Disk space used by package caches
 du -sh /var/cache/apt/archives/
 du -sh /var/cache/dnf/
 
-## Clean package caches
+# Clean package caches
 sudo apt clean          # remove all cached .deb files
 sudo apt autoclean      # remove only outdated cached .debs
 sudo dnf clean all      # remove all cached data
 
-## Find large installed packages
+# Find large installed packages
 dpkg-query --show --showformat='${Package} ${Installed-Size}\n' | \
     sort -k2 -rn | head -20 | awk '{printf "%-40s %6.1f MB\n", $1, $2/1024}'
 
-## Check package integrity
+# Check package integrity
 sudo dpkg --verify nginx           # check supported stored file metadata/checksums; not a complete security audit
 sudo rpm --verify nginx            # RHEL equivalent
 
-## List recently installed packages
+# List recently installed packages
 grep " install " /var/log/dpkg.log | tail -20
 rpm -qa --qf "%{installtime:date} %{name}\n" | sort | tail -20
 ```

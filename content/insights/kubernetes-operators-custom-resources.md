@@ -99,8 +99,6 @@ Before writing an operator, check if one exists:
 
 The ecosystem of mature, production-ready operators is large enough that most infrastructure needs are covered. Writing your own should be reserved for domain-specific logic that doesn't have an existing solution.
 
-*Building a Kubernetes operator or deciding whether an operator is the right pattern for a use case? [Happy to think through the design.](/contact/)*
-
 ## Define the API independently from the controller
 
 Start by listing the decisions that a developer should own and the decisions that an operator should derive. An application team can choose a database service class and retention tier. The operator can select the approved instance pattern and publish the observed endpoint through an appropriate interface. A field that reflects current health belongs with observed state, so an update to desired settings does not overwrite an operational signal. Reserve explicit conditions for situations readers can act on, such as provisioning pending, invalid configuration, degraded service, or access denied. Include the generation observed by the controller so a previous healthy condition does not look current after a change.
@@ -128,3 +126,5 @@ Unit-test decisions against stored descriptions of desired and observed state. T
 Exercise mixed versions of the client, controller, and custom resource. If there is a CRD version change, record which version is stored and what conversion is deployed before removing compatibility. Keep a small collection of previously stored objects for upgrades, covering valid defaults, unusual optional fields, and resources in a partially complete state. Revert the controller during a rehearsal and confirm that prior code can correctly observe objects written by the new code or that the change has a separate forward recovery plan. Avoid promising controller rollback when a change to stored state cannot be reversed safely.
 
 At review time, compare the controller to an existing supported operator, a managed service API, or a bounded one-time workflow. A controller earns its maintenance cost when continually bringing state back into alignment produces a meaningful reduction in manual handling or improves reliability. Collect evidence from a small recovery test and an upgrade before broadening the contract. If the team cannot explain what happens after a failed provider call and a restart, it has more design work to do before extending the same pattern to additional infrastructure.
+
+*Building a Kubernetes operator or deciding whether an operator is the right pattern for a use case? [Happy to think through the design.](/contact/)*

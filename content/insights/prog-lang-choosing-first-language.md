@@ -10,7 +10,7 @@ format: article
 
 The most common first-language question gets answered with strong opinions and weak reasoning. "Learn Python, it is the easiest." "Learn JavaScript, everything runs in the browser." "Learn Java, it gets you a job." All of these are partially true and all of them miss the question that should come first: what do you actually want to build?
 
-## The Decision Framework
+## The decision framework
 
 Pick your first language by working through three questions in order:
 
@@ -35,7 +35,7 @@ Some people learn best by seeing immediate visual results — a web page renders
 
 Look at job postings for the roles you want, not for general software engineering. A cloud platform engineering role at a mid-size company will likely list Go, Python, and Terraform. A Java enterprise developer role will list Java, Spring Boot, and SQL. Align your first language to the ecosystem you want to enter.
 
-## Honest Assessments of Common First Choices
+## Honest assessments of common first choices
 
 **Python**: Often approachable for beginners, with extensive tools for data work. It is dynamically typed, which means type errors appear at runtime rather than compile time — acceptable for learning, a source of bugs in large codebases. Excellent first choice for anyone targeting data, AI, scripting, or back-end web development.
 
@@ -47,7 +47,7 @@ Look at job postings for the roles you want, not for general software engineerin
 
 **Rust**: Ownership and borrowing add concepts to learn, which can be worthwhile for systems work. The borrow checker enforces memory safety at compile time, which requires learning an ownership model. It can be a first language when the goal and available teaching support suit it.
 
-## The Advice to Ignore
+## The advice to ignore
 
 "Learn the fundamentals first, then pick a language." This sounds sensible and produces people who spend six months reading about programming without writing code. You learn fundamentals through the language, not before it. Pick one, build something, and the fundamentals will arrive through practice.
 

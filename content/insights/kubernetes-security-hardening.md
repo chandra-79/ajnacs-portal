@@ -161,8 +161,6 @@ Kubernetes API server audit logging records every request to the API — who cre
 
 Audit logs should be shipped to a central logging system (CloudWatch Logs, Azure Monitor, GCP Cloud Logging, or your own ELK stack) where they're retained and searchable. On self-managed control planes, set an explicit audit policy. Metadata is often sufficient for Secret operations because request and response bodies can expose the values the policy is meant to protect. Choose body logging where it is justified and reviewed. Verify collection, retention, and access in your environment. See [Kubernetes auditing](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/).
 
-*Reviewing your cluster security posture or hardening a new cluster? [Happy to compare configurations.](/contact/)*
-
 ## Establish who can change the security boundary
 
 Use a small inventory of principals rather than starting from a count of policy objects. List the identities that can create workloads, change permissions, alter admission rules, publish trusted images, and read or rotate sensitive credentials. Give each a purpose, scope, owner, and review date. A role named after a single application can still confer broad access if it is bound across namespaces. Review the actual bindings and permissions together. Include both human groups and CI identities. If a workflow creates Pods with service account credentials, examine which accounts it is permitted to attach. Kubernetes calls out the indirect privileges of creating workloads in its [RBAC good practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/).
@@ -194,3 +192,5 @@ Keep credential contents out of diagnostic output, release records, and audit ev
 Create a short verification pack for each preventive control. A test image matching the expected digest and trusted identity should be accepted. A benign fixture missing the expected attestation should produce the recorded deny or warning. Treat a signature test as evidence of artifact and identity verification. Build provenance is a separate attestation with its own policy. Establish which signals tell responders about failed verification, policy exceptions, and drift after the next cluster or controller upgrade.
 
 Operational thresholds should trigger a decision, not an activity count. If an illustrative check finds 42,000 compliant admissions and 21 denied over a month, inspect what the 21 represent. A broken manifest repeatedly attempted by a controller does not constitute 21 independent security events. Group by workload and policy decision, identify the owners, and look at gaps in instrumentation. Run the same checks after upgrades and after changing the fleet profile. A result is only as meaningful as the scope and software versions recorded with it.
+
+*Reviewing your cluster security posture or hardening a new cluster? [Happy to compare configurations.](/contact/)*

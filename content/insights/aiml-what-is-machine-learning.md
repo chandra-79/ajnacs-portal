@@ -16,7 +16,7 @@ Machine learning is a method for building programs that improve with experience 
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Fundamental Distinction: Rules vs Learning
+## The fundamental distinction: Rules vs learning
 
 Traditional programming: a developer writes rules. Data goes in, the rules process it, output comes out.
 
@@ -33,7 +33,7 @@ Rules (model) + New Data → Predicted Output
 
 In this example, training adjusts the parameters of a **model** to reduce a loss on the training data. The trained model is then used to make predictions on new data it has not seen before.
 
-## The Three Categories
+## The three categories
 
 **Supervised Learning**: the training data contains both inputs and correct outputs. The algorithm learns to map inputs to outputs.
 
@@ -60,7 +60,7 @@ Examples:
 - Robotic control
 - Reinforcement learning from human feedback, one family of techniques for adapting models to human preferences
 
-## Key Terminology
+## Key terminology
 
 **Training** adjusts model parameters to optimize a specified objective, such as reducing supervised prediction loss or increasing expected reward.
 
@@ -74,7 +74,7 @@ Examples:
 
 **Feature**: an input variable used by the model. For a house price model: square footage, number of bedrooms, location, age. Feature engineering (selecting and transforming raw data into meaningful features) is often the most impactful work in a supervised learning project.
 
-## When Machine Learning Is and Is Not the Right Tool
+## When machine learning is and is not the right tool
 
 Machine learning is appropriate when:
 - The rules are too complex to write explicitly (image recognition, language understanding)

@@ -93,8 +93,6 @@ Prompts are software. They should be version-controlled, reviewed, tested before
 
 In practice: store prompts in version control, reference them by a version identifier in your application, and deploy prompt changes through the same pipeline as code changes. An A/B testing framework for prompts (routing a percentage of production traffic to the new prompt before full rollout) is worth the investment for prompts that handle high-value or high-risk tasks.
 
-*Building a production AI system and working through the reliability problems? [Happy to compare approaches.](/contact/)*
-
 ## Make the release reproducible
 
 Create a record for an order-triage release with the instruction version, sample inputs version, schema identifier, model identifier, sampling settings, and any template rendering rules. Include the configuration that decides which account data can enter that template. For a failed prediction, a reviewer should be able to reconstruct which contract applied and which fields were available using a restricted replay record. Use approved test data in the replay and record transformations such as redaction and truncation. Exact text may vary across calls even when the manifest is fixed, so make reproducibility a property of the evaluation and the input contract.
@@ -126,3 +124,5 @@ For an illustrative capacity forecast, 12,000 messages per day with a 3% manual 
 Set an owner for prompt fixtures and a review date for each outcome label. Cases collected because support policy changed belong in a versioned policy-specific subset, where their old and new expected behavior remain distinguishable.
 
 Before enabling new categories, verify that responsibility and review capacity exist for every destination. A new route with precise labels can still lose work if a queue has no assigned owner. Track the number of handoffs accepted and completed. Include fixture cases for destination changes and use their outcomes to test whether older requests retain the policy version that governed their original route.
+
+*Building a production AI system and working through the reliability problems? [Happy to compare approaches.](/contact/)*

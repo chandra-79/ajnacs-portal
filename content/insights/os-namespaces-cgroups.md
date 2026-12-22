@@ -34,39 +34,39 @@ Linux has eight namespace types (as of kernel 5.6+):
 | `time` | System clocks | 5.6 |
 
 ```bash
-## See namespaces in use by a process
+# See namespaces in use by a process
 ls -la /proc/self/ns/
-## Shows symlinks like: pid -> pid:[4026531836]
-## The number in brackets is the namespace ID
+# Shows symlinks like: pid -> pid:[4026531836]
+# The number in brackets is the namespace ID
 
-## See namespaces for a specific process
+# See namespaces for a specific process
 ls -la /proc/<PID>/ns/
 
-## Compare namespaces between two processes
-## Same inode number = same namespace
+# Compare namespaces between two processes
+# Same inode number = same namespace
 readlink /proc/1/ns/net
-## Compare the identifier with the equivalent link for the selected workload PID.
+# Compare the identifier with the equivalent link for the selected workload PID.
 
-## List all namespaces on the system
+# List all namespaces on the system
 lsns        # requires util-linux
 lsns -t pid # only PID namespaces
 
-## Create a new namespace for a command (unshare)
+# Create a new namespace for a command (unshare)
 sudo unshare --pid --fork --mount-proc bash
-## Now in a new PID namespace — ps shows only this shell and its children
+# Now in a new PID namespace — ps shows only this shell and its children
 ps aux   # only shows 1 process (PID 1 = this bash)
 exit
 
-## New network namespace (no network interfaces except loopback)
+# New network namespace (no network interfaces except loopback)
 sudo unshare --net bash
 ip link    # only lo, no eth0 etc.
 exit
 
-## User namespace (map current user to root inside the namespace)
+# User namespace (map current user to root inside the namespace)
 unshare --user --map-root-user bash
 id         # uid=0(root) — but only inside this namespace
 whoami     # root
-## On the host, this process still runs as the original user
+# On the host, this process still runs as the original user
 exit
 ```
 
@@ -75,39 +75,39 @@ exit
 cgroups (control groups) enforce resource limits on groups of processes. They do not isolate — they constrain. A container can be limited to 2 CPUs and 1GB of RAM using cgroups.
 
 ```bash
-## Check cgroup version
+# Check cgroup version
 stat -fc %T /sys/fs/cgroup
-## tmpfs = cgroups v1
-## cgroup2fs = cgroups v2
+# tmpfs = cgroups v1
+# cgroup2fs = cgroups v2
 
-## Check if systemd is using cgroup v2
+# Check if systemd is using cgroup v2
 systemctl --version | grep cgroup
 
-## cgroups v2 filesystem layout
+# cgroups v2 filesystem layout
 ls /sys/fs/cgroup/
-## In v2: a unified hierarchy (all controllers in one tree)
-## In v1: separate hierarchies per controller (memory, cpu, etc.)
+# In v2: a unified hierarchy (all controllers in one tree)
+# In v1: separate hierarchies per controller (memory, cpu, etc.)
 
-## See cgroup for a process
+# See cgroup for a process
 cat /proc/<PID>/cgroup
 
-## Create a cgroup (v2)
+# Create a cgroup (v2)
 mkdir /sys/fs/cgroup/my-limited-group
 
-## Set CPU and memory limits
+# Set CPU and memory limits
 echo "200000 1000000" > /sys/fs/cgroup/my-limited-group/cpu.max
-## 200000 microseconds out of every 1000000 = 20% of one CPU
+# 200000 microseconds out of every 1000000 = 20% of one CPU
 
 echo $((512 * 1024 * 1024)) > /sys/fs/cgroup/my-limited-group/memory.max
-## 512MB memory limit
+# 512MB memory limit
 
-## Add a process to the cgroup
+# Add a process to the cgroup
 echo $$ > /sys/fs/cgroup/my-limited-group/cgroup.procs
-## $$ = current shell PID
+# $$ = current shell PID
 
-## Run the stress tool to verify the limit
+# Run the stress tool to verify the limit
 stress-ng --cpu 4 --vm 1 --vm-bytes 600M --timeout 10s
-## Memory allocation above 512MB will be OOM-killed by the kernel
+# Memory allocation above 512MB will be OOM-killed by the kernel
 ```
 
 ## systemd and cgroups
@@ -115,14 +115,14 @@ stress-ng --cpu 4 --vm 1 --vm-bytes 600M --timeout 10s
 systemd is a cgroup manager. Every systemd service lives in its own cgroup slice.
 
 ```bash
-## View the cgroup tree
+# View the cgroup tree
 systemd-cgls
 
-## See resource usage by cgroup
+# See resource usage by cgroup
 systemd-cgtop
 
-## Set CPU and memory limits for a service via systemd
-## /etc/systemd/system/myapp.service.d/override.conf
+# Set CPU and memory limits for a service via systemd
+# /etc/systemd/system/myapp.service.d/override.conf
 [Service]
 CPUQuota=200%         # 2 CPU cores (200% of one CPU)
 MemoryMax=1G          # hard memory limit
@@ -132,12 +132,12 @@ TasksMax=100          # maximum number of processes/threads
 systemctl daemon-reload
 systemctl restart myapp
 
-## Verify the cgroup limits are applied
+# Verify the cgroup limits are applied
 cat /sys/fs/cgroup/system.slice/myapp.service/memory.max
 cat /sys/fs/cgroup/system.slice/myapp.service/cpu.max
 ```
 
-## How Container Runtimes Use These Primitives
+## How container runtimes use these primitives
 
 A container is:
 1. A new set of namespaces (pid, net, mnt, uts, ipc, user)
@@ -146,24 +146,24 @@ A container is:
 4. A set of dropped Linux capabilities and a Seccomp filter
 
 ```bash
-## See what namespaces Docker created for a container
+# See what namespaces Docker created for a container
 docker run -d --name test nginx
 docker inspect test --format '{{.State.Pid}}'   # get container PID on host
 ls -la /proc/<container-PID>/ns/
 
-## Verify CPU limits
+# Verify CPU limits
 docker run --cpus=0.5 --memory=256m nginx
 cat /sys/fs/cgroup/system.slice/docker-<container-id>.scope/cpu.max
-## Should show: 50000 100000 (50% of one CPU)
+# Should show: 50000 100000 (50% of one CPU)
 
-## Enter a running container's namespaces (nsenter)
+# Enter a running container's namespaces (nsenter)
 sudo nsenter -t <container-PID> --net -- ip link
-## --net: enter only the network namespace
-## Useful for debugging without going through docker exec
+# --net: enter only the network namespace
+# Useful for debugging without going through docker exec
 
-## Run a process in the same namespaces as a container
+# Run a process in the same namespaces as a container
 sudo nsenter -t <container-PID> --pid --net --mnt --uts --ipc bash
-## This is essentially what docker exec does
+# This is essentially what docker exec does
 ```
 
 ## Seccomp — syscall filtering
@@ -171,60 +171,60 @@ sudo nsenter -t <container-PID> --pid --net --mnt --uts --ipc bash
 Seccomp (Secure Computing Mode) restricts which system calls a process can make. It is the third pillar of container isolation alongside namespaces and cgroups.
 
 ```bash
-## Check if a process has a Seccomp filter
+# Check if a process has a Seccomp filter
 cat /proc/<PID>/status | grep Seccomp
-## 0 = no filter
-## 1 = strict (read, write, exit, sigreturn only)
-## 2 = filter mode (custom filter applied)
+# 0 = no filter
+# 1 = strict (read, write, exit, sigreturn only)
+# 2 = filter mode (custom filter applied)
 
-## Docker applies a default Seccomp profile that blocks ~44 syscalls
-## including: keyctl, add_key, request_key (prevent keyring attacks)
-## clock_adjtime (prevent time manipulation)
-## get_mempolicy (prevent NUMA info leaks)
+# Docker applies a default Seccomp profile that blocks ~44 syscalls
+# including: keyctl, add_key, request_key (prevent keyring attacks)
+# clock_adjtime (prevent time manipulation)
+# get_mempolicy (prevent NUMA info leaks)
 
-## Run a container without Seccomp (for debugging only)
+# Run a container without Seccomp (for debugging only)
 docker run --security-opt seccomp=unconfined myimage
 
-## Apply a custom Seccomp profile
+# Apply a custom Seccomp profile
 docker run --security-opt seccomp=/path/to/profile.json myimage
 
-## Kubernetes Seccomp:
-## spec.securityContext.seccompProfile.type: RuntimeDefault
-## or: Localhost (custom profile)
+# Kubernetes Seccomp:
+# spec.securityContext.seccompProfile.type: RuntimeDefault
+# or: Localhost (custom profile)
 ```
 
-## Container Escape via cgroup and Namespace Abuse
+## Container escape via cgroup and namespace abuse
 
 Understanding the attack surface of namespaces and cgroups is essential for anyone running containers in production.
 
 ```bash
-## Check if running in a privileged container (dangerous)
+# Check if running in a privileged container (dangerous)
 cat /proc/self/status | grep CapEff
-## Privileged container = 0000003fffffffff (all capabilities)
-## Normal container = much fewer capabilities
+# Privileged container = 0000003fffffffff (all capabilities)
+# Normal container = much fewer capabilities
 
-## Check for a writable cgroup mount (CVE-2019-5736 class of vulnerability)
+# Check for a writable cgroup mount (CVE-2019-5736 class of vulnerability)
 mount | grep cgroup
 find /sys/fs/cgroup -writable 2>/dev/null | head
 
-## Check if container can see host PIDs
+# Check if container can see host PIDs
 ls /proc | wc -l
-## Large number = host PID namespace is shared (never in production)
+# Large number = host PID namespace is shared (never in production)
 
-## What a container should NOT have:
-## --privileged flag (Docker): grants all capabilities, disables Seccomp and AppArmor
-## --pid=host: shares host PID namespace
-## --net=host: shares host network namespace
-## hostPath mounts to / or /proc or /sys
+# What a container should NOT have:
+# --privileged flag (Docker): grants all capabilities, disables Seccomp and AppArmor
+# --pid=host: shares host PID namespace
+# --net=host: shares host network namespace
+# hostPath mounts to / or /proc or /sys
 
-## Minimal production Kubernetes security context:
-## spec.containers[].securityContext:
-## allowPrivilegeEscalation: false
-## readOnlyRootFilesystem: true
-## runAsNonRoot: true
-## runAsUser: 1000
-## capabilities:
-## drop: ["ALL"]
+# Minimal production Kubernetes security context:
+# spec.containers[].securityContext:
+# allowPrivilegeEscalation: false
+# readOnlyRootFilesystem: true
+# runAsNonRoot: true
+# runAsUser: 1000
+# capabilities:
+# drop: ["ALL"]
 ```
 
 The container runtime (containerd, CRI-O) handles namespace and cgroup creation, but the policy decisions about what capabilities to grant, what Seccomp profile to apply, and what namespaces to share are the operator's responsibility. The kernel will enforce exactly what you configure — no more, no less.

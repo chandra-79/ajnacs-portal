@@ -28,7 +28,7 @@ The program can:
 
 The verifier reduces specific classes of risk; it is not a guarantee against kernel bugs, excessive overhead, or a logically incorrect security policy.
 
-## Why eBPF Changes Everything
+## Why eBPF changes everything
 
 Other kernel-observation approaches include:
 - **Kernel modules**: load arbitrary code into kernel space, privileged and version-sensitive; many can be loaded without reboot
@@ -48,30 +48,30 @@ Cilium can use eBPF for supported kube-proxy replacement configurations, and Fal
 `bpftrace` is a high-level eBPF scripting language (similar to awk syntax) for on-the-fly kernel tracing.
 
 ```bash
-## Install
+# Install
 apt install bpftrace
 
-## "Hello, world" — trace all execve calls
+# "Hello, world" — trace all execve calls
 sudo bpftrace -e 'tracepoint:syscalls:sys_enter_execve { printf("%s execve\n", comm); }'
 
-## Count syscalls by process name, 10-second snapshot
+# Count syscalls by process name, 10-second snapshot
 sudo bpftrace -e 'tracepoint:raw_syscalls:sys_enter { @[comm] = count(); } interval:s:10 { print(@); clear(@); exit(); }'
 
-## Use maintained BCC tools for TCP and block-I/O investigations; inspect
-## supported options and kernel compatibility before tracing.
+# Use maintained BCC tools for TCP and block-I/O investigations; inspect
+# supported options and kernel compatibility before tracing.
 
-## File opens by process
+# File opens by process
 sudo bpftrace -e '
 tracepoint:syscalls:sys_enter_openat {
   printf("%-16s %s\n", comm, str(args->filename));
 }'
 
-## Discover available user-space symbols before choosing a uprobe.
-## Python symbols may live in a shared library rather than this executable.
+# Discover available user-space symbols before choosing a uprobe.
+# Python symbols may live in a shared library rather than this executable.
 sudo bpftrace -l 'uprobe:/usr/bin/python3:*'
-## A real process-specific probe also needs an appropriate PID filter and bounded duration.
+# A real process-specific probe also needs an appropriate PID filter and bounded duration.
 
-## List available tracepoints
+# List available tracepoints
 sudo bpftrace -l 'tracepoint:*'
 sudo bpftrace -l 'tracepoint:syscalls:*'
 sudo bpftrace -l 'kprobe:*tcp*'
@@ -82,10 +82,10 @@ sudo bpftrace -l 'kprobe:*tcp*'
 BCC (BPF Compiler Collection) provides Python/Lua wrappers around eBPF programs, plus a collection of pre-written tools.
 
 ```bash
-## Install
+# Install
 apt install bpfcc-tools linux-headers-$(uname -r)
 
-## Pre-built tools in BCC (most useful ones):
+# Pre-built tools in BCC (most useful ones):
 execsnoop-bpfcc      # trace new process executions
 opensnoop-bpfcc      # trace file opens
 tcplife-bpfcc        # TCP connection duration
@@ -97,7 +97,7 @@ profile-bpfcc        # CPU flame graph sampling
 funclatency-bpfcc    # function call latency histogram
 offcputime-bpfcc     # off-CPU time analysis
 
-## Usage examples
+# Usage examples
 sudo execsnoop-bpfcc                          # show all exec calls system-wide
 sudo opensnoop-bpfcc -p 1234                 # file opens for PID 1234
 sudo tcplife-bpfcc                            # show completed TCP connections
@@ -106,16 +106,16 @@ sudo runqlat-bpfcc 10 1                      # one 10-second scheduler-latency i
 sudo profile-bpfcc -F 99 -a 30              # CPU sampling for 30 seconds
 ```
 
-## eBPF for Networking: XDP and Cilium
+## eBPF for networking: XDP and Cilium
 
 XDP (eXpress Data Path) supports early packet processing. Native driver, generic, and hardware-offload modes have different attachment points and requirements. Achievable packet rate depends on hardware, program work, traffic, and configuration.
 
 ```bash
-## Inspect an approved test interface; substitute its actual name.
+# Inspect an approved test interface; substitute its actual name.
 ip -details link show dev test0
-## Loading requires a reviewed object, supported mode, and explicit attachment scope.
-## The object determines packet behavior; its filename does not prove a safe policy.
-## Keep the prior attachment and a tested recovery path before replacing any program.
+# Loading requires a reviewed object, supported mode, and explicit attachment scope.
+# The object determines packet behavior; its filename does not prove a safe policy.
+# Keep the prior attachment and a tested recovery path before replacing any program.
 ```
 
 **Cilium** can provide kube-proxy replacement when configured for a supported cluster. Its datapath uses eBPF, while some L7 functions involve a proxy:
@@ -125,65 +125,65 @@ ip -details link show dev test0
 - Deep network visibility (Hubble — the eBPF-based observability plane)
 
 ```bash
-## Install Cilium in a Kubernetes cluster
+# Install Cilium in a Kubernetes cluster
 helm repo add cilium https://helm.cilium.io/
 # Follow the version-specific installation guide for your cluster;
 # do not replace an existing CNI with an unreviewed generic install command.
 
-## Inspect Cilium deployment health; verify replacement mode separately.
+# Inspect Cilium deployment health; verify replacement mode separately.
 cilium status --verbose
-## Shows: eBPF programs loaded, policies, endpoints
+# Shows: eBPF programs loaded, policies, endpoints
 
-## Check Hubble (the observability layer)
+# Check Hubble (the observability layer)
 hubble observe --last 50
 hubble observe --namespace production --protocol http
 ```
 
-## eBPF for Security: Falco
+## eBPF for security: Falco
 
 Falco uses supported event sources and drivers to evaluate runtime rules. Coverage depends on configuration, supported events, and event loss; an alerting rule is not a complete security boundary.
 
 ```bash
-## Illustrative Falco installation in an approved test cluster.
-## Review chart version, privileges, kernel support, and values before installing.
+# Illustrative Falco installation in an approved test cluster.
+# Review chart version, privileges, kernel support, and values before installing.
 helm repo add falcosecurity https://falcosecurity.github.io/charts
 helm install falco falcosecurity/falco \
     --set driver.kind=modern_ebpf \
     --namespace falco --create-namespace
 
-## Example Falco rules (detect common attack patterns)
-## - container running shell (interactive shell in a container)
-## - writing to /etc from a container
-## - outbound connection to unexpected IP
-## - chmod of sensitive files
-## - ptrace from a container
+# Example Falco rules (detect common attack patterns)
+# - container running shell (interactive shell in a container)
+# - writing to /etc from a container
+# - outbound connection to unexpected IP
+# - chmod of sensitive files
+# - ptrace from a container
 
-## Check Falco alerts
+# Check Falco alerts
 kubectl logs -n falco -l app.kubernetes.io/name=falco
 ```
 
-## BTF and CO-RE: Portability Across Kernel Versions
+## BTF and CO-RE: Portability across kernel versions
 
 Before CO-RE (Compile Once, Run Everywhere), many tracing workflows compiled against target-kernel information or maintained compatibility code for differing layouts. Target-local compilation was one approach, not a requirement for every eBPF program. BTF describes types, and CO-RE relocations let a loader adapt supported field accesses to target-kernel layouts. BTF availability alone does not guarantee that required helpers, hooks, or semantics exist.
 
 ```bash
-## Check if your kernel has BTF support
+# Check if your kernel has BTF support
 ls /sys/kernel/btf/vmlinux   # exists = BTF available
 
-## Check kernel eBPF capabilities
+# Check kernel eBPF capabilities
 sudo bpftool feature
-## Shows: supported program types, helper functions, map types
+# Shows: supported program types, helper functions, map types
 
-## Check loaded eBPF programs
+# Check loaded eBPF programs
 sudo bpftool prog list
 # Replace 42 with an existing program ID reported by the preceding listing.
 sudo bpftool prog show id 42
 
-## Check eBPF maps
+# Check eBPF maps
 sudo bpftool map list
 ```
 
-## The Road from Here
+## The road from here
 
 eBPF is used by several Linux networking, observability, and security tools. Adoption and suitability vary by workload, kernel, operating model, and required evidence. Understanding its capabilities and limitations is useful for teams operating these tools.
 

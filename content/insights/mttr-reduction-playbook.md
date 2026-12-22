@@ -97,8 +97,6 @@ Track each MTTR component (detection, diagnosis, remediation, validation) separa
 
 Set targets: what would "good" look like for each severity level, for each component? Work backward from those targets to the investments that would get you there.
 
-*Working on incident response capability or building the observability foundation? [Happy to compare what's worked.](/contact/)*
-
 ## Keep customer exposure and declared incident time separately
 
 Write a record for each incident with the earliest credible customer impact, detection, acknowledgment, declaration, mitigation decision, mitigation effect, and verified recovery. Attach evidence and uncertainty to each time. In some cases the start is an interval, such as between the last good synthetic result and the first bad one. Keep that range rather than manufacturing a precise minute. The difference between declaration and verified recovery is useful for the response team. Total customer exposure adopts an earlier start and reflects detection performance. Neither should silently begin when a ticket was opened simply because the timestamp is available.
@@ -134,3 +132,5 @@ Give follow-up work an acceptance date and an owner who can reproduce the failur
 A monthly review can use one unflattering episode as its anchor. Have the incident lead and a counterpart from another team independently identify the moment at which they would have chosen mitigation. Compare the evidence each had at the time, then test whether the same evidence is visible to the next responder. This gives reviewers a concrete investment to make while keeping individual blame out of the discussion.
 
 Record the sample size alongside each percentile.
+
+*Working on incident response capability or building the observability foundation? [Happy to compare what's worked.](/contact/)*

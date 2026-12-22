@@ -18,12 +18,12 @@ Kubernetes is a container orchestration platform. That description is accurate a
 
 The [2025 CNCF survey](https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025-cncf-annual-cloud-native-survey/) reports production Kubernetes use among 82% of container users in its survey. That figure describes this cohort; cluster sizing still depends on your workloads.
 
-## The Core Concept: Desired State and the Control Loop
+## The core concept: Desired state and the control loop
 
 You tell Kubernetes what you want. Kubernetes figures out how to achieve it and maintains it.
 
 ```yaml
-## You declare: I want 3 replicas of my API running
+# You declare: I want 3 replicas of my API running
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -52,7 +52,7 @@ spec:
 
 Kubernetes controllers continuously watch the actual state. If a node fails and one pod is lost, the controller creates a replacement. If you update the image version, the controller rolls out the change incrementally. If a container exits, the kubelet restarts it according to the Pod's restart policy. You do not manage this directly — you declare what you want, and Kubernetes maintains it.
 
-## The Building Blocks
+## The building blocks
 
 **Pod**: the smallest deployable unit. One or more containers sharing a network namespace and storage. In practice, most pods run one container. Pods are ephemeral — when a pod dies, its IP address is gone.
 
@@ -82,7 +82,7 @@ spec:
 
 **Ingress**: routes HTTP/HTTPS traffic from outside the cluster to internal Services, based on hostname and path rules.
 
-## The Control Plane
+## The control plane
 
 Kubernetes has a control plane (which manages the cluster) and worker nodes (which run workloads).
 
@@ -97,39 +97,39 @@ Kubernetes has a control plane (which manages the cluster) and worker nodes (whi
 - **kube-proxy**: maintains network rules on each node for Services.
 - **Container runtime**: containerd or CRI-O — runs the actual containers.
 
-## Basic Operations
+## Basic operations
 
 ```bash
-## Apply a configuration
+# Apply a configuration
 kubectl apply -f deployment.yaml
 
-## Check what is running
+# Check what is running
 kubectl get pods
 kubectl get pods -o wide              # includes node and IP
 kubectl get deployments
 kubectl get services
 
-## Describe a resource (events, conditions, full spec)
+# Describe a resource (events, conditions, full spec)
 kubectl describe pod my-api-7d4f8c9b6-xk2np
 
-## Logs
+# Logs
 kubectl logs my-api-7d4f8c9b6-xk2np
 kubectl logs -f my-api-7d4f8c9b6-xk2np   # follow
 kubectl logs my-api-7d4f8c9b6-xk2np --previous  # crashed container
 
-## Execute a command inside a running pod
+# Execute a command inside a running pod
 kubectl exec -it my-api-7d4f8c9b6-xk2np -- /bin/sh
 
-## Scale a deployment
+# Scale a deployment
 kubectl scale deployment my-api --replicas=5
 
-## Roll out an update
+# Roll out an update
 kubectl set image deployment/my-api my-api=my-api:v1.2.4
 kubectl rollout status deployment/my-api
 kubectl rollout undo deployment/my-api   # rollback
 ```
 
-## When You Actually Need Kubernetes
+## When you actually need Kubernetes
 
 Kubernetes is operationally complex. The right question before adopting it:
 

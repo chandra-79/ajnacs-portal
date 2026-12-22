@@ -92,8 +92,6 @@ Quarterly:
 
 A monthly compliance rate target (95% of production resources have all required tags) gives teams something to aim for and a metric leadership can track.
 
-*Building or overhauling your tagging strategy? The implementation details matter more than the policy document. [Happy to share what's worked.](/contact/)*
-
 ## Give resource identity and budget ownership different jobs
 
 A stable resource ID links a billing row to an inventory record. Owner labels identify a team or product, but they can change over time. Keep an attribution table with effective dates for those changes. A platform migration that transfers ten resources from team A to team B on June 1 should not quietly reassign the May bill. In reporting, keep the supplied tag, the normalized label, and the final assignment visible to someone who needs to investigate the result.
@@ -127,3 +125,5 @@ Start with the decisions a reviewer must explain and eliminate fields that do no
 Rehearse one incident response that uses the mapping. Ask a responder to locate the owning team of a sudden charge, find the provisioning path, and show the cost before and after an authorized correction. Confirm that an old tag still joins correctly to a closed period. If responders must use an undocumented account name to do either, capture that dependency and give it an accountable owner.
 
 After a reorganization, rerun an earlier allocation with the historical ownership mapping and compare its checksum with the closed view. If finance has approved a restatement, give the revised export a separate version. Publish both the affected scope and the day from which the new ownership rule applies.
+
+*Building or overhauling your tagging strategy? The implementation details matter more than the policy document. [Happy to share what's worked.](/contact/)*

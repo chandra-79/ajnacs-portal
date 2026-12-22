@@ -90,8 +90,6 @@ else:
 
 **Graceful degradation**: define the behavior when an agent fails. Does the coordinator retry? Fall back to a simpler approach? Return a partial result? "Raise an exception and fail the entire workflow" is usually the wrong answer for user-facing applications.
 
-*Building a production AI pipeline and evaluating whether multi-agent architecture fits your use case? The design decision has significant operational implications downstream. [Happy to think through the specific requirements.](/contact/)*
-
 ## Compare three designs on the same review task
 
 Take an internal procurement review that checks a purchase packet for missing documents and evidence of applicable policy. A single call could read the packet and propose a checklist. A fixed workflow could extract fields, run deterministic checks for presence and validity, and pass the excerpts to one model for a written summary. A coordinator could instead discover which policy specialties apply, give each worker access to the relevant authorized excerpts, then merge the evidence. Use an identical set of packets, approved sources and rubric for all designs. Include packets that are both incomplete and ambiguous, and check whether each design refers them to the right owner. If adding a worker helps only a narrow category, routing that category into a specialist lane may preserve the gains with fewer handoffs. [Anthropic’s workflow and agent patterns](https://www.anthropic.com/research/building-effective-agents).
@@ -119,3 +117,5 @@ Instrument a parent trace for the workflow and spans for decisions, work submiss
 Use an isolated queue to exercise the cases a sequence diagram depends on. Deliver the same worker completion twice and check that only one accepted finding appears. Suspend the coordinator after an approval has been recorded and before the next step returns, then restart with the same workflow ID. Verify whether the effect was applied exactly once by querying the destination. Schedule two conflicting versions of the same finding and verify that the final packet exposes the conflict with its source versions. Set a deadline that one worker misses and check that the user can still understand which checks are pending. Record recovery time and how many workflows need operators to intervene. Run the same tests whenever the workflow’s state format or delivery mechanism changes.
 
 Keep a short log of fallback reasons visible to workflow owners. If one branch repeatedly times out after waiting for admission, change its service budget or scheduling policy and replay the comparison before investing in a more capable model.
+
+*Building a production AI pipeline and evaluating whether multi-agent architecture fits your use case? The design decision has significant operational implications downstream. [Happy to think through the specific requirements.](/contact/)*

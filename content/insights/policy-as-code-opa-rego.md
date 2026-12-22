@@ -10,7 +10,7 @@ Open Policy Agent is one of the better things to happen to enterprise infrastruc
 
 What the documentation doesn't cover is the organizational work required to make it stick.
 
-## What Policy-as-Code Actually Enables
+## What policy-as-code actually enables
 
 The core value: instead of policies living in audit reports, approval processes, or the heads of a central security team, they live in code that runs at enforcement points throughout the infrastructure lifecycle.
 
@@ -22,7 +22,7 @@ For enterprise cloud infrastructure, this typically means:
 
 **CI/CD gate policies**: OPA evaluating pipeline decisions, which environments can receive which deployments, what approval gates are required for production, which artifacts meet compliance requirements.
 
-## The Rego Learning Curve Is Real
+## The Rego learning curve is real
 
 Rego, OPA's policy language, is not intuitive coming from general-purpose programming languages. It's a purpose-built logic language, and its evaluation model requires a different mental model than imperative code.
 
@@ -30,7 +30,7 @@ The learning curve matters for adoption: if only your security team understands 
 
 A practical adoption approach is: a small investment in Rego training for senior engineers in each squad — not deep expertise, but enough to read policies, understand why a check is failing, and contribute simple additions. This distributes the cognitive load and builds organizational ownership.
 
-## The Policy Governance Problem
+## The policy governance problem
 
 Policy-as-code creates a new governance problem: who owns the policies? Who reviews changes? How do you manage policy drift as the architecture evolves?
 
@@ -47,7 +47,7 @@ Policy-as-code should have:
 - A versioning and change log
 - A quarterly policy review cycle to retire rules that no longer reflect current requirements
 
-## Starting Smaller Than You Think You Should
+## Starting smaller than you think you should
 
 The most common failure mode in policy-as-code rollouts: too much scope, too fast.
 
@@ -57,15 +57,13 @@ The pattern that works: start with five to ten high-confidence, high-value polic
 
 The enforcement model is only as credible as the process for handling legitimate exceptions. Build that process before the exceptions start arriving.
 
-## Where This Actually Saves Time
+## Where this actually saves time
 
 One potential benefit to evaluate is automated evidence generation for the controls covered by the policy and its enforcement path.
 
 A CI report can show that a specific input passed a policy version. Evidence about the deployed estate and a review period may also require inventory, runtime assessments and protected history. That changes the economics of compliance work significantly, and makes the annual security review a documentation exercise rather than an engineering emergency.
 
 That's the argument that gets budget. Build toward it explicitly.
-
-*Evaluating OPA/Rego for your platform, or struggling with adoption? [Happy to discuss the policy design and operating trade-offs.](/contact)*
 
 ## Treat the input adapter as part of the policy
 
@@ -104,6 +102,8 @@ Measure decision latency, evaluation failures, unexpected denials and unresolved
 | Incomplete inputs | 12 |
 
 **Figure method.** Synthetic suite totals 36 fixtures. Candidate handles 32/36 = 88.9%; four failed incomplete-input cases block release. Fixture coverage is not production threat coverage.
+
+*Evaluating OPA/Rego for your platform, or struggling with adoption? [Happy to discuss the policy design and operating trade-offs.](/contact/)*
 
 ## Further reading
 

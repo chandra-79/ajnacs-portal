@@ -16,7 +16,7 @@ Twenty years and a significant number of production Oracle databases later, here
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## 1. Identify the Top SQL Statements by Resource Consumption First
+## 1. Identify the top SQL statements by resource consumption first
 
 After identifying the slow workload and investigation window, rank SQL by its share of database time and by the resources implicated by the symptoms. Where licensing permits, an AWR report gives a historical view. Otherwise, use the approved telemetry for your deployment.
 
@@ -33,13 +33,13 @@ SELECT * FROM (
 ) WHERE ROWNUM <= 20;
 ```
 
-## 2. Use DBMS_XPLAN.DISPLAY_CURSOR, Not EXPLAIN PLAN
+## 2. Use DBMS_XPLAN.DISPLAY_CURSOR, not EXPLAIN PLAN
 
 `EXPLAIN PLAN` shows you what the optimizer intends to do. `DBMS_XPLAN.DISPLAY_CURSOR` shows you what it did, including cardinality estimates and actual row counts. The gap between estimated and actual cardinality is where most performance problems originate.
 
 Always use DISPLAY_CURSOR for performance analysis. The estimated plan can diverge significantly from the execution plan under real workload conditions.
 
-## 3. Index Design Is Query-Specific, Not Table-Specific
+## 3. Index design is query-specific, not table-specific
 
 The most common indexing mistake: indexing columns in isolation rather than query patterns.
 
@@ -47,7 +47,7 @@ Composite indexes should match query predicates in the order they're most select
 
 The second most common mistake: too many indexes on high-write tables. Every index is a write overhead. On tables with high insert/update rates, index maintenance cost can exceed query benefit.
 
-## 4. Statistics Matter More Than Most People Realize
+## 4. Statistics matter more than most people realize
 
 The CBO (Cost-Based Optimizer) makes execution plan decisions based on object statistics. Stale statistics produce bad execution plans. This is behind a larger fraction of performance regressions than any configuration issue.
 
@@ -55,7 +55,7 @@ For most workloads, automated statistics collection is sufficient. For tables wi
 
 Check statistics age with `DBA_TAB_STATISTICS.LAST_ANALYZED`. Statistics older than 24 hours for high-change tables are often the root cause when performance degrades after batch processing.
 
-## 5. Bind Variables for Everything That Runs More Than Once
+## 5. Bind variables for everything that runs more than once
 
 Hard-parsing SQL on every execution consumes significant CPU and creates shared pool contention at scale. This is one of the most common performance killers in Java applications using string concatenation to build SQL.
 
@@ -63,7 +63,7 @@ Every query that runs more than once should use bind variables — not just for 
 
 In Java/Spring applications: parameterized queries and PreparedStatement exclusively. Never concatenate parameters into SQL strings.
 
-## 6. SGA Sizing: Memory Is Not the First Answer
+## 6. SGA sizing: Memory is not the first answer
 
 SGA sizing is frequently where Oracle performance tuning conversations start. It's rarely where the actual problem is.
 
@@ -71,25 +71,25 @@ The buffer cache should be sized to hold the hot working set of your most freque
 
 Shared pool undersizing is more common than buffer cache undersizing in my experience. Shared pool pressure manifests as high library cache latch contention and ORA-04031 errors.
 
-## 7. Redo Log Sizing for Write-Heavy Workloads
+## 7. Redo log sizing for write-heavy workloads
 
 Undersized redo log groups cause frequent log switches, which force checkpoints and increase I/O on write-heavy workloads. The target is log switches no more frequently than every 20–30 minutes under normal load.
 
 Check log switch frequency and increase redo log group sizes if you're regularly switching more than three times an hour.
 
-## 8. Partitioning for Large Tables with Range-Based Queries
+## 8. Partitioning for large tables with range-based queries
 
 Partition pruning can eliminate entire segments from query evaluation. For tables with tens of millions of rows and queries that always filter on a date or range column, range or interval partitioning produces dramatic performance improvements — often more than index optimization alone.
 
 The key: partition key must align with the most common query predicate. Partitioning on `created_date` with queries filtering on `customer_id` produces no pruning benefit.
 
-## 9. Retain Historical Telemetry for the Incident Window
+## 9. Retain historical telemetry for the incident window
 
 Historical evidence helps diagnose intermittent issues and compare plans or wait activity across deployments. Check [Oracle’s licensing documentation](https://docs.oracle.com/en/database/oracle/oracle-database/19/dblic/Licensing-Information.html) for your edition, service and Diagnostics Pack entitlement before querying restricted views or generating AWR reports.
 
 Choose a retention period long enough to cover comparable business cycles, within your licensing, storage and data retention rules.
 
-## 10. Wait Event Analysis: What Is the Database Actually Waiting For?
+## 10. Wait event analysis: What is the database actually waiting for?
 
 ```sql
 SELECT event, total_waits, time_waited, average_wait
@@ -101,8 +101,6 @@ ORDER BY time_waited DESC;
 Every performance problem manifests as wait events. `db file sequential read` is I/O-bound single-block reads (index scans, single-row lookups). `db file scattered read` is multiblock reads (full table scans). `log file sync` is commit performance. `library cache lock` is shared pool contention.
 
 The wait event profile tells you where to look. Everything else is detective work in that direction.
-
-*Working on Oracle DB performance challenges or planning a migration? [Happy to discuss.](/contact/)*
 
 ## Reconcile the service symptom with database time
 
@@ -135,3 +133,5 @@ Before rollout, write a small comparison sheet with baseline period, request cou
 During a limited rollout, record the exact change and timing. Pause if errors, write queuing or the agreed tail-latency signal deteriorate, and compare to a group running the original change. Keep observations from rollback as well. If the symptom persists after reversal, the result is evidence to investigate shared dependencies or changed traffic instead of forcing a causal story around a single plan.
 
 Record the database version, feature set and observation interval with the final evidence. Store redacted SQL shape and bind classes so another engineer can recreate the investigation without publishing customer values. Add a date to revisit the plan after significant distribution or workload changes.
+
+*Working on Oracle DB performance challenges or planning a migration? [Happy to discuss.](/contact/)*

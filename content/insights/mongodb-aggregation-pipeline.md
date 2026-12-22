@@ -207,8 +207,6 @@ Look for `IXSCAN` (index scan) rather than `COLLSCAN` (collection scan) in the q
 
 For repeated expensive queries, compare materialized collections against on-demand aggregation, including freshness and maintenance costs.
 
-*Optimizing a slow aggregation pipeline or designing a new data processing workflow in MongoDB? [Happy to look at the specifics.](/contact/)*
-
 ## Trace cardinality through the pipeline
 
 A pipeline is easier to reason about when each stage has an explicit input population and expected output shape. Suppose a synthetic collection contains 1,000 orders, 100 of which are confirmed within the reporting interval. Each qualifying order contains exactly four line items, giving 400 rows after unwinding. Those items belong to twenty distinct products, so grouping by product yields twenty result documents. The figure displays 1,000, 100, 400 and 20 at those boundaries.
@@ -244,6 +242,8 @@ Combining a count and page in a facet can provide a useful response shape, but i
 For each stage, write the semantic purpose, expected cardinality, maximum document size and index assumptions. Include fixtures for empty arrays, absent join targets, duplicate join keys, null amounts and unusually large groups. Reconcile totals before and after expansion. Record execution time, examined documents, spill behavior and final response size under ordinary and skewed data.
 
 If materializing results, define the refresh interval, source position, idempotency rule and correction process for late changes. Readers should know the result's freshness. Rebuilding a summary must not expose a half-written collection; use a supported publication mechanism and verify the transition. The pipeline becomes a maintainable data product when its correctness contract and operating envelope are documented together.
+
+*Optimizing a slow aggregation pipeline or designing a new data processing workflow in MongoDB? [Happy to look at the specifics.](/contact/)*
 
 ### Figure methodology
 

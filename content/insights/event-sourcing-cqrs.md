@@ -63,8 +63,6 @@ Neither: the default for most applications. Start with a simple, consistent mode
 
 The architectural mistake is reaching for event sourcing because it is interesting or because a technical blog post made it sound like best practice. Applied without a specific problem to solve, it adds significant operational overhead for no benefit.
 
-*Evaluating whether event sourcing or CQRS fits a specific system design? The answer depends heavily on the consistency requirements and query patterns. [Happy to think through the trade-offs.](/contact)*
-
 ## Separate the command decision from the historical fact
 
 A command requests a change; an event records an accepted fact. “Reserve five units” can fail because stock is unavailable. “Five units reserved” should represent a transition that has already passed the relevant rule. Storing every attempted command as if it were a successful event produces an ambiguous history.
@@ -100,6 +98,8 @@ Choose one business aggregate and list the questions its history must answer. De
 Build a small in-memory reducer and fixture stream before selecting infrastructure. Test ordinary transitions, duplicate commands, concurrent expected-version conflicts, an invalid transition, snapshot reconstruction, and replay without external effects. Make each expected state explicit. This is a practical way to discover whether the domain events are sufficiently precise.
 
 Finally, review retention and personal-data handling. An append-only design does not remove deletion, correction, access-control, or compliance obligations. Avoid placing unnecessary personal information in permanent event payloads, and design the applicable lifecycle with appropriate specialists. Event history can support an audit process, but no architecture pattern automatically satisfies a legal or regulatory requirement.
+
+*Evaluating whether event sourcing or CQRS fits a specific system design? The answer depends heavily on the consistency requirements and query patterns. [Happy to think through the trade-offs.](/contact/)*
 
 ## Further reading and source boundaries
 

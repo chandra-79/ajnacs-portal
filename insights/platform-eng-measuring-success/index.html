@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="Engineering Leadership"><img data-article-art="platform-eng-measuring-success" src="/assets/covers/platform-eng-measuring-success.svg?v=efbb0f078862" width="1280" height="720" alt="A platform scorecard compares adoption among eligible teams, time to the first deployment, and reliability signals such as change failures and rework." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-primary-metric-developer-productivity">The Primary Metric: Developer Productivity</a></li><li><a href="#cognitive-load-as-a-leading-indicator">Cognitive Load as a Leading Indicator</a></li><li><a href="#platform-health-metrics">Platform Health Metrics</a></li><li><a href="#what-not-to-measure">What Not to Measure</a></li><li><a href="#reporting-to-leadership">Reporting to Leadership</a></li><li><a href="#put-a-measurement-contract-beside-every-metric">Put a measurement contract beside every metric</a></li><li><a href="#keep-unsuccessful-journeys-in-the-comparison">Keep unsuccessful journeys in the comparison</a></li><li><a href="#estimate-capacity-using-observed-work">Estimate capacity using observed work</a></li><li><a href="#translate-the-scorecard-into-one-next-test">Translate the scorecard into one next test</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-primary-metric-developer-productivity">The primary metric: Developer productivity</a></li><li><a href="#cognitive-load-as-a-leading-indicator">Cognitive load as a leading indicator</a></li><li><a href="#platform-health-metrics">Platform health metrics</a></li><li><a href="#what-not-to-measure">What not to measure</a></li><li><a href="#reporting-to-leadership">Reporting to leadership</a></li><li><a href="#put-a-measurement-contract-beside-every-metric">Put a measurement contract beside every metric</a></li><li><a href="#keep-unsuccessful-journeys-in-the-comparison">Keep unsuccessful journeys in the comparison</a></li><li><a href="#estimate-capacity-using-observed-work">Estimate capacity using observed work</a></li><li><a href="#translate-the-scorecard-into-one-next-test">Translate the scorecard into one next test</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Platform Engineering: From Concept to Internal Developer Platform</p>
       <ol><li><a href="/insights/platform-eng-what-it-is/">Platform Engineering: What It Is, Why It Emerged, and What Makes It Different from DevOps</a></li><li><a href="/insights/platform-eng-idp-design/">Designing an Internal Developer Platform: Abstraction Layers, Golden Paths, and the Governance Balance</a></li><li><a href="/insights/platform-eng-self-service/">Self-Service Infrastructure: How to Build It Without Losing Operational Control</a></li><li><a href="/insights/platform-eng-observability/">Platform Observability: Building the Visibility Layer Every Application Team Gets Automatically</a></li><li aria-current="true"><a href="/insights/platform-eng-measuring-success/">Measuring Platform Engineering Success: The Metrics That Actually Matter</a></li></ol>
@@ -124,7 +124,7 @@ d.setAttribute('data-theme',t);
 <p><strong>A balanced platform scorecard.</strong> Pair adoption, time to first deployment and service reliability. If 45 of 60 eligible teams use the path, adoption is 75%; a 10-team rollout is not a valid denominator for all 60 teams. Track change failures and rework to check that speed has not shifted work downstream.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
 <p>Further reading: <a href="https://dora.dev/guides/dora-metrics/" rel="noopener" target="_blank">DORA’s software delivery performance metrics</a>.</p>
-<h2 id="the-primary-metric-developer-productivity"><a class="h-anchor" href="#the-primary-metric-developer-productivity" aria-hidden="true" tabindex="-1">#</a>The Primary Metric: Developer Productivity</h2>
+<h2 id="the-primary-metric-developer-productivity"><a class="h-anchor" href="#the-primary-metric-developer-productivity" aria-hidden="true" tabindex="-1">#</a>The primary metric: Developer productivity</h2>
 <p>The platform exists to make application developers more productive. Productivity is multidimensional, but three signals are reliable:</p>
 <p><strong><a href="https://dora.dev/guides/dora-metrics/" rel="noopener" target="_blank">DORA’s five delivery performance metrics</a></strong>, measured per application or service:</p>
 <ul>
@@ -146,12 +146,12 @@ d.setAttribute('data-theme',t);
 <li>&quot;The platform helps me comply with security requirements without slowing me down&quot; (1–5)</li>
 </ul>
 <p>The questions should be specific enough that scores are actionable. &quot;Are you satisfied with the platform?&quot; is too broad.</p>
-<h2 id="cognitive-load-as-a-leading-indicator"><a class="h-anchor" href="#cognitive-load-as-a-leading-indicator" aria-hidden="true" tabindex="-1">#</a>Cognitive Load as a Leading Indicator</h2>
+<h2 id="cognitive-load-as-a-leading-indicator"><a class="h-anchor" href="#cognitive-load-as-a-leading-indicator" aria-hidden="true" tabindex="-1">#</a>Cognitive load as a leading indicator</h2>
 <p>Cognitive load, the mental effort required to do a task, is difficult to measure directly but has observable proxies.</p>
 <p><strong>Ticket volume to the platform team</strong>: if application developers are filing tickets asking &quot;how do I configure X&quot; or &quot;how do I access Y,&quot; the platform is creating cognitive load it should be eliminating. Track ticket categories and use them to prioritize documentation and self-service improvements.</p>
 <p><strong>Escape hatch usage</strong>: the rate at which teams provision infrastructure outside the platform. High escape hatch usage means the platform is not covering a real need — developers are finding workarounds. The nature of the workaround tells you what to build next.</p>
 <p><strong>Time spent on infrastructure vs product</strong>: a rough measure from developer surveys. &quot;Approximately what percentage of your last sprint did you spend on infrastructure, tooling, or platform issues rather than product features?&quot; A platform that is working should drive this number down over time.</p>
-<h2 id="platform-health-metrics"><a class="h-anchor" href="#platform-health-metrics" aria-hidden="true" tabindex="-1">#</a>Platform Health Metrics</h2>
+<h2 id="platform-health-metrics"><a class="h-anchor" href="#platform-health-metrics" aria-hidden="true" tabindex="-1">#</a>Platform health metrics</h2>
 <p>The platform itself needs to be operated reliably. The metrics for platform health:</p>
 <p><strong>Availability by capability</strong>:</p>
 <ul>
@@ -162,11 +162,11 @@ d.setAttribute('data-theme',t);
 <p><strong>Platform incident impact</strong>: when the platform has an incident, how many application teams are affected? The breadth of impact is a proxy for coupling — a highly coupled platform failure is more severe than one that only affects specific capabilities.</p>
 <p><strong>Adoption coverage</strong>: what percentage of services are deployed through the platform vs. directly to the underlying infrastructure? This should trend toward 100% for new services. Legacy services may have legitimate reasons for lower platform adoption.</p>
 <p><strong>Toil reduction</strong>: track the time the platform team spends on manual, repetitive tasks. As automation matures, this number should fall. If it is not falling, the platform is not automating its own operations effectively.</p>
-<h2 id="what-not-to-measure"><a class="h-anchor" href="#what-not-to-measure" aria-hidden="true" tabindex="-1">#</a>What Not to Measure</h2>
+<h2 id="what-not-to-measure"><a class="h-anchor" href="#what-not-to-measure" aria-hidden="true" tabindex="-1">#</a>What not to measure</h2>
 <p><strong>Platform team velocity</strong>: measuring the platform team&#39;s sprint velocity incentivizes delivering features regardless of adoption or impact. A platform feature that is delivered but not adopted is not a success.</p>
 <p><strong>Number of capabilities delivered</strong>: same problem. The value is in the adoption and impact, not the delivery.</p>
 <p><strong>Uptime in isolation</strong>: a platform that is 100% available but developers are not using is not a healthy platform. Availability is necessary but not sufficient.</p>
-<h2 id="reporting-to-leadership"><a class="h-anchor" href="#reporting-to-leadership" aria-hidden="true" tabindex="-1">#</a>Reporting to Leadership</h2>
+<h2 id="reporting-to-leadership"><a class="h-anchor" href="#reporting-to-leadership" aria-hidden="true" tabindex="-1">#</a>Reporting to leadership</h2>
 <p>Platform engineering investment requires ongoing justification to engineering leadership and business stakeholders. A useful reporting frame:</p>
 <p><strong>Quarterly platform review</strong>:</p>
 <ul>

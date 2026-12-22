@@ -6,9 +6,11 @@ tags: ["FinOps", "Cloud Architecture"]
 format: article
 ---
 
-## How Ghost VMs Accumulate
+A ghost VM is a virtual machine that still runs, and still bills, after the work it supported has ended. Finding one is easy. Proving that nothing depends on it, and removing it so that you can recover from a mistake, is the real work.
 
-One plausible pattern is: A project stands up infrastructure. The project finishes, pivots, or gets canceled. The infrastructure doesn't get cleaned up because:
+## How ghost VMs accumulate
+
+A common pattern: a project stands up infrastructure. The project finishes, pivots, or gets canceled. The infrastructure doesn't get cleaned up because:
 
 - The team that provisioned it disbanded
 - Nobody has explicit decommission ownership
@@ -19,7 +21,7 @@ One plausible pattern is: A project stands up infrastructure. The project finish
 
 **Development environments** are another common source. A developer provisions a VM for local testing. The project ships. The VM stays because it costs $40/month and the developer doesn't think about it again. Multiply by 200 developers over three years.
 
-## What Makes Ghost VMs Hard to Find
+## What makes ghost VMs hard to find
 
 The challenge isn't that they're hidden. They're visible in your billing console. The challenge is distinguishing a genuinely idle VM from one that looks idle but serves a real function — a scheduled job that runs once a month, a cold standby that's never supposed to receive traffic, a compliance archive instance.
 
@@ -32,15 +34,15 @@ Candidate evidence can include configurable signals such as:
 - **No successful authentication** (last login > 60 days)
 - **No attached workload tickets** in your ITSM
 
-## Detection at Scale
+## Detection at scale
 
 **Cloud Custodian** is worth the investment if you're operating across multiple accounts or providers. Its policy DSL lets you express complex multi-signal conditions and route findings to a Slack channel, a ServiceNow ticket, or an automated stop action — without writing infrastructure code.
 
-## The Remediation Process That Actually Works
+## The remediation process that actually works
 
 Hard deletes without notice generate incident reports. A safe workflow needs investigation, authorization, a recoverable stop and verified retirement.
 
-## The Governance Change That Prevents Recurrence
+## The governance change that prevents recurrence
 
 Detecting and remediating ghost VMs is a cleanup exercise. Preventing them requires a **decommission policy** built into your provisioning workflow.
 
@@ -49,8 +51,6 @@ Every VM provisioning request should include a **decommission date** or an **eve
 This is harder to implement than it sounds — it requires buy-in from engineering teams who resent the administrative overhead. The argument that works: "This will prevent the cloud cost review where we ask you to explain $4,000 of infrastructure nobody recognizes."
 
 The ghost VMs aren't a technical problem. They're an organizational one that technology can surface and policy can prevent.
-
-*Dealing with a ghost VM problem at your organization? Discuss a remediation workflow — [get in touch](/contact/).*
 
 ## Treat low utilization as a lead, not proof of waste
 
@@ -101,6 +101,8 @@ A provisioning record should include an owning team, purpose, expected lifetime 
 Reconcile the inventory periodically with active projects and team ownership. Staff departures, reorganizations and canceled initiatives are common points where accountability is lost. Integrate ownership transfer into those workflows. A tag naming a person who left years ago is historical metadata, not an accountable owner.
 
 Track candidate count, investigation age, false-positive rate, confirmed retirements, actual savings and recovery incidents. Do not reward the number of deleted VMs alone; that can encourage unsafe classification. A good program reduces unexplained resources while preserving service objectives and produces evidence that another reviewer can follow. The goal is a maintained estate with clear ownership, not the most aggressive deletion script.
+
+*Dealing with a ghost VM problem at your organization? Discuss a remediation workflow — [get in touch](/contact/).*
 
 ### Figure methodology
 

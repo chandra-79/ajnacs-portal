@@ -89,13 +89,13 @@ A fictional batch uses 100 kWh at an assumed electricity intensity of 300 gCO2e/
 
 4. **Add an extra replica.** Include its energy and hardware allocation rather than counting only the optimized primary worker.
 
-## Sources for the mechanisms
-
-- [Software Carbon Intensity specification](https://sci.greensoftware.foundation/)
-- [AWS architectural trade-offs](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
-
 ## Check whether the comparison survives uncertain inputs
 
 Before presenting a preferred option, vary the uncertain electricity factor and hardware allocation within justified ranges. If the ordering reverses, report that sensitivity and identify which missing measurement would resolve it. Repeat the workload with a declared dataset, concurrency and output-quality check; record warm-up, caching and background activity so a shorter run is not mistaken for a physical reduction caused by the code change.
 
 Archive the input dataset identifier, energy-estimation configuration, output count and code revision beside each comparison so another reviewer can repeat it. Retain unsuccessful experiments too. A lower-compute implementation can increase storage retention, transfer volume or retries. Extend the boundary when those effects are material, and distinguish an estimated allocation change from an observed meter change. This makes the worksheet useful for an engineering decision even when a precise product-wide footprint is unavailable.
+
+## Sources for the mechanisms
+
+- [Software Carbon Intensity specification](https://sci.greensoftware.foundation/)
+- [AWS architectural trade-offs](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)

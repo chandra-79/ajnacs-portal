@@ -83,8 +83,6 @@ The cadence that works:
 
 AWS Partner reviews (conducted by an APN Partner) are worth doing for critical workloads — an external perspective surfaces gaps that the owning team has normalized.
 
-*Running a Well-Architected Review for the first time or trying to get more value from the process? [Happy to compare approaches.](/contact)*
-
 ## Make the operating contract explicit
 
 An architecture review should produce decisions and executable follow-up work. Start with one workload and the outcomes it must deliver, then inspect evidence across reliability, security, performance, cost and operations. A framework question is a prompt to investigate; a yes answer without evidence is not a control. Ask for the deployment record, access path, recovery result or cost allocation that demonstrates the claim.
@@ -142,6 +140,8 @@ A fictional review finds fourteen issues. Three need immediate action because th
 3. **Exercise an exception.** Confirm the accepted risk has a bounded scope, owner and review date.
 
 4. **Revisit a closed finding.** Check that the control still operates after a later deployment or organizational change.
+
+*Running a Well-Architected Review for the first time or trying to get more value from the process? [Happy to compare approaches.](/contact/)*
 
 ## Sources for the mechanisms
 

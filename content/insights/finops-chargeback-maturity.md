@@ -81,8 +81,6 @@ The transition that works:
 
 The teams that resist chargeback most strongly are usually the ones with the most cost attribution problems — resources without owners, shared infrastructure nobody claimed, legacy workloads that predate the tagging policy. These are exactly the problems you want to surface.
 
-*Building a cost ownership model across a multi-team or multi-BU organization? The technical implementation is usually simpler than the organizational alignment. [Happy to compare approaches.](/contact/)*
-
 ## Define who owns each decision
 
 Separate the people who influence consumption from those who set the budget and approve a journal entry. A product team may set retention, request rates, and a workload's resource shape. A platform team may choose the shared logging service and reserve capacity to keep it reliable. Finance owns any formal transfer between cost centers. If a team cannot act on a charge, say which part it can influence and who owns the remainder.
@@ -118,3 +116,5 @@ The invoice reconciliation view explains what the organization owes. The product
 The illustrative logging example would allocate $18,000 once, with the base fee and variable portion visible as separate line types. If a $200 credit arrives after the close, record it as a separate adjustment with the invoice reference and the period to which finance elects to assign it. Test that the next report includes exactly one adjustment, and that the historical report retains its prior reconciliation snapshot. This keeps the team from being penalized twice and helps the analyst explain a change the next time the bill arrives. An approver should be able to inspect assignment, reverse an erroneous transfer, and see the revised total without losing the original decision.
 
 At the end of a pilot, show the distribution of explanations. Some variances are operational, some are expected because demand changed, and some are wrong assignments. Track corrective ownership in all three categories. A team ready for a new allocation rule should be able to explain both the current rate and the costs that would remain if it stopped using the service tomorrow.
+
+*Building a cost ownership model across a multi-team or multi-BU organization? The technical implementation is usually simpler than the organizational alignment. [Happy to compare approaches.](/contact/)*

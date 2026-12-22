@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="DevSecOps"><img data-article-art="platform-eng-observability" src="/assets/covers/platform-eng-observability.svg?v=3d88a11fe5d5" width="1280" height="720" alt="Platform-provided collection brings logs, metrics, and traces together so teams can find the aggregate anomaly and follow the request that caused it." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-three-pillars-and-how-to-automate-them">The Three Pillars and How to Automate Them</a></li><li><a href="#the-default-dashboard">The Default Dashboard</a></li><li><a href="#default-alerting-rules">Default Alerting Rules</a></li><li><a href="#observability-slos-at-the-platform-layer">Observability SLOs at the Platform Layer</a></li><li><a href="#what-good-platform-observability-coverage-looks-like">What Good Platform Observability Coverage Looks Like</a></li><li><a href="#specify-the-first-request-you-expect-to-find">Specify the first request you expect to find</a></li><li><a href="#measure-collection-delay-separately-from-signal-coverage">Measure collection delay separately from signal coverage</a></li><li><a href="#calculate-a-series-budget-before-opening-new-labels">Calculate a series budget before opening new labels</a></li><li><a href="#verify-that-an-alert-gets-a-decision">Verify that an alert gets a decision</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-three-pillars-and-how-to-automate-them">The three pillars and how to automate them</a></li><li><a href="#the-default-dashboard">The default dashboard</a></li><li><a href="#default-alerting-rules">Default alerting rules</a></li><li><a href="#observability-slos-at-the-platform-layer">Observability SLOs at the platform layer</a></li><li><a href="#what-good-platform-observability-coverage-looks-like">What good platform observability coverage looks like</a></li><li><a href="#specify-the-first-request-you-expect-to-find">Specify the first request you expect to find</a></li><li><a href="#measure-collection-delay-separately-from-signal-coverage">Measure collection delay separately from signal coverage</a></li><li><a href="#calculate-a-series-budget-before-opening-new-labels">Calculate a series budget before opening new labels</a></li><li><a href="#verify-that-an-alert-gets-a-decision">Verify that an alert gets a decision</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Platform Engineering: From Concept to Internal Developer Platform</p>
       <ol><li><a href="/insights/platform-eng-what-it-is/">Platform Engineering: What It Is, Why It Emerged, and What Makes It Different from DevOps</a></li><li><a href="/insights/platform-eng-idp-design/">Designing an Internal Developer Platform: Abstraction Layers, Golden Paths, and the Governance Balance</a></li><li><a href="/insights/platform-eng-self-service/">Self-Service Infrastructure: How to Build It Without Losing Operational Control</a></li><li aria-current="true"><a href="/insights/platform-eng-observability/">Platform Observability: Building the Visibility Layer Every Application Team Gets Automatically</a></li><li><a href="/insights/platform-eng-measuring-success/">Measuring Platform Engineering Success: The Metrics That Actually Matter</a></li></ol>
@@ -125,10 +125,10 @@ d.setAttribute('data-theme',t);
 <p><strong>Availability measured by developer journeys.</strong> Run synthetic scaffold, build and deploy tasks against the platform. If 4 of 800 attempts fail within the measurement window, journey success is 99.5%. Break failures down by identity, registry, runners and deployment target so owners can act.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
 <p>Further reading: <a href="https://sre.google/workbook/implementing-slos/" rel="noopener" target="_blank">Google’s SRE Workbook, Implementing SLOs</a>.</p>
-<h2 id="the-three-pillars-and-how-to-automate-them"><a class="h-anchor" href="#the-three-pillars-and-how-to-automate-them" aria-hidden="true" tabindex="-1">#</a>The Three Pillars and How to Automate Them</h2>
+<h2 id="the-three-pillars-and-how-to-automate-them"><a class="h-anchor" href="#the-three-pillars-and-how-to-automate-them" aria-hidden="true" tabindex="-1">#</a>The three pillars and how to automate them</h2>
 <p><strong>Logs</strong>: every application emits logs. The platform should collect them without requiring the developer to configure a logging agent.</p>
 <p>In Kubernetes, the pattern: configure a DaemonSet running a log collector (Fluent Bit, Fluentd, Vector) on every node. The collector reads container logs from <code>/var/log/containers/</code> automatically, enriches them with Kubernetes metadata (namespace, pod name, deployment, team label), and ships them to the central log platform (Elasticsearch, Loki, CloudWatch Logs, Datadog).</p>
-<pre><code class="language-yaml">## FluentBit DaemonSet — collects logs from all containers automatically
+<pre><code class="language-yaml"># FluentBit DaemonSet — collects logs from all containers automatically
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -163,7 +163,7 @@ spec:
 <p>The developer requirement: emit structured JSON logs to stdout. The platform handles everything else.</p>
 <p><strong>Metrics</strong>: the platform installs a Prometheus instance (or uses a managed equivalent) and scrapes metrics from all services automatically using Kubernetes service discovery.</p>
 <p>Configure an OpenTelemetry Instrumentation resource and annotate the intended workloads. The Operator&#39;s injection behavior and the application signals available depend on the language and enabled instrumentation. Configure the Collector and infrastructure metrics separately.</p>
-<pre><code class="language-yaml">## Illustrative namespace preference for compatible Python workloads with an Instrumentation resource configured
+<pre><code class="language-yaml"># Illustrative namespace preference for compatible Python workloads with an Instrumentation resource configured
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -172,14 +172,14 @@ metadata:
     instrumentation.opentelemetry.io/inject-python: &quot;true&quot;
 </code></pre>
 <p><strong>Traces</strong>: the same OpenTelemetry auto-instrumentation that collects metrics also injects distributed tracing. HTTP clients and servers, database drivers, and message queue clients are instrumented automatically. Traces flow to Jaeger, Tempo, or a managed tracing backend.</p>
-<h2 id="the-default-dashboard"><a class="h-anchor" href="#the-default-dashboard" aria-hidden="true" tabindex="-1">#</a>The Default Dashboard</h2>
+<h2 id="the-default-dashboard"><a class="h-anchor" href="#the-default-dashboard" aria-hidden="true" tabindex="-1">#</a>The default dashboard</h2>
 <p>Every service deployed through the platform should have a working dashboard without the developer building one. The platform pre-builds dashboard templates for common service types:</p>
 <ul>
 <li><strong>API service dashboard</strong>: request rate, error rate, p50/p95/p99 latency, pod count, CPU/memory usage, saturation indicators</li>
 <li><strong>Background worker dashboard</strong>: job queue depth, job success/failure rates, processing latency, DLQ (dead letter queue) depth</li>
 <li><strong>Database dashboard</strong>: connection count, query latency, replication lag, storage utilization</li>
 </ul>
-<pre><code class="language-python">## Grafana dashboard provisioning via Terraform
+<pre><code class="language-python"># Grafana dashboard provisioning via Terraform
 resource &quot;grafana_dashboard&quot; &quot;api_service_template&quot; {
   for_each = var.api_services   # one dashboard per API service
   
@@ -192,9 +192,9 @@ resource &quot;grafana_dashboard&quot; &quot;api_service_template&quot; {
   folder = grafana_folder.teams[each.value.team].id
 }
 </code></pre>
-<h2 id="default-alerting-rules"><a class="h-anchor" href="#default-alerting-rules" aria-hidden="true" tabindex="-1">#</a>Default Alerting Rules</h2>
+<h2 id="default-alerting-rules"><a class="h-anchor" href="#default-alerting-rules" aria-hidden="true" tabindex="-1">#</a>Default alerting rules</h2>
 <p>Auto-provisioned alerting rules for every service:</p>
-<pre><code class="language-yaml">## Prometheus rules auto-applied to all services via the platform
+<pre><code class="language-yaml"># Prometheus rules auto-applied to all services via the platform
 groups:
 - name: platform.service.defaults
   rules:
@@ -220,9 +220,9 @@ groups:
       summary: &quot;{{ $labels.pod }} is crash looping&quot;
 </code></pre>
 <p>Teams receive these default alerts automatically. They can override thresholds or add additional alerts specific to their service&#39;s business metrics.</p>
-<h2 id="observability-slos-at-the-platform-layer"><a class="h-anchor" href="#observability-slos-at-the-platform-layer" aria-hidden="true" tabindex="-1">#</a>Observability SLOs at the Platform Layer</h2>
+<h2 id="observability-slos-at-the-platform-layer"><a class="h-anchor" href="#observability-slos-at-the-platform-layer" aria-hidden="true" tabindex="-1">#</a>Observability SLOs at the platform layer</h2>
 <p>Beyond individual service alerts, the platform maintains SLOs for its own services — the CI/CD pipeline, the secrets manager, the service registry. Application teams depend on these; their reliability is the platform team&#39;s operational responsibility.</p>
-<pre><code class="language-yaml">## Platform team SLOs
+<pre><code class="language-yaml"># Platform team SLOs
 - service: ci-pipeline
   slo: 99% of pipeline runs complete within 15 minutes
   error_budget_burn_alert: notify platform-oncall when 10% consumed in 1 hour
@@ -235,7 +235,7 @@ groups:
   slo: 99.9% availability for image pulls
 </code></pre>
 <p>The platform team is on-call for its own infrastructure. Application team reliability cannot be bottlenecked by platform infrastructure that is not reliably operated.</p>
-<h2 id="what-good-platform-observability-coverage-looks-like"><a class="h-anchor" href="#what-good-platform-observability-coverage-looks-like" aria-hidden="true" tabindex="-1">#</a>What Good Platform Observability Coverage Looks Like</h2>
+<h2 id="what-good-platform-observability-coverage-looks-like"><a class="h-anchor" href="#what-good-platform-observability-coverage-looks-like" aria-hidden="true" tabindex="-1">#</a>What good platform observability coverage looks like</h2>
 <p>A platform observability implementation is complete when:</p>
 <ol>
 <li>Any service deployed through the platform has logs in the central log system within 60 seconds of deployment</li>

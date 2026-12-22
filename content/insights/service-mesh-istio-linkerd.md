@@ -68,8 +68,6 @@ Linkerd doesn't have Istio's traffic management depth (less support for complex 
 
 The incremental path prevents a big-bang mesh deployment from becoming a simultaneous debugging exercise across 50 services.
 
-*Evaluating a service mesh for your cluster or trying to debug a mesh configuration? [Happy to compare notes on what's worked.](/contact/)*
-
 ## Inventory the traffic you intend to protect
 
 Make a matrix of clients, servers, protocols and identity requirements before installing a proxy. Include a job starting outside business hours, a webhook, a gateway, and a service whose backend is outside the cluster. For every path, record whether the chosen deployment captures it and what identity the policy sees. Default mTLS features only apply within their documented scope. Linkerd, for example, documents automatic mTLS for TCP traffic between meshed pods. A client without a proxy or a path outside that boundary needs an explicit plan if the service expects authentication. [Linkerd automatic mTLS](https://linkerd.io/docs/features/)
@@ -101,3 +99,5 @@ Record the mesh version, deployment mode, workload inventory, supported protocol
 Include engineering effort in the same evaluation. In a hypothetical trial, three teams spend 40 engineer-hours onboarding eight services and another team spends six hours diagnosing a policy rollout. Record setup effort once, then separately record recurring certificate, workload and upgrade work. That accounting lets you compare reduced per-service certificate management against the new on-call responsibilities without hiding an overhead in one-time migration cost. Reassess after one normal deployment and one maintenance cycle. If the primary outcome was clearer ownership, measure which team can triage a denied request and how long it takes. A proxy benchmark cannot establish that operational benefit on its own.
 
 Record the remaining work each team owns.
+
+*Evaluating a service mesh for your cluster or trying to debug a mesh configuration? [Happy to compare notes on what's worked.](/contact/)*

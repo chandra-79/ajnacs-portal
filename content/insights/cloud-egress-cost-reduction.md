@@ -6,6 +6,8 @@ tags: ["FinOps", "Cloud Architecture"]
 format: article
 ---
 
+Egress is what a cloud provider charges to move data out of a zone, a region or its network. It is easy to overlook in a design review because no single service owns it. Reducing it starts with knowing which routes carry the bytes and which of those routes are billed.
+
 ## Understanding where egress comes from
 
 The first step is attribution. Most cloud providers show total egress in billing but provide limited detail on the source. Getting to source-level attribution requires:
@@ -18,7 +20,7 @@ The analysis typically reveals a few sources accounting for the majority of egre
 
 ## The high-impact reduction strategies
 
-**Use CDNs for user-facing content.** An application serving static assets or large files to users globally may incur internet-delivery charges according to its service, contract, allowances and destination; this is distinct from an internal inter-region route. CloudFront, Azure CDN, or Cloudflare caches content at edge locations close to users. After the first cache fill, egress from origin drops significantly, and many CDN providers offer more favorable egress pricing than origin egress.
+**Use CDNs for user-facing content.** An application serving static assets or large files to users globally may incur internet-delivery charges according to its service, contract, allowances and destination; this is distinct from an internal inter-region route. A CDN such as CloudFront, Azure Front Door or Cloudflare caches content at edge locations close to users. After the first cache fill, egress from origin drops significantly, and many CDN providers offer more favorable egress pricing than origin egress.
 
 **Evaluate avoidable cross-region data transfer.** Applications making API calls across AWS regions (us-east-1 to eu-west-1) pay inter-region egress charges. Audit your application's network calls for cross-region traffic that could be colocated or served from a local endpoint. Common culprits: centralized logging that pulls data across regions, a single database in one region serving applications in multiple regions, monitoring agents phoning home to a different region.
 
@@ -26,15 +28,13 @@ The analysis typically reveals a few sources accounting for the majority of egre
 
 ## The region selection impact
 
-This is worth modeling before committing to a region for new workloads. If your users are predominantly in Asia-Pacific, an Asia-Pacific CDN edge deployment combined with us-east-1 origin may be more cost-effective than an Asia-Pacific origin, depending on the CDN pricing structure.
+Transfer cost is worth modeling before committing to a region for new workloads. If your users are predominantly in Asia-Pacific, an Asia-Pacific CDN edge deployment combined with us-east-1 origin may be more cost-effective than an Asia-Pacific origin, depending on the CDN pricing structure.
 
 ## The attribution and accountability gap
 
 Egress costs resist the team-level attribution that makes other cost categories manageable. A shared VPC with multiple applications contributes to a single egress line item. Attribution can combine billing-resource identifiers, service ownership, traffic telemetry and application-level measurements. Separate VPCs may help some boundaries but are neither required nor sufficient to identify every shared or managed-service transfer charge.
 
 Without attribution, egress costs have no owner, no one to escalate when they grow, and no incentive for application teams to optimize. Making egress visible at the team or application level is a prerequisite for sustainable reduction.
-
-*Investigating egress costs or designing an architecture to minimize data transfer charges? The specific opportunities depend on your current architecture and traffic patterns. [Happy to work through the analysis.](/contact/)*
 
 ## Build a route-level model before choosing a service
 
@@ -83,6 +83,8 @@ Record currency and exchange-rate handling. A rate comparison across providers o
 Create one row per charged route with source, destination, service owner, period, volume, unit, effective rate, price evidence and additional charges. Add the proposed intervention and its expected effect on each component. Distinguish avoided future cost from a reduction in an already observed bill.
 
 Recompute the baseline with the same rules used for the proposed design. Have another engineer reproduce a small sample from the raw export and traffic observations. Then run a bounded trial, compare byte volume and service outcomes, and record deviations from the model. Keep the route when its reliability or product value justifies the cost; the purpose of attribution is a defensible decision, not an automatic demand to eliminate every transfer.
+
+*Investigating egress costs or designing an architecture to minimize data transfer charges? The specific opportunities depend on your current architecture and traffic patterns. [Happy to work through the analysis.](/contact/)*
 
 ### Figure methodology
 

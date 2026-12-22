@@ -70,8 +70,6 @@ This means being the person who sits in the unnecessary meetings so your enginee
 
 Your team's focus is a resource. Manage it accordingly.
 
-*Navigating the transition to engineering management or working through a team leadership challenge? [Happy to compare notes on what's worked.](/contact)*
-
 ## Clarify the role before changing the calendar
 
 Engineering management roles differ substantially. A small team may need a manager who still contributes technically; a larger group may require almost all of that person's time for staffing, coordination, and organizational decisions. Ask for an explicit role agreement with your own manager. Record responsibility for delivery, hiring, performance, technical direction, incident escalation, and budget. Ambiguity here can produce conflicting expectations even when everyone is acting in good faith.
@@ -113,6 +111,8 @@ The practical takeaway is to build a reliable management system: clear expectati
 ## Review the management system
 
 At the end of a month, inspect a few concrete commitments: a hiring decision, an unresolved dependency, a development goal, and an incident follow-up. Ask whether each has an owner, an agreed next step, and a useful update. Invite feedback on your own response time and clarity. This small review can reveal whether your management habits are helping the team or creating another approval queue. Change one habit at a time so the effect is visible.
+
+*Navigating the transition to engineering management or working through a team leadership challenge? [Happy to compare notes on what's worked.](/contact/)*
 
 ## Sources and further reading
 

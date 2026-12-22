@@ -10,7 +10,7 @@ Spring Boot provides useful service-building mechanisms, but reliability depends
 
 The following patterns are design guidance with hypothetical exercises, not claims about named or anonymized customer deliveries.
 
-## Pattern 1: Resilience Over Optimism
+## Pattern 1: Resilience over optimism
 
 A dependency that responds promptly in development can fail or slow down under different production conditions. A synchronous call can:
 - Time out unpredictably under load
@@ -32,7 +32,7 @@ public ResponseEntity<ServiceResponse> callDownstream(Request request) {
 
 The fallback is as important as the circuit breaker. If you can't reach the downstream service, what does a graceful degraded response look like? Deciding this at design time, not after the first P1, is the difference between a resilient system and a fragile one.
 
-## Pattern 2: Idempotency Is Not Optional
+## Pattern 2: Idempotency is not optional
 
 Network failures, retries and queue redelivery can cause repeated processing. Some systems provide transactional exactly-once semantics within a defined boundary, but that does not automatically cover external effects such as payments. A service must define duplicate detection, effect coordination and recovery; repeated unprotected effects can corrupt business state.
 
@@ -40,7 +40,7 @@ An idempotency design must coordinate duplicate detection with the business effe
 
 A common design risk is treating this as an edge case and implementing it retroactively after a data integrity incident. Idempotency should be a default design choice for any state-modifying endpoint or message handler.
 
-## Pattern 3: Structured Logging with Correlation IDs
+## Pattern 3: Structured logging with correlation IDs
 
 Microservices multiply your observability surface area. A single user request touching five services generates logs across five services. Without a correlation ID threading through all of them, diagnosing a production issue becomes archaeology.
 
@@ -48,7 +48,7 @@ Micrometer Tracing can propagate trace context through supported, correctly conf
 
 What matters as much as the implementation: **structured JSON logging from day one.** Teams that log unstructured text and try to parse it for observability are doing double work. Logback with logstash-logback-encoder, structured fields, and a consistent schema across all services.
 
-## Pattern 4: Database Per Service — Done Properly
+## Pattern 4: Database per service — done properly
 
 Database ownership should match the intended service boundary. Common violations include:
 - Separate schemas accessed with broad shared credentials that allow one service to change another service's data
@@ -59,7 +59,7 @@ Done properly: each service has its own database (or schema with strictly isolat
 
 Sharing a physical database cluster can still be a deliberate implementation when credentials and data ownership are isolated; shared capacity and failure risks must be documented. Frequent coordinated deployments can reveal coupling, but are not alone a formal classification. Assess whether the independence gained justifies the operational cost.
 
-## Pattern 5: Health Checks That Actually Mean Something
+## Pattern 5: Health checks that actually mean something
 
 Spring Boot Actuator's `/actuator/health` endpoint is a good starting point and a poor ending point. The health endpoint aggregates configured indicators; its meaning depends on those indicators and does not automatically establish that the main serving path works.
 
@@ -68,8 +68,6 @@ Spring Boot Actuator's `/actuator/health` endpoint is a good starting point and 
 **Liveness probes** should detect local failures for which restarting is an appropriate remedy, such as a verified unrecoverable deadlock. Memory pressure or an external outage may recur after a restart, so they need diagnosis and a deliberate policy rather than an automatic liveness failure.
 
 Configure the documented readiness and liveness health groups and their availability indicators for the installed Spring Boot version. The default combined health endpoint conflates two things with different operational implications.
-
-*Building or scaling Spring Boot microservices for enterprise? [Happy to get into specifics.](/contact)*
 
 ## Design one request budget across the stack
 
@@ -108,6 +106,8 @@ Then exhaust the connection pool and verify that waiting for a connection is bou
 Trace propagation requires compatible instrumentation and execution context. Use the framework's configured client builders and verify propagation across asynchronous boundaries and messaging integrations. A trace identifier makes correlation easier but does not guarantee every span is sampled or every library is instrumented. Pair traces with stable service metrics and structured, privacy-conscious logs.
 
 The review artifact should include the request budget, safe-retry rule, duplicate protocol, health-group decision, and observed failure-lab results. That evidence is more useful than a collection of annotations presented as universally production-ready. The framework supplies mechanisms; the service contract determines how they should be used.
+
+*Building or scaling Spring Boot microservices for enterprise? [Happy to get into specifics.](/contact/)*
 
 ## Further reading and source boundaries
 

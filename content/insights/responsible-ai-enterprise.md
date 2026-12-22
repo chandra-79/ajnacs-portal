@@ -64,8 +64,6 @@ The monitoring that matters:
 
 Regulatory obligations depend on jurisdiction, intended purpose, organizational role and the people affected. Keep a reviewed applicability record with the exact legal provision, effective date and responsible specialist. A generic risk label or principles document does not establish compliance.
 
-*Building out an AI governance program or assessing existing AI systems against regulatory requirements? The implementation details depend heavily on the specific use cases and jurisdictions. [Happy to think through the specifics.](/contact)*
-
 ## Worked example: a fairness metric needs its denominator
 
 A hypothetical routing model is evaluated on two synthetic groups, each containing 100 genuinely urgent cases. It misses 10 urgent cases in group A and 20 in group B. The false-negative rates are therefore 10/100, or 10%, and 20/100, or 20%. The chart displays those two percentages. Group B's rate is ten percentage points higher and twice group A's rate; those are different descriptions of the same arithmetic.
@@ -105,6 +103,8 @@ Review the risk assessment when the intended use, population, data source or aut
 Track unresolved findings, time to remediation, complaint resolution and coverage of tested fallbacks. A low incident count may reflect low usage or weak reporting, so it should not be interpreted alone as proof of safety. Pair outcome measures with evidence that people know how to report problems and that someone investigates them.
 
 A useful governance record is concise enough to maintain and detailed enough to support challenge. It names the decision, evidence, limitation, owner and review trigger. That record turns broad principles into a process that can change a system when its behavior no longer meets the organization's commitments.
+
+*Building out an AI governance program or assessing existing AI systems against regulatory requirements? The implementation details depend heavily on the specific use cases and jurisdictions. [Happy to think through the specifics.](/contact/)*
 
 ## Sources and further study
 

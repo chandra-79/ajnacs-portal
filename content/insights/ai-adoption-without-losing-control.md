@@ -22,7 +22,7 @@ The following framework connects review decisions to delivery and operation.
 
 **5. No human-in-the-loop checkpoints.** Full automation sounds efficient until a hallucinated output triggers a P1 incident. Each workflow needs an explicit authorization policy, with human review where the consequence and risk require it.
 
-## The Governance Checklist
+## The governance checklist
 
 Before your team ships any AI-integrated feature, walk through this:
 
@@ -33,7 +33,7 @@ Before your team ships any AI-integrated feature, walk through this:
 - [ ] **Rollback procedure documented** — can you revert to the non-AI path without a full incident?
 - [ ] **Cost ceiling set** — token spend monitored and alerting configured
 
-## The Enablement Model
+## The enablement model
 
 Governance without enablement is just friction. Pair the checklist with a three-layer training model:
 
@@ -52,8 +52,6 @@ A practical rollout establishes governance readiness before go-live. Teams that 
 The teams that skip that sequencing in the name of speed tend to have the incident that forces the governance conversation anyway. Just under much worse conditions.
 
 The technology is rarely the constraint. The readiness to operate it is.
-
-*Questions about building your enterprise AI governance framework? [Start a conversation.](/contact)*
 
 ## Make approval a usable service
 
@@ -84,6 +82,8 @@ Training should teach staff how to recognize uncertainty, verify source evidence
 An audit trail should record decisions and versions without indiscriminately retaining sensitive prompts. Document sampling, redaction, access and retention. An approved data-processing agreement is one input to data governance, not a complete determination that every data category may be sent to a provider.
 
 Finally, publish a small operating scorecard: time to decision, workflows with owners, unresolved evaluation failures, tested fallbacks and incidents by capability. These measures show whether governance helps teams operate responsibly. Counting licenses or training attendance alone cannot establish that the organization controls its deployed systems.
+
+*Questions about building your enterprise AI governance framework? [Start a conversation.](/contact/)*
 
 ## Sources and further study
 

@@ -16,7 +16,7 @@ If you're a cloud or infrastructure engineer evaluating whether Python is worth 
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## The Problems Where Python Genuinely Wins
+## The problems where Python genuinely wins
 
 **Cloud SDK automation**: The native Python SDKs for Azure (`azure-mgmt-*`), AWS (boto3), GCP (`google-cloud-*`), and OCI are comprehensive, well-maintained, and significantly more powerful than what you can express in CLI scripts. When you need dynamic logic (paginate through hundreds of resources, apply conditions based on state, generate compliance reports), Python is the tool.
 
@@ -26,7 +26,7 @@ If you're a cloud or infrastructure engineer evaluating whether Python is worth 
 
 **Testing and validation scripts**: Health checks, integration tests against deployed infrastructure, compliance validation. Python's `requests` library and cloud SDKs make this approachable without ceremony.
 
-## What You Actually Need to Learn
+## What you actually need to learn
 
 A practical starting subset for cloud automation:
 
@@ -40,13 +40,13 @@ A practical starting subset for cloud automation:
 
 What you can skip if you're not doing ML: NumPy, matplotlib, scikit-learn, TensorFlow/PyTorch, Jupyter notebooks. These are genuinely different domains.
 
-## Type Annotations: Use Them
+## Type annotations: Use them
 
 Python is dynamically typed. Type annotations (via `typing`, enforced by mypy) are optional. For cloud engineering scripts: use them.
 
 Scripts that start as "quick automation" have a habit of becoming long-lived production tools. Type annotations catch a class of bugs early, make code easier to read, and dramatically improve IDE support. Adding them from the start costs almost nothing; retrofitting them to a 3,000-line codebase is painful.
 
-## What Good Python Looks Like in a Cloud Engineering Context
+## What good Python looks like in a cloud engineering context
 
 ```python
 import boto3
@@ -75,15 +75,13 @@ def get_untagged_instances(region: str, required_tags: list[str]) -> Iterator[di
 
 The pattern: typed, paginated, scoped to the specific resource and operation, returning structured data, logging for observability. This generalizes to most cloud SDK work.
 
-## Async: When It Matters
+## Async: When it matters
 
 Python's async/await model is worth learning if you're writing code that makes many concurrent I/O-bound calls — polling cloud APIs in parallel, parallelizing SDK calls across regions or subscriptions, writing an event-driven microservice.
 
 For sequential automation scripts, synchronous code is simpler and almost always fast enough. Don't add async complexity unless you have a concrete throughput requirement that synchronous code can't meet.
 
 The engineering investment pays off most clearly when you're writing tools you'll ship and maintain, not quick one-offs. Know the difference before you architect the solution.
-
-*Questions about building Python tooling for cloud automation? [Happy to share more.](/contact/)*
 
 ## Separate inventory collection from decision-making
 
@@ -110,3 +108,5 @@ Run through a throttled inventory, a permission error, a missing tag, and a time
 Record how to invoke the read-only plan and where to find structured logs. Include the version of the script and deployed SDK in a single summary so a previously successful run can be reproduced. Limit credentials to the scopes and actions required by each command. A person reviewing a proposed change should be able to understand its input and verify the outcome without learning the entire SDK.
 
 Treat planned changes that need manual review as explicit outputs of the tool, so they remain visible after the operator closes the terminal.
+
+*Questions about building Python tooling for cloud automation? [Happy to share more.](/contact/)*

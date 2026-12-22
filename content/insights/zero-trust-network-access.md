@@ -70,8 +70,6 @@ You don't migrate to zero trust in a quarter. A realistic phased approach:
 
 The pragmatic starting point: fix identity first. Most organizations that claim to be implementing zero trust have not yet achieved strong MFA enforcement. That's where the highest risk reduction per unit of effort is.
 
-*Assessing your organization's zero trust maturity or working through a specific implementation? [Happy to compare where the effort is best spent.](/contact)*
-
 ## Make the operating contract explicit
 
 Zero trust changes the basis of an access decision. A network location or device ownership should not by itself grant broad trust. The decision should concern a specific subject, resource and action, informed by the signals the organization can reliably maintain. That does not mean every request must make a slow remote call to every identity system. The architecture still needs bounded caching, availability and a clear freshness contract.
@@ -132,6 +130,8 @@ A fictional pilot evaluates forty access cases for one internal application. Thi
 3. **Make an attribute stale.** Check whether the policy rejects, refreshes or uses the value under a documented bound.
 
 4. **Stop the policy service.** Exercise the approved outage behavior and confirm emergency access is visible and limited.
+
+*Assessing your organization's zero trust maturity or working through a specific implementation? [Happy to compare where the effort is best spent.](/contact/)*
 
 ## Sources for the mechanisms
 

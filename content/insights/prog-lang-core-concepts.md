@@ -10,7 +10,7 @@ format: article
 
 Variables, types, control flow, and functions are four useful concepts for learning many mainstream languages. Their exact semantics differ, and some programming paradigms express computation differently. This lesson explains each using Python examples, with notes on how they appear differently in statically typed languages.
 
-## Variables: Named Storage
+## Variables: Named storage
 
 A variable is a name that refers to a value stored in memory.
 
@@ -24,7 +24,7 @@ The variable is not the value — it is a label attached to a location in memory
 
 **Why this matters**: In languages like C, the variable is the memory location. Understanding that distinction explains why passing a large data structure between functions in Python is cheap (you pass the reference, not the data) while in C it requires a deliberate decision about pointers.
 
-## Types: What the Value Is
+## Types: What the value is
 
 Every value has a type that determines what operations are valid on it.
 
@@ -47,7 +47,7 @@ In Python this error appears at runtime — when the line executes. Static type 
 
 **Custom types**: Every language lets you define your own types — classes in Python and Java, structs in Go and Rust. Complex programs are mostly built from custom types that model the problem domain.
 
-## Control Flow: Decision and Repetition
+## Control flow: Decision and repetition
 
 Control flow determines what runs and when.
 
@@ -66,11 +66,11 @@ def classify_latency(ms: int) -> str:
 **Loops** repeat a block of code:
 
 ```python
-## For each item in a collection
+# For each item in a collection
 for service in services:
     print(service.name)
 
-## While a condition holds
+# While a condition holds
 retries = 0
 while retries < 3:
     result = try_connect()
@@ -81,7 +81,7 @@ while retries < 3:
 
 **The key insight**: every loop can be expressed as a recursive function and every recursive function as a loop. Understanding both forms gives you flexibility in how you express repetition.
 
-## Functions: Named, Reusable Computation
+## Functions: Named, reusable computation
 
 A function takes input, does something, and optionally returns output. It is the primary tool for reducing duplication and organizing code.
 
@@ -91,7 +91,7 @@ def calculate_monthly_cost(daily_rate: float, days: int, discount: float = 0.0) 
     base_cost = daily_rate * days
     return base_cost * (1 - discount)
 
-## Call it
+# Call it
 cost = calculate_monthly_cost(daily_rate=12.50, days=31, discount=0.15)
 ```
 
@@ -101,7 +101,7 @@ cost = calculate_monthly_cost(daily_rate=12.50, days=31, discount=0.15)
 
 **Scope**: variables defined inside a function are local to that function. The local names are not directly available outside their scope, although referenced objects can outlive the call and functions can still affect shared state.
 
-## Putting It Together: A Real Example
+## Putting it together: A real example
 
 ```python
 def calculate_cloud_bill(services: list[dict]) -> dict:

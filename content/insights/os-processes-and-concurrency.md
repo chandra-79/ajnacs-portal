@@ -10,7 +10,7 @@ format: article
 
 Some difficult production bugs depend on timing. Two operations that should not happen simultaneously are happening simultaneously. Understanding processes, threads, and concurrency is not theoretical knowledge — it is the foundation for diagnosing the class of bugs that only appear at load, under specific timing conditions, or in production environments with multiple CPU cores.
 
-## Process: The Unit of Isolation
+## Process: The unit of isolation
 
 A process is a running instance of a program. It has:
 - Its own virtual address space, subject to explicit shared mappings and privileged inspection mechanisms
@@ -21,16 +21,16 @@ A process is a running instance of a program. It has:
 When you run a Python script, start a web server, or launch a database — each creates one or more processes. The isolation is enforced by the OS: ordinary private-memory access is isolated, although shared memory, privileged access, and kernel faults are important qualifications.
 
 ```bash
-## List running processes on Linux
+# List running processes on Linux
 ps aux
-## Show process hierarchy
+# Show process hierarchy
 pstree
-## Show resource usage per process
+# Show resource usage per process
 top
 htop  # more readable version
 ```
 
-## Thread: The Unit of Execution Within a Process
+## Thread: The unit of execution within a process
 
 A thread is a unit of execution within a process. Multiple threads in the same process share:
 - Memory (heap, global variables)
@@ -44,24 +44,24 @@ But each thread has its own:
 
 Threads often have lower creation overhead and can communicate through shared memory. Process creation costs depend on the mechanism; Linux fork uses copy-on-write rather than eagerly copying every page. The cost: shared memory must be protected from concurrent modification.
 
-## The Race Condition
+## The race condition
 
 A race condition occurs when correctness depends on an uncontrolled ordering of operations. Conflicting reads and writes can interleave on one core as well as execute across several cores; two simultaneous writes are only one possible example.
 
 ```python
-## Two threads both execute this:
+# Two threads both execute this:
 count = count + 1
 
-## Conceptual read-modify-write model, not exact Python instructions:
-## 1. Read the current count
-## 2. Compute an incremented value
-## 3. Store the new value
+# Conceptual read-modify-write model, not exact Python instructions:
+# 1. Read the current count
+# 2. Compute an incremented value
+# 3. Store the new value
 
-## Thread A reads count = 5
-## Thread B reads count = 5 (before A has written back)
-## Thread A writes 6
-## Thread B writes 6
-## Final count: 6 — should be 7
+# Thread A reads count = 5
+# Thread B reads count = 5 (before A has written back)
+# Thread A writes 6
+# Thread B writes 6
+# Final count: 6 — should be 7
 ```
 
 This illustrates a possible lost-update interleaving. Whether this exact Python expression reproduces it depends on implementation, version and execution details; it is not a portable race trigger. A particular run may not expose the problem. Load can increase the chance of exposing it, but a deterministic test is preferable to waiting for production.
@@ -78,7 +78,7 @@ def increment():
         count += 1      # All competing accesses must follow the same rule
 ```
 
-## Concurrency vs Parallelism
+## Concurrency vs parallelism
 
 These terms are often used interchangeably. They describe different things.
 
@@ -88,7 +88,7 @@ These terms are often used interchangeably. They describe different things.
 
 A server with 1,000 requests in progress is concurrent. It is also executing work in parallel only when its runtime and worker configuration use multiple execution resources at once. A single event loop can overlap many waiting requests without running their application code on four cores.
 
-## Python's GIL: A Special Case
+## Python's GIL: A special case
 
 A conventional GIL-enabled CPython build permits only one thread at a time to execute Python bytecode within the relevant interpreter. Free-threaded builds and other implementations require separate consideration. This is a design decision in CPython (the reference implementation) that simplifies memory management at the cost of true thread parallelism.
 
@@ -97,20 +97,20 @@ Implications:
 - **I/O-bound Python code**: many blocking I/O operations release the GIL, allowing other threads to progress; verify the libraries and their concurrency contracts. `asyncio` can support many waiting tasks with suitable nonblocking libraries; measure its cost for the workload.
 - **Java, Go, C#, Rust**: their common runtimes do not impose CPython's interpreter-wide bytecode lock. Suitable workers can execute in parallel when CPU resources and scheduling permit. Shared state still requires appropriate synchronization.
 
-## Practical: Reading CPU and Thread State
+## Practical: Reading CPU and thread state
 
 ```bash
-## Number of CPU cores
+# Number of CPU cores
 nproc
 lscpu | grep "CPU(s)"
 
-## Threads per process (Linux)
+# Threads per process (Linux)
 ls /proc/<PID>/task | wc -l
 
-## System-wide thread count
+# System-wide thread count
 ps -eo nlwp | tail -n +2 | awk '{sum+=$1} END {print sum}'
 
-## Thread and CPU usage breakdown
+# Thread and CPU usage breakdown
 pidstat -t -p <PID> 1
 ```
 

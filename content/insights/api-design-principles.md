@@ -10,7 +10,7 @@ Most APIs are designed to solve the problem in front of you. The good ones are a
 
 The following principles make those commitments explicit.
 
-## Version from the Start, Even If You Don't Need It Yet
+## Version from the start, even if you don't need it yet
 
 Including a version segment in your API path (`/api/v1/resource`) when you launch feels like over-engineering. It isn't. The alternative (versioning later when you have multiple consumers you can't migrate simultaneously) requires introducing versions under pressure, while backward-compatible change is no longer possible.
 
@@ -18,7 +18,7 @@ An explicit version-selection policy can reduce ambiguity, but a path segment is
 
 What version means in practice: a commitment to backward compatibility within a version, and a migration window when moving consumers to a new version. Both require explicit policy. Write the policy when you write the API, not when you're managing the migration.
 
-## Resource Semantics, Not Operation Semantics
+## Resource semantics, not operation semantics
 
 Resource-oriented APIs can offer a consistent model: `POST /orders` creates an order, `GET /orders/{id}` retrieves it, `PATCH /orders/{id}` modifies it. Command-oriented APIs express operations directly: `POST /createOrder`, `POST /cancelOrder`, `POST /refundOrder`.
 
@@ -26,7 +26,7 @@ Why it matters: resource-oriented APIs compose naturally as requirements grow. O
 
 The common objection: some operations don't map cleanly to resources. True. The answer is to introduce a resource for the operation itself where appropriate: `POST /orders/{id}/cancellations` rather than `POST /cancelOrder?orderId={id}`. The resource model stays consistent.
 
-## Be Conservative with What You Accept, Liberal with What You Return
+## Be conservative with what you accept, liberal with what you return
 
 Strict on inputs, generous on outputs.
 
@@ -34,7 +34,7 @@ Strict on inputs, generous on outputs.
 
 **Outputs**: return the documented fields needed by the use case. Avoid exposing unnecessary sensitive data. Additive changes can be compatible when supported consumers tolerate them, but strict parsers and enum handling require explicit tests.
 
-## Error Design Is Product Design
+## Error design is product design
 
 Error responses are as much part of your API contract as the happy path. The things that matter:
 
@@ -46,7 +46,7 @@ Error responses are as much part of your API contract as the happy path. The thi
 
 **Appropriate use of HTTP status codes**: 400 for client errors, 401/403 for auth, 404 for missing resources, 422 for validation failures, 500 for server errors. Not everything is a 200. Not everything is a 500. The status code is part of the contract.
 
-## Pagination Design
+## Pagination design
 
 Collection endpoints need an explicit bounded-response policy based on their payload and workload. Two patterns with different trade-offs:
 
@@ -56,7 +56,7 @@ Collection endpoints need an explicit bounded-response policy based on their pay
 
 Default to cursor pagination for anything that changes frequently. Include a `next` link in the response for discoverability — don't make consumers construct the next page URL themselves.
 
-## The Documentation That Gets Read
+## The documentation that gets read
 
 API documentation gets read when something is broken. Design it for that context:
 
@@ -66,8 +66,6 @@ API documentation gets read when something is broken. Design it for that context
 - Deprecation notices with a timeline and migration guide before anything is removed
 
 The documentation that doesn't get read: long descriptive paragraphs about what the API does. Developers skip directly to the example. Start with the example.
-
-*Building an internal or external API and thinking through the design? [Happy to workshop it.](/contact)*
 
 ## Model a complete operation, including uncertainty
 
@@ -100,6 +98,8 @@ For one endpoint, record its caller, required permission, stable identifiers, in
 Introduce a controlled failure after the server commits work but before the response reaches the client. Check whether the client can recover without duplicating the business action. Next, return an unfamiliar optional response field and an unfamiliar enum value. Determine whether the supported consumer contract allows those additions and whether the client behaves accordingly.
 
 Finally, make a small compatible server change while the old client continues to run. The exercise reveals whether the claimed support policy exists in tests or only in prose. Keep its results with the API definition and revisit them when the representation, gateway, authentication, or client generator changes. Long-lived APIs need a repeatable way to evaluate change, not a prediction of every field a future consumer might want.
+
+*Building an internal or external API and thinking through the design? [Happy to workshop it.](/contact/)*
 
 ## Further reading and source boundaries
 

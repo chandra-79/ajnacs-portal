@@ -94,11 +94,9 @@ Approaches:
 
 **Redis Cluster**: horizontal scaling across multiple nodes. Data is partitioned across 16,384 hash slots. Supports multiple primaries with their own replicas. Operations involving multiple keys must map to the same hash slot (use hash tags: `{user:123}:profile` and `{user:123}:sessions` both map to the same slot).
 
-**Managed services** (AWS ElastiCache, Azure Cache for Redis, GCP Memorystore): operational overhead handled by the cloud provider. Automatic failover, patching, monitoring. If you're running on cloud infrastructure, there's rarely a good reason to run self-managed Redis — the operational cost of self-managing doesn't justify the control you get.
+**Managed services** (AWS ElastiCache, Azure Managed Redis, GCP Memorystore): operational overhead handled by the cloud provider. Automatic failover, patching, monitoring. If you're running on cloud infrastructure, there's rarely a good reason to run self-managed Redis — the operational cost of self-managing doesn't justify the control you get.
 
 The choice between Sentinel and Cluster depends on throughput. If a single Redis instance handles your peak load comfortably with headroom, use Sentinel. If you're hitting single-instance CPU or memory limits, move to Cluster.
-
-*Diagnosing Redis performance issues or planning a migration from single-node to cluster? [Happy to talk through the specifics.](/contact/)*
 
 ## Give each use of Redis a durability and failure contract
 
@@ -135,3 +133,5 @@ Suppose 2,000 reads per second normally produce 100 origin fills per second, and
 ## Treat a cluster move as a change to request semantics
 
 Inventory commands that operate on multiple keys, transactions and scripts before moving them to a sharded deployment. A co-location rule can preserve an operation that needs one slot, while placing every busy tenant into the same slot can create a new concentration. Test representative transaction boundaries and connection behavior while slots move and a managed or self-hosted failover completes. Confirm the client can refresh redirection state. Time each retry from the original request deadline and inspect which operations may have completed before the connection was lost. Put idempotency at the authoritative write so a transport retry can only reproduce an intended effect once. Include these scenarios in the acceptance record, alongside throughput and latency measured after the cluster settles.
+
+*Diagnosing Redis performance issues or planning a migration from single-node to cluster? [Happy to talk through the specifics.](/contact/)*

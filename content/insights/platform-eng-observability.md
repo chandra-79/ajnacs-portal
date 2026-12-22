@@ -20,14 +20,14 @@ This is achievable. Here is how to build it.
 
 Further reading: [Google’s SRE Workbook, Implementing SLOs](https://sre.google/workbook/implementing-slos/).
 
-## The Three Pillars and How to Automate Them
+## The three pillars and how to automate them
 
 **Logs**: every application emits logs. The platform should collect them without requiring the developer to configure a logging agent.
 
 In Kubernetes, the pattern: configure a DaemonSet running a log collector (Fluent Bit, Fluentd, Vector) on every node. The collector reads container logs from `/var/log/containers/` automatically, enriches them with Kubernetes metadata (namespace, pod name, deployment, team label), and ships them to the central log platform (Elasticsearch, Loki, CloudWatch Logs, Datadog).
 
 ```yaml
-## FluentBit DaemonSet — collects logs from all containers automatically
+# FluentBit DaemonSet — collects logs from all containers automatically
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -67,7 +67,7 @@ The developer requirement: emit structured JSON logs to stdout. The platform han
 Configure an OpenTelemetry Instrumentation resource and annotate the intended workloads. The Operator's injection behavior and the application signals available depend on the language and enabled instrumentation. Configure the Collector and infrastructure metrics separately.
 
 ```yaml
-## Illustrative namespace preference for compatible Python workloads with an Instrumentation resource configured
+# Illustrative namespace preference for compatible Python workloads with an Instrumentation resource configured
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -78,7 +78,7 @@ metadata:
 
 **Traces**: the same OpenTelemetry auto-instrumentation that collects metrics also injects distributed tracing. HTTP clients and servers, database drivers, and message queue clients are instrumented automatically. Traces flow to Jaeger, Tempo, or a managed tracing backend.
 
-## The Default Dashboard
+## The default dashboard
 
 Every service deployed through the platform should have a working dashboard without the developer building one. The platform pre-builds dashboard templates for common service types:
 
@@ -87,7 +87,7 @@ Every service deployed through the platform should have a working dashboard with
 - **Database dashboard**: connection count, query latency, replication lag, storage utilization
 
 ```python
-## Grafana dashboard provisioning via Terraform
+# Grafana dashboard provisioning via Terraform
 resource "grafana_dashboard" "api_service_template" {
   for_each = var.api_services   # one dashboard per API service
   
@@ -101,12 +101,12 @@ resource "grafana_dashboard" "api_service_template" {
 }
 ```
 
-## Default Alerting Rules
+## Default alerting rules
 
 Auto-provisioned alerting rules for every service:
 
 ```yaml
-## Prometheus rules auto-applied to all services via the platform
+# Prometheus rules auto-applied to all services via the platform
 groups:
 - name: platform.service.defaults
   rules:
@@ -134,12 +134,12 @@ groups:
 
 Teams receive these default alerts automatically. They can override thresholds or add additional alerts specific to their service's business metrics.
 
-## Observability SLOs at the Platform Layer
+## Observability SLOs at the platform layer
 
 Beyond individual service alerts, the platform maintains SLOs for its own services — the CI/CD pipeline, the secrets manager, the service registry. Application teams depend on these; their reliability is the platform team's operational responsibility.
 
 ```yaml
-## Platform team SLOs
+# Platform team SLOs
 - service: ci-pipeline
   slo: 99% of pipeline runs complete within 15 minutes
   error_budget_burn_alert: notify platform-oncall when 10% consumed in 1 hour
@@ -154,7 +154,7 @@ Beyond individual service alerts, the platform maintains SLOs for its own servic
 
 The platform team is on-call for its own infrastructure. Application team reliability cannot be bottlenecked by platform infrastructure that is not reliably operated.
 
-## What Good Platform Observability Coverage Looks Like
+## What good platform observability coverage looks like
 
 A platform observability implementation is complete when:
 

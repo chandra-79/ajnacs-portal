@@ -10,7 +10,7 @@ Choosing a framework for an editorial website starts with its publishing and rea
 
 The useful comparison is between complete implementations of the required workflow, including content validation, navigation, rendering and deployment.
 
-## What Astro Actually Is
+## What Astro actually is
 
 Astro renders components to HTML without requiring client hydration for every component. Static output can be generated at build time, and supported on-demand rendering is another option. Hydration directives, ordinary scripts, integrations and routing features can still add JavaScript, so inspect the actual delivered page rather than treating a framework slogan as a performance guarantee.
 
@@ -18,7 +18,7 @@ When you need client-side behavior, Astro uses the **islands architecture**: sup
 
 No framework guarantees a one-second load. Images, fonts, scripts, server response and network conditions need measurement.
 
-## Content Collections
+## Content collections
 
 One useful feature is **content collections**. Astro's content collection API gives you a typed, schema-validated interface for Markdown and MDX files:
 
@@ -49,7 +49,7 @@ const sorted = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.va
 
 TypeScript infers the return types from the schema, so you get autocomplete on `post.data.title`, `post.data.tags`, and all other fields without any manual type declarations. The developer experience here is genuinely good.
 
-## MDX Without Friction
+## MDX without friction
 
 MDX is supported through the Astro MDX integration, which must be installed and configured. Drop a `.mdx` file in your content collection, import components at the top, and use them inline:
 
@@ -65,7 +65,7 @@ The numbers above show what happens when...
 
 This works for occasional interactive elements in an otherwise static post. An Astro component renders HTML during the selected build-time or server-rendering path. Supported UI-framework components can hydrate when given an appropriate `client:` directive; an Astro component itself is not hydrated with that directive. The granularity is right — you don't have to make the whole page dynamic to have one dynamic element.
 
-## State and Rendering Trade-offs
+## State and rendering trade-offs
 
 The **component hydration model** is not what React developers expect. In React, state updates schedule rendering for affected components; reconciliation and memoisation determine which work is performed. In Astro, each island is isolated — islands do not automatically share framework state, and passing data between client-side components requires an explicit communication mechanism, such as a suitable shared store or browser events, or a redesign that removes unnecessary coupling.
 
@@ -73,7 +73,7 @@ For a simple editorial prototype, cross-component state may be limited. The dark
 
 **Freshness and rendering strategy** require explicit design. Static pages need an update trigger, while on-demand routes and caching depend on adapters and hosting capabilities. Measure build and publication latency for the chosen deployment rather than assuming a fixed page-count threshold or build time.
 
-## When to Choose Astro
+## When to choose Astro
 
 Choose Astro when:
 - Your site is primarily content: blog, docs, portfolio, marketing pages
@@ -90,8 +90,6 @@ Choose Next.js when:
 Both frameworks support pages and routes. Compare their rendering modes, state model, content tooling, adapter support and team maintenance costs against the actual requirements rather than treating an editorial-versus-application label as a strict boundary.
 
 The decision should rest on a representative prototype and the operating requirements below, not an unverified claim about this website's implementation or build speed.
-
-*Building something with Astro, or evaluating it for a docs or content project? the evaluation can begin with your publishing requirements — [get in touch](/contact).*
 
 ## Evaluate the editorial system, not just the framework
 
@@ -136,6 +134,8 @@ Choose a small, representative fixture set: one article with code, one with a ta
 Build the required interactions, test keyboard navigation, and inspect the production artifact. Record page weight, build duration on a named machine, route coverage, and the editor steps needed to correct an article. Do not compare a warmed incremental build in one framework with a clean production build in another. The methods must match before the numbers can support a decision.
 
 Finish with a decision record naming the constraints, alternatives, evidence, and unresolved risks. Include the cost of migration, redirect preservation, feed continuity, and editorial retraining if replacing an existing system. A framework choice is successful when it supports sustained, trustworthy publishing. The prototype should demonstrate that workflow rather than merely produce an attractive home page.
+
+*Building something with Astro, or evaluating it for a docs or content project? the evaluation can begin with your publishing requirements — [get in touch](/contact/).*
 
 ## Further reading and source boundaries
 

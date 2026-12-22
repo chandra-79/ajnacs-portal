@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="aiml-what-is-machine-learning" src="/assets/covers/aiml-what-is-machine-learning.svg?v=6a403ce4f9b0" width="1280" height="720" alt="Supervised learning uses labeled examples, unsupervised learning searches for patterns, and reinforcement learning uses feedback from actions." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-fundamental-distinction-rules-vs-learning">The Fundamental Distinction: Rules vs Learning</a></li><li><a href="#the-three-categories">The Three Categories</a></li><li><a href="#key-terminology">Key Terminology</a></li><li><a href="#when-machine-learning-is-and-is-not-the-right-tool">When Machine Learning Is and Is Not the Right Tool</a></li><li><a href="#start-with-the-decision-and-its-timing">Start with the decision and its timing</a></li><li><a href="#build-a-benchmark-you-can-beat-with-a-simpler-system">Build a benchmark you can beat with a simpler system</a></li><li><a href="#work-the-cost-of-a-decision-threshold">Work the cost of a decision threshold</a></li><li><a href="#decide-what-happens-when-the-score-is-uncertain">Decide what happens when the score is uncertain</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-fundamental-distinction-rules-vs-learning">The fundamental distinction: Rules vs learning</a></li><li><a href="#the-three-categories">The three categories</a></li><li><a href="#key-terminology">Key terminology</a></li><li><a href="#when-machine-learning-is-and-is-not-the-right-tool">When machine learning is and is not the right tool</a></li><li><a href="#start-with-the-decision-and-its-timing">Start with the decision and its timing</a></li><li><a href="#build-a-benchmark-you-can-beat-with-a-simpler-system">Build a benchmark you can beat with a simpler system</a></li><li><a href="#work-the-cost-of-a-decision-threshold">Work the cost of a decision threshold</a></li><li><a href="#decide-what-happens-when-the-score-is-uncertain">Decide what happens when the score is uncertain</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">AI, ML, LLMs, and Neural Networks: A Practitioner&#39;s Introduction</p>
       <ol><li aria-current="true"><a href="/insights/aiml-what-is-machine-learning/">What Machine Learning Actually Is — Before the Hype and After the Buzzwords</a></li><li><a href="/insights/aiml-neural-networks/">Neural Networks Explained: What They Are, How They Learn, and Why They Work</a></li><li><a href="/insights/aiml-llms-explained/">Large Language Models: What They Are, How They Are Built, and What They Cannot Do</a></li><li><a href="/insights/aiml-rag-and-prompting/">RAG, Prompting, and Building Applications on LLMs: The Practitioner&#39;s Guide</a></li><li><a href="/insights/aiml-production-ai/">Putting AI in Production: What Enterprise AI Deployment Actually Requires</a></li></ol>
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Precision and recall at a stated threshold.</strong> If a classifier flags 50 records and 35 are true positives, precision is 70%. If the held-out set contains 70 positives, recall is 50%. Report the decision threshold and class balance alongside both measures.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="the-fundamental-distinction-rules-vs-learning"><a class="h-anchor" href="#the-fundamental-distinction-rules-vs-learning" aria-hidden="true" tabindex="-1">#</a>The Fundamental Distinction: Rules vs Learning</h2>
+<h2 id="the-fundamental-distinction-rules-vs-learning"><a class="h-anchor" href="#the-fundamental-distinction-rules-vs-learning" aria-hidden="true" tabindex="-1">#</a>The fundamental distinction: Rules vs learning</h2>
 <p>Traditional programming: a developer writes rules. Data goes in, the rules process it, output comes out.</p>
 <pre><code>Data + Rules → Output
 </code></pre>
@@ -132,7 +132,7 @@ d.setAttribute('data-theme',t);
 Rules (model) + New Data → Predicted Output
 </code></pre>
 <p>In this example, training adjusts the parameters of a <strong>model</strong> to reduce a loss on the training data. The trained model is then used to make predictions on new data it has not seen before.</p>
-<h2 id="the-three-categories"><a class="h-anchor" href="#the-three-categories" aria-hidden="true" tabindex="-1">#</a>The Three Categories</h2>
+<h2 id="the-three-categories"><a class="h-anchor" href="#the-three-categories" aria-hidden="true" tabindex="-1">#</a>The three categories</h2>
 <p><strong>Supervised Learning</strong>: the training data contains both inputs and correct outputs. The algorithm learns to map inputs to outputs.</p>
 <p>Examples:</p>
 <ul>
@@ -156,14 +156,14 @@ Rules (model) + New Data → Predicted Output
 <li>Robotic control</li>
 <li>Reinforcement learning from human feedback, one family of techniques for adapting models to human preferences</li>
 </ul>
-<h2 id="key-terminology"><a class="h-anchor" href="#key-terminology" aria-hidden="true" tabindex="-1">#</a>Key Terminology</h2>
+<h2 id="key-terminology"><a class="h-anchor" href="#key-terminology" aria-hidden="true" tabindex="-1">#</a>Key terminology</h2>
 <p><strong>Training</strong> adjusts model parameters to optimize a specified objective, such as reducing supervised prediction loss or increasing expected reward.</p>
 <p><strong>Inference</strong>: using the trained model to make predictions on new data. In production, inference is what your application does on every request.</p>
 <p><strong>Overfitting</strong>: the model has learned the training data too precisely, including its noise, and performs poorly on new data. The model has memorized rather than generalized.</p>
 <p><strong>Underfitting</strong>: the model is too simple to capture the underlying pattern. High error on both training and new data.</p>
 <p><strong>Generalization</strong>: the ability to perform well on data the model was not trained on. The actual goal.</p>
 <p><strong>Feature</strong>: an input variable used by the model. For a house price model: square footage, number of bedrooms, location, age. Feature engineering (selecting and transforming raw data into meaningful features) is often the most impactful work in a supervised learning project.</p>
-<h2 id="when-machine-learning-is-and-is-not-the-right-tool"><a class="h-anchor" href="#when-machine-learning-is-and-is-not-the-right-tool" aria-hidden="true" tabindex="-1">#</a>When Machine Learning Is and Is Not the Right Tool</h2>
+<h2 id="when-machine-learning-is-and-is-not-the-right-tool"><a class="h-anchor" href="#when-machine-learning-is-and-is-not-the-right-tool" aria-hidden="true" tabindex="-1">#</a>When machine learning is and is not the right tool</h2>
 <p>Machine learning is appropriate when:</p>
 <ul>
 <li>The rules are too complex to write explicitly (image recognition, language understanding)</li>

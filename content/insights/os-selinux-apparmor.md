@@ -10,7 +10,7 @@ format: article
 
 Discretionary access control, the standard Unix permission model, lets the owner of a file or process decide who can access it. Mandatory access control (MAC) removes that discretion. The kernel enforces a policy that applies regardless of what the owner wants. A confined root process can still be restricted by policy, but privileged policy administration, unconfined domains, and kernel compromise affect the boundary. MAC can reduce a compromised process's permitted actions; it is not a universal escape prevention guarantee.
 
-## Why MAC Matters
+## Why MAC matters
 
 Consider a web server process that gets exploited. With discretionary controls only:
 - The exploit runs as `www-data`
@@ -31,20 +31,20 @@ With a MAC policy (SELinux or AppArmor) confining the web server:
 SELinux (Security-Enhanced Linux) was developed by the NSA and is the default MAC system on RHEL, Fedora, and their derivatives. It uses **labels** (security contexts) on every process and file. Access is determined by policy rules that specify which process labels can perform which operations on which file labels.
 
 ```bash
-## Check SELinux status
+# Check SELinux status
 getenforce        # Enforcing, Permissive, or Disabled
 sestatus          # detailed status
 
-## Modes:
-## Enforcing — policy denials are enforced; dontaudit and logging configuration affect records
-## Permissive — SELinux generally permits denied accesses while recording eligible denials
-## Disabled   — SELinux is inactive (kernel parameter + restart required)
+# Modes:
+# Enforcing — policy denials are enforced; dontaudit and logging configuration affect records
+# Permissive — SELinux generally permits denied accesses while recording eligible denials
+# Disabled   — SELinux is inactive (kernel parameter + restart required)
 
-## Avoid disabling enforcement globally to fix one service.
-## Investigate the denial and use a scoped test environment.
+# Avoid disabling enforcement globally to fix one service.
+# Investigate the denial and use a scoped test environment.
 
-## Persistent mode setting
-## /etc/selinux/config
+# Persistent mode setting
+# /etc/selinux/config
 SELINUX=enforcing        # enforcing / permissive / disabled
 SELINUXTYPE=targeted     # targeted (most workloads) / mls (multi-level security)
 ```
@@ -52,50 +52,50 @@ SELINUXTYPE=targeted     # targeted (most workloads) / mls (multi-level security
 **Security contexts**: every process and file has a label in format `user:role:type:level`. The `type` is the key field for targeted policy.
 
 ```bash
-## See process contexts
+# See process contexts
 ps -eZ | grep nginx
-## system_u:system_r:httpd_t:s0    1234 nginx: master process
+# system_u:system_r:httpd_t:s0    1234 nginx: master process
 
-## See file contexts
+# See file contexts
 ls -Z /var/www/html
-## system_u:object_r:httpd_sys_content_t:s0  index.html
+# system_u:object_r:httpd_sys_content_t:s0  index.html
 
-## See the context of the current shell
+# See the context of the current shell
 id -Z
 ```
 
 **Diagnosing and fixing SELinux denials**:
 
 ```bash
-## View denials (most important tool)
+# View denials (most important tool)
 ausearch -m avc -ts recent
 audit2why < /var/log/audit/audit.log   # explains what policy is missing
 
-## Generate a policy module from recent denials
-## Capture only the relevant reviewed denials before generating candidate policy.
-## Do not install all observed denials as a new permission set.
+# Generate a policy module from recent denials
+# Capture only the relevant reviewed denials before generating candidate policy.
+# Do not install all observed denials as a new permission set.
 semodule -l | grep myapp       # verify installed
 
-## Example workflow: new service gets denied
-## 1. Reproduce the failure in an isolated environment and inspect its denial
-## 2. Check labels, existing booleans, and expected application behavior first
-## 3. Review the generated .te file (do not blindly apply)
-## 4. Install only a reviewed minimal policy module in the test environment
-## 5. Switch back to enforcing
+# Example workflow: new service gets denied
+# 1. Reproduce the failure in an isolated environment and inspect its denial
+# 2. Check labels, existing booleans, and expected application behavior first
+# 3. Review the generated .te file (do not blindly apply)
+# 4. Install only a reviewed minimal policy module in the test environment
+# 5. Switch back to enforcing
 
-## File context management — when you move files outside their expected location
+# File context management — when you move files outside their expected location
 semanage fcontext -a -t httpd_sys_content_t "/opt/mywebsite(/.*)?"
 restorecon -Rv /opt/mywebsite    # apply the context
 
-## Inspect current port labels first; 8443 may already be an http_port_t port.
+# Inspect current port labels first; 8443 may already be an http_port_t port.
 semanage port -l | grep http
-## Use an approved add or modify only when the existing mapping requires it.
+# Use an approved add or modify only when the existing mapping requires it.
 # semanage port -a -t http_port_t -p tcp 8443
 semanage port -l | grep http    # verify
 
-## Boolean switches — toggle common behavior without writing policy
+# Boolean switches — toggle common behavior without writing policy
 getsebool -a | grep httpd
-## Enable only the required, reviewed permission; the general network boolean is broader.
+# Enable only the required, reviewed permission; the general network boolean is broader.
 setsebool -P httpd_can_network_connect_db on  # persistent database-connect permission
 ```
 
@@ -104,21 +104,21 @@ setsebool -P httpd_can_network_connect_db on  # persistent database-connect perm
 AppArmor is commonly enabled on Ubuntu and supported on other distributions; defaults vary by release, including within the SUSE family. Inspect the active Linux security modules and installed profiles. Where SELinux uses labels on every object, AppArmor uses **profiles** — per-application text files that list what the application is allowed to do. Its path-oriented policy differs from SELinux labels; maintainability depends on application behavior and team experience.
 
 ```bash
-## Check AppArmor status
+# Check AppArmor status
 sudo aa-status
-## Shows: loaded profiles, processes in enforce/complain/unconfined mode
+# Shows: loaded profiles, processes in enforce/complain/unconfined mode
 
-## Profile modes:
-## enforce  — policy is enforced, violations are blocked and logged
-## complain — most would-be denials are logged and allowed; explicit deny rules can remain enforced
+# Profile modes:
+# enforce  — policy is enforced, violations are blocked and logged
+# complain — most would-be denials are logged and allowed; explicit deny rules can remain enforced
 
-## Set a profile to complain mode
+# Set a profile to complain mode
 sudo aa-complain /etc/apparmor.d/usr.sbin.nginx
 
-## Set a profile to enforce mode
+# Set a profile to enforce mode
 sudo aa-enforce /etc/apparmor.d/usr.sbin.nginx
 
-## Reload profiles without restarting AppArmor
+# Reload profiles without restarting AppArmor
 sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.nginx
 sudo systemctl reload apparmor
 ```
@@ -126,7 +126,7 @@ sudo systemctl reload apparmor
 **Profile structure**:
 
 ```
-## /etc/apparmor.d/usr.sbin.nginx
+# /etc/apparmor.d/usr.sbin.nginx
 
 #include <tunables/global>
 
@@ -164,40 +164,40 @@ sudo systemctl reload apparmor
 **Writing a profile for a new application**:
 
 ```bash
-## Step 1: generate an initial profile skeleton
+# Step 1: generate an initial profile skeleton
 sudo aa-genprof /opt/myapp/bin/myapp
 
-## Step 2: run the application through its normal workload in another terminal
-## Step 3: in aa-genprof, press 'S' to scan, review each access request
-## Step 4: finish the tool, then inspect the resulting mode with aa-status
+# Step 2: run the application through its normal workload in another terminal
+# Step 3: in aa-genprof, press 'S' to scan, review each access request
+# Step 4: finish the tool, then inspect the resulting mode with aa-status
 
-## Step 5: review the profile
+# Step 5: review the profile
 cat /etc/apparmor.d/opt.myapp.bin.myapp
 
-## Step 6: test in complain mode, review violations
+# Step 6: test in complain mode, review violations
 sudo aa-logprof   # interactive tool to review new violations and add to profile
 
-## Step 7: enforce when profile is complete
+# Step 7: enforce when profile is complete
 sudo aa-enforce /etc/apparmor.d/opt.myapp.bin.myapp
 ```
 
 **Diagnosing AppArmor denials**:
 
 ```bash
-## View denials
+# View denials
 sudo journalctl -k | grep "apparmor.*DENIED"
 grep "apparmor.*DENIED" /var/log/syslog
 
-## Detailed audit
+# Detailed audit
 sudo journalctl -k --since "10 minutes ago"  # inspect AppArmor records
 
-## Example denial:
-## apparmor="DENIED" operation="file_perm" profile="/usr/sbin/nginx"
-## name="/etc/ssl/private/server.key" pid=1234 comm="nginx"
-## requested_mask="r" denied_mask="r" fsuid=33 ouid=0
+# Example denial:
+# apparmor="DENIED" operation="file_perm" profile="/usr/sbin/nginx"
+# name="/etc/ssl/private/server.key" pid=1234 comm="nginx"
+# requested_mask="r" denied_mask="r" fsuid=33 ouid=0
 
-## If the access is required and approved, add only the necessary permission to the profile
-## /etc/apparmor.d/usr.sbin.nginx
+# If the access is required and approved, add only the necessary permission to the profile
+# /etc/apparmor.d/usr.sbin.nginx
 /etc/ssl/private/server.key r,
 
 sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.nginx

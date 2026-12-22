@@ -57,8 +57,6 @@ Time to first production deployment (the 30-day milestone). Completion of agreed
 
 The last metric is the most actionable. New engineers have fresh eyes and will see your environment's friction that existing engineers have normalized. The 30-day survey, taken seriously, is a continuous improvement mechanism for your development environment and culture.
 
-*Building an onboarding program from scratch or diagnosing why new hires are taking too long to ramp? [Happy to compare what works.](/contact)*
-
 ## Define readiness through tasks and support
 
 Onboarding should describe capabilities a person can demonstrate, not a single date at which they become fully productive. A new engineer may understand the domain while still needing help with deployment permissions, or operate the pipeline while still learning the business rules. Define a small set of role-relevant tasks and the support expected for each. Independence can grow gradually rather than appearing all at once.
@@ -100,6 +98,8 @@ Collect feedback at several points, including after the newcomer has enough cont
 Use cohort-level measures such as completion of defined journeys, assistance required, setup waiting, and mentor effort. Avoid story points as an individual productivity measure: estimates vary with task type and team conventions, and learning work may not produce comparable points. Retention and later performance can provide context, but they have many causes and cannot be attributed to onboarding alone.
 
 The practical takeaway is to remove preventable friction while preserving the learning and support that the role requires. Good onboarding makes the organization easier to understand and operate. It should help a new colleague become confident and capable without treating speed, production access, or a fixed calendar milestone as a substitute for readiness.
+
+*Building an onboarding program from scratch or diagnosing why new hires are taking too long to ramp? [Happy to compare what works.](/contact/)*
 
 ## Sources and further reading
 

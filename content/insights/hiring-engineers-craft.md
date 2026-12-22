@@ -52,8 +52,6 @@ A structured debrief: each interviewer submits their independent assessment with
 
 Candidates evaluate your company during the process. An interview that is disrespectful of time, uses trick questions, requires excessive homework, or features interviewers who are unprepared reflects poorly on engineering culture. The candidate who declines after a bad interview experience is not just a missed hire — they often share that experience.
 
-*Building out an engineering hiring process or reviewing a process that isn't producing the results you need? [Happy to compare what has worked in practice.](/contact)*
-
 ## Start with a job analysis
 
 Define the work the person will perform before choosing interview exercises. An infrastructure role may require diagnosing an operational failure and reasoning about safe changes. A product role may emphasize translating an ambiguous requirement into maintainable behavior. A specialist algorithm role may legitimately require deeper algorithmic knowledge. The assessment should sample those responsibilities rather than imitate the interview style of an admired company.
@@ -93,6 +91,8 @@ Track stage completion, candidate withdrawal, time spent, and the reasons for de
 Compare the assessment with later role expectations carefully. Onboarding quality, manager support, team context, and changing responsibilities all influence performance. A disappointing outcome does not prove the interview was wrong, just as a successful hire does not validate every interview question. Look for recurring mismatches, such as an exercise that rewards speed while the role requires careful diagnosis.
 
 The practical worksheet is simple: job responsibility, capability, assessment task, scoring anchor, required evidence, and decision rule. If an interview stage cannot be connected to that chain, reconsider whether it earns the candidate's time. A defensible process is structured, job-relevant, accessible, and honest about the uncertainty that remains after any interview.
+
+*Building out an engineering hiring process or reviewing a process that isn't producing the results you need? [Happy to compare what has worked in practice.](/contact/)*
 
 ## Sources and further reading
 

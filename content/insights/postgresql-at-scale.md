@@ -6,7 +6,9 @@ tags: ["Data Engineering", "Performance"]
 format: article
 ---
 
-## The VACUUM Problem
+PostgreSQL runs well at large scale, but the defaults that suit a small database stop suiting a large one. Vacuuming, connections, indexes and write-ahead logging are where the first problems usually appear, so start there.
+
+## The VACUUM problem
 
 Understand VACUUM before anything else. PostgreSQL's MVCC model writes new row versions for updates and deletes rather than updating in place — dead tuples accumulate in heap files and must be reclaimed by VACUUM. Without sufficient vacuuming:
 
@@ -26,7 +28,7 @@ ALTER TABLE high_write_table SET (
 
 Monitor table and index bloat regularly. `pgstattuple` reports tuple and free-space statistics; interpreting bloat requires context and the operation itself has a cost. Unexplained performance degradation on tables that were previously fast is often bloat.
 
-## Connection Management
+## Connection management
 
 PostgreSQL creates a new OS process for every connection. The useful connection limit depends on query workload, memory and server resources; fixed connection-count thresholds are not portable.
 
@@ -34,7 +36,7 @@ The solution is not to increase `max_connections` indefinitely — it's to put a
 
 Transaction pooling can reuse a server connection after each transaction. Session pooling retains a server connection for the client session and can be appropriate where session semantics are required.
 
-## Indexing: The Parts That Catch People Out
+## Indexing: The parts that catch people out
 
 **Partial indexes** are underused and highly effective. An index for a queue table where 99% of rows have `status = 'processed'` is dramatically smaller and faster than a full index on `status`:
 
@@ -56,7 +58,7 @@ INCLUDE (status, total_amount);
 
 For queries returning only a few columns for many rows, covering indexes can reduce heap access when visibility and plan conditions permit.
 
-## Write Amplification Under High Ingestion
+## Write amplification under high ingestion
 
 Each index is a write amplification multiplier. A table with 10 indexes on a high-write workload adds maintenance whose magnitude depends on index types, row changes and HOT eligibility.
 
@@ -88,7 +90,7 @@ LIMIT 20;
 
 Everything in PostgreSQL performance tuning starts here.
 
-## WAL Configuration for Write-Heavy Workloads
+## WAL configuration for write-heavy workloads
 
 - `checkpoint_completion_target = 0.9`: smooth checkpoint I/O spread over 90% of the checkpoint interval
 - `max_wal_size` should be large enough to avoid frequent checkpoints
@@ -96,8 +98,6 @@ Everything in PostgreSQL performance tuning starts here.
 Frequent checkpoints manifest as I/O spikes and elevated write latency. Monitor timed versus requested checkpoints using the deployed release's checkpoint statistics view — if `checkpoints_req` is significant, increase `max_wal_size`.
 
 The same logic applies here as Oracle redo log sizing: if your database is pausing because it's checkpointing too frequently, investigate WAL volume, checkpoint settings and storage capacity together.
-
-*Running PostgreSQL at scale or planning a migration? [Happy to discuss what you're working through.](/contact/)*
 
 ## Define scale as a workload and a service objective
 
@@ -132,6 +132,8 @@ Measure the candidate index's disk footprint, build duration, WAL impact and eff
 A useful acceptance sheet names the tested arrival profile, the peak sustained completion rate, the latency distribution and every error category. It includes a hot-tenant case, a maintenance interval and a deliberate dependency slowdown. Verify that overload is bounded: callers should receive controlled rejection or timeouts rather than creating an unbounded connection storm.
 
 Finally restore a backup to an independent instance and measure recovery. Read-replica health does not establish backup validity, and query throughput does not establish recovery time. Publish the workload fixture, configuration changes and remaining bottleneck with the result. This makes “at scale” a reproducible operational claim instead of a collection of borrowed tuning values.
+
+*Running PostgreSQL at scale or planning a migration? [Happy to discuss what you're working through.](/contact/)*
 
 ### Figure methodology
 

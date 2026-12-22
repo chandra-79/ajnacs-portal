@@ -16,7 +16,7 @@ Moving an AI model from a Jupyter notebook to production is not primarily a tech
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
-## Model Serving: The Inference Infrastructure
+## Model serving: The inference infrastructure
 
 Inference (using the model to make predictions) in production is different from inference in development:
 
@@ -30,17 +30,17 @@ Inference (using the model to make predictions) in production is different from 
 
 **Hybrid**: use API-based models for low-volume, high-quality use cases; self-hosted models for high-volume, cost-sensitive workloads.
 
-## Latency Optimization
+## Latency optimization
 
 ```python
-## Key levers for LLM latency:
+# Key levers for LLM latency:
 
-## 1. Reduce prompt size
-## Every token in = latency + cost
-## Compress system prompts; don't include unnecessary context
+# 1. Reduce prompt size
+# Every token in = latency + cost
+# Compress system prompts; don't include unnecessary context
 
-## 2. Streaming responses
-## Stream tokens as they are generated rather than waiting for completion
+# 2. Streaming responses
+# Stream tokens as they are generated rather than waiting for completion
 import anthropic
 
 client = anthropic.Anthropic()
@@ -52,13 +52,13 @@ with client.messages.stream(
     for text in stream.text_stream:
         yield text   # send to user immediately
 
-## 3. Caching
-## Cache embeddings and responses for repeated queries
-## Semantic caching: cache responses for semantically similar queries
-## (GPTCache, Momento, Redis with embedding-based lookup)
+# 3. Caching
+# Cache embeddings and responses for repeated queries
+# Semantic caching: cache responses for semantically similar queries
+# (GPTCache, Momento, Redis with embedding-based lookup)
 
-## 4. Parallel retrieval
-## Run RAG retrieval in parallel with model warm-up
+# 4. Parallel retrieval
+# Run RAG retrieval in parallel with model warm-up
 import asyncio
 
 async def handle_request(query: str):
@@ -67,17 +67,17 @@ async def handle_request(query: str):
     documents = await retrieval_task
 ```
 
-## Cost Management at Scale
+## Cost management at scale
 
 LLM costs are token costs. The inputs (prompt + context) and outputs (generated tokens) are both billed.
 
 ```python
-## Cost estimation before you scale
+# Cost estimation before you scale
 input_tokens_per_request = 2000   # system prompt + context + user query
 output_tokens_per_request = 500   # generated response
 requests_per_day = 100_000
 
-## Illustrative rates for the worksheet, independent of any provider price
+# Illustrative rates for the worksheet, independent of any provider price
 input_cost_per_1k = 0.005
 output_cost_per_1k = 0.015
 
@@ -88,7 +88,7 @@ daily_cost = (
 
 monthly_cost = daily_cost * 30
 print(f"Estimated monthly: ${monthly_cost:,.0f}")
-## With these numbers: $52,500 over 30 days
+# With these numbers: $52,500 over 30 days
 ```
 
 **Cost reduction approaches**:
@@ -98,7 +98,7 @@ print(f"Estimated monthly: ${monthly_cost:,.0f}")
 - Self-hosted open-weight models for high-volume workloads
 - Output length limits (set `max_tokens` aggressively for tasks where short answers are correct)
 
-## Monitoring in Production
+## Monitoring in production
 
 AI systems need a monitoring layer beyond standard application metrics:
 
@@ -121,7 +121,7 @@ Track per-endpoint:
 - Cache hit rate
 ```
 
-## Governance: The Non-Negotiable Foundation
+## Governance: The non-negotiable foundation
 
 Enterprise AI systems require governance that most PoC projects do not have:
 

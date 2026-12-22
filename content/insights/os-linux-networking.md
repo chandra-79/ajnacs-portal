@@ -10,7 +10,7 @@ format: article
 
 Network issues are among the most common and most frustrating production problems. Latency spikes with no obvious cause, connection timeouts that do not match the application timeout configuration, packet loss that only appears under load. The engineers who diagnose these quickly are the ones who understand what happens between your application making a network call and bytes leaving the network interface. This lesson covers that path.
 
-## The Network Stack: Four Layers in Practice
+## The network stack: Four layers in practice
 
 The OSI model has seven layers. In practice, Linux networking operates across four:
 
@@ -23,24 +23,24 @@ The OSI model has seven layers. In practice, Linux networking operates across fo
 
 When your program calls `socket.connect(("api.service.internal", 443))`, all four layers are involved in getting that connection established.
 
-## Sockets: The Kernel's Network API
+## Sockets: The kernel's network API
 
 A socket is a file descriptor — an integer your program uses to refer to a network connection. The kernel manages the actual connection state.
 
 ```python
 import socket
 
-## Create a TCP socket
+# Create a TCP socket
 sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 sock.settimeout(5)  # bounded teaching example
 
-## Connect (TCP three-way handshake happens here)
+# Connect (TCP three-way handshake happens here)
 sock.connect(("httpbin.org", 80))
 
-## Send data (kernel handles fragmentation into TCP segments)
+# Send data (kernel handles fragmentation into TCP segments)
 sock.sendall(b"GET /get HTTP/1.1\r\nHost: httpbin.org\r\n\r\n")
 
-## Receive data (kernel reassembles TCP segments)
+# Receive data (kernel reassembles TCP segments)
 response = sock.recv(4096)  # demonstration only: may be a partial response
 
 sock.close()   # TCP FIN sequence
@@ -53,7 +53,7 @@ The kernel, not your program, manages:
 - Flow control (not overwhelming the receiver)
 - Congestion control (not overwhelming the network)
 
-## TCP Connection States
+## TCP connection states
 
 A TCP connection progresses through states. Understanding these states is essential for diagnosing connection problems:
 
@@ -70,72 +70,72 @@ CLOSED → SYN_SENT → ESTABLISHED → FIN_WAIT_1 → FIN_WAIT_2 → TIME_WAIT 
 - `CLOSE_WAIT`: the peer has finished sending and the local endpoint has not finished its close sequence. Brief instances can be normal; persistent accumulation merits investigation
 
 ```bash
-## Count connections by state
+# Count connections by state
 ss -s
 netstat -s | grep -E "active|passive|failed"
 
-## Show all TCP connections with process information
+# Show all TCP connections with process information
 ss -tupna
-## or
+# or
 netstat -tupna   # older but widely available
 
-## Filter by state
+# Filter by state
 ss -tupna state established
 ss -Htan state time-wait | wc -l   # TCP rows, omitting the header
 ss -Htan state close-wait | wc -l  # inspect persistence and ownership
 ```
 
-## DNS: Before the Connection
+## DNS: Before the connection
 
 DNS resolution is one possible failure stage to investigate. The DNS resolution happens before the TCP connection — your application resolves the hostname to an IP address, then connects to the IP.
 
 ```bash
-## Diagnose DNS resolution
+# Diagnose DNS resolution
 dig api.service.internal
 nslookup api.service.internal
 
-## Test with a specific DNS server
+# Test with a specific DNS server
 dig @<approved-resolver-address> api.service.internal
 
-## Time the resolution
+# Time the resolution
 time dig api.service.internal
 
-## What DNS server is this machine using?
+# What DNS server is this machine using?
 cat /etc/resolv.conf
 
-## Trace the full resolution path
+# Trace the full resolution path
 dig +trace example.com  # public DNS exercise, not internal split-horizon DNS
 ```
 
-## Production Diagnostic Toolkit
+## Production diagnostic toolkit
 
 ```bash
-## Is the remote port open and accepting connections?
+# Is the remote port open and accepting connections?
 nc -zv hostname 443
 telnet hostname 443   # older; works without netcat
 
-## Measure round-trip time (ICMP — may be blocked by firewalls)
+# Measure round-trip time (ICMP — may be blocked by firewalls)
 ping -c 10 hostname
 
-## Trace the network path, showing each hop's latency
+# Trace the network path, showing each hop's latency
 traceroute hostname
 mtr hostname          # continuous traceroute — much more useful
 
-## Capture actual packets (requires root or CAP_NET_RAW)
+# Capture actual packets (requires root or CAP_NET_RAW)
 tcpdump -i eth0 host hostname
 tcpdump -i eth0 port 443
 tcpdump -i eth0 -w capture.pcap   # save for Wireshark analysis
 
-## Show current bandwidth usage per connection
+# Show current bandwidth usage per connection
 nethogs
 iftop
 
-## Show socket buffer statistics, retransmits, errors
+# Show socket buffer statistics, retransmits, errors
 ss -memni
 cat /proc/net/dev   # per-interface packet/error counts
 ```
 
-## Common Network Patterns in Cloud Environments
+## Common network patterns in cloud environments
 
 **Timeouts that do not match expectations**: a client library may have separate connection, pool, read and total-operation limits. Kernel retransmission behavior does not replace those limits. Verify which stage the configured timeout covers and test cancellation and cleanup.
 

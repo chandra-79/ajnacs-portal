@@ -53,8 +53,6 @@ Teams under delivery pressure skip rigorous pre-deployment evaluation and plan t
 
 Build evaluation into the deployment process, not as optional overhead.
 
-*Setting up an LLM evaluation framework or auditing a deployed system's quality? The right metrics depend heavily on the specific use case. [Happy to think through the approach.](/contact)*
-
 ## Use paired cases and explicit failure categories
 
 A useful comparison runs both candidates on the same task cases and inspects where their outcomes differ. An aggregate percentage can conceal whether the new configuration solves previously hard cases or merely shifts errors between user groups. Keep case identifiers, rubric version and output artifacts so reviewers can trace each score to evidence.
@@ -92,6 +90,8 @@ Random production samples estimate routine behavior more directly than complaint
 Delayed labels need a maturity window. If a task outcome becomes known after two weeks, do not compare this morning's incomplete labels with last month's fully observed cohort. Track label coverage and corrections, and preserve the prediction as originally issued. Updating the prediction after the outcome is known would corrupt the evaluation record.
 
 Finally, connect an alert to an action. An observed subgroup regression may call for routing those tasks to a reviewed fallback while investigation continues. A provider outage calls for availability handling, not model retraining. The evaluation system is useful when its distinctions lead to specific operational decisions rather than a dashboard of scores nobody knows how to interpret.
+
+*Setting up an LLM evaluation framework or auditing a deployed system's quality? The right metrics depend heavily on the specific use case. [Happy to think through the approach.](/contact/)*
 
 ## Sources and further study
 

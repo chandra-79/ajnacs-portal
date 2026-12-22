@@ -51,8 +51,6 @@ REST tooling is more mature and more broadly available. API gateways, API manage
 
 For teams with limited experience with gRPC, the tooling learning curve is a real cost. For teams building high-throughput internal infrastructure, the efficiency benefits typically justify the investment.
 
-*Choosing an API protocol for a new service or evaluating whether to migrate a REST service to gRPC? The right answer depends significantly on the traffic patterns and client types. [Happy to think through the specifics.](/contact)*
-
 ## Benchmark the contract you actually intend to run
 
 Protocol choice is not a benchmark result. Payload shape, compression, client runtime, connection reuse, server work, and network conditions can all change the comparison. A small protobuf message can be more compact than an equivalent JSON representation, but a universal size or CPU multiplier is not defensible. Measure representative messages and the complete call path rather than repeating a ratio from a different workload.
@@ -82,6 +80,8 @@ Binary protobuf compatibility depends on field numbers and types. Keep removed f
 Create old-client/new-server and new-client/old-server tests for the combinations the product supports. Include an unknown enum value, an absent field, and a stored message written by a previous release. Decide whether field presence matters; a numeric zero and a missing value may have different business meaning even if a particular schema configuration gives them the same default representation.
 
 The final selection should include an operational rehearsal through the actual proxy, load balancer, and telemetry path. Confirm that errors, deadlines, streaming, and message-size limits remain visible. Choose the protocol whose supported tooling and semantics fit the communication pattern, and retain the measurement and compatibility evidence that made the choice reasonable.
+
+*Choosing an API protocol for a new service or evaluating whether to migrate a REST service to gRPC? The right answer depends significantly on the traffic patterns and client types. [Happy to think through the specifics.](/contact/)*
 
 ## Further reading and source boundaries
 

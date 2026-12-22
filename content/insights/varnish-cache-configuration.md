@@ -141,8 +141,6 @@ varnishadm ban req.url ~ ^/blog/new-post
 
 `varnishlog` shows request-level logs with the cache decision for each request. Essential for debugging why specific requests aren't being cached.
 
-*Tuning a Varnish configuration or designing a caching strategy for a high-traffic site? [Happy to work through the specifics.](/contact/)*
-
 ## Put the origin and VCL under the same cache contract
 
 Define policy by route family before writing a regular expression. For each family, document the owner, allowed methods, visibility, representation variants, tolerated age and the event that should invalidate stored content. Put cookie stripping behind a narrow allowlist of public representations that are demonstrably identical across sessions. A suffix alone says little about the meaning of a URL. Make the application return appropriate cache headers as well, so a route promoted out of the allowlist behaves predictably.
@@ -172,3 +170,5 @@ Suppose that 10,000 incoming requests reach a test cache over five minutes. Of t
 Keep the same labels at the edge and origin for a limited rollout. Compare origin rate and latency with response correctness, hit categories, evictions and memory pressure. Record concentrations by route and by newly invalidated content. The important decision may be to alter freshness for one high-cost response family instead of moving an instance-wide hit ratio. Keep the VCL version with the test runs so a later incident can be replayed against its exact policy.
 
 Treat invalidation as a publishing permission. Restrict it to the service that changes the content, capture which revision triggered it and log what scope was affected. Define a completion check that requests the expected representation through the normal customer path. Broad invalidation can turn a quiet correctness change into a wave of origin traffic, so measure the recovery window in a limited environment. [Varnish purges and bans](https://www.varnish.org/docs/users-guide/purging/)
+
+*Tuning a Varnish configuration or designing a caching strategy for a high-traffic site? [Happy to work through the specifics.](/contact/)*

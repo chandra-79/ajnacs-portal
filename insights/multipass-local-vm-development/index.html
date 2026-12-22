@@ -111,14 +111,14 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="Infrastructure"><img data-article-art="multipass-local-vm-development" src="/assets/covers/multipass-local-vm-development.svg?v=2d2ea074d4b4" width="1280" height="720" alt="Cloud-init configures a disposable Ubuntu virtual machine whose service behavior is verified before the lab is cleaned up." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-multipass-actually-is">What Multipass Actually Is</a></li><li><a href="#the-cloud-init-use-case">The Cloud-Init Use Case</a></li><li><a href="#kubernetes-without-the-overhead">Kubernetes Without the Overhead</a></li><li><a href="#networking-that-mirrors-cloud-topology">Networking That Mirrors Cloud Topology</a></li><li><a href="#what-multipass-doesn39t-do">What Multipass Doesn&#39;t Do</a></li><li><a href="#where-it-fits-in-a-cloud-engineer39s-workflow">Where It Fits in a Cloud Engineer&#39;s Workflow</a></li><li><a href="#define-the-parity-contract-before-launching">Define the parity contract before launching</a></li><li><a href="#model-the-host-budget">Model the host budget</a></li><li><a href="#validate-completion-not-just-boot">Validate completion, not just boot</a></li><li><a href="#rebuild-and-clean-up-deliberately">Rebuild and clean up deliberately</a></li><li><a href="#further-reading-and-source-boundaries">Further reading and source boundaries</a></li></ol>
+  <ol><li><a href="#what-multipass-actually-is">What Multipass actually is</a></li><li><a href="#the-cloud-init-use-case">The cloud-init use case</a></li><li><a href="#kubernetes-without-the-overhead">Kubernetes without the overhead</a></li><li><a href="#networking-that-mirrors-cloud-topology">Networking that mirrors cloud topology</a></li><li><a href="#what-multipass-doesn39t-do">What Multipass doesn&#39;t do</a></li><li><a href="#where-it-fits-in-a-cloud-engineer39s-workflow">Where it fits in a cloud engineer&#39;s workflow</a></li><li><a href="#define-the-parity-contract-before-launching">Define the parity contract before launching</a></li><li><a href="#model-the-host-budget">Model the host budget</a></li><li><a href="#validate-completion-not-just-boot">Validate completion, not just boot</a></li><li><a href="#rebuild-and-clean-up-deliberately">Rebuild and clean up deliberately</a></li><li><a href="#further-reading-and-source-boundaries">Further reading and source boundaries</a></li></ol>
 </nav></div>
     <div class="article-copy">
       <div class="prose">
 
 <p>The gap between your local machine and a cloud VM isn&#39;t just networking. It&#39;s the environment. You can write a cloud-init script, test it in a Docker container, and still get surprised when it behaves differently on a fresh Ubuntu 24.04 VM in Azure. The operating system, the systemd version, the network interface names — these things matter, and containers don&#39;t replicate them.</p>
 <p><a href="https://multipass.run" rel="noopener" target="_blank">Multipass</a> provides a CLI for creating Ubuntu VMs. Launch time depends on image availability, hardware, networking and provisioning. Useful applications include cloud-init validation, local Kubernetes exercises and service-startup tests.</p>
-<h2 id="what-multipass-actually-is"><a class="h-anchor" href="#what-multipass-actually-is" aria-hidden="true" tabindex="-1">#</a>What Multipass Actually Is</h2>
+<h2 id="what-multipass-actually-is"><a class="h-anchor" href="#what-multipass-actually-is" aria-hidden="true" tabindex="-1">#</a>What Multipass actually is</h2>
 <p>Multipass is not a container runtime. It launches real virtual machines (using a supported host-specific virtualization driver) with the Ubuntu cloud image. That matters. You get a genuine Ubuntu instance with systemd, a real kernel, proper networking, and a Linux guest environment, without automatically reproducing provider identity and network services.</p>
 <p>The default instance launches with 1 CPU, 1 GB RAM, and 5 GB disk. You can override:</p>
 <pre><code class="language-bash">multipass launch --name dev-node --cpus 4 --memory 8G --disk 40G 24.04
@@ -130,13 +130,13 @@ d.setAttribute('data-theme',t);
 <pre><code class="language-bash">multipass transfer ./my-script.sh dev-node:/home/ubuntu/
 </code></pre>
 <p>The lifecycle is clean. Launch, use, stop, delete. Track deletion and purge separately so disk state is removed deliberately.</p>
-<h2 id="the-cloud-init-use-case"><a class="h-anchor" href="#the-cloud-init-use-case" aria-hidden="true" tabindex="-1">#</a>The Cloud-Init Use Case</h2>
+<h2 id="the-cloud-init-use-case"><a class="h-anchor" href="#the-cloud-init-use-case" aria-hidden="true" tabindex="-1">#</a>The cloud-init use case</h2>
 <p>One useful application is <strong>cloud-init validation</strong>. Many cloud images use cloud-init to configure VMs at first boot — installing packages, writing files, creating users, running scripts. Writing that YAML correctly the first time is harder than it looks.</p>
 <p>With Multipass, you can inject a cloud-init file directly at launch:</p>
 <pre><code class="language-bash">multipass launch --cloud-init ./my-cloud-init.yaml --name test-vm 22.04
 </code></pre>
 <p>Wait for cloud-init completion and verify its status before checking the service. Local validation should be followed by tests of provider-specific behavior in the target environment.</p>
-<h2 id="kubernetes-without-the-overhead"><a class="h-anchor" href="#kubernetes-without-the-overhead" aria-hidden="true" tabindex="-1">#</a>Kubernetes Without the Overhead</h2>
+<h2 id="kubernetes-without-the-overhead"><a class="h-anchor" href="#kubernetes-without-the-overhead" aria-hidden="true" tabindex="-1">#</a>Kubernetes without the overhead</h2>
 <p>MicroK8s and K3s both work cleanly inside Multipass VMs. The common pattern for a quick local cluster:</p>
 <pre><code class="language-bash">multipass launch --name k8s-master --cpus 2 --memory 4G 24.04
 multipass shell k8s-master
@@ -145,20 +145,19 @@ microk8s status --wait-ready
 # Select supported add-ons for the installed MicroK8s channel.
 </code></pre>
 <p>This isn&#39;t replacing a proper Kubernetes dev setup for complex scenarios, but for validating Helm charts, testing RBAC policies, or checking resource quotas before a production deploy — it&#39;s fast and disposable.</p>
-<h2 id="networking-that-mirrors-cloud-topology"><a class="h-anchor" href="#networking-that-mirrors-cloud-topology" aria-hidden="true" tabindex="-1">#</a>Networking That Mirrors Cloud Topology</h2>
+<h2 id="networking-that-mirrors-cloud-topology"><a class="h-anchor" href="#networking-that-mirrors-cloud-topology" aria-hidden="true" tabindex="-1">#</a>Networking that mirrors cloud topology</h2>
 <p>One underused feature is Multipass&#39;s bridged networking. You can attach VMs to your host network adapter, giving each VM a real IP on your LAN. This lets you model multi-node topologies, a load balancer VM fronting two application VMs, without any extra tooling.</p>
 <pre><code class="language-bash">multipass launch --network en0 --name lb-node 24.04
 multipass launch --network en0 --name app-node-1 24.04
 multipass launch --network en0 --name app-node-2 24.04
 </code></pre>
 <p>For testing HAProxy configurations, service mesh concepts, or DNS resolution between nodes — this provides a VM-based exercise; reliability and fidelity depend on the selected network configuration.</p>
-<h2 id="what-multipass-doesn39t-do"><a class="h-anchor" href="#what-multipass-doesn39t-do" aria-hidden="true" tabindex="-1">#</a>What Multipass Doesn&#39;t Do</h2>
+<h2 id="what-multipass-doesn39t-do"><a class="h-anchor" href="#what-multipass-doesn39t-do" aria-hidden="true" tabindex="-1">#</a>What Multipass doesn&#39;t do</h2>
 <p>It&#39;s not Vagrant. There&#39;s no ecosystem of provider-agnostic provisioning, no Vagrantfile equivalent for sharing reproducible environments. If your team needs that contract, Vagrant or devcontainers serve better.</p>
 <p>It also doesn&#39;t support non-Ubuntu images out of the box, though the community has workarounds. If you need CentOS or Debian specifically, Multipass will frustrate you.</p>
-<h2 id="where-it-fits-in-a-cloud-engineer39s-workflow"><a class="h-anchor" href="#where-it-fits-in-a-cloud-engineer39s-workflow" aria-hidden="true" tabindex="-1">#</a>Where It Fits in a Cloud Engineer&#39;s Workflow</h2>
+<h2 id="where-it-fits-in-a-cloud-engineer39s-workflow"><a class="h-anchor" href="#where-it-fits-in-a-cloud-engineer39s-workflow" aria-hidden="true" tabindex="-1">#</a>Where it fits in a cloud engineer&#39;s workflow</h2>
 <p>A practical workflow tests cloud-init configs, bootstrap scripts, Ansible playbooks and systemd units in disposable guests. Recreate the guest from declared inputs, inspect provisioning status, and retain a separate checklist for cloud-only dependencies.</p>
 <p>It&#39;s a simple tool that solves a real problem. In a landscape full of tools that solve imaginary ones, that&#39;s worth something.</p>
-<p><em>Using Multipass in an interesting way? I&#39;d like to hear about it — <a href="/contact">drop me a note</a>.</em></p>
 <h2 id="define-the-parity-contract-before-launching"><a class="h-anchor" href="#define-the-parity-contract-before-launching" aria-hidden="true" tabindex="-1">#</a>Define the parity contract before launching</h2>
 <p>A local VM is valuable when it reproduces the behavior relevant to your question. For a bootstrap test, that might mean the same Ubuntu release, package sources, non-root service account, systemd unit, and application startup command. For an identity test, it might require a provider metadata service that a local VM does not reproduce. Write these differences down rather than describing the whole environment as production-equivalent.</p>
 <p>Architecture matters as well. An Apple Silicon host commonly runs ARM guests; a cloud deployment might use x86 instances. A script composed of portable packages may work on both, while a downloaded native binary or container image may not. Check architecture-specific artifacts and test the actual deployment architecture before treating local success as release evidence.</p>
@@ -176,6 +175,7 @@ multipass launch --network en0 --name app-node-2 24.04
 <p>Deletion and disk reclamation are distinct lifecycle operations in Multipass. Understand the installed version&#39;s delete, recover, and purge behavior. Scope cleanup to the named lab instance; a global purge may affect other deleted instances owned by another task. Preserve needed test output before permanently removing the guest.</p>
 <p>Use synthetic data and isolated credentials. A mounted host directory can give guest software access to more files than the exercise requires, so share only the project fixture directory. Bridged networking can expose a test service to the LAN; choose it only when the topology requires it and apply appropriate binding and access controls.</p>
 <p>Record image identifiers when reproducibility matters, because a release alias can resolve to a newer image later. Preserve the package-source configuration and avoid interpreting an image refresh as an unexplained application regression. Finish with a small evidence record: launch parameters, bootstrap revision, completion status, assertions, reboot result, and known cloud-specific gaps. The local lab then becomes one stage in a validation strategy. It reduces uncertainty about guest configuration while leaving managed identity, cloud networking, storage durability, and real load to appropriately scoped tests.</p>
+<p><em>Using Multipass in an interesting way? I&#39;d like to hear about it — <a href="/contact/">drop me a note</a>.</em></p>
 <h2 id="further-reading-and-source-boundaries"><a class="h-anchor" href="#further-reading-and-source-boundaries" aria-hidden="true" tabindex="-1">#</a>Further reading and source boundaries</h2>
 <ul>
 <li><a href="https://canonical.com/multipass/docs/latest/reference/command-line-interface/launch/" rel="noopener" target="_blank">Canonical Multipass: launch reference</a></li>

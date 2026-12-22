@@ -111,7 +111,7 @@ d.setAttribute('data-theme',t);
     <div class="article-hero" data-topic="Programming"><img data-article-art="os-storage-management" src="/assets/covers/os-storage-management.svg?v=5349eef70c95" width="1280" height="720" alt="A Linux storage stack traces a block device through partitioning, logical volume allocation, a filesystem, and its mounted directory." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-storage-stack">The Storage Stack</a></li><li><a href="#identifying-block-devices">Identifying Block Devices</a></li><li><a href="#partitioning">Partitioning</a></li><li><a href="#filesystems">Filesystems</a></li><li><a href="#mounting">Mounting</a></li><li><a href="#etcfstab-persistent-mounts">/etc/fstab: Persistent Mounts</a></li><li><a href="#lvm-logical-volume-management">LVM: Logical Volume Management</a></li><li><a href="#disk-usage-monitoring">Disk Usage Monitoring</a></li><li><a href="#nfs-network-file-system">NFS: Network File System</a></li><li><a href="#trace-the-application-path-back-to-its-actual-volume">Trace the application path back to its actual volume</a></li><li><a href="#diagnose-disagreement-between-filesystem-and-directory-total">Diagnose disagreement between filesystem and directory totals</a></li><li><a href="#expand-from-the-lowest-changed-layer-upwards">Expand from the lowest changed layer upwards</a></li><li><a href="#check-the-thin-pool-and-the-snapshot-separately">Check the thin pool and the snapshot separately</a></li><li><a href="#give-network-storage-an-explicit-failure-policy">Give network storage an explicit failure policy</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-storage-stack">The storage stack</a></li><li><a href="#identifying-block-devices">Identifying block devices</a></li><li><a href="#partitioning">Partitioning</a></li><li><a href="#filesystems">Filesystems</a></li><li><a href="#mounting">Mounting</a></li><li><a href="#etcfstab-persistent-mounts">/etc/fstab: Persistent mounts</a></li><li><a href="#lvm-logical-volume-management">LVM: Logical volume management</a></li><li><a href="#disk-usage-monitoring">Disk usage monitoring</a></li><li><a href="#nfs-network-file-system">NFS: Network file system</a></li><li><a href="#trace-the-application-path-back-to-its-actual-volume">Trace the application path back to its actual volume</a></li><li><a href="#diagnose-disagreement-between-filesystem-and-directory-total">Diagnose disagreement between filesystem and directory totals</a></li><li><a href="#expand-from-the-lowest-changed-layer-upwards">Expand from the lowest changed layer upwards</a></li><li><a href="#check-the-thin-pool-and-the-snapshot-separately">Check the thin pool and the snapshot separately</a></li><li><a href="#give-network-storage-an-explicit-failure-policy">Give network storage an explicit failure policy</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">Linux: A Complete Practical Course</p>
       <ol><li aria-current="true"><a href="/insights/os-storage-management/">Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting</a></li><li><a href="/insights/os-disk-io-performance/">Disk I/O Performance Analysis on Linux</a></li><li><a href="/insights/os-kernel-tuning-sysctl/">Kernel Tuning with sysctl: Memory, Networking, and I/O</a></li><li><a href="/insights/os-namespaces-cgroups/">Linux Namespaces and cgroups: The Foundation of Containers</a></li></ol>
@@ -123,7 +123,7 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Growth runway and recovery verification.</strong> If a volume has 120 GiB free and recent growth is 8 GiB/day, the simple linear runway is 15 days. Recalculate with peak-day growth and restore a sample from an independent backup before treating a resize as your only recovery measure.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
-<h2 id="the-storage-stack"><a class="h-anchor" href="#the-storage-stack" aria-hidden="true" tabindex="-1">#</a>The Storage Stack</h2>
+<h2 id="the-storage-stack"><a class="h-anchor" href="#the-storage-stack" aria-hidden="true" tabindex="-1">#</a>The storage stack</h2>
 <pre><code>Physical disk (or cloud EBS volume, SAN LUN)
     ↓
 Block device (/dev/sda, /dev/nvme0n1)
@@ -138,134 +138,134 @@ Filesystem (ext4, xfs, btrfs) — on partition or LVM logical volume
     ↓
 Mount point (/data, /var, /home) — where it appears in the directory tree
 </code></pre>
-<h2 id="identifying-block-devices"><a class="h-anchor" href="#identifying-block-devices" aria-hidden="true" tabindex="-1">#</a>Identifying Block Devices</h2>
-<pre><code class="language-bash">## List all block devices
+<h2 id="identifying-block-devices"><a class="h-anchor" href="#identifying-block-devices" aria-hidden="true" tabindex="-1">#</a>Identifying block devices</h2>
+<pre><code class="language-bash"># List all block devices
 lsblk                          # tree view: disks, partitions, mount points
 lsblk -f                       # include filesystem type and UUID
 lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,UUID
 
-## Disk information
+# Disk information
 fdisk -l                       # all disks and partitions
 fdisk -l /dev/sda              # specific disk
 parted -l                      # GPT-aware alternative
 
-## Device details
+# Device details
 blkid                          # UUIDs and filesystem types for all devices
 blkid /dev/sda1
 udevadm info /dev/sda          # detailed udev information
 smartctl -a /dev/sda           # SMART data: disk health, errors, temperature
 
-## Disk naming conventions
-## /dev/sda, /dev/sdb           SATA/SAS drives
-## /dev/nvme0n1, /dev/nvme1n1   NVMe SSDs
-## /dev/vda, /dev/vdb           Virtio drives (KVM/QEMU VMs)
-## /dev/xvda                    AWS Xen instances
-## Partitions: /dev/sda1, /dev/nvme0n1p1
+# Disk naming conventions
+# /dev/sda, /dev/sdb           SATA/SAS drives
+# /dev/nvme0n1, /dev/nvme1n1   NVMe SSDs
+# /dev/vda, /dev/vdb           Virtio drives (KVM/QEMU VMs)
+# /dev/xvda                    AWS Xen instances
+# Partitions: /dev/sda1, /dev/nvme0n1p1
 </code></pre>
 <h2 id="partitioning"><a class="h-anchor" href="#partitioning" aria-hidden="true" tabindex="-1">#</a>Partitioning</h2>
-<pre><code class="language-bash">## For new disks: use parted or fdisk
-## GPT partition table is recommended for all disks &gt; 2TB and modern systems
+<pre><code class="language-bash"># For new disks: use parted or fdisk
+# GPT partition table is recommended for all disks &gt; 2TB and modern systems
 
-## parted (GPT, scriptable)
+# parted (GPT, scriptable)
 sudo parted /dev/sdb --script \
     mklabel gpt \
     mkpart primary ext4 1MiB 100%
 
-## fdisk (interactive, MBR and GPT)
+# fdisk (interactive, MBR and GPT)
 sudo fdisk /dev/sdb
-## Common commands inside fdisk:
-## g - create GPT partition table
-## n - new partition
-## p - print partition table
-## d - delete partition
-## w - write and exit
-## q - quit without saving
+# Common commands inside fdisk:
+# g - create GPT partition table
+# n - new partition
+# p - print partition table
+# d - delete partition
+# w - write and exit
+# q - quit without saving
 
-## After partitioning, inform kernel of changes
+# After partitioning, inform kernel of changes
 sudo partprobe /dev/sdb
-## or
+# or
 sudo blockdev --rereadpt /dev/sdb
 </code></pre>
 <h2 id="filesystems"><a class="h-anchor" href="#filesystems" aria-hidden="true" tabindex="-1">#</a>Filesystems</h2>
-<pre><code class="language-bash">## Create filesystems
+<pre><code class="language-bash"># Create filesystems
 sudo mkfs.ext4 /dev/sdb1
 sudo mkfs.ext4 -L &quot;data&quot; /dev/sdb1          # with label
 sudo mkfs.xfs /dev/sdb1
 sudo mkfs.xfs -L &quot;data&quot; /dev/sdb1
 sudo mkfs.btrfs /dev/sdb1
 
-## Filesystem characteristics
-## ext4: mature, universal, good for general use. Max volume: 1EB, max file: 16TB
-## xfs: high performance, excellent for large files and parallel I/O. Cannot shrink.
-## btrfs: copy-on-write, snapshots, checksums, RAID support. Still maturing.
+# Filesystem characteristics
+# ext4: mature, universal, good for general use. Max volume: 1EB, max file: 16TB
+# xfs: high performance, excellent for large files and parallel I/O. Cannot shrink.
+# btrfs: copy-on-write, snapshots, checksums, RAID support. Still maturing.
 
-## Filesystem check and repair (run on unmounted filesystem)
+# Filesystem check and repair (run on unmounted filesystem)
 sudo e2fsck -f /dev/sdb1               # ext4 check
 sudo xfs_repair /dev/sdb1              # xfs repair
 
-## Tune ext4 filesystem
+# Tune ext4 filesystem
 sudo tune2fs -l /dev/sdb1              # show parameters
 sudo tune2fs -m 1 /dev/sdb1            # reduce reserved space from 5% to 1%
 sudo tune2fs -L &quot;data-volume&quot; /dev/sdb1  # set label
 
-## Resize ext4 (must be unmounted for shrink; online resize supported for expand)
+# Resize ext4 (must be unmounted for shrink; online resize supported for expand)
 sudo resize2fs /dev/sdb1               # resize to fill partition
 sudo resize2fs /dev/sdb1 50G           # resize to specific size
 </code></pre>
 <h2 id="mounting"><a class="h-anchor" href="#mounting" aria-hidden="true" tabindex="-1">#</a>Mounting</h2>
-<pre><code class="language-bash">## Mount a filesystem
+<pre><code class="language-bash"># Mount a filesystem
 sudo mount /dev/sdb1 /data
 sudo mount -t ext4 /dev/sdb1 /data       # explicit type
 sudo mount -o ro /dev/sdb1 /data         # read-only
 sudo mount -o remount,rw /data           # change options without unmount
 
-## Common mount options
-## ro           read-only
-## rw           read-write (default)
-## noexec       disallow execution of binaries (security)
-## nosuid       disallow setuid bits (security)
-## nodev        disallow device files (security)
-## relatime     update atime on read only if mtime is newer (performance)
-## noatime      never update atime (performance, breaks some apps)
+# Common mount options
+# ro           read-only
+# rw           read-write (default)
+# noexec       disallow execution of binaries (security)
+# nosuid       disallow setuid bits (security)
+# nodev        disallow device files (security)
+# relatime     update atime on read only if mtime is newer (performance)
+# noatime      never update atime (performance, breaks some apps)
 
-## Unmount
+# Unmount
 sudo umount /data
 sudo umount -l /data              # lazy: detach when last process stops using it
 sudo umount -f /data              # force (for NFS/stuck mounts)
 
-## Show what is using a mount point
+# Show what is using a mount point
 lsof /data
 fuser -m /data
 
-## View all mounts
+# View all mounts
 mount
 cat /proc/mounts                  # kernel&#39;s view of current mounts
 findmnt                           # tree view
 findmnt --target /data
 </code></pre>
-<h2 id="etcfstab-persistent-mounts"><a class="h-anchor" href="#etcfstab-persistent-mounts" aria-hidden="true" tabindex="-1">#</a>/etc/fstab: Persistent Mounts</h2>
-<pre><code class="language-bash">## /etc/fstab format:
-## device  mountpoint  fstype  options  dump  pass
+<h2 id="etcfstab-persistent-mounts"><a class="h-anchor" href="#etcfstab-persistent-mounts" aria-hidden="true" tabindex="-1">#</a>/etc/fstab: Persistent mounts</h2>
+<pre><code class="language-bash"># /etc/fstab format:
+# device  mountpoint  fstype  options  dump  pass
 UUID=abc123  /data  ext4  defaults,noatime  0  2
 
-## Find UUID (use UUID, not /dev/sdX — device names can change)
+# Find UUID (use UUID, not /dev/sdX — device names can change)
 blkid /dev/sdb1
 
-## Test fstab without rebooting
+# Test fstab without rebooting
 sudo mount -a                     # mount all fstab entries not yet mounted
 
-## fstab options for common scenarios
-## Data volume:
+# fstab options for common scenarios
+# Data volume:
 UUID=abc123  /data  ext4  defaults,noatime,nofail  0  2
-## nofail: don&#39;t prevent boot if this mount fails
+# nofail: don&#39;t prevent boot if this mount fails
 
-## Temporary filesystem in RAM:
+# Temporary filesystem in RAM:
 tmpfs  /tmp  tmpfs  defaults,size=2G,mode=1777  0  0
 
-## Bind mount (make a directory accessible at another path):
+# Bind mount (make a directory accessible at another path):
 /opt/app/data  /data/app  none  bind  0  0
 </code></pre>
-<h2 id="lvm-logical-volume-management"><a class="h-anchor" href="#lvm-logical-volume-management" aria-hidden="true" tabindex="-1">#</a>LVM: Logical Volume Management</h2>
+<h2 id="lvm-logical-volume-management"><a class="h-anchor" href="#lvm-logical-volume-management" aria-hidden="true" tabindex="-1">#</a>LVM: Logical volume management</h2>
 <p>LVM adds a flexible abstraction layer between physical storage and filesystems. You can resize, snapshot, and add storage to running systems without repartitioning.</p>
 <p><strong>Three layers:</strong></p>
 <ul>
@@ -273,28 +273,28 @@ tmpfs  /tmp  tmpfs  defaults,size=2G,mode=1777  0  0
 <li><strong>VG (Volume Group)</strong>: a pool of storage built from PVs</li>
 <li><strong>LV (Logical Volume)</strong>: a slice of a VG that behaves like a partition</li>
 </ul>
-<pre><code class="language-bash">## === Setup: add a new disk to an existing VG ===
+<pre><code class="language-bash"># === Setup: add a new disk to an existing VG ===
 
-## 1. Create Physical Volume
+# 1. Create Physical Volume
 sudo pvcreate /dev/sdc
 sudo pvs                          # show PVs
 
-## 2. Add to Volume Group
+# 2. Add to Volume Group
 sudo vgextend datavg /dev/sdc
 sudo vgs                          # show VGs
 
-## 3. Extend Logical Volume
+# 3. Extend Logical Volume
 sudo lvextend -l +100%FREE /dev/datavg/data    # use all free space
 sudo lvextend -L +50G /dev/datavg/data          # add exactly 50GB
 sudo lvs                          # show LVs
 
-## 4. Resize the filesystem (ext4)
+# 4. Resize the filesystem (ext4)
 sudo resize2fs /dev/datavg/data
 
-## For XFS (already mounted):
+# For XFS (already mounted):
 sudo xfs_growfs /data             # resize XFS online
 
-## === Create a new LV ===
+# === Create a new LV ===
 sudo lvcreate -n logs -L 100G datavg
 sudo mkfs.ext4 /dev/datavg/logs
 sudo mkdir /var/log/app
@@ -302,54 +302,54 @@ echo &quot;UUID=$(blkid -s UUID -o value /dev/datavg/logs) /var/log/app ext4 def
     sudo tee -a /etc/fstab
 sudo mount -a
 
-## === LVM Snapshots (for backups without downtime) ===
+# === LVM Snapshots (for backups without downtime) ===
 sudo lvcreate -s -n data-snap -L 10G /dev/datavg/data
 sudo mount -o ro /dev/datavg/data-snap /mnt/snapshot
-## Take backup from /mnt/snapshot
+# Take backup from /mnt/snapshot
 sudo umount /mnt/snapshot
 sudo lvremove /dev/datavg/data-snap
 
-## === Full status ===
+# === Full status ===
 sudo pvdisplay
 sudo vgdisplay
 sudo lvdisplay
 </code></pre>
-<h2 id="disk-usage-monitoring"><a class="h-anchor" href="#disk-usage-monitoring" aria-hidden="true" tabindex="-1">#</a>Disk Usage Monitoring</h2>
-<pre><code class="language-bash">## Filesystem usage
+<h2 id="disk-usage-monitoring"><a class="h-anchor" href="#disk-usage-monitoring" aria-hidden="true" tabindex="-1">#</a>Disk usage monitoring</h2>
+<pre><code class="language-bash"># Filesystem usage
 df -h                             # all mounted filesystems, human-readable
 df -h /data                       # specific mount
 df -i                             # inode usage (can run out even with free space)
 
-## Directory usage
+# Directory usage
 du -sh /var/log                   # size of directory
 du -sh /var/log/*                 # each subdirectory
 du -sk /var/log/* | sort -rn | head -10   # sorted, largest first
 
-## Find large files
+# Find large files
 find /var -type f -size +100M -exec ls -lh {} +
 find / -type f -size +1G 2&gt;/dev/null
 
-## Monitor disk I/O in real time
+# Monitor disk I/O in real time
 iostat -x 1                       # extended stats, 1-second interval
 iotop                             # per-process I/O (like top for disk)
 </code></pre>
-<h2 id="nfs-network-file-system"><a class="h-anchor" href="#nfs-network-file-system" aria-hidden="true" tabindex="-1">#</a>NFS: Network File System</h2>
-<pre><code class="language-bash">## Server side: export a directory
+<h2 id="nfs-network-file-system"><a class="h-anchor" href="#nfs-network-file-system" aria-hidden="true" tabindex="-1">#</a>NFS: Network file system</h2>
+<pre><code class="language-bash"># Server side: export a directory
 sudo apt install nfs-kernel-server
 echo &quot;/data  192.168.1.0/24(rw,sync,no_subtree_check)&quot; | sudo tee -a /etc/exports
 sudo exportfs -ra                 # apply exports
 sudo systemctl enable --now nfs-server
 
-## Client side: mount NFS share
+# Client side: mount NFS share
 sudo apt install nfs-common
 sudo mount -t nfs server:/data /mnt/data
 
-## In /etc/fstab (with retries and timeout options):
+# In /etc/fstab (with retries and timeout options):
 server:/data  /mnt/data  nfs  defaults,_netdev,hard  0  0
-## _netdev: wait for network before mounting
-## hard: wait for the server and retry NFS requests. Test application behavior during unavailability.
+# _netdev: wait for network before mounting
+# hard: wait for the server and retry NFS requests. Test application behavior during unavailability.
 
-## Check NFS mounts
+# Check NFS mounts
 showmount -e server               # what a server is exporting
 nfsstat                           # NFS statistics
 </code></pre>

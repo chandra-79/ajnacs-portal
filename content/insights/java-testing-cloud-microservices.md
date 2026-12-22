@@ -109,21 +109,19 @@ Run these in a deployed environment (staging), not in CI unit test runs. They ar
 ## The CI configuration that pulls this together
 
 ```
-## runs on every commit
+# runs on every commit
 Unit tests:        mvn test -Dtest="*UnitTest"        (~30s)
 Slice tests:       mvn test -Dtest="*SliceTest"       (~2min)
 
-## runs on every PR
+# runs on every PR
 Integration tests: mvn test -Dtest="*IntegrationTest" (~8min, parallel Testcontainers)
 Contract tests:    mvn pact:verify                    (~2min)
 
-## runs on merge to main
+# runs on merge to main
 E2E tests:         deploy to staging + run E2E suite  (~20min)
 ```
 
 The goal: fast feedback on every commit, comprehensive verification before merge. Engineers see unit test failures in seconds; integration failures in minutes; end-to-end failures before anything reaches production.
-
-*Building a test suite from scratch or restructuring an existing one? [Happy to think through the right layers.](/contact/)*
 
 ## Choose a test for the failure you need to catch
 
@@ -154,3 +152,5 @@ Log test case identifiers, application revision, dependency versions, and whethe
 When improving feedback time, inspect container startup and application context loading instead of guessing. Split long independent suites first, then compare longer-term costs of pulling images, maintaining shared workers, and reusing context configurations. Keep time-sensitive tests deterministic by controlling the clock, backing service, or test data rather than adding larger waits. Document how to run a failing test from a fresh checkout. A passing pipeline should show that the expected checks executed, including when a dependency is missing and a test might otherwise be skipped.
 
 Recheck observed timings on actual CI workers before choosing which runs block the merge. Container provisioning, image cache state, machine allocation and test selection all change the cost. The timings above illustrate a dependency structure and serve as starting estimates for measurement.
+
+*Building a test suite from scratch or restructuring an existing one? [Happy to think through the right layers.](/contact/)*

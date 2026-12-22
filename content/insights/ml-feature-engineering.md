@@ -63,8 +63,6 @@ Good feature governance practices:
 
 These questions are as important as the technical implementation. A feature store without governance is a shared dependency that breaks silently.
 
-*Building out a feature engineering and feature store infrastructure? The right approach depends heavily on model latency requirements and team structure. [Happy to think through the design.](/contact)*
-
 ## A feature is a contract with a clock
 
 Define the entity, measurement, unit, time window, availability time and missing-value behavior. A field named `purchase_count_30d` is incomplete without saying whether the current transaction is included, which timezone defines the boundary and whether canceled purchases count. Those choices can change the model input while leaving the column name and type unchanged.
@@ -106,6 +104,8 @@ A model expects a particular feature schema and semantics. Deploying a new featu
 For a streaming feature, rehearse replay and recovery. Restarting a consumer can duplicate counts unless state and offsets are managed correctly. A late event may require an update to a previous window rather than the current one. The right behavior depends on the feature's contract, so write it down before selecting an implementation.
 
 Finally, measure feature value as well as infrastructure cost. A rarely used expensive feature may add little predictive benefit, while a simple freshness fix may improve many models. Ablation studies and consumer inventories help prioritize work. The aim is a dependable set of inputs whose meaning can be reconstructed, not an ever-growing catalog of transformations nobody can safely change.
+
+*Building out a feature engineering and feature store infrastructure? The right approach depends heavily on model latency requirements and team structure. [Happy to think through the design.](/contact/)*
 
 ## Sources and further study
 
