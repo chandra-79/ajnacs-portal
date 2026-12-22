@@ -11,11 +11,11 @@ Microservices solve genuine problems: independent deployability, technology hete
 
 The problem is that microservices get adopted not because those problems exist, but because microservices are what modern software looks like. The solution precedes the problem.
 
-A service-per-entity architecture — User Service, Order Service, Inventory Service, Notification Service — deployed by a team of eight engineers, creates: network overhead for every operation that spans entities, distributed transaction complexity for operations that need to be atomic, N deployment pipelines to maintain, observability infrastructure to trace calls across service boundaries, and a local development environment that requires running six services simultaneously.
+A service-per-entity architecture (User Service, Order Service, Inventory Service, Notification Service) deployed by a team of eight engineers, creates: network overhead for every operation that spans entities, distributed transaction complexity for operations that need to be atomic, N deployment pipelines to maintain, observability infrastructure to trace calls across service boundaries, and a local development environment that requires running six services simultaneously.
 
 A well-factored modular monolith with clear internal boundaries can address domain decomposition without remote-call overhead, although it still needs strong module and data boundaries. You can separate modules into services later, when you have specific evidence that the separation is required — a team ownership boundary, a scaling requirement, a technology decision that genuinely diverges.
 
-Conway's Law runs both ways. Microservices should reflect the organization's team structure. If you're organising your codebase into microservices before your team structure reflects that decomposition, you're borrowing complexity from the future without a clear purpose.
+Conway's Law runs both ways. Microservices should reflect the organization's team structure. If you're organizing your codebase into microservices before your team structure reflects that decomposition, you're borrowing complexity from the future without a clear purpose.
 
 Start with a modular monolith. Extract services when you have a reason.
 
@@ -27,7 +27,7 @@ For an exercise, draw four states: requested, reservation pending, confirmed, an
 
 A module version of this exercise should test transaction rollback. A service version should test message deduplication, recovery of an unknown result, and compensation if reservation cannot be retained. Compare the work required to preserve the same business rule in both designs.
 
-Use the result in the extraction decision. If independent ownership, capacity, or isolation justifies the additional protocol, document it. If the proposal creates a remote call solely to make the diagram look modular, establish an internal interface first. A clear package boundary can improve code organisation without pretending that in-process and distributed failure semantics are equivalent.
+Use the result in the extraction decision. If independent ownership, capacity, or isolation justifies the additional protocol, document it. If the proposal creates a remote call solely to make the diagram look modular, establish an internal interface first. A clear package boundary can improve code organization without pretending that in-process and distributed failure semantics are equivalent.
 
 ## Further reading and source boundaries
 

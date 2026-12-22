@@ -8,7 +8,7 @@ format: article
 
 There's a version of ML engineering that stops at model accuracy. Build the model, hit the target metric, hand it to someone else to "deploy". That workflow produces models that make it to production once and are never touched again — until they silently degrade and someone notices six months later that the predictions have been wrong.
 
-MLOps exists to close that loop. Here's what the loop actually looks like when it's working.
+MLOps exists to close that loop. Here's what the loop looks like when it's working.
 
 ## What to measure
 
@@ -20,11 +20,11 @@ MLOps exists to close that loop. Here's what the loop actually looks like when i
 
 Before getting into platform specifics: the components of a working MLOps pipeline don't change much regardless of what platform you're on.
 
-1. **Data pipeline** — ingesting, validating, and transforming data for training and inference. If your data is wrong, everything downstream is wrong.
-2. **Training pipeline** — reproducible, parameterised, tracked. Any training run should be reproducible from its logged parameters.
-3. **Model registry** — a versioned store of trained models with metadata (training date, dataset version, metrics, who approved it).
-4. **Deployment pipeline** — the path from model registry to serving endpoint, with appropriate testing gates.
-5. **Monitoring** — tracking model performance in production, detecting drift, alerting when intervention is needed.
+1. **Data pipeline**: ingesting, validating, and transforming data for training and inference. If your data is wrong, everything downstream is wrong.
+2. **Training pipeline**: reproducible, parameterized, tracked. Any training run should be reproducible from its logged parameters.
+3. **Model registry**: a versioned store of trained models with metadata (training date, dataset version, metrics, who approved it).
+4. **Deployment pipeline**: the path from model registry to serving endpoint, with appropriate testing gates.
+5. **Monitoring**: tracking model performance in production, detecting drift, alerting when intervention is needed.
 
 Most teams have 1 and 2. Teams with mature MLOps have all five.
 
@@ -44,13 +44,13 @@ Azure ML is a complete MLOps platform with deep integration into the Azure ecosy
 
 ## SageMaker: what it does well
 
-AWS SageMaker is broader — it encompasses everything from data labelling to model training to inference. The parts I've found most useful in production:
+AWS SageMaker is broader — it encompasses everything from data labeling to model training to inference. The parts I've found most useful in production:
 
 **SageMaker Pipelines.** Similar to Azure ML pipelines in concept, defined in Python using the SageMaker SDK. More flexible than YAML-based definitions but requires more code.
 
 **Training jobs.** SageMaker's managed training infrastructure handles distributed training well. The spot instance integration for training jobs is genuinely useful for cost — training jobs that can tolerate interruption are significantly cheaper.
 
-**Model Monitor.** AWS documents that SageMaker Model Monitor is no longer open to new customers and remains available to existing users. Feature-distribution checks and model-quality checks answer different questions. Quality monitoring requires ground truth joined to inference outputs. Verify equivalent capabilities in the monitoring pipeline you can actually use.
+**Model Monitor.** AWS documents that SageMaker Model Monitor is no longer open to new customers and remains available to existing users. Feature-distribution checks and model-quality checks answer different questions. Quality monitoring requires ground truth joined to inference outputs. Verify equivalent capabilities in the monitoring pipeline you can use.
 
 **Batch Transform.** For offline batch inference on large datasets, SageMaker's batch transform is simpler than running your own batch processing infrastructure.
 
@@ -74,7 +74,7 @@ What's not being tracked: whether the distribution of incoming data has changed 
 
 Model drift is quiet. It doesn't throw exceptions. It generates subtly wrong answers that only become visible when a business metric eventually degrades or a user complains.
 
-At a minimum: log a sample of inputs and predictions to a durable store, compute drift metrics on a schedule, and alert when drift metrics cross a threshold. The implementation doesn't need to be sophisticated — but it does need to exist.
+At a minimum: log a sample of inputs and predictions to a durable store, compute drift metrics on a schedule, and alert when drift metrics cross a threshold. The implementation doesn't need to be sophisticated, but it does need to exist.
 
 ## The practical recommendation
 
@@ -100,7 +100,7 @@ A versioned data asset can reference mutable underlying objects. Confirm the ret
 
 ## Map registry state to a durable release decision
 
-In Azure Machine Learning, registered components can make training and evaluation steps independently reusable. Register the candidate from the pipeline output, attach its manifest, and use a versioned model asset for the target deployment. Verify the job or artifact reference identifies the same candidate digest that the evaluation report reviewed. In SageMaker Pipelines, use explicit processing, training and evaluation steps, and register the candidate in a model package group when its required checks pass. The approval status is useful in the deployment decision. Resolve a specific model package version when starting deployment. On either platform, track which release was actually deployed using the deployment’s own recorded state. [Azure ML component pipelines](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-component-pipelines-ui?view=azureml-api-2), [Azure ML model registration](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-models?view=azureml-api-2), and [SageMaker model approval status](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html).
+In Azure Machine Learning, registered components can make training and evaluation steps independently reusable. Register the candidate from the pipeline output, attach its manifest, and use a versioned model asset for the target deployment. Verify the job or artifact reference identifies the same candidate digest that the evaluation report reviewed. In SageMaker Pipelines, use explicit processing, training and evaluation steps, and register the candidate in a model package group when its required checks pass. The approval status is useful in the deployment decision. Resolve a specific model package version when starting deployment. On either platform, track which release was deployed using the deployment’s own recorded state. [Azure ML component pipelines](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-component-pipelines-ui?view=azureml-api-2), [Azure ML model registration](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-models?view=azureml-api-2), and [SageMaker model approval status](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html).
 
 Two candidates can clear evaluation on the same day. Require a promotion request to name the incumbent release it was tested against and the explicit candidate. Use a deployment lock or conditional update so the second concurrent request can detect that the incumbent has changed. Re-evaluate when the baseline or serving contract moves. If a train or register task retries, have it resolve the run identifier and check whether the digest already exists before writing a second record. Keep approval ownership separate from training and record who accepted the exception when evidence is incomplete. Preserve the validated environment and runtime settings for the previous release until rollback rehearsal proves they can be restored.
 
@@ -108,7 +108,7 @@ Test the service identity in the actual staging configuration. It needs permissi
 
 ## Separate operational gates from outcome gates
 
-Track replica health, serving errors, queue time and scoring latency first. Once a candidate is deployed alongside the incumbent, test the approved shadow route or a small weighted release depending on endpoint support. If outcomes matter days later, today's traffic produces a serving health signal and a later quality signal. Keep route assignment, scoring time, label time and candidate version so analysts can compare mature cohorts exposed to enough traffic. Record incomplete and missing predictions separately. Real serving traffic can depend on model scores, so shadow comparisons cannot measure every downstream decision or behaviour change. [Azure ML safe rollout guidance](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-safely-rollout-online-endpoints?view=azureml-api-2) and [SageMaker deployment guardrails](https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html).
+Track replica health, serving errors, queue time and scoring latency first. Once a candidate is deployed alongside the incumbent, test the approved shadow route or a small weighted release depending on endpoint support. If outcomes matter days later, today's traffic produces a serving health signal and a later quality signal. Keep route assignment, scoring time, label time and candidate version so analysts can compare mature cohorts exposed to enough traffic. Record incomplete and missing predictions separately. Real serving traffic can depend on model scores, so shadow comparisons cannot measure every downstream decision or behavior change. [Azure ML safe rollout guidance](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-safely-rollout-online-endpoints?view=azureml-api-2) and [SageMaker deployment guardrails](https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html).
 
 For an illustrative gate, suppose 9,500 of 10,000 eligible records score successfully, and 8,000 of the successful scores have matured enough for labels to be expected. If 7,200 join to a currently usable label, coverage among mature successful predictions is 90%. The other 800 represent a label collection gap in that cohort. The 1,500 still maturing should appear in a separate count, along with the 500 scoring failures. A quality score from the 7,200 can be biased when missingness depends on the target or a specific input category. Examine coverage by slice, monitor date and deployment version, and send the join gap to the owner who can diagnose it.
 

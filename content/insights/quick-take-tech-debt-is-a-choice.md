@@ -14,9 +14,9 @@ These can be deliberate trade-offs. Whether they were justified depends on the c
 
 ## Why the choice framing matters
 
-When technical debt is framed as accidental — the inevitable result of moving fast — there is no accountability for it and no mechanism to address it. It just accumulates.
+When technical debt is framed as accidental, the inevitable result of moving fast, there is no accountability for it and no mechanism to address it. It just accumulates.
 
-When technical debt is framed as a choice — a deliberate trade of future engineering cost for present delivery speed — several things become possible:
+When technical debt is framed as a choice (a deliberate trade of future engineering cost for present delivery speed), several things become possible:
 
 **The debt can be documented.** "We chose not to write tests for this component because of the launch deadline. The risk is X. The remediation would take Y days." This is not a confession. It is an engineering record.
 
@@ -63,7 +63,7 @@ Plan how to introduce the shared rule without forcing all consumers to migrate s
 
 Compare the debt item with the work it would displace. A fixed percentage of capacity can protect improvement time, but no universal 15–20% allocation is justified for every team. A service with an imminent support deadline may need concentrated remediation; a stable system with little planned change may need less. Use the observed cost, risk and expected future use to make the allocation explicit.
 
-Close the item only after verifying the intended effect. Check the next relevant change to see whether it actually avoided the duplicated edits. If the work moved to a different team or created a new review bottleneck, update the cost model. The goal is a better system of work, not a smaller debt register achieved by changing ticket labels.
+Close the item only after verifying the intended effect. Check the next relevant change to see whether it avoided the duplicated edits. If the work moved to a different team or created a new review bottleneck, update the cost model. The goal is a better system of work, not a smaller debt register achieved by changing ticket labels.
 
 ## Sources and further reading
 

@@ -24,7 +24,7 @@ Multi-region is the right answer when the failure mode you are protecting agains
 
 Multi-cloud distributes your workload across two or more cloud providers. Running the same application on AWS and Azure, failing over between them, is multi-cloud.
 
-This can address selected provider-dependency scenarios, workload placement and commercial requirements when independent recovery paths and operating capabilities are actually implemented.
+This can address selected provider-dependency scenarios, workload placement and commercial requirements when independent recovery paths and operating capabilities are implemented.
 
 The cost: maintaining expertise across multiple cloud platforms, maintaining deployment tooling that works across providers, losing access to provider-specific managed services (or duplicating the integration), and significantly higher operational complexity.
 
@@ -36,7 +36,7 @@ A team can select multi-cloud without identifying the failure it intends to surv
 
 Most teams that need resilience need multi-region within one cloud. Multi-cloud is a different strategy for different (usually commercial or regulatory) reasons.
 
-Know which problem you are actually solving before you choose the architecture.
+Know which problem you are solving before you choose the architecture.
 
 ## Draw the shared dependency graph before counting providers
 

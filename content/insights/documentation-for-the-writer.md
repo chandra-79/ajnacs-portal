@@ -11,17 +11,17 @@ The person who writes documentation has the system fully loaded in their working
 
 The person who reads the documentation does not know any of this. They're encountering the system for the first time, possibly at 11pm during an incident, possibly on their second week in the role.
 
-Documentation that's written from the author's knowledge state is useful to people who already know the system. It's nearly useless to the people who actually need it.
+Documentation that's written from the author's knowledge state is useful to people who already know the system. It's nearly useless to the people who need it.
 
 The specific patterns that create this failure:
 - Undefined terms that are obvious to anyone familiar with the system
 - Steps that assume prerequisite knowledge without stating that knowledge is required
 - "How to do X" without explaining when and why you'd want to do X
-- Runbooks that assume you know what healthy system state looks like before you can recognise an unhealthy one
+- Runbooks that assume you know what healthy system state looks like before you can recognize an unhealthy one
 
 The diagnostic test: hand the documentation to someone who has never touched the system and watch where they stop. A pause is a useful observation to investigate: it may expose a missing step, unfamiliar terminology or an environmental problem. Ask what blocked progress and use that evidence alongside technical self-review.
 
-Writing good documentation requires deliberately forgetting what you know — imagining your own ignorance of six months ago — and writing to that person. That's a harder cognitive task than writing the documentation itself, which is probably why most documentation doesn't do it.
+Writing good documentation requires deliberately forgetting what you know (imagining your own ignorance of six months ago), and writing to that person. That's a harder cognitive task than writing the documentation itself, which is probably why most documentation doesn't do it.
 
 ## Give the reader an observable checkpoint
 

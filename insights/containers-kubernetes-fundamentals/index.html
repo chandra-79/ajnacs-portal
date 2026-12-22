@@ -14,7 +14,7 @@
 <meta property="og:title" content="Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It">
 <meta property="og:description" content="Pods, Deployments, Services, ConfigMaps, and the control loop that keeps your containers running. The honest introduction to Kubernetes for engineers who w…">
 <meta property="og:url" content="https://ajnacs.com/insights/containers-kubernetes-fundamentals/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/containers-kubernetes-fundamentals.png?v=eb5c9e703a31">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/containers-kubernetes-fundamentals.png?v=9e181e5c3340">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kubernetes controllers compare active pods with the declared Deployment, replace missing pods, and expose the pods marked ready through the Service.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It">
 <meta name="twitter:description" content="Pods, Deployments, Services, ConfigMaps, and the control loop that keeps your containers running. The honest introduction to Kubernetes for engineers who w…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/containers-kubernetes-fundamentals.png?v=eb5c9e703a31">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/containers-kubernetes-fundamentals.png?v=9e181e5c3340">
 <meta name="twitter:image:alt" content="Kubernetes controllers compare active pods with the declared Deployment, replace missing pods, and expose the pods marked ready through the Service.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It","description":"Pods, Deployments, Services, ConfigMaps, and the control loop that keeps your containers running. The honest introduction to Kubernetes for engineers who want to understand it, not just use it.","datePublished":"2025-12-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/containers-kubernetes-fundamentals/","image":"https://ajnacs.com/assets/og/articles/containers-kubernetes-fundamentals.png?v=eb5c9e703a31","keywords":"DevSecOps, Cloud Architecture, Fundamentals","articleSection":"Platform & Delivery","wordCount":1723}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It","description":"Pods, Deployments, Services, ConfigMaps, and the control loop that keeps your containers running. The honest introduction to Kubernetes for engineers who want to understand it, not just use it.","datePublished":"2025-12-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/containers-kubernetes-fundamentals/","image":"https://ajnacs.com/assets/og/articles/containers-kubernetes-fundamentals.png?v=9e181e5c3340","keywords":"DevSecOps, Cloud Architecture, Fundamentals","articleSection":"Platform & Delivery","wordCount":1723}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Platform & Delivery","item":"https://ajnacs.com/learn/platform-delivery/"},{"@type":"ListItem","position":4,"name":"Kubernetes Fundamentals: What It Is, What It Does, and When You Actually Need It"}]}</script>
 </head>
 <body class="article-frame" data-topic="DevSecOps">
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="DevSecOps"><img data-article-art="containers-kubernetes-fundamentals" src="/assets/covers/containers-kubernetes-fundamentals.svg?v=167d6e5b8910" width="1280" height="720" alt="Kubernetes controllers compare active pods with the declared Deployment, replace missing pods, and expose the pods marked ready through the Service." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="DevSecOps"><img data-article-art="containers-kubernetes-fundamentals" src="/assets/covers/containers-kubernetes-fundamentals.svg?v=9b546a7fcc47" width="1280" height="720" alt="Kubernetes controllers compare active pods with the declared Deployment, replace missing pods, and expose the pods marked ready through the Service." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-core-concept-desired-state-and-the-control-loop">The Core Concept: Desired State and the Control Loop</a></li><li><a href="#the-building-blocks">The Building Blocks</a></li><li><a href="#the-control-plane">The Control Plane</a></li><li><a href="#basic-operations">Basic Operations</a></li><li><a href="#when-you-actually-need-kubernetes">When You Actually Need Kubernetes</a></li><li><a href="#follow-one-deployment-through-its-owners">Follow one deployment through its owners</a></li><li><a href="#give-startup-readiness-and-liveness-different-jobs">Give startup, readiness, and liveness different jobs</a></li><li><a href="#budget-a-rollout-for-capacity-and-behavior">Budget a rollout for capacity and behavior</a></li><li><a href="#select-the-smallest-operating-model-your-team-can-rehearse">Select the smallest operating model your team can rehearse</a></li></ol>
@@ -119,7 +119,7 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <div class="prose">
 <p class="article-opening">The first orchestration decision is about how failures and upgrades will be handled at the expected scale.</p>
-<p>Kubernetes is a container orchestration platform. That description is accurate and tells you very little about what it actually does. A more useful description: Kubernetes is a system that continuously compares the state you want (declared in YAML files) with the state that actually exists (running containers, network rules, storage volumes) and makes changes to close the gap.</p>
+<p>Kubernetes is a container orchestration platform. That description is accurate and tells you very little about what it does. A more useful description: Kubernetes is a system that continuously compares the state you want (declared in YAML files) with the state that exists (running containers, network rules, storage volumes) and makes changes to close the gap.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Scheduling headroom after losing a node.</strong> If workloads request 18 vCPU and the remaining nodes have 20 allocatable vCPU after one node is drained, the aggregate margin is 2 vCPU. Check memory, topology and pod placement too; aggregate headroom can coexist with an unschedulable pod.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
@@ -283,7 +283,7 @@ kubectl rollout undo deployment/my-api   # rollback
 
 
 
-      <section class="lane-reading" data-lane-continuation="platform-delivery" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#237a75"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/containers-security/"><strong>Container Security: The Specific Misconfigurations That Open Production Systems to Attack</strong><span class="lane-reading-reason">Trace which container design choices affect the workload boundary.</span><span class="lane-reading-meta">7 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/multipass-local-vm-development/"><strong>Multipass for Reproducible Ubuntu Development Labs</strong><span class="lane-reading-reason">Validate bootstrap scripts and service behaviour in disposable Ubuntu VMs, with explicit limits on what local tests establish.</span></a></li><li><a data-lane-related href="/insights/platform-engineering-idp-2026/"><strong>Platform Onboarding: Measure the Path to a First Deployment</strong><span class="lane-reading-reason">Pilot a self-service path, measure time to a first qualifying deployment, and track completion, controls, and support effort.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/platform-delivery/">All Platform &amp; Delivery articles</a></section>
+      <section class="lane-reading" data-lane-continuation="platform-delivery" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#237a75"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/containers-security/"><strong>Container Security: The Specific Misconfigurations That Open Production Systems to Attack</strong><span class="lane-reading-reason">Trace which container design choices affect the workload boundary.</span><span class="lane-reading-meta">7 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/multipass-local-vm-development/"><strong>Multipass for Reproducible Ubuntu Development Labs</strong><span class="lane-reading-reason">Validate bootstrap scripts and service behavior in disposable Ubuntu VMs, with explicit limits on what local tests establish.</span></a></li><li><a data-lane-related href="/insights/platform-engineering-idp-2026/"><strong>Platform Onboarding: Measure the Path to a First Deployment</strong><span class="lane-reading-reason">Pilot a self-service path, measure time to a first qualifying deployment, and track completion, controls, and support effort.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/platform-delivery/">All Platform &amp; Delivery articles</a></section>
       <footer class="article-foot">
         <div class="row" style="gap:.4rem">
           <a class="chip" href="/topics/devsecops/">DevSecOps</a><a class="chip" href="/topics/cloud-architecture/">Cloud Architecture</a><a class="chip" href="/topics/fundamentals/">Fundamentals</a>
@@ -377,7 +377,7 @@ kubectl rollout undo deployment/my-api   # rollback
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

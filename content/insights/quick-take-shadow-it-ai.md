@@ -46,7 +46,7 @@ Test the approved workflow with representative users. If it requires repeated co
 
 ## Avoid simplistic measures of success
 
-Fewer reported uses of an unapproved tool may mean less use, less disclosure, or less willingness to report. Pair discovery with anonymous task feedback where appropriate and inspect whether the approved route actually completes the intended work. Do not interpret every missing log entry as proof that no external processing occurred.
+Fewer reported uses of an unapproved tool may mean less use, less disclosure, or less willingness to report. Pair discovery with anonymous task feedback where appropriate and inspect whether the approved route completes the intended work. Do not interpret every missing log entry as proof that no external processing occurred.
 
 For the worksheet, create one row per workflow with owner, task, input class, output destination, current route, approved alternative, and unresolved need. Assign a next action to each row. Separate an unknown configuration from a confirmed violation; the evidence and response differ.
 

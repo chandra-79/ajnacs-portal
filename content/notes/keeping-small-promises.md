@@ -26,7 +26,7 @@ Do not confuse precision with certainty. If the duration is uncertain, say what 
 
 Consider a hypothetical review promised for Friday. On Wednesday, the reviewer discovers an issue that requires specialist input. Waiting until Friday to explain the delay leaves the recipient fewer options. An update on Wednesday allows the plan to change while there is still room to change it.
 
-The update should say what is known, what is blocked, and what happens next. It need not describe every competing demand on the reviewer's calendar. The recipient needs an actionable picture, not a defence brief.
+The update should say what is known, what is blocked, and what happens next. It need not describe every competing demand on the reviewer's calendar. The recipient needs an actionable picture, not a defense brief.
 
 If possible, provide a useful partial result. “The access model is reviewed; the retention section still needs an answer from its owner” can allow other work to continue. Mark the boundary clearly so the partial review is not mistaken for approval of the whole document.
 
@@ -46,7 +46,7 @@ This applies to leaders as much as individual contributors. A team should not le
 
 A simple shared list can prevent promises from disappearing into chat. The list needs an owner, the next action, and a meaningful due condition. It does not need to become a minute-by-minute account of how people spend their day.
 
-The purpose is to expose dependencies and support coordination. If the list becomes a ranking of who replies fastest, people may optimise for visible responsiveness instead of completing difficult work. A quick answer is useful only if it moves the underlying task forward.
+The purpose is to expose dependencies and support coordination. If the list becomes a ranking of who replies fastest, people may optimize for visible responsiveness instead of completing difficult work. A quick answer is useful only if it moves the underlying task forward.
 
 Review commitments that repeatedly slip. Perhaps the person is overloaded. Perhaps the deliverable is larger than its label suggests. Perhaps a hidden approval is required. Repeated reminders may keep the symptom moving without revealing why the commitment is unreliable.
 

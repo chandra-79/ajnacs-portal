@@ -18,7 +18,7 @@ Moving directly to chargeback can create disputes when teams have not yet valida
 
 Showback before chargeback means this investigation happens without financial pressure. The team can ask the question, investigate, and fix the problem before the cost affects their budget. Under chargeback, the same investigation happens under pressure, which produces worse outcomes — either the team blames the cost attribution rather than investigating it, or they optimize aggressively without fully understanding what they are changing.
 
-**Trust in the numbers must be established before accountability.** If the attributed costs are wrong — because of tagging gaps, shared service allocation methodology issues, or reserved instance accounting — teams will not accept accountability for costs they believe are inaccurate. Showback creates the space to establish that the numbers are accurate (or to fix them until they are) before financial accountability begins.
+**Trust in the numbers must be established before accountability.** If the attributed costs are wrong (because of tagging gaps, shared service allocation methodology issues, or reserved instance accounting) teams will not accept accountability for costs they believe are inaccurate. Showback creates the space to establish that the numbers are accurate (or to fix them until they are) before financial accountability begins.
 
 ## What the showback period should include
 

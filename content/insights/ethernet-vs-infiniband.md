@@ -17,7 +17,7 @@ Ethernet and InfiniBand offer different deployment and operating choices:
 
 The decision most enterprise teams actually face isn't "which do I buy" — it's "do I know which fabric my cloud instance is using underneath, and am I tuning my distributed training jobs for the right constraints?"
 
-For either fabric, verify which transport the job actually selects and benchmark the communication pattern that limits useful throughput.
+For either fabric, verify which transport the job selects and benchmark the communication pattern that limits useful throughput.
 
 ## Measure the collective that limits the step
 

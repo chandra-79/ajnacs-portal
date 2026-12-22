@@ -24,7 +24,7 @@ It also gives the questioner a responsibility. If the answer reveals a problem y
 
 ## Separate curiosity from cross-examination
 
-Tone matters because the same sentence can offer help or demand a defence. “Why did you do that?” may be a request for context. It may also sound like the verdict has already arrived. “What information did you have at that point?” is often a more useful opening when reconstructing a decision.
+Tone matters because the same sentence can offer help or demand a defense. “Why did you do that?” may be a request for context. It may also sound like the verdict has already arrived. “What information did you have at that point?” is often a more useful opening when reconstructing a decision.
 
 The difference is not a trick for making criticism sound gentle. It changes the investigation. A decision that looks strange after the outcome may have been reasonable given the signals available beforehand. Ask about those signals before asking why the person failed to anticipate the ending.
 
@@ -52,4 +52,4 @@ Finally, remove the assumptions that the respondent may not share. Replace “Wh
 
 The diagram accompanying this note describes that sequence: decision, uncertainty, concrete question, response, next step. It is a thinking aid, not a formula for successful conversations. Sometimes the best next step is to acknowledge that the original question was wrong.
 
-Good questions do not make the questioner the centre of the room. They make more of the room's knowledge usable. For the complementary skill of responding without turning every exchange into a verdict, continue with [giving and receiving feedback](/notes/on-feedback/).
+Good questions do not make the questioner the center of the room. They make more of the room's knowledge usable. For the complementary skill of responding without turning every exchange into a verdict, continue with [giving and receiving feedback](/notes/on-feedback/).

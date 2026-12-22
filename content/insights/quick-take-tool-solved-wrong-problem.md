@@ -6,7 +6,7 @@ tags: ["Engineering Leadership", "Architecture"]
 format: article
 ---
 
-The incident management tool was adopted to improve response coordination. Six months later, incident response is not noticeably faster. The tool is well-implemented. The on-call engineers use it. The dashboards are populated. And the metric that mattered — time to resolution — has not improved.
+The incident management tool was adopted to improve response coordination. Six months later, incident response is not noticeably faster. The tool is well-implemented. The on-call engineers use it. The dashboards are populated. And the metric that mattered (time to resolution) has not improved.
 
 Investigation reveals: the bottleneck in incident response was not coordination. It was unclear runbooks, poor observability, and escalation paths that required waking up specific experts who had the context everyone else lacked. The tool solved the coordination problem. The coordination problem was not the bottleneck.
 

@@ -1,13 +1,13 @@
 # Canonical slugs | primary/academic reference | URL | scope of the reference
 back-of-envelope-system-design,capacity-planning-engineering | Google SRE Book · Handling Overload | https://sre.google/sre-book/handling-overload/ | Capacity limits, overload control and admission decisions.
-compression-selection-guide | RFC 8878 · Zstandard compression and the application/zstd media type | https://www.rfc-editor.org/rfc/rfc8878 | Format and interoperability rather than comparative performance.
-compression-selection-guide | Zstandard project's technical documentation | https://facebook.github.io/zstd/ | Compression levels, tooling and published benchmark caveats.
+compression-selection-guide | RFC 8878 · Zstandard compression and the application/zstd media type | https://www.rfc-editor.org/rfc/rfc8878.html | Format and interoperability rather than comparative performance.
+compression-selection-guide | Zstandard project's technical documentation | https://github.com/facebook/zstd/blob/dev/doc/zstd_manual.html | Compression levels, tooling and published benchmark caveats.
 deployment-strategies-blue-green-canary | Google SRE Workbook · Canarying Releases | https://sre.google/workbook/canarying-releases/ | Canary selection, comparison and rollout evaluation.
-java-graalvm-native-image | GraalVM · Native Image | https://www.graalvm.org/latest/reference-manual/native-image/ | Ahead-of-time compilation, reachability metadata and runtime behaviour.
+java-graalvm-native-image | GraalVM · Native Image | https://www.graalvm.org/latest/reference-manual/native-image/ | Ahead-of-time compilation, reachability metadata and runtime behavior.
 java-jvm-tuning-production | Oracle JDK · jcmd reference | https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html | Diagnostic scope and documented runtime impact.
 java-legacy-modernization-roadmap | Oracle JDK Migration Guide | https://docs.oracle.com/en/java/javase/21/migrate/ | Migration baselines, compatibility and removed components.
 java-virtual-threads-enterprise | OpenJDK JEP 444 and the virtual thread design | https://openjdk.org/jeps/444 | Scheduling, blocking and the JDK 21 design.
-java-virtual-threads-enterprise | OpenJDK JEP 491 · Synchronise Virtual Threads without Pinning | https://openjdk.org/jeps/491 | Monitor behaviour from JDK 24.
+java-virtual-threads-enterprise | OpenJDK JEP 491 · Synchronize Virtual Threads without Pinning | https://openjdk.org/jeps/491 | Monitor behavior from JDK 24.
 java-testing-cloud-microservices | JUnit User Guide | https://docs.junit.org/current/user-guide/ | Test lifecycle, execution and extensions for Java.
 multi-region-architecture-patterns,database-replication-patterns | Corbett et al. · Spanner, OSDI | https://research.google/pubs/spanner-googles-globally-distributed-database-2/ | An original case of externally consistent, synchronously replicated distributed transactions.
 multi-region-architecture-patterns,cloud-migration-common-failures | AWS · Disaster recovery options in the cloud | https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html | Recovery patterns, trade-offs and design boundaries.
@@ -18,8 +18,8 @@ strangler-fig-legacy-migration | Martin Fowler · Strangler Fig Application | ht
 structured-logging-practices | OpenTelemetry Logs Data Model | https://opentelemetry.io/docs/specs/otel/logs/data-model/ | Record fields, timestamps and trace correlation.
 trace-sampling-strategies | OpenTelemetry · Sampling | https://opentelemetry.io/docs/concepts/sampling/ | Head and tail selection and operational trade-offs.
 weblogic-domains-clusters-explained,weblogic-jms-production-configuration,weblogic-performance-tuning | Oracle WebLogic Server Documentation | https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/ | Version-specific domain topology, JMS targeting and performance guides.
-aiml-what-is-machine-learning,aiml-neural-networks | Goodfellow, Bengio and Courville · Deep Learning | https://www.deeplearningbook.org/ | Graduate treatment of optimisation, generalisation and neural networks.
-aiml-neural-networks | PyTorch · CrossEntropyLoss | https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html | Loss definition and unnormalised logits.
+aiml-what-is-machine-learning,aiml-neural-networks | Goodfellow, Bengio and Courville · Deep Learning | https://www.deeplearningbook.org/ | Graduate treatment of optimization, generalization and neural networks.
+aiml-neural-networks | PyTorch · CrossEntropyLoss | https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html | Loss definition and unnormalized logits.
 cloud-unit-economics,kubernetes-cost-optimization,finops-tagging-policy,finops-chargeback-maturity | FinOps Foundation · Cost Allocation | https://www.finops.org/framework/capabilities/allocation/ | Direct, shared and unallocated spend.
 cloud-unit-economics,ai-cost-management-production | FOCUS · Cost Comparison | https://focus.finops.org/docs/specification/v1-4/features/cost-comparison/ | Effective and billed cost views.
 containers-what-they-actually-are,os-namespaces-cgroups,os-kernel-tuning-sysctl | Linux kernel · Control Group v2 | https://docs.kernel.org/admin-guide/cgroup-v2.html | Delegation, resource controllers and isolation boundaries.
@@ -34,7 +34,7 @@ running-local-llm-lessons | llama.cpp · Source and usage | https://github.com/g
 running-local-llm-lessons | Kwon et al. · Efficient Memory Management for LLM Serving, SOSP | https://arxiv.org/abs/2309.06180 | KV cache and serving under dynamic workloads.
 gcp-cost-management | Google Cloud · Committed Use Discounts | https://docs.cloud.google.com/docs/cuds | Resource and spend commitments have different eligibility and scope.
 sre-toil-reduction | Google SRE Workbook · Eliminating Toil | https://sre.google/workbook/eliminating-toil/ | Identifying toil and planning a measurable improvement.
-database-replication-patterns | PostgreSQL · Warm standby and streaming replication | https://www.postgresql.org/docs/current/warm-standby.html | Replication lag, acknowledgements and promotion.
+database-replication-patterns | PostgreSQL · Warm standby and streaming replication | https://www.postgresql.org/docs/current/warm-standby.html | Replication lag, acknowledgments and promotion.
 supply-chain-security-sbom | SLSA specification | https://slsa.dev/spec/ | Build provenance and assurance levels.
 k8s-networking-cni,containers-networking,service-mesh-istio-linkerd | Kubernetes Network Policies | https://kubernetes.io/docs/concepts/services-networking/network-policies/ | Additive allow rules, scope and implementation prerequisites.
 oracle-db-performance-tuning | Oracle Database Performance Tuning Guide | https://docs.oracle.com/en/database/oracle/oracle-database/23/tgdba/ | Tuning processes and instrumentation.
@@ -43,13 +43,13 @@ hpc-network-topology-patterns | Al-Fares et al. · A Scalable, Commodity Data Ce
 hpc-network-topology-patterns | Kim et al. · Dragonfly, ISCA | https://research.google/pubs/technology-driven-highly-scalable-dragonfly-topology/ | Router groups, minimal and adaptive routes.
 ai-training-cluster-networking,quick-take-ethernet-vs-infiniband,ethernet-vs-infiniband-networking-2026 | NVIDIA NCCL Tests · Performance definitions | https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md | Collective workload, algorithm bandwidth and bus bandwidth.
 roce-vs-iwarp-networking | Zhu et al. · Congestion Control for Large-Scale RDMA Deployments, SIGCOMM | https://www.microsoft.com/en-us/research/publication/congestion-control-large-scale-rdma-deployments/ | ECN-driven congestion control and Ethernet data-centre measurements.
-roce-vs-iwarp-networking | IETF RFC 5040 · Remote Direct Memory Access Protocol | https://www.rfc-editor.org/rfc/rfc5040 | iWARP remote memory operations.
+roce-vs-iwarp-networking | IETF RFC 5040 · Remote Direct Memory Access Protocol | https://www.rfc-editor.org/rfc/rfc5040.html | iWARP remote memory operations.
 ai-coding-assistants-comparison-2026 | Jimenez et al. · SWE-bench, ICLR | https://arxiv.org/abs/2310.06770 | Task selection and reproducible software-engineering evaluation.
-cdn-strategy-decision-guide,varnish-cache-configuration,enterprise-caching-architecture | IETF RFC 9111 · HTTP Caching | https://www.rfc-editor.org/rfc/rfc9111 | Shared-cache semantics, freshness and validation.
+cdn-strategy-decision-guide,varnish-cache-configuration,enterprise-caching-architecture | IETF RFC 9111 · HTTP Caching | https://www.rfc-editor.org/rfc/rfc9111.html | Shared-cache semantics, freshness and validation.
 varnish-cache-configuration | Varnish Cache documentation | https://varnish-cache.org/docs/ | VCL and version-specific cache operations.
 prompt-engineering-production,aiml-production-ai,multi-agent-systems-enterprise | NIST AI 600-1 · Generative AI Profile | https://doi.org/10.6028/NIST.AI.600-1 | Lifecycle evaluation, governance and operational controls.
 kubernetes-operators-custom-resources | Kubernetes · Operator pattern | https://kubernetes.io/docs/concepts/extend-kubernetes/operator/ | Controllers and reconciliation of custom resources.
-api-design-enterprise | IETF RFC 9110 · HTTP Semantics | https://www.rfc-editor.org/rfc/rfc9110 | Semantics, caching interactions and idempotent methods.
+api-design-enterprise | IETF RFC 9110 · HTTP Semantics | https://www.rfc-editor.org/rfc/rfc9110.html | Semantics, caching interactions and idempotent methods.
 containers-production-dockerfiles | Docker · Build best practices | https://docs.docker.com/build/building/best-practices/ | Build stages, cache reuse and base image pinning.
 containers-kubernetes-fundamentals | Kubernetes · Overview | https://kubernetes.io/docs/concepts/overview/ | Workload management and core responsibilities.
 data-lakehouse-architecture | Armbrust et al. · Lakehouse, CIDR | https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf | Architecture proposal, open data and concurrent use.
@@ -65,7 +65,7 @@ service-mesh-istio-linkerd | Istio · Performance and scalability | https://isti
 observability-opentelemetry-2026 | W3C Trace Context | https://www.w3.org/TR/trace-context/ | Interoperable propagation of trace identifiers.
 mlops-pipelines-azure-sagemaker | Azure Machine Learning · Managed online endpoints | https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online | Deployment and traffic splitting.
 mlops-pipelines-azure-sagemaker | AWS · SageMaker Model Monitor | https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html | Availability, configured monitors and documented limits.
-redis-production-patterns | Redis · Key eviction | https://redis.io/docs/latest/develop/reference/eviction/ | Memory policies and eviction behaviour.
+redis-production-patterns | Redis · Key eviction | https://redis.io/docs/latest/develop/reference/eviction/ | Memory policies and eviction behavior.
 os-storage-management | util-linux · fstab manual | https://man7.org/linux/man-pages/man5/fstab.5.html | Stable file-system identifiers and mount fields.
 os-disk-io-performance | Linux kernel · I/O statistics fields | https://docs.kernel.org/admin-guide/iostats.html | Counters and caveats for block device observations.
 os-kernel-tuning-sysctl | Linux kernel · VM sysctls | https://docs.kernel.org/admin-guide/sysctl/vm.html | Defaults, scopes and swappiness semantics.

@@ -32,7 +32,7 @@ For a quantum memory experiment, compare logical error per cycle at stated code 
 
 Set a pilot acceptance criterion in terms of your workload’s solution quality, end-to-end runtime and cost. Run a classical baseline with the same criterion and preserve the exact instance and configuration so the comparison can be repeated.
 
-Treat post-quantum cryptography as a separate programme. NIST finalised its first three post-quantum cryptography standards in August 2024. Inventory public-key dependencies and long-lived sensitive data so teams can plan migrations around supplier support and the time required to upgrade protocols and certificates.
+Treat post-quantum cryptography as a separate program. NIST finalized its first three post-quantum cryptography standards in August 2024. Inventory public-key dependencies and long-lived sensitive data so teams can plan migrations around supplier support and the time required to upgrade protocols and certificates.
 
 ## Match the metric to the milestone
 
@@ -53,7 +53,7 @@ Pick a small instance a classical solver can verify and a larger family that var
 
 Here is an illustrative repeat-run calculation. Suppose a run has an independently measured 10% chance of returning a verified answer of the specified quality. Under an independent, stable trial assumption, 29 attempts are needed for at least a 95% chance of one success because the chance of 29 failures is about 4.7%. At 250 milliseconds per attempt, serial attempts alone take 7.25 seconds. An additional fixed four seconds of setup would raise that estimate to 11.25 seconds. A service may batch shots, and repeated attempts under one calibration may share failure modes. Measure the actual duration and repeat the experiment across calibration windows before reporting an observed reliability or wall-clock advantage.
 
-Read the results alongside their raw denominators. Publish the number of feasible instances and the quality distribution for all attempts, and show how missing entries affect aggregate time to solution. A chart can put success rate against elapsed time by instance size while marking censored runs at the declared time limit. Evidence on a small instance may justify studying a larger one. A purchasing decision needs comparable throughput, reliability, and constraints on the workload that will actually run.
+Read the results alongside their raw denominators. Publish the number of feasible instances and the quality distribution for all attempts, and show how missing entries affect aggregate time to solution. A chart can put success rate against elapsed time by instance size while marking censored runs at the declared time limit. Evidence on a small instance may justify studying a larger one. A purchasing decision needs comparable throughput, reliability, and constraints on the workload that will run.
 
 ## References
 
@@ -64,4 +64,4 @@ Read the results alongside their raw denominators. Publish the number of feasibl
 - [APS Physics · Context for the readout results](https://physics.aps.org/articles/v18/57/)
 - [PsiQuantum and collaborators · A manufacturable platform for photonic quantum computing](https://www.nature.com/articles/s41586-025-08820-7)
 - [D-Wave · Advantage2 availability](https://support.dwavesys.com/hc/en-us/articles/32105885880087-D-Wave-s-Advantage2-Quantum-Computer-Now-Generally-Available)
-- [NIST · First three finalised post-quantum standards](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)
+- [NIST · First three finalized post-quantum standards](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)

@@ -38,7 +38,7 @@ Try writing an unfinished-question note with five elements: the observation, the
 
 For example, a hypothetical documentation question might state that several readers reached the same step and asked for clarification, that this delays completion, and that the writer is unsure whether the missing piece is terminology or a prerequisite. The request could be for one colleague to read that step using only the linked material. That is a bounded investigation, not a request for general thoughts about the entire documentation system.
 
-Before sharing, remove language that makes your preferred explanation sound like an established fact. Replace obvious with the evidence you actually have. Replace users always with the observed cases. This does not make the note timid. It gives other people room to contribute information that could change the interpretation rather than merely approve the framing.
+Before sharing, remove language that makes your preferred explanation sound like an established fact. Replace obvious with the evidence you have. Replace users always with the observed cases. This does not make the note timid. It gives other people room to contribute information that could change the interpretation rather than merely approve the framing.
 
 After the discussion, publish a short update in the same place. State what became clearer, what remains open, and what happens next. Credit contributions where appropriate. The update closes the loop for people who gave attention and prevents an old exploratory note from remaining the only visible account of the question.
 

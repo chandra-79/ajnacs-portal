@@ -87,7 +87,7 @@ ls -la /proc/<PID>/fd
 cat /proc/<PID>/maps
 
 ## Environment inspection can expose secrets; inspect only selected
-## non-sensitive variables in an authorised diagnostic session.
+## non-sensitive variables in an authorized diagnostic session.
 
 ## Command line that started the process
 cat /proc/<PID>/cmdline | tr '\0' ' '
@@ -126,7 +126,7 @@ tail -f /var/log/auth.log       # authentication events (login, sudo)
 ## or via journalctl if managed by systemd
 ```
 
-The engineer who knows `/proc`, the permission model, and the log locations can diagnose a production Linux system without any additional tooling. Available tools and visibility depend on the distribution, container image, namespaces and permissions. Host-level evidence may require a separate authorised diagnostic environment.
+The engineer who knows `/proc`, the permission model, and the log locations can diagnose a production Linux system without any additional tooling. Available tools and visibility depend on the distribution, container image, namespaces and permissions. Host-level evidence may require a separate authorized diagnostic environment.
 
 ## A name, an open file, and durable data are different things
 
@@ -138,11 +138,11 @@ This is one reason `du` and `df` can disagree. They measure different things, an
 
 ## Atomic replacement is not the same as durability
 
-A common configuration-update pattern writes a complete temporary file in the destination directory and renames it over the target. On a suitable filesystem, the rename can provide atomic name replacement so readers do not observe a half-written target. A cross-filesystem move cannot use the same rename operation and may become copy-and-delete behaviour in a command-line tool.
+A common configuration-update pattern writes a complete temporary file in the destination directory and renames it over the target. On a suitable filesystem, the rename can provide atomic name replacement so readers do not observe a half-written target. A cross-filesystem move cannot use the same rename operation and may become copy-and-delete behavior in a command-line tool.
 
-Crash durability requires additional thought. Completing a write or rename does not automatically prove that every required change has reached stable storage. The file and containing directory have distinct persistence considerations. The Linux `fsync` documentation explains why synchronising file contents alone does not necessarily synchronise the directory entry. Actual guarantees also depend on the filesystem, mount options, storage stack, and error handling.
+Crash durability requires additional thought. Completing a write or rename does not automatically prove that every required change has reached stable storage. The file and containing directory have distinct persistence considerations. The Linux `fsync` documentation explains why synchronizing file contents alone does not necessarily synchronize the directory entry. Actual guarantees also depend on the filesystem, mount options, storage stack, and error handling.
 
-For a critical state file, prefer a well-tested storage abstraction rather than inventing a persistence protocol casually. If implementing one, document the intended failure model and validate it under controlled crashes. Test reader behaviour during replacement, write errors, and interrupted updates. A happy-path test cannot establish power-loss safety.
+For a critical state file, prefer a well-tested storage abstraction rather than inventing a persistence protocol casually. If implementing one, document the intended failure model and validate it under controlled crashes. Test reader behavior during replacement, write errors, and interrupted updates. A happy-path test cannot establish power-loss safety.
 
 ## Read permission failures at every directory boundary
 

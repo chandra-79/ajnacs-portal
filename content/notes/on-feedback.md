@@ -1,10 +1,10 @@
 ---
 title: "On Giving and Receiving Feedback"
-description: "The feedback conversation is one of the most consistently handled poorly in professional settings."
+description: "Most feedback conversations go badly, and often for the same few reasons. What helps when you give feedback, and what helps when you receive it."
 date: 2025-04-16
 tags: ["Personal", "Career", "Engineering Leadership"]
 format: article
-derived: true
+derived: false
 ---
 
 Feedback goes wrong in both directions. We soften it until it is hard to act on, or we hear it as an attack and miss the information in it.
@@ -23,13 +23,13 @@ The more productive first move is curiosity. What is the experience the other pe
 
 None of this requires agreeing with the feedback. You can be curious about the experience someone had and conclude, after considering it carefully, that the feedback reflects a misunderstanding or a different set of priorities. But the curious response produces better information than the defensive one.
 
-The feedback I've found most useful over the years has often been the most uncomfortable to receive. Not because criticism is inherently valuable, but because the feedback that is comfortable to give — generic, positive, easy — tends to be low-information. The feedback that requires courage from the giver tends to be specific, accurate, and about something that matters.
+The feedback I've found most useful over the years has often been the most uncomfortable to receive. Not because criticism is inherently valuable, but because the feedback that is comfortable to give (generic, positive, easy) tends to be low-information. The feedback that requires courage from the giver tends to be specific, accurate, and about something that matters.
 
 There is a version of professional life where you surround yourself with people who only tell you what you are doing well. It feels comfortable. It is not how you get better.
 
 One thing I try to do that I found in an article years ago and haven't let go of: when I receive feedback that stings, I give myself 24 hours before responding substantively. The initial sting is often emotional. The 24-hour version of the same feedback is usually more informative and easier to evaluate on its merits.
 
-This is harder to do in live conversation, but even then — acknowledging the feedback, saying you'll think about it, and following up — is better than the defensive response generated in the moment.
+This is harder to do in live conversation, but even then (acknowledging the feedback, saying you'll think about it, and following up) is better than the defensive response generated in the moment.
 
 ## Establish what happened while the details are fresh
 
@@ -39,7 +39,7 @@ Receiving that account well can mean finding an overlooked fact. Suppose the pre
 
 ## Give the next attempt a clear test
 
-The next action should be something the recipient can recognise when it is done. Asking for a stronger executive presence gives them an impression to manage. Asking for the decision, the main trade-off, and the person who owns the next step in the first five minutes gives them something to try. The review can then look at whether people could make the decision earlier. If they still could not, the team has found the next question.
+The next action should be something the recipient can recognize when it is done. Asking for a stronger executive presence gives them an impression to manage. Asking for the decision, the main trade-off, and the person who owns the next step in the first five minutes gives them something to try. The review can then look at whether people could make the decision earlier. If they still could not, the team has found the next question.
 
 There is a corresponding obligation for the giver. If you agreed to look at the next draft before the meeting, look at it. If the work has to be done differently, say what changed. Specific feedback earns trust when the giver is willing to help test the result. Otherwise the recipient can spend a great deal of effort guessing whether the works-in-this-room version of the advice still applies at all.
 

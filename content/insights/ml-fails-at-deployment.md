@@ -1,10 +1,10 @@
 ---
 title: "Why an offline ML score is not a deployment readiness check"
-description: "Good offline evaluation metrics are necessary for a production-ready ML model. They are not sufficient."
+description: "Good offline metrics are necessary for a production model, but not sufficient. What to check before you trust one with live traffic."
 date: 2029-01-01
 tags: ["Enterprise AI", "AI & MLOps"]
 format: article
-derived: true
+derived: false
 ---
 
 Offline model quality and production service quality are different measurements. A model can score well on a held-out dataset and still fail when a required feature arrives late, preprocessing differs, or the user population changes. That does not establish that most models fail at deployment. It establishes that deployment introduces assumptions an offline score may not test.

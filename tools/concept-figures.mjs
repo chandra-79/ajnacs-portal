@@ -47,6 +47,16 @@ function textBlock(text, x, y, { size = 24, limit = 38, weight = 400, fill = '#2
 }
 
 const valueLabel = value => new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6 }).format(value);
+
+// Round axis steps, so a scale reads 0, 5, 10 rather than 0, 6.25, 12.5.
+export function axisFor(max, unit = '') {
+  if (/percent|^%/i.test(unit) && max > 60 && max <= 100) return { top: 100, ticks: [0, 25, 50, 75, 100] };
+  const power = 10 ** Math.floor(Math.log10(max / 4));
+  const step = [1, 2, 2.5, 5, 10].map(n => n * power).find(size => size * 5 >= max * (1 - 1e-9));
+  const count = Math.ceil(max / step - 1e-9);
+  return { top: step * count, ticks: Array.from({ length: count + 1 }, (_, i) => step * i) };
+}
+
 const colors = ['#206c68', '#306cb3', '#986527', '#67529b', '#a34f4f', '#386550'];
 
 // A fixed viewBox keeps labels intact in both social and article formats.
@@ -57,12 +67,12 @@ export function conceptSvg(figure, width = 1280, height = 720) {
   const intro = figure.kind === 'flow' ? 'Conceptual model · Follow the reasoning' : `Illustrative inputs · ${figure.unit}`;
   let drawing = '';
   if (figure.kind === 'bar') {
-    const max = Math.max(...figure.points.map(point => point.value)) || 1;
+    const { top: max, ticks } = axisFor(Math.max(...figure.points.map(point => point.value)) || 1, figure.unit);
     const top = 211, span = 370, row = span / figure.points.length;
     const left = 390, chartWidth = 655;
-    for (let tick = 0; tick <= 4; tick++) {
-      const x = left + chartWidth * tick / 4;
-      drawing += `<path d="M${x} 193V594" stroke="#dce4ed"/>${textBlock(valueLabel(max * tick / 4), x, 626, { size: 20, anchor: 'middle' })}`;
+    for (const tick of ticks) {
+      const x = left + chartWidth * tick / max;
+      drawing += `<path d="M${x} 193V594" stroke="#dce4ed"/>${textBlock(valueLabel(tick), x, 626, { size: 20, anchor: 'middle' })}`;
     }
     figure.points.forEach((point, i) => {
       const y = top + row * i;
@@ -74,11 +84,11 @@ export function conceptSvg(figure, width = 1280, height = 720) {
       drawing += textBlock(valueLabel(point.value), left + barWidth + 13, middle + 8, { size: 23, weight: 600, limit: 20 });
     });
   } else if (figure.kind === 'line') {
-    const max = Math.max(...figure.points.map(point => point.value)) || 1;
+    const { top: max, ticks } = axisFor(Math.max(...figure.points.map(point => point.value)) || 1, figure.unit);
     const left = 145, top = 205, chartWidth = 995, chartHeight = 330;
-    for (let tick = 0; tick <= 4; tick++) {
-      const y = top + chartHeight - chartHeight * tick / 4;
-      drawing += `<path d="M${left} ${y}H${left + chartWidth}" stroke="#dce4ed"/>${textBlock(valueLabel(max * tick / 4), left - 18, y + 7, { size: 20, anchor: 'end' })}`;
+    for (const tick of ticks) {
+      const y = top + chartHeight - chartHeight * tick / max;
+      drawing += `<path d="M${left} ${y}H${left + chartWidth}" stroke="#dce4ed"/>${textBlock(valueLabel(tick), left - 18, y + 7, { size: 20, anchor: 'end' })}`;
     }
     const coordinates = figure.points.map((point, i) => [left + chartWidth * i / (figure.points.length - 1), top + chartHeight - point.value / max * chartHeight]);
     drawing += `<polyline points="${coordinates.map(point => point.join(',')).join(' ')}" fill="none" stroke="#206c68" stroke-width="5" stroke-linejoin="round"/>`;
@@ -99,7 +109,7 @@ export function conceptSvg(figure, width = 1280, height = 720) {
       drawing += textBlock(step.detail, x + 20, detailY, { size: 21, limit: Math.floor((boxWidth - 40) / 11) });
     });
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1280 720" data-article-art="${figure.slug}" role="img" aria-label="${esc(figure.alt)}"><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif">${title}${textBlock(intro, 62, 159, { size: 23, fill: '#64748b', limit: 85 })}${drawing}${textBlock('AJNA  /  Method, assumptions and values accompany the article.', 62, 682, { size: 19, fill: '#64748b', limit: 110 })}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1280 720" data-article-art="${figure.slug}" role="img" aria-label="${esc(figure.alt)}"><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif">${title}${textBlock(intro, 62, 159, { size: 23, fill: '#64748b', limit: 85 })}${drawing}${textBlock('Ajna Consulting Services · Method, assumptions and values accompany the article.', 62, 682, { size: 19, fill: '#64748b', limit: 110 })}</g></svg>`;
 }
 
 export function conceptDetails(figure, { showFigure = false } = {}) {

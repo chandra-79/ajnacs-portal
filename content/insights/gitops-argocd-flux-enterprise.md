@@ -8,13 +8,13 @@ format: article
 
 GitOps is one of those terms that arrived with more marketing than definition, which is a shame, because underneath the branding is a genuinely better operating model for Kubernetes estates: **desired state is declarative, versioned and immutable; software pulls it and continuously reconciles actual state, with drift handling governed by the selected policy.** Deployment stops being "CI pushes kubectl commands at clusters" and becomes "merge a change; the system converges."
 
-Here's what that shift actually buys, how the two major tools differ, and where enterprise implementations wobble.
+Here's what that shift buys, how the two major tools differ, and where enterprise implementations wobble.
 
 ## What changes when you invert the pipeline
 
 Traditional CD *pushes*: a pipeline holds cluster credentials and imperatively applies changes. GitOps *pulls*: reconciliation software retrieves desired state and applies the selected convergence policy. A controller can run in a target cluster or manage remote clusters; its placement determines API access, credentials and network requirements. The consequences are bigger than they sound.
 
-**Audit evidence starts with the Git history.** Reviews and diffs show intended changes, while controller events, admission records, artifact provenance, and runtime verification show what actually happened. A revert changes desired state; it does not reverse external side effects.
+**Audit evidence starts with the Git history.** Reviews and diffs show intended changes, while controller events, admission records, artifact provenance, and runtime verification show what happened. A revert changes desired state; it does not reverse external side effects.
 
 **Drift becomes observable and policy-driven.** The kubectl-edit hotfix at 3 AM, the "temporary" replica bump from March — the reconciler either reverts them (self-heal on) or surfaces them loudly (drift detection). Clusters stop diverging from their documentation because the documentation *is* the actuating artifact.
 
@@ -60,9 +60,9 @@ The decisions that determine whether GitOps scales past the pilot:
 
 ## The adoption sequence that works
 
-Start with one platform-owned cluster and the platform's own components (ingress, cert-manager, monitoring) — infrastructure-as-GitOps before application teams arrive. Establish the repo structure, secrets pattern, and promotion flow while the blast radius is yours alone. Then onboard two pilot application teams end-to-end (image build → automated tag bump → PR promotion → notified sync), write the golden-path documentation from their friction, and only then open the floodgates with ApplicationSets and self-service onboarding. Estates that invert this — mass migration first, patterns later — spend a year consolidating forty artisanal GitOps layouts into one.
+Start with one platform-owned cluster and the platform's own components (ingress, cert-manager, monitoring) — infrastructure-as-GitOps before application teams arrive. Establish the repo structure, secrets pattern, and promotion flow while the blast radius is yours alone. Then onboard two pilot application teams end-to-end (image build → automated tag bump → PR promotion → notified sync), write the golden-path documentation from their friction, and only then open the floodgates with ApplicationSets and self-service onboarding. Estates that invert this (mass migration first, patterns later) spend a year consolidating forty artisanal GitOps layouts into one.
 
-The quiet endgame: deployment stops being an *event* anyone performs and becomes a *property* the system maintains — git as the single writable surface, clusters as read replicas of intent. Once that's true, the interesting conversations move up a level, to what should be declared — which is exactly where an engineering organization's attention belongs.
+The quiet endgame: deployment stops being an *event* anyone performs and becomes a *property* the system maintains — git as the single writable surface, clusters as read replicas of intent. Once that's true, the interesting conversations move up a level, to what should be declared, which is exactly where an engineering organization's attention belongs.
 
 ## Define the evidence from commit to usable service
 

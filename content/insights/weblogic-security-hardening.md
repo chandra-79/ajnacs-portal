@@ -16,7 +16,7 @@ Historical advisories include issues involving WebLogic's T3 protocol, IIOP inte
 
 ## Network posture: the controls that matter most
 
-**Enable the domain-wide administration port.** This moves all administrative traffic — console, WLST, deployment — to a dedicated SSL port, separated from application traffic. Combined with network policy, it means "reachable by users" and "administrable" are different network paths. It also unlocks admin-mode application testing as a release tool.
+**Enable the domain-wide administration port.** This moves all administrative traffic (console, WLST, deployment) to a dedicated SSL port, separated from application traffic. Combined with network policy, it means "reachable by users" and "administrable" are different network paths. It also unlocks admin-mode application testing as a release tool.
 
 **Restrict T3.** Application clients rarely need T3 from outside the data center. Use network channels to bind T3/T3S to internal interfaces only, and set connection filters (`weblogic.security.net.ConnectionFilterImpl`) to allowlist which source networks may speak which protocols. If nothing external legitimately uses T3, the internet-facing answer should be: HTTP(S) only, everything else filtered.
 
@@ -42,9 +42,9 @@ For older embedded consoles, removing an unused interface can reduce exposure, b
 
 ## TLS: kill the demo certs, then raise the floor
 
-Check every server for **demo identity and trust keystores**. Demonstration material is not an appropriate production trust basis; generation and defaults vary by release, so inspect the actual identity and trust configuration. Replace them everywhere — including "internal-only" servers, including dev, because dev configs get promoted.
+Check every server for **demo identity and trust keystores**. Demonstration material is not an appropriate production trust basis; generation and defaults vary by release, so inspect the actual identity and trust configuration. Replace them everywhere, including "internal-only" servers, including dev, because dev configs get promoted.
 
-Then the floor: TLS 1.2 minimum (1.3 where the version supports it) via `weblogic.security.SSL.minimumProtocolVersion`, weak ciphers out, **hostname verification on** (turning it off "temporarily" is how it stays off for six years), the supported JSSE configuration for the installed WebLogic and JDK versions, and secure flags on cookies. Internal traffic gets TLS too — t3s and HTTPS between tiers — because "internal" networks stopped being trustworthy the day the first phishing email landed.
+Then the floor: TLS 1.2 minimum (1.3 where the version supports it) via `weblogic.security.SSL.minimumProtocolVersion`, weak ciphers out, **hostname verification on** (turning it off "temporarily" is how it stays off for six years), the supported JSSE configuration for the installed WebLogic and JDK versions, and secure flags on cookies. Internal traffic gets TLS too (t3s and HTTPS between tiers), because "internal" networks stopped being trustworthy the day the first phishing email landed.
 
 ## Patching: verify applicability and completion
 
@@ -64,7 +64,7 @@ Alert on the cheap, high-signal events: authentication failure bursts, break-gla
 
 Administration channel verified, version-specific management interfaces restricted, T3/IIOP filtered to trusted networks, everything behind a proxy that also blocks management paths. Individual least-privilege accounts from the corporate directory, one alarmed break-glass. Demo certs dead, TLS 1.2+, hostname verification on. Applicable updates on an explicit risk-based schedule, including the JDK and an emergency response path. Audit events to the SIEM, drift detection against git, alerts on the five events above.
 
-None of this requires a product purchase. It requires deciding that the middleware layer deserves the same rigor as the perimeter — which, given where the CVEs are, it demonstrably does.
+None of this requires a product purchase. It requires deciding that the middleware layer deserves the same rigor as the perimeter, which, given where the CVEs are, it demonstrably does.
 
 ## Begin with the exact release and exposure inventory
 
@@ -72,7 +72,7 @@ Hardening guidance must match the installed WebLogic release, patch inventory, J
 
 Inventory every listener and the networks that can reach it. Include administration, application HTTP, remoting, Node Manager, health endpoints, and proxy or plug-in paths. A public load balancer is only one entry point. A private address reachable from a broadly trusted internal network can still expose an administrative surface to more identities than intended. Define which callers require each protocol and why.
 
-Record ownership for WebLogic, the JDK, the operating system, the proxy, identity providers, and certificates. A vulnerability can enter through any of those components. A patch report limited to the application server may leave the proxy plug-in or Java runtime unreviewed. Maintain a component inventory that maps to the vendor advisories actually applicable to the deployment.
+Record ownership for WebLogic, the JDK, the operating system, the proxy, identity providers, and certificates. A vulnerability can enter through any of those components. A patch report limited to the application server may leave the proxy plug-in or Java runtime unreviewed. Maintain a component inventory that maps to the vendor advisories applicable to the deployment.
 
 ## Worked example: verify a management access matrix
 
@@ -116,7 +116,7 @@ After rollout, verify the installed patch inventory and actual running processes
 
 ## Detection and exception worksheet
 
-Choose a small set of events tied to useful responses: unexpected administrative access, unauthorized configuration changes, emergency-account use, and relevant vulnerability indicators. Verify that the configured auditing provider and log pipeline actually capture those events. WLDF diagnostics and security auditing have different purposes; do not assume one automatically replaces the other.
+Choose a small set of events tied to useful responses: unexpected administrative access, unauthorized configuration changes, emergency-account use, and relevant vulnerability indicators. Verify that the configured auditing provider and log pipeline capture those events. WLDF diagnostics and security auditing have different purposes; do not assume one automatically replaces the other.
 
 For each exception, record the required behavior, affected systems, compensating controls, owner, and expiry or review trigger. Test the compensating control rather than merely naming it. A private network, a proxy rule, and a monitoring alert are not equivalent substitutes for a missing patch. State the residual risk clearly.
 

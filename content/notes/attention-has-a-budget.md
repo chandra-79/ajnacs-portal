@@ -1,6 +1,6 @@
 ---
 title: "Attention has a budget, even when the calendar looks empty"
-description: "A fictional time-budget exercise for making room to understand, practise, and review rather than merely consume."
+description: "A fictional time-budget exercise for making room to understand, practice, and review rather than merely consume."
 date: 2026-07-05
 tags: ["Personal Practice", "Attention"]
 format: article
@@ -28,7 +28,7 @@ Starting a task often includes finding the relevant file, recalling the current 
 
 A short note left at the end of the previous session can reduce avoidable reconstruction. Record where you stopped, what you learned, and the next question. The note should be specific enough to restart from and short enough that writing it does not become another project.
 
-Prepare the materials when doing so is genuinely useful. A saved command, a known dataset, or a clear reading question can make the next session easier to begin. But preparation can also become a comfortable substitute for attempting the difficult part. Notice when organising the desk repeatedly delays opening the problem.
+Prepare the materials when doing so is genuinely useful. A saved command, a known dataset, or a clear reading question can make the next session easier to begin. But preparation can also become a comfortable substitute for attempting the difficult part. Notice when organizing the desk repeatedly delays opening the problem.
 
 The [note on deep work](/notes/on-deep-work/) considers the environment around sustained attention. Here the emphasis is the shape of the session itself: what needs to happen before useful concentration is possible, and what must be left behind for the next attempt?
 
@@ -54,8 +54,8 @@ The ending can also include a deliberate stop. Close the materials, identify the
 
 ## Design one session you can actually finish
 
-Choose a task and a real amount of available time. Divide it into preparation or reading, an attempt, interpretation, and a small record. Change or remove categories that do not fit the work. Make the total equal the time you actually have.
+Choose a task and a real amount of available time. Divide it into preparation or reading, an attempt, interpretation, and a small record. Change or remove categories that do not fit the work. Make the total equal the time you have.
 
 After the session, compare the planned allocation with what happened without grading your worth by the difference. Did the prerequisite take longer? Was the example too large? Did an interruption change the available time? Use the observation to design the next attempt more honestly.
 
-Keep the chart's limits in view. Minutes do not measure the quality of thought, and the same allocation will not work equally well for every person or topic. The exercise simply makes choices visible before the hour disappears. Attention deserves a plan that recognises what the work asks, rather than a calendar that assumes every blank space is already usable.
+Keep the chart's limits in view. Minutes do not measure the quality of thought, and the same allocation will not work equally well for every person or topic. The exercise simply makes choices visible before the hour disappears. Attention deserves a plan that recognizes what the work asks, rather than a calendar that assumes every blank space is already usable.

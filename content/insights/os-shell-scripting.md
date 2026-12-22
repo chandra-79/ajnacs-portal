@@ -300,7 +300,7 @@ The key disciplines: understand error-status handling and the chosen strict opti
 
 ## Strict options are not an error-handling design
 
-Bash's `errexit` behaviour depends on syntactic context. A command used as an `if` condition is expected to return a status the script will inspect. Commands in several conditional lists and loop tests are also exempt from automatic exit. Calling a function from such a context can change how failures inside it are treated. Read the documented semantics and handle consequential operations explicitly.
+Bash's `errexit` behavior depends on syntactic context. A command used as an `if` condition is expected to return a status the script will inspect. Commands in several conditional lists and loop tests are also exempt from automatic exit. Calling a function from such a context can change how failures inside it are treated. Read the documented semantics and handle consequential operations explicitly.
 
 A useful pattern is to test the operation that changes state, record its status, and choose the recovery action deliberately. Do not depend on a distant `set -e` to decide whether a failed copy, deployment, or backup should be retried. `pipefail` helps expose failure in a pipeline, but it does not undo work already performed by other pipeline members.
 
@@ -336,9 +336,9 @@ Use stub commands in a temporary PATH to simulate success, failure, delay, and m
 
 Include a path with spaces and a value beginning with a dash. Verify that the script passes each as one argument and does not reinterpret it as an option. For output consumed by another program, reserve standard output for the documented result and send diagnostic logs to standard error. This makes composition predictable and avoids parsing timestamps out of a data stream.
 
-Run a shell linter and syntax check, then inspect their findings rather than treating a clean report as proof. A linter cannot know whether a cloud operation is safe to retry or whether the selected cluster is the intended one. Those are behavioural obligations that require the test harness and the deployment contract.
+Run a shell linter and syntax check, then inspect their findings rather than treating a clean report as proof. A linter cannot know whether a cloud operation is safe to retry or whether the selected cluster is the intended one. Those are behavioral obligations that require the test harness and the deployment contract.
 
-When the script grows substantial state, nested parsing, complex data manipulation, or many recovery branches, consider a language with structured types and libraries. Bash is useful for composing existing commands. The right stopping point is when the shell's implicit behaviour makes the operation harder to explain and verify than an equivalent small program.
+When the script grows substantial state, nested parsing, complex data manipulation, or many recovery branches, consider a language with structured types and libraries. Bash is useful for composing existing commands. The right stopping point is when the shell's implicit behavior makes the operation harder to explain and verify than an equivalent small program.
 
 ## Further reading and source boundaries
 

@@ -12,7 +12,7 @@ Cloud billing APIs tell you what a cluster costs. They tell you almost nothing a
 
 ## What to measure
 
-**Cost per unit with requests and usage visible.** If nodes cost $1,800 to serve 12 million successful jobs, allocation is $0.15 per 1,000 jobs. Pair it with requested versus used CPU and memory. A higher utilisation ratio only helps if cost or capacity improves at the same reliability objective.
+**Cost per unit with requests and usage visible.** If nodes cost $1,800 to serve 12 million successful jobs, allocation is $0.15 per 1,000 jobs. Pair it with requested versus used CPU and memory. A higher utilization ratio only helps if cost or capacity improves at the same reliability objective.
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
@@ -57,7 +57,7 @@ The fix isn't complicated: implement continuous rightsizing analysis (VPA in rec
 
 ## Namespace and Label Discipline
 
-The same principle that governs cloud cost tagging applies inside Kubernetes: you cannot attribute what you haven't labelled.
+The same principle that governs cloud cost tagging applies inside Kubernetes: you cannot attribute what you haven't labeled.
 
 Standard labels that enable cost attribution:
 ```yaml
@@ -74,13 +74,13 @@ Enforce label requirements at admission time using OPA/Gatekeeper or Kyverno. Wi
 
 Beyond workload-level efficiency, the bigger cost question is often cluster architecture:
 
-- **Single large cluster vs. multiple smaller clusters** — single clusters have better bin-packing but worse isolation and noisy-neighbour risk
-- **Spot/preemptible nodes for fault-tolerant workloads** — often 60–80% cheaper for batch and non-latency-sensitive workloads
-- **Node pool composition** — right-sizing node types to workload profiles rather than running everything on general-purpose compute
+- **Single large cluster vs. multiple smaller clusters**: single clusters have better bin-packing but worse isolation and noisy-neighbor risk
+- **Spot/preemptible nodes for fault-tolerant workloads**: often 60–80% cheaper for batch and non-latency-sensitive workloads
+- **Node pool composition**: right-sizing node types to workload profiles rather than running everything on general-purpose compute
 
 These decisions have more impact than any workload-level optimization. The right cluster architecture for your workload mix is a FinOps conversation, not just an infrastructure one.
 
-## What a 90-Day FinOps Programme for Kubernetes Looks Like
+## What a 90-Day FinOps Program for Kubernetes Looks Like
 
 Illustrative scenario. An AKS cluster runs 300 microservices with $180,000 in monthly spend. Use the following plan to investigate allocation and optimization. These numbers are inputs to the example.
 
@@ -88,7 +88,7 @@ Illustrative scenario. An AKS cluster runs 300 microservices with $180,000 in mo
 
 **Days 30–60**: Apply rightsizing recommendations to development and staging clusters first. Validate no regressions. Migrate spot node pools for non-production workloads.
 
-**Days 60–90**: Apply approved rightsizing to production. Consolidate underutilised node pools. Implement automated scaling policies for time-based load patterns.
+**Days 60–90**: Apply approved rightsizing to production. Consolidate underutilized node pools. Implement automated scaling policies for time-based load patterns.
 
 Define acceptance before rightsizing: compare allocation-adjusted cost and unit cost while monitoring eviction, throttling, saturation, and user-facing objectives. Record baseline and post-change windows using the same demand mix. Have owners reverse or revise changes when guardrails fail. Savings become a measured result only after that comparison.
 
@@ -102,7 +102,7 @@ Use an illustrative $120 node pool for one interval. Workload A is assigned $44 
 
 ## Model the scheduling constraint behind a large node pool
 
-A workload's resource request helps the scheduler decide whether there is usable capacity on an individual node. Aggregate unused CPU can look plentiful while the shape a pod actually needs is unavailable on any single node. Memory, affinity, topology, and taints can bind placement independently of CPU. A cost review that combines all requested CPU into one cluster total hides those placement restrictions.
+A workload's resource request helps the scheduler decide whether there is usable capacity on an individual node. Aggregate unused CPU can look plentiful while the shape a pod needs is unavailable on any single node. Memory, affinity, topology, and taints can bind placement independently of CPU. A cost review that combines all requested CPU into one cluster total hides those placement restrictions.
 
 Suppose four nodes each have three allocatable CPU cores left across two separate zones. A pending pod requests four cores. Twelve cores exist in aggregate but the pod fits nowhere. Reducing unrelated memory requests is unlikely to help that pod. Check scheduler events, the effective CPU and memory requests, and where the pod is eligible to run. Compare a reshaped node pool against a validated smaller request. Do not reduce a request so aggressively that the pod only meets its latency objective when no other workload competes with it. Use the [Kubernetes resource management documentation](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) to interpret placement and limits.
 

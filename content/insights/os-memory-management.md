@@ -100,7 +100,7 @@ journalctl -k | grep "oom"
 
 A container may report OOMKilled and exit status 137 after an OOM event, but 137 alone is not proof. Earlier application logs can remain available. Correlate runtime termination details, cgroup counters and kernel logs where accessible.
 
-Understanding memory at the OS level means you can diagnose whether a memory incident is a leak, a sizing issue, a specific workload spike, or swap pressure — and fix the right problem.
+Understanding memory at the OS level means you can diagnose whether a memory incident is a leak, a sizing issue, a specific workload spike, or swap pressure, and fix the right problem.
 
 ## Separate the address-space view from the pressure view
 
@@ -118,7 +118,7 @@ An upward RSS graph is a symptom, not a diagnosis. It may reflect a warming cach
 
 For a managed-language service, capture a suitable heap profile in an isolated reproduction and identify which objects retain the growing allocation. For native memory, use tools appropriate to the runtime and allocator. The language heap may remain steady while a native library or mapped buffer grows. Record both the application's own counters and the operating-system view.
 
-Repeat the same bounded workload, then let in-flight work finish. If retained objects keep increasing across cycles with no legitimate cache growth, investigate their ownership. If memory stabilises but does not return to the OS, determine whether it is reusable inside the process. Lower RSS after a forced collection is not by itself proof that the root cause is fixed.
+Repeat the same bounded workload, then let in-flight work finish. If retained objects keep increasing across cycles with no legitimate cache growth, investigate their ownership. If memory stabilizes but does not return to the OS, determine whether it is reusable inside the process. Lower RSS after a forced collection is not by itself proof that the root cause is fixed.
 
 ## A controlled memory-budget lab
 

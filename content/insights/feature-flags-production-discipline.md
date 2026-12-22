@@ -18,31 +18,31 @@ Treating all toggles alike is the root mistake. Four species, with different lif
 
 **Experiment flags** split traffic for A/B measurement. Lifespan: the experiment's duration, then a decision and removal. Owner: product/data. Their special requirement is assignment consistency and clean exposure logging — an experiment flag with sloppy bucketing produces confident wrong answers.
 
-**Ops flags (kill switches)** — circuit breakers for risky dependencies, load-shedding levers, "disable recommendations if the ML service melts." Lifespan: *permanent, deliberately*. Owner: the operating team, documented in runbooks, **tested on a schedule** — an untested kill switch is a hypothesis, and mid-incident is a bad time to test hypotheses.
+**Ops flags (kill switches)**: circuit breakers for risky dependencies, load-shedding levers, "disable recommendations if the ML service melts." Lifespan: *permanent, deliberately*. Owner: the operating team, documented in runbooks, **tested on a schedule** — an untested kill switch is a hypothesis, and mid-incident is a bad time to test hypotheses.
 
-**Entitlement flags** gate features by plan, tenant, or region. Lifespan: as long as the business rule. These aren't really "flags" — they're product configuration that happens to share tooling — and conflating them with release flags is how billing logic ends up in a toggle dashboard with no change control.
+**Entitlement flags** gate features by plan, tenant, or region. Lifespan: as long as the business rule. These aren't really "flags" (they're product configuration that happens to share tooling), and conflating them with release flags is how billing logic ends up in a toggle dashboard with no change control.
 
 Name the species in the flag's metadata at creation. Every lifecycle policy that follows keys off it.
 
 ## The lifecycle discipline: flags are code with an expiry date
 
-The rot pattern is universal: flag ships, feature rolls out, team moves on, conditional stays. Six months later nobody remembers whether `enable_new_pricing_v2` off-path even works, and the *combinatorial* surface — this flag off, that one on — has never existed in any test environment. The countermeasures are unglamorous and effective:
+The rot pattern is universal: flag ships, feature rolls out, team moves on, conditional stays. Six months later nobody remembers whether `enable_new_pricing_v2` off-path even works, and the *combinatorial* surface (this flag off, that one on) has never existed in any test environment. The countermeasures are unglamorous and effective:
 
-**Every flag gets an owner and a review date at birth; temporary flags also get a planned removal date** — enforced at creation time in tooling, not requested in a wiki. Expiry should trigger an owned review or cleanup task; page only for an immediate operational problem, not routine flag age.
+**Every flag gets an owner and a review date at birth; temporary flags also get a planned removal date**: enforced at creation time in tooling, not requested in a wiki. Expiry should trigger an owned review or cleanup task; page only for an immediate operational problem, not routine flag age.
 
 **Removal is part of rollout, not a backlog wish.** The definition of done for a release-flagged feature includes the cleanup PR: flag at 100% for N days → delete the conditional, keep the winning path. Track flag count and age as a health metric per team; celebrate deletions.
 
-**Test the configurations that can actually occur.** Exhaustive testing of 2^n Boolean combinations becomes impractical as n grows; a small constrained set may still be exhaustively testable. Prioritize the current production configuration, the intended next one, documented failure states and dangerous flag interactions, including each ops flag against the default state. Kill switches specifically get a scheduled game-day flip in a production-like environment.
+**Test the configurations that can occur.** Exhaustive testing of 2^n Boolean combinations becomes impractical as n grows; a small constrained set may still be exhaustively testable. Prioritize the current production configuration, the intended next one, documented failure states and dangerous flag interactions, including each ops flag against the default state. Kill switches specifically get a scheduled game-day flip in a production-like environment.
 
 **Retire flags from code, not just from the dashboard.** A flag "removed" in the management UI but still referenced in code is a latent default-behavior bug waiting for an SDK hiccup.
 
 ## Architecture: what flags cost at runtime, and where the risks hide
 
-**Evaluation locality matters.** The standard architecture — an SDK holding a locally cached ruleset, updated by streaming/polling from the flag service — can make evaluation an in-process operation, with latency dependent on the rules and SDK. If evaluation is remote, account explicitly for its latency, availability, and trust-boundary tradeoffs.
+**Evaluation locality matters.** The standard architecture (an SDK holding a locally cached ruleset, updated by streaming/polling from the flag service) can make evaluation an in-process operation, with latency dependent on the rules and SDK. If evaluation is remote, account explicitly for its latency, availability, and trust-boundary tradeoffs.
 
-**Design the failure default per flag.** When evaluation cannot supply a valid result, behavior depends on the provider, cached state, and coded default — and that default is a *safety decision*: choose defaults per operation, considering data compatibility, stale configuration, and authorization requirements. The application should have a defined degraded behavior when the flag platform is unavailable, and that's an application-level design property, not a vendor SLA.
+**Design the failure default per flag.** When evaluation cannot supply a valid result, behavior depends on the provider, cached state, and coded default, and that default is a *safety decision*: choose defaults per operation, considering data compatibility, stale configuration, and authorization requirements. The application should have a defined degraded behavior when the flag platform is unavailable, and that's an application-level design property, not a vendor SLA.
 
-**Flag changes are production changes.** A dashboard toggle can reconfigure production faster than any deployment, with — in too many shops — none of the controls: no review, no audit trail surfaced to incident channels, no staged rollout. Mature setups treat flag mutations like code where stakes warrant: change logging into the observability stream (so "what changed at 14:32?" includes flag flips — this helps correlate behavior changes during investigation), role-based permissions per environment and flag species, required second approval for high-blast-radius toggles, and progressive rollout as the default mutation rather than 0→100.
+**Flag changes are production changes.** A dashboard toggle can reconfigure production faster than any deployment, with, in too many shops, none of the controls: no review, no audit trail surfaced to incident channels, no staged rollout. Mature setups treat flag mutations like code where stakes warrant: change logging into the observability stream (so "what changed at 14:32?" includes flag flips — this helps correlate behavior changes during investigation), role-based permissions per environment and flag species, required second approval for high-blast-radius toggles, and progressive rollout as the default mutation rather than 0→100.
 
 **Consistency for the user:** bucketing must be sticky (hash of user/tenant ID, not per-request randomness), and flag decisions that affect data written (new schema paths, new pricing) need extra care — a user oscillating between code paths mid-session is a bug generator unique to flag-based delivery.
 
@@ -76,7 +76,7 @@ For an illustrative release, select 1,000 of 10,000 eligible tenants using a det
 
 Keep assignment stable across requests and services when the feature requires consistent behavior. A frontend and backend that hash different identifiers can disagree about whether the same user is enabled. A user belonging to several tenants may need a tenant-scoped decision rather than a global user-scoped one. Define how anonymous sessions become authenticated identities without unexpectedly switching a stateful workflow halfway through.
 
-Record exposure when the selected behavior actually executes, not merely when an application fetches the flag value. Evaluation can happen in code paths the user never sees. For an experiment, specify the outcome, population, exclusion rules, and analysis plan before reviewing results. A progressive release intended to detect operational harm is not automatically a randomized experiment capable of supporting causal product claims.
+Record exposure when the selected behavior executes, not merely when an application fetches the flag value. Evaluation can happen in code paths the user never sees. For an experiment, specify the outcome, population, exclusion rules, and analysis plan before reviewing results. A progressive release intended to detect operational harm is not automatically a randomized experiment capable of supporting causal product claims.
 
 ## Test the provider's failure modes deliberately
 

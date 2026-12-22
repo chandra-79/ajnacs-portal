@@ -1,6 +1,6 @@
 ---
-title: "Reading Unfamiliar Code: Trace Behaviour and Check Your Assumptions"
-description: "Practise reading a real execution path, finding its state changes, and verifying the contract with focused tests."
+title: "Reading Unfamiliar Code: Trace Behavior and Check Your Assumptions"
+description: "Practice reading a real execution path, finding its state changes, and verifying the contract with focused tests."
 date: 2028-09-06
 tags: ["Programming", "Fundamentals"]
 series: "Getting Started with Programming Languages"
@@ -10,11 +10,11 @@ format: article
 
 Writing code gets most of the attention in programming education. It is the visible, creative part of the work. But professional software engineering involves reading far more code than writing it — reading your own code six months later, reading the library your team depends on, reading the unfamiliar service you inherited, reading the code causing a production incident at 2am. The engineer who reads well moves faster, debugs better, and learns from every codebase they touch.
 
-Reading code is a distinct skill from writing it. Here is how to practise it deliberately.
+Reading code is a distinct skill from writing it. Here is how to practice it deliberately.
 
 ## Start with the Entry Point
 
-Find the entry point for the behaviour you are investigating. Applications can have several entry points, and framework initialisation may execute before the handler you care about.
+Find the entry point for the behavior you are investigating. Applications can have several entry points, and framework initialization may execute before the handler you care about.
 
 - Python script: the `if __name__ == "__main__":` block, or the first function called
 - Python web app (Flask/FastAPI): the route handlers
@@ -37,13 +37,13 @@ def calculate_cost_allocation(
 ) -> CostReport:
 ```
 
-This tells you: what goes in, what comes out, and what the function needs to make a decision (`include_shared`). The implementation details — how the calculation is performed — are secondary to understanding what the function contracts to do.
+This tells you: what goes in, what comes out, and what the function needs to make a decision (`include_shared`). The implementation details (how the calculation is performed) are secondary to understanding what the function contracts to do.
 
 Read module-level or class-level documentation before function bodies. Read function signatures before function bodies. Read the high-level flow before the individual steps.
 
 ## Follow One Path Completely
 
-Resist the urge to read everything. Instead, choose one execution path — one user action, one API call, one event — and follow it from entry to exit through every function call it makes.
+Resist the urge to read everything. Instead, choose one execution path (one user action, one API call, one event), and follow it from entry to exit through every function call it makes.
 
 ```
 HTTP request → route handler → validation → service layer → repository → database query → response
@@ -65,7 +65,7 @@ When you understand the data flow, you understand the program. Functions are jus
 
 ## Use the Tests as Documentation
 
-Tests describe intended behaviour in executable form. They are useful executable evidence, but can remain green while requirements change or mocks diverge from reality. Read their assertions and assumptions critically.
+Tests describe intended behavior in executable form. They are useful executable evidence, but can remain green while requirements change or mocks diverge from reality. Read their assertions and assumptions critically.
 
 When reading unfamiliar code, look for the test file alongside the implementation file. A test like:
 
@@ -83,16 +83,16 @@ def test_cost_allocation_excludes_shared_when_flagged():
 
 tells you more about what `calculate_cost_allocation` is supposed to do than the function body alone, because it shows the expected input-output relationship in a concrete, readable form.
 
-## Practise on Real Codebases
+## Practice on Real Codebases
 
 The skill compounds through practice on real code, not toy examples. Productive starting points:
 
-- **CPython** (the Python interpreter itself): well-organised, extensively documented, excellent for understanding how a language runtime works
+- **CPython** (the Python interpreter itself): well-organized, extensively documented, excellent for understanding how a language runtime works
 - **FastAPI**: clean, modern Python with excellent type annotations and a well-structured codebase
 - **Go standard library**: the Go authors write very clean, readable Go; studying the `net/http` package rewards the time
 - **Kubernetes source**: large, complex, real production code — appropriate once you are comfortable with Go and want to understand cloud infrastructure
 
-The practice: pick a specific feature, find the entry point for that feature, and trace one execution path completely. Write down what you find. Summarise what the code does in a paragraph. If you cannot, read it again.
+The practice: pick a specific feature, find the entry point for that feature, and trace one execution path completely. Write down what you find. Summarize what the code does in a paragraph. If you cannot, read it again.
 
 The engineer who can read code they did not write, quickly and accurately, has access to every library, every open-source project, and every codebase as a learning resource. That is a compounding advantage that grows for the length of a career.
 
@@ -108,15 +108,15 @@ Keep a reading notebook with three columns: observation, inference, and unresolv
 
 Suppose the request path contains eight meaningful boundaries: authentication, input parsing, account lookup, duplicate lookup, invoice construction, database commit, event publication, and response formatting. You have verified five from code and tests; three remain uncertain. The chart records five verified and three unresolved boundaries in this invented exercise. It is an investigation checklist, not a code-quality score or measured onboarding benchmark.
 
-For each boundary, record input shape, output shape, state changed, error path, and retry behaviour. A database method named `get_or_create` does not prove atomicity. Read its implementation and the relevant uniqueness constraint. An event method named `publish` does not prove durable delivery. Locate where acknowledgement occurs and what happens when the caller times out.
+For each boundary, record input shape, output shape, state changed, error path, and retry behavior. A database method named `get_or_create` does not prove atomicity. Read its implementation and the relevant uniqueness constraint. An event method named `publish` does not prove durable delivery. Locate where acknowledgment occurs and what happens when the caller times out.
 
 Follow one failure path after the success path. For example, make the event publisher fail after the invoice transaction commits in a disposable test environment. Does the API return an error, does a durable outbox retain the event, or does the system lose the notification? The answer changes how a client should retry. Do not infer it from a method name or an architecture diagram alone.
 
 ## Use tests as evidence with limits
 
-A test can be green while the requirement it encodes is obsolete. It can also use a mock whose behaviour differs from the real dependency. Read the assertions, fixtures, and setup alongside the test name. Ask what would have to change for the test to fail. If removing duplicate detection leaves the test green, that test is not evidence for duplicate protection.
+A test can be green while the requirement it encodes is obsolete. It can also use a mock whose behavior differs from the real dependency. Read the assertions, fixtures, and setup alongside the test name. Ask what would have to change for the test to fail. If removing duplicate detection leaves the test green, that test is not evidence for duplicate protection.
 
-Add a focused characterisation test only when it clarifies a meaningful behaviour. Use synthetic identifiers and a disposable database. First demonstrate the existing result, then decide whether that result is intended. A characterisation test records what the system does; it does not automatically endorse the behaviour. Keep that distinction visible in the test description or issue.
+Add a focused characterization test only when it clarifies a meaningful behavior. Use synthetic identifiers and a disposable database. First demonstrate the existing result, then decide whether that result is intended. A characterization test records what the system does; it does not automatically endorse the behavior. Keep that distinction visible in the test description or issue.
 
 Static types and documentation provide additional evidence, but neither replaces execution. A return type might exclude an error that is raised as an exception. A comment might describe a prior implementation. Compare the contract across the public documentation, type signature, implementation, and tests. Investigate disagreement rather than choosing the most reassuring source.
 

@@ -8,7 +8,7 @@ format: article
 
 A container-security program often begins with image scanning. Trivy or Snyk in CI, evaluating images against known vulnerability databases. A subset have Falco or similar runtime security tooling running in their clusters.
 
-Both can contribute to a container-security program, but neither alone establishes the required posture. The gap between what they cover and what enterprise container security actually requires is that deserves explicit testing.
+Both can contribute to a container-security program, but neither alone establishes the required posture. The gap between what they cover and what enterprise container security requires deserves explicit testing.
 
 ## What Scanners Cover — and What They Don't
 
@@ -18,7 +18,7 @@ Trivy-class scanners catch:
 - Secrets embedded in layers (to varying degrees of accuracy)
 
 What they don't catch:
-- Behaviour that becomes malicious at runtime
+- Behavior that becomes malicious at runtime
 - Lateral movement within a cluster
 - Data exfiltration via unexpected outbound connections
 - Privilege escalation exploiting kernel vulnerabilities or misconfigured pod security contexts
@@ -49,14 +49,14 @@ Where are images coming from? Are base images pulled from verified registries? I
 
 ## Building a Container Security Baseline
 
-A practical starting baseline for a container security programme:
+A practical starting baseline for a container security program:
 
-- **Image scanning in CI** — fail builds on Critical CVEs with no exception list longer than your thumb
-- **Signed images only in production** — Cosign or Notary v2 for supply chain attestation
-- **Admission controller enforcing pod security standards** — OPA/Gatekeeper or Kyverno validating non-root, no-privileged, drop-caps-all, readOnlyRootFilesystem
-- **Network policies** — default-deny ingress and egress at namespace level, explicit allows for known traffic
-- **Runtime anomaly detection** — Falco with tuned ruleset, alerts routing to your SIEM or incident response platform
-- **SBOM generation** — syft or similar at build time, stored alongside the image
+- **Image scanning in CI**: fail builds on Critical CVEs with no exception list longer than your thumb
+- **Signed images only in production**: Cosign or Notation (Notary Project) to sign and verify images
+- **Admission controller enforcing pod security standards**: OPA/Gatekeeper or Kyverno validating non-root, no-privileged, drop-caps-all, readOnlyRootFilesystem
+- **Network policies**: default-deny ingress and egress at namespace level, explicit allows for known traffic
+- **Runtime anomaly detection**: Falco with tuned ruleset, alerts routing to your SIEM or incident response platform
+- **SBOM generation**: syft or similar at build time, stored alongside the image
 
 Not all of this needs to be in place on day one. Prioritize admission, provenance, network and runtime controls against the workload's threat model and operating capacity; no universal incident-frequency or cost ranking is established here.
 
@@ -68,7 +68,7 @@ If your Falco alerts fire but nobody knows what to do, they create noise rather 
 
 Build the detection and the response together. That's the part of container security that vendors don't sell you.
 
-*Evaluating your container security posture or building a Kubernetes security programme? [Happy to dig into specifics.](/contact)*
+*Evaluating your container security posture or building a Kubernetes security program? [Happy to dig into specifics.](/contact)*
 
 ## Separate image properties from runtime permissions
 
@@ -76,11 +76,11 @@ An image scan describes selected packages and configuration visible to the scann
 
 Consider a hypothetical review of 40 production workload definitions. Twenty-eight satisfy the chosen baseline, five request unnecessary privileges, four lack the intended egress policy and three need further investigation. These categories are mutually exclusive first findings for the exercise. The 70% baseline pass rate does not establish security: the unverified workloads remain unresolved, and a single privileged workload may have substantial impact.
 
-For the worksheet, record image digest, provenance, runtime user, Linux capabilities, privilege escalation setting, mounts, service-account permissions and network requirements. Verify the effective deployment rather than inspecting only the source template. Admission mutation and platform defaults can change what actually runs.
+For the worksheet, record image digest, provenance, runtime user, Linux capabilities, privilege escalation setting, mounts, service-account permissions and network requirements. Verify the effective deployment rather than inspecting only the source template. Admission mutation and platform defaults can change what runs.
 
 ## Test the baseline with an ordinary workload
 
-Use a disposable namespace and a harmless application. Configure a non-root runtime identity, the capabilities it actually needs, a suitable seccomp profile and restrictions on privilege escalation. Test application startup and its normal file writes. A read-only root filesystem can be a useful extra control, but it is not identical to Kubernetes' Restricted Pod Security Standard and may require explicit writable volumes for legitimate temporary data.
+Use a disposable namespace and a harmless application. Configure a non-root runtime identity, the capabilities it needs, a suitable seccomp profile and restrictions on privilege escalation. Test application startup and its normal file writes. A read-only root filesystem can be a useful extra control, but it is not identical to Kubernetes' Restricted Pod Security Standard and may require explicit writable volumes for legitimate temporary data.
 
 Apply a policy that rejects a deliberately privileged test pod. Confirm the rejection reason and verify that the intended unprivileged workload still starts. Include update paths and relevant container types in the test coverage. Admission protects the operations it evaluates; it does not retroactively prove every running workload already satisfies a newly introduced rule.
 
@@ -98,7 +98,7 @@ Choose one benign runtime action that should trigger a selected detection rule, 
 
 For image provenance, verify the artifact digest and the identity or process that produced the attestation. A signature establishes a trust relationship under its verification policy; it does not establish that the code contains no vulnerabilities. Retain an SBOM with the deployed digest and reassess when new vulnerability information appears.
 
-Close the review with specific controls, tested exceptions and known gaps. Prioritize by reachable impact and operational feasibility instead of assuming that one tool order always prevents the most incidents. The useful baseline combines prevention, detection and a response that the team can actually execute.
+Close the review with specific controls, tested exceptions and known gaps. Prioritize by reachable impact and operational feasibility instead of assuming that one tool order always prevents the most incidents. The useful baseline combines prevention, detection and a response that the team can execute.
 
 | Observation | Value (workloads) |
 | --- | ---: |

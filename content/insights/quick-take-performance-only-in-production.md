@@ -22,7 +22,7 @@ The temptation is to attribute this to "production environment differences" or "
 
 ## Finding the assumption before production finds it
 
-The most reliable approach is to test with production-scale data before deploying to production. This can use carefully generated representative data, or an authorised and appropriately protected production-derived dataset. This is a data governance challenge (masking PII), an infrastructure cost (storage and compute for a production-size environment), and an operational process (keeping the snapshot recent enough to be representative).
+The most reliable approach is to test with production-scale data before deploying to production. This can use carefully generated representative data, or an authorized and appropriately protected production-derived dataset. This is a data governance challenge (masking PII), an infrastructure cost (storage and compute for a production-size environment), and an operational process (keeping the snapshot recent enough to be representative).
 
 The investment pays back the first time it catches a data volume performance bug before production does.
 
@@ -46,7 +46,7 @@ Compare estimated and actual row counts, repeated inner operations, buffers read
 
 Change one factor, rerun the same workload, and retain the baseline plan. Test a cold and warm cache, and add representative concurrency before recommending a production change. A single faster execution after data was cached is not strong evidence of an improved query.
 
-For the regression check, assert a meaningful property such as a bounded result size, a query-count budget, or acceptable latency under a controlled dataset and resource allocation. Avoid asserting an exact plan string that may change after a justified database upgrade. The test should catch the original scaling assumption while allowing the optimiser to improve. Store the generator seed and schema alongside the test so a future engineer can reproduce the same skew without needing access to customer records.
+For the regression check, assert a meaningful property such as a bounded result size, a query-count budget, or acceptable latency under a controlled dataset and resource allocation. Avoid asserting an exact plan string that may change after a justified database upgrade. The test should catch the original scaling assumption while allowing the optimizer to improve. Store the generator seed and schema alongside the test so a future engineer can reproduce the same skew without needing access to customer records.
 
 ## Further reading and source boundaries
 

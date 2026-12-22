@@ -12,7 +12,7 @@ The following principles make those commitments explicit.
 
 ## Version from the Start, Even If You Don't Need It Yet
 
-Including a version segment in your API path (`/api/v1/resource`) when you launch feels like over-engineering. It isn't. The alternative — versioning later when you have multiple consumers you can't migrate simultaneously — requires introducing versions under pressure, while backward-compatible change is no longer possible.
+Including a version segment in your API path (`/api/v1/resource`) when you launch feels like over-engineering. It isn't. The alternative (versioning later when you have multiple consumers you can't migrate simultaneously) requires introducing versions under pressure, while backward-compatible change is no longer possible.
 
 An explicit version-selection policy can reduce ambiguity, but a path segment is only one option and still creates a support commitment.
 
@@ -60,7 +60,7 @@ Default to cursor pagination for anything that changes frequently. Include a `ne
 
 API documentation gets read when something is broken. Design it for that context:
 
-- Working code examples for every endpoint, in the languages your consumers actually use
+- Working code examples for every endpoint, in the languages your consumers use
 - Error code reference with when each error occurs and how to recover
 - Changelog with a clear record of breaking vs. non-breaking changes
 - Deprecation notices with a timeline and migration guide before anything is removed
@@ -71,9 +71,9 @@ The documentation that doesn't get read: long descriptive paragraphs about what 
 
 ## Model a complete operation, including uncertainty
 
-An API contract describes the outcomes a caller can rely on. Start with one operation and write its state transitions before choosing endpoint names. For a fictional report request, the states might be accepted, running, completed, failed, and cancelled. Define which states are terminal, how a client discovers progress, and whether cancellation can race with completion. An attractive resource model is useful only if these behaviours are understandable.
+An API contract describes the outcomes a caller can rely on. Start with one operation and write its state transitions before choosing endpoint names. For a fictional report request, the states might be accepted, running, completed, failed, and canceled. Define which states are terminal, how a client discovers progress, and whether cancellation can race with completion. An attractive resource model is useful only if these behaviors are understandable.
 
-Separate a request identifier from a business idempotency key. The first helps locate a particular attempt in telemetry; the second can identify repeated attempts at the same intended operation. Define the key's scope, retention, and behaviour when a caller reuses it with a different payload. Do not imply that adding a header alone makes every side effect idempotent. The server needs durable rules for recognising and resolving repeated work.
+Separate a request identifier from a business idempotency key. The first helps locate a particular attempt in telemetry; the second can identify repeated attempts at the same intended operation. Define the key's scope, retention, and behavior when a caller reuses it with a different payload. Do not imply that adding a header alone makes every side effect idempotent. The server needs durable rules for recognizing and resolving repeated work.
 
 For a worked example, suppose 1,000 intended report jobs produce 1,080 request attempts because 80 attempts are retries. If the service starts one job per attempt, it creates 80 excess jobs. A correct deduplication contract produces 1,000 jobs while still recording all 1,080 attempts for operational analysis. The chart compares intended work with attempts; it does not claim a measured customer duplicate rate or guarantee that every implementation deduplicates correctly.
 
@@ -81,17 +81,17 @@ For a worked example, suppose 1,000 intended report jobs produce 1,080 request a
 
 Choose stable machine-readable problem types and provide a concise human explanation. A response should not require a consumer to parse a sentence to decide whether an input can be corrected. For field validation, define paths and codes that let a client associate the error with a control. Avoid returning internal stack traces or sensitive record details. A correlation identifier can help support find internal evidence without exposing it publicly.
 
-Status classes are useful signals, but retry behaviour depends on the operation and failure. A client may retry a throttled request after an appropriate delay, while a repeated side-effecting operation can be unsafe even after a server error. Explain any `Retry-After` handling and the overall deadline. If the server cannot determine whether an earlier request completed, expose a way to query the operation's outcome rather than encouraging blind resubmission.
+Status classes are useful signals, but retry behavior depends on the operation and failure. A client may retry a throttled request after an appropriate delay, while a repeated side-effecting operation can be unsafe even after a server error. Explain any `Retry-After` handling and the overall deadline. If the server cannot determine whether an earlier request completed, expose a way to query the operation's outcome rather than encouraging blind resubmission.
 
 Use contract tests for malformed input, missing permission, a conflict, a rate limit, and a downstream failure. Check both the HTTP status and the documented body. A framework upgrade can preserve successful responses while changing validation errors; consumers need that path tested too.
 
 ## Bound collections without promising a snapshot accidentally
 
-Choose a page-size limit from measured query, response, and client costs rather than a universal item threshold. A response containing ten large documents may cost more than one containing a thousand small identifiers. State the maximum and the behaviour for invalid page sizes. Keep filtering and sorting explicit so callers do not accidentally download an entire dataset to find a few records.
+Choose a page-size limit from measured query, response, and client costs rather than a universal item threshold. A response containing ten large documents may cost more than one containing a thousand small identifiers. State the maximum and the behavior for invalid page sizes. Keep filtering and sorting explicit so callers do not accidentally download an entire dataset to find a few records.
 
 A cursor should represent a defined position in a stable ordering, usually with a unique tie-breaker. It is not automatically a snapshot of a changing collection. Updates to sort keys, deletions, and changes in filters can still affect traversal. If an export needs a fixed snapshot, design that separately using the database or export mechanism appropriate to the system.
 
-Treat cursor contents as an implementation detail. Bind a cursor to relevant filters or reject incompatible reuse, validate its integrity, and reapply authorisation on every page. A cursor that once pointed at an authorised row does not grant permanent permission to all later rows. Test a user whose permissions change between page requests.
+Treat cursor contents as an implementation detail. Bind a cursor to relevant filters or reject incompatible reuse, validate its integrity, and reapply authorization on every page. A cursor that once pointed at an authorized row does not grant permanent permission to all later rows. Test a user whose permissions change between page requests.
 
 ## A practical review worksheet
 

@@ -1,21 +1,21 @@
 ---
 title: "An untested disaster recovery plan is a fiction document"
-description: "Every DR plan has an RTO and an RPO. Most of them are estimates based on theory, not measurements based on practice."
+description: "Every disaster recovery plan states an RTO and an RPO. Most are estimates. Only a rehearsal turns them into measurements."
 date: 2029-04-11
 tags: ["Cloud Architecture", "Disaster Recovery", "Resilience"]
 format: note
-derived: true
+derived: false
 ---
 
 A DR plan should state recovery-time and recovery-point objectives and distinguish targets from demonstrated results. A documented objective remains unverified until the relevant recovery path is exercised under recorded conditions.
 
-The last time most organizations actually tested their DR was either never, or during an initial setup exercise that predates the current architecture by several years. Since then: teams have changed, dependencies have been added, databases have grown, and the runbook has drifted from the system it describes.
+The last time most organizations tested their DR was either never, or during an initial setup exercise that predates the current architecture by several years. Since then: teams have changed, dependencies have been added, databases have grown, and the runbook has drifted from the system it describes.
 
-An untested DR plan is a document that describes how you think the failover will go. It is not a DR plan. The difference matters enormously when you actually need it.
+An untested DR plan is a document that describes how you think the failover will go. It is not a DR plan. The difference matters enormously when you need it.
 
 The tests most organizations avoid:
 - **Full regional failover** with production traffic, not a test clone
-- **Database restore from backup** — timed, with the current database size
+- **Database restore from backup**: timed, with the current database size
 - **DNS cutover** under monitoring, with rollback rehearsed
 - **Incident response** with your current on-call team, not whoever wrote the runbook
 

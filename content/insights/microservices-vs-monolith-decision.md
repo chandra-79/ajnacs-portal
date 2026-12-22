@@ -8,7 +8,7 @@ format: article
 
 The microservices debate has been declared over several times. First microservices won (2015–2018). Then the monolith resurgence (the "modular monolith" discourse of 2019–2022). Then the nuanced middle ground that everyone says they've always believed.
 
-The practical reality: the architecture decision is still context-dependent, and the factors that actually matter are rarely covered by the framework papers or the hot take threads.
+The practical reality: the architecture decision is still context-dependent, and the factors that matter are rarely covered by the framework papers or the hot take threads.
 
 Here's what I look at when this decision comes up.
 
@@ -28,7 +28,7 @@ It works poorly when:
 - The operational burden of running many services is concentrated in one platform team
 - Cross-service changes are frequent and require coordinated deployments
 
-The second condition — cross-service changes requiring coordinated deployments — is the clearest signal of a distributed monolith. If you're deploying service A, B, and C together because a change to A requires simultaneous changes to B and C, you have the operational cost of microservices without the benefit.
+The second condition (cross-service changes requiring coordinated deployments) is the clearest signal of a distributed monolith. If you're deploying service A, B, and C together because a change to A requires simultaneous changes to B and C, you have the operational cost of microservices without the benefit.
 
 ## The Modular Monolith Is Often the Right Middle Ground
 
@@ -54,7 +54,7 @@ Every service boundary introduces distributed systems complexity that didn't exi
 
 This complexity is a real cost. It's worth paying when the independence benefit exceeds it. It's not worth paying for clean architecture reasons alone.
 
-The teams A possible failure pattern is suffer most from microservices are those that decomposed early, before they had traffic to justify the operational complexity, and before they understood their domain well enough to draw service boundaries that didn't cut across natural seams.
+The teams that suffer most from microservices are often those that decomposed early, before they had traffic to justify the operational complexity, and before they understood their domain well enough to draw service boundaries that didn't cut across natural seams.
 
 ## When Microservices Are Clearly Right
 
@@ -81,11 +81,11 @@ A service boundary is useful when it gives a team a coherent responsibility that
 
 Distributed calls add failure modes that local calls do not have. A request can time out after the remote side has committed a change. Two services can disagree about the current state. A deployment can leave incompatible versions running together. A design therefore needs deadlines, idempotency, compatibility and recovery behavior. These are engineering costs, not an argument that every system should remain a single process.
 
-A modular monolith can be a deliberate intermediate architecture. Separate modules and ownership inside one deployable unit, prevent uncontrolled cross-module data access and observe where change coordination actually becomes expensive. Extract a service when the operational or organizational gain is identifiable. Keep the ability to reverse an unsuccessful extraction by limiting the new service's scope and documenting how data and calls would be reintegrated.
+A modular monolith can be a deliberate intermediate architecture. Separate modules and ownership inside one deployable unit, prevent uncontrolled cross-module data access and observe where change coordination becomes expensive. Extract a service when the operational or organizational gain is identifiable. Keep the ability to reverse an unsuccessful extraction by limiting the new service's scope and documenting how data and calls would be reintegrated.
 
 ## Use an extraction experiment to test the boundary
 
-Choose a capability with a clear owner and a small enough interface to reverse. Record the changes that currently force coordination with other modules or teams. After extraction, measure whether those changes can actually be released independently. If every release still requires a shared database migration and synchronized deployment, the process boundary may have added network failure modes without delivering the intended autonomy.
+Choose a capability with a clear owner and a small enough interface to reverse. Record the changes that currently force coordination with other modules or teams. After extraction, measure whether those changes can be released independently. If every release still requires a shared database migration and synchronized deployment, the process boundary may have added network failure modes without delivering the intended autonomy.
 
 Keep a ledger of remote interactions introduced by the extraction. For each call, record timeout, retry, authentication, authorization and compatibility behavior. For each event, record ordering, duplication and recovery assumptions. A synchronous request that becomes an asynchronous workflow may improve availability while changing the user's completion semantics. Describe that product change explicitly rather than treating it as an implementation detail.
 

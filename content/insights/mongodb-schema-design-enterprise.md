@@ -6,7 +6,7 @@ tags: ["Data Engineering", "MongoDB", "Architecture"]
 format: article
 ---
 
-The most common MongoDB mistake in enterprise applications isn't picking the wrong index type or misconfiguring replication. It's carrying a relational data modelling mindset into a document store. MongoDB's schema flexibility is real, but "flexible" doesn't mean "no design required" — it means the design decisions are yours to make, and the wrong decisions are yours to live with.
+The most common MongoDB mistake in enterprise applications isn't picking the wrong index type or misconfiguring replication. It's carrying a relational data modeling mindset into a document store. MongoDB's schema flexibility is real, but "flexible" doesn't mean "no design required" — it means the design decisions are yours to make, and the wrong decisions are yours to live with.
 
 ## The embed vs. reference decision
 
@@ -42,7 +42,7 @@ Evaluate native time-series collections, individual event documents and bounded 
   hour: ISODate("2026-06-01T14:00:00Z"),
   measurements: [
     { timestamp: ISODate("2026-06-01T14:00:03Z"), value: 42.1 },
-    { timestamp: ISODate("2026-06-01T14:00:18Z"), value: 42.3 },
+    { timestamp: ISODate("2026-06-01T14:01:03Z"), value: 42.3 },
     // ... up to 60 readings per hour
   ],
   count: 60,
@@ -60,9 +60,9 @@ For category trees, organizational charts, or comment threads with nesting, Mong
 
 - *Parent reference*: each document stores its parent's ID. Simple. Traversing to the root is N queries.
 - *Path enumeration*: each document stores its full path (`/electronics/laptops/gaming`). Fast ancestor queries. Path updates require updating all descendants.
-- *Materialized paths with array of ancestors*: each document stores an array of ancestor IDs. Fast queries for all documents in a subtree via `$in` on the array.
+- *Materialized paths with array of ancestors*: each document stores an array of ancestor IDs. An index on that array makes it fast to find every document in a subtree.
 
-For most enterprise use cases (product categories, org charts) with fewer than a few thousand nodes, materialized paths work well and support `$graphLookup` for recursive queries.
+For most enterprise use cases (product categories, org charts) with fewer than a few thousand nodes, a materialized path or an ancestor array works well. If you store only parent references, `$graphLookup` can walk the tree recursively.
 
 **High-volume user activity:**
 
@@ -87,7 +87,7 @@ This bounds document growth while keeping recent activity fast to retrieve.
 
 **Text indexes** vs. regex queries: MongoDB's text indexes are the right tool for full-text search on string fields. A regex query (`{ name: /laptop/i }`) can't use an index efficiently; a text query (`{ $text: { $search: "laptop" } }`) uses the text index. For richer search, evaluate the capabilities of the deployed MongoDB search offering and external engines against relevance, operational and consistency requirements.
 
-**Index on write vs. index on read:** each index adds storage and write-maintenance work; it improves only reads whose access paths can benefit. On write-heavy collections (event logs, time-series, append-only audit tables), be deliberate about index count. On read-heavy collections (product catalogue, user profiles), more indexes are often fine.
+**Index on write vs. index on read:** each index adds storage and write-maintenance work; it improves only reads whose access paths can benefit. On write-heavy collections (event logs, time-series, append-only audit tables), be deliberate about index count. On read-heavy collections (product catalog, user profiles), more indexes are often fine.
 
 ## Transactions: use them, but understand the cost
 
@@ -108,7 +108,7 @@ db.createCollection("orders", {
       bsonType: "object",
       required: ["customerId", "status", "createdAt", "lineItems"],
       properties: {
-        status: { enum: ["pending", "confirmed", "shipped", "delivered", "cancelled"] },
+        status: { enum: ["pending", "confirmed", "shipped", "delivered", "canceled"] },
         lineItems: { bsonType: "array", minItems: 1 }
       }
     }
@@ -116,7 +116,7 @@ db.createCollection("orders", {
 });
 ```
 
-This isn't a substitute for application validation, but it's a last line of defence against malformed data entering your collections.
+This isn't a substitute for application validation, but it's a last line of defense against malformed data entering your collections.
 
 *Reviewing a MongoDB schema design or migrating from relational to document? [Happy to walk through the trade-offs.](/contact/)*
 
@@ -130,7 +130,7 @@ Define monetary precision, currency and rounding policy. A document store does n
 
 ### A hypothetical document-growth budget
 
-Suppose a parent document has a base serialized size of 2 KiB and each embedded child adds approximately 512 bytes. With ten children the estimate is 7 KiB; with one hundred it is 52 KiB; with one thousand it is 502 KiB. The figure uses those arithmetic estimates: 2 + child_count ×0.5 KiB. It omits changing field-name and encoding overhead, so actual BSON size must be measured.
+Suppose a parent document has a base serialized size of 2 KiB and each embedded child adds approximately 512 bytes. With ten children the estimate is 7 KiB; with one hundred it is 52 KiB; with one thousand it is 502 KiB. The figure uses those arithmetic estimates: 2 + child_count × 0.5 KiB. It omits changing field-name and encoding overhead, so actual BSON size must be measured.
 
 The purpose is to expose growth, not to recommend approaching the maximum document limit. A document can become operationally inconvenient well before a hard limit because updates, network transfer, working-set size or contention become expensive. Establish a practical bound from the access pattern and measure serialized sizes at high percentiles. A median document does not protect a few unusually active tenants from hitting a limit.
 
@@ -166,7 +166,7 @@ Implement the smallest representative slice and measure latency, document size a
 
 ### Figure methodology
 
-Synthetic size model:2 KiB fixed parent plus 0.5 KiB per child. Totals for 10,100 and 1,000 children are 7,52 and 502 KiB. Real BSON encoding and update cost must be measured; these estimates are not size-limit recommendations.
+Synthetic size model: a 2 KiB fixed parent plus 0.5 KiB per child. Totals for 10, 100 and 1,000 children are 7, 52 and 502 KiB. Real BSON encoding and update cost must be measured; these estimates are not size-limit recommendations.
 
 | Worked observation | KiB |
 | --- | ---: |

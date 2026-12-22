@@ -6,7 +6,7 @@ tags: ["DevSecOps", "Cloud Architecture"]
 format: article
 ---
 
-Kubernetes networking has three layers that interact: the pod network (how pods communicate), service networking (how services are discovered and load-balanced), and the external network (how traffic enters and leaves the cluster). Understanding all three — and the CNI plugin that implements the pod network — is necessary for reasoning about cluster security.
+Kubernetes networking has three layers that interact: the pod network (how pods communicate), service networking (how services are discovered and load-balanced), and the external network (how traffic enters and leaves the cluster). Understanding all three, and the CNI plugin that implements the pod network, is necessary for reasoning about cluster security.
 
 ## What to measure
 
@@ -69,7 +69,7 @@ The Container Network Interface (CNI) plugin is the network implementation for y
 
 **Calico** enforces Kubernetes NetworkPolicy and offers extended policy resources. Domain-based egress allow rules are a feature of Calico Enterprise and Cloud. Review the [selected product’s policy documentation](https://docs.tigera.io/calico-enterprise/latest/network-policy/domain-based-policy) and test the intended traffic matrix.
 
-**Cilium**: eBPF-based networking. Instead of modifying iptables rules (as most CNIs do), Cilium uses eBPF programs loaded into the Linux kernel. Benefits: measure performance for the selected datapath, configuration, workload and cluster version, L7 policy (allow specific HTTP paths and methods, not just ports), identity-based policy (using Kubernetes labels, not just IPs). Increasingly common in large-scale production deployments.
+**Cilium**: eBPF-based networking. Instead of modifying iptables rules (as most CNIs do), Cilium uses eBPF programs loaded into the Linux kernel. Benefits: L7 policy (allow specific HTTP paths and methods, not just ports) and identity-based policy (using Kubernetes labels, not just IPs). Measure performance for the selected datapath, configuration, workload and cluster version. Increasingly common in large-scale production deployments.
 
 **AWS VPC CNI** gives EKS Pods VPC addresses. Supported versions and configurations can enforce Kubernetes network policies natively. Confirm network policy is enabled for the nodes and workloads you are testing using the [EKS network policy guide](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy.html).
 
@@ -81,7 +81,7 @@ In a microservices cluster, most traffic is east-west: service-to-service within
 
 Service meshes (Istio, Linkerd, Cilium's service mesh mode) address this with mutual TLS (mTLS): each service gets a cryptographic identity, and all service-to-service communication is encrypted and authenticated. The overhead is non-zero (latency, compute for TLS operations) but acceptable for most workloads and significant for security posture.
 
-The alternative — application-level TLS on every service-to-service call — achieves the same security outcome but requires explicit TLS configuration in every service. Service meshes make this automatic.
+The alternative (application-level TLS on every service-to-service call) achieves the same security outcome but requires explicit TLS configuration in every service. Service meshes make this automatic.
 
 ## DNS-based communication and its security implications
 
@@ -115,7 +115,7 @@ Pod policy is directional. Test both the sending workload's egress and the recei
 
 Build a small test matrix in an environment your team owns. An illustrative order service might require one inbound gateway path, two outbound dependency paths, and two name resolution checks for different transports. Add a denied path from a separate approved test identity, a denied destination port, and a denied direct dependency that is unnecessary. Record expected and observed results. In a five-required and three-denied exercise, six or seven correct results out of eight is still a failed policy verification. If a denial coincides with an unavailable endpoint, repeat the test against a healthy fixture to distinguish lack of reachability from lack of service.
 
-Test name resolution through the resolver actually configured in the Pod. TCP can matter alongside UDP. An allow rule for UDP port 53 to any Pod in the system namespace neither identifies the resolver precisely nor limits which names that resolver answers. Some environments use a node-local resolver or other arrangements with distinct policy semantics. Inspect the runtime configuration before restricting DNS. If the requirement is to filter external domains, check for a supported control at the DNS layer or a provider-specific policy feature and test it independently. Standard NetworkPolicy selection by labels and addresses does not filter the DNS query content.
+Test name resolution through the resolver configured in the Pod. TCP can matter alongside UDP. An allow rule for UDP port 53 to any Pod in the system namespace neither identifies the resolver precisely nor limits which names that resolver answers. Some environments use a node-local resolver or other arrangements with distinct policy semantics. Inspect the runtime configuration before restricting DNS. If the requirement is to filter external domains, check for a supported control at the DNS layer or a provider-specific policy feature and test it independently. Standard NetworkPolicy selection by labels and addresses does not filter the DNS query content.
 
 ## Locate failure before changing the policy
 

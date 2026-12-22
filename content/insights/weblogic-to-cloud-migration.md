@@ -6,7 +6,7 @@ tags: ["Java", "WebLogic", "Cloud Migration", "Containers", "Architecture"]
 format: article
 ---
 
-A WebLogic estate may face a planning question: the data center contract is ending, the hardware is aging, or the cloud programme has reached the "hard" workloads — and someone asks what to do with forty domains of WebLogic running applications nobody wants to touch.
+A WebLogic estate may face a planning question: the data center contract is ending, the hardware is aging, or the cloud program has reached the "hard" workloads, and someone asks what to do with forty domains of WebLogic running applications nobody wants to touch.
 
 The honest answer is a portfolio answer. Some workloads may justify rehosting, replatforming, rewriting, retaining, or retirement. The choice depends on evidence and constraints; Kubernetes is one possible target, not a required destination. The following framework sorts workloads into those options without assuming one target fits the estate.
 
@@ -34,7 +34,7 @@ Oracle's **WebLogic Kubernetes Operator** provides supported domain-lifecycle au
 
 Potential benefits include image-based delivery, declarative configuration, and supported scaling workflows. These require implementation, testing, and ongoing platform ownership. WDT models can represent managed configuration in version control, with credentials handled separately and drift checked against the live domain. For estates committed to WebLogic for years but drowning in operational toil, this is a strong middle path.
 
-What to respect: the operator supports relevant lifecycle mechanisms, but stable identity, orderly shutdown, storage, and failure recovery still require a correctly configured deployment — but *your* runbooks, monitoring, and people now need Kubernetes literacy on top of WebLogic literacy, which is a real staffing constraint. JMS with persistent stores needs careful PV design. Licensing obligations depend on the product, contract, deployment, and applicable policies, and autoscaling interacts with that in ways your Oracle account manager will happily explain after the fact. Set resource limits and license boundaries in the same conversation.
+What to respect: the operator supports relevant lifecycle mechanisms, but stable identity, orderly shutdown, storage, and failure recovery still require a correctly configured deployment, but *your* runbooks, monitoring, and people now need Kubernetes literacy on top of WebLogic literacy, which is a real staffing constraint. JMS with persistent stores needs careful PV design. Licensing obligations depend on the product, contract, deployment, and applicable policies, and autoscaling interacts with that in ways your Oracle account manager will happily explain after the fact. Set resource limits and license boundaries in the same conversation.
 
 WDT discovery can help document domain configuration. Review supported attributes, excluded resources, secret placeholders, and external dependencies; a generated model does not establish that every historical change or dependency has been captured.
 
@@ -42,7 +42,7 @@ WDT discovery can help document domain configuration. Review supported attribute
 
 For some long-lived applications, a supported alternative runtime such as Spring Boot, Quarkus, or Helidon may fit the requirements. Compare that work with upgrading or retaining WebLogic; neither frequent change nor container packaging proves that a rewrite is worthwhile.
 
-The translation table is well-worn: servlets and REST endpoints still require dependency, behavior, and deployment validation; EJB session beans become Spring services; WebLogic JMS becomes Kafka or a cloud message service (with an architectural conversation, not a search-and-replace, because distributed destinations and transactional MDBs have different semantics elsewhere); JTA two-phase commit becomes the hard conversation — outbox patterns, sagas, idempotency — and can be a substantial source of rewrite complexity; in-memory session replication becomes stateless tokens or an external session store.
+The translation table is well-worn: servlets and REST endpoints still require dependency, behavior, and deployment validation; EJB session beans become Spring services; WebLogic JMS becomes Kafka or a cloud message service (with an architectural conversation, not a search-and-replace, because distributed destinations and transactional MDBs have different semantics elsewhere); JTA two-phase commit becomes the hard conversation (outbox patterns, sagas, idempotency), and can be a substantial source of rewrite complexity; in-memory session replication becomes stateless tokens or an external session store.
 
 A rewrite can be justified by several factors, including support, security, and business change. Where contracts allow staged replacement, a strangler approach can limit exposure: new capabilities built outside, traffic peeled route by route, the WebLogic footprint shrinking rather than exploding.
 
@@ -53,7 +53,7 @@ An illustrative portfolio sequence:
 1. **Retire first.** An inventory may identify retirement candidates; verify usage, obligations, and dependencies before decommissioning. Retirement still requires dependency, retention, access, and cost verification.
 2. **Rehost the deadline-driven and the frozen.** Consider a supported rehost for a deadline-driven workload when limited transformation satisfies its requirements. Bound scope and reserve time for validation.
 3. **Replatform the WebLogic keepers.** Evaluate the operator for appropriate long-lived workloads when platform skills, storage design, support, and measured delivery benefits justify the added operating model.
-4. **Evaluate redesign where the case is strongest** — compare expected business benefit, remaining lifetime, transition cost, and semantic risk, using staged replacement when feasible.
+4. **Evaluate redesign where the case is strongest**: compare expected business benefit, remaining lifetime, transition cost, and semantic risk, using staged replacement when feasible.
 
 Run independent tracks in parallel only where staffing, shared dependencies, and cutover coordination support it.
 
@@ -61,7 +61,7 @@ Run independent tracks in parallel only where staffing, shared dependencies, and
 
 **The database gravity well.** WebLogic apps are usually Oracle DB apps, and DB latency budgets quietly veto region and provider choices. Test with production-realistic latency before committing an architecture.
 
-**Integration archaeology.** The application inventory is knowable; the *interface* inventory — who calls this, what file drops arrive at 3 AM, which upstream mainframe job breaks if this IP changes — is where timelines go to die. Budget discovery time for it.
+**Integration archaeology.** The application inventory is knowable; the *interface* inventory (who calls this, what file drops arrive at 3 AM, which upstream mainframe job breaks if this IP changes) is where timelines go to die. Budget discovery time for it.
 
 **Performance baselines.** Capture response-time and throughput baselines per application before migrating, or every post-migration complaint becomes unfalsifiable.
 
@@ -113,7 +113,7 @@ Record measured durations for data copy, validation, startup, traffic convergenc
 
 Compare compute, storage, network transfer, licenses, support, platform operation, and migration effort over the same horizon. Include the cost of running both environments during transition. A lower VM price can be offset by managed storage, cross-region traffic, or additional operational staffing. Conversely, a higher infrastructure bill may be acceptable if it supports a valuable reliability or delivery outcome.
 
-Use unit measures when they fit the business, such as cost per completed transaction under a stated workload. Keep absolute spend visible too. A unit cost can fall while total spend rises with demand. Do not count planned headcount reductions as realized savings unless the organization actually changes its spending or redeploys capacity with a documented outcome.
+Use unit measures when they fit the business, such as cost per completed transaction under a stated workload. Keep absolute spend visible too. A unit cost can fall while total spend rises with demand. Do not count planned headcount reductions as realized savings unless the organization changes its spending or redeploys capacity with a documented outcome.
 
 The practical takeaway is to choose per workload, preserve semantics, and rehearse the operational transition. Rehosting, replatforming, and rewriting are tools with different costs and risks. A credible migration plan explains why the selected path fits the application's lifetime, change needs, state, and support constraints, then tests that explanation before relying on it.
 

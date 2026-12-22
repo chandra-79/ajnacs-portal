@@ -6,7 +6,7 @@ tags: ["Cloud Architecture", "DevSecOps"]
 format: article
 ---
 
-There is a specific failure mode in reliability engineering: a system with excellent documentation, comprehensive runbooks, and well-designed redundancy that nonetheless fails catastrophically during an incident — because the failover mechanism has never actually been tested in production.
+There is a specific failure mode in reliability engineering: a system with excellent documentation, comprehensive runbooks, and well-designed redundancy that nonetheless fails catastrophically during an incident, because the failover mechanism has never been tested in production.
 
 Chaos engineering exists to close this gap. Instead of discovering failure behavior during an incident, you engineer controlled failures in a systematic way to validate that your reliability assumptions are correct.
 
@@ -24,7 +24,7 @@ The Netflix Chaos Engineering paper articulated the core idea: deliberately inje
 
 The important distinction: chaos engineering is not random destruction. It is hypothesis-driven experimentation. Before running an experiment, state a specific hypothesis: "We believe that if the database read replica goes down, the application will automatically fail over to the primary with less than 1 second of degradation." Then run the experiment and observe whether the hypothesis holds.
 
-If the hypothesis fails — the application doesn't fail over, or it fails over with 30 seconds of degradation, not 1 second — you have found a reliability gap that needs to be addressed.
+If the hypothesis fails (the application doesn't fail over, or it fails over with 30 seconds of degradation, not 1 second), you have found a reliability gap that needs to be addressed.
 
 ## Starting with steady-state definition
 
@@ -83,9 +83,9 @@ GameDays build confidence in system resilience and build team capability to hand
 
 ## Turn the experiment into a decision
 
-Choose a decision that the team will make from the evidence. If a payment dependency goes slow, the decision may be whether the service can retry within its existing deadline or needs to switch to a pending workflow. Use a representative test environment and a dependency with a controllable simulator for first runs. Define the system and data included in the exercise and the operator who can end it. The principles of chaos engineering describe steady-state behaviour through measurable outputs and emphasise minimising the effect of an experiment on customers. [Principles of Chaos Engineering](https://principlesofchaos.org/)
+Choose a decision that the team will make from the evidence. If a payment dependency goes slow, the decision may be whether the service can retry within its existing deadline or needs to switch to a pending workflow. Use a representative test environment and a dependency with a controllable simulator for first runs. Define the system and data included in the exercise and the operator who can end it. The principles of chaos engineering describe steady-state behavior through measurable outputs and emphasize minimizing the effect of an experiment on customers. [Principles of Chaos Engineering](https://principlesofchaos.org/)
 
-A sample hypothesis reads, “On the test checkout lane, the percentage of accepted test orders confirmed within 2 seconds stays above 99% during slow dependency responses, and each accepted order produces one ledger entry.” The two parts are worth measuring separately. A service that returns a fast acknowledgement while dropping a write will seem healthy on a latency panel. A service that posts duplicates can look healthy on both traffic and success dashboards.
+A sample hypothesis reads, “On the test checkout lane, the percentage of accepted test orders confirmed within 2 seconds stays above 99% during slow dependency responses, and each accepted order produces one ledger entry.” The two parts are worth measuring separately. A service that returns a fast acknowledgment while dropping a write will seem healthy on a latency panel. A service that posts duplicates can look healthy on both traffic and success dashboards.
 
 Write down what counts as an accepted operation. Keep rejected, expired and pending operations in a separate count and show how pending work resolves. Define the observation window before the run. A two-minute sampling window would miss work that accumulates in a ten-minute retry cycle. Measure the point where a customer’s result becomes durable, in addition to the point where the edge responds.
 
@@ -103,8 +103,8 @@ In a rehearsal checklist, include lost telemetry as a stop signal. Confirm that 
 
 ## Finish with recovery evidence and an owned change
 
-Validate side effects using accepted request IDs, compare the ledger and work queue, and sample any work that completed after the fault cleared. Record both accepted orders that were never fulfilled and unrecognised work that appeared without a matching order. Confirm that retries remain bounded when the dependency returns. A queue that eventually drains can still delay time-sensitive work or consume capacity needed for fresh traffic. Separate total recovery time from the time required to finish reconciliation.
+Validate side effects using accepted request IDs, compare the ledger and work queue, and sample any work that completed after the fault cleared. Record both accepted orders that were never fulfilled and unrecognized work that appeared without a matching order. Confirm that retries remain bounded when the dependency returns. A queue that eventually drains can still delay time-sensitive work or consume capacity needed for fresh traffic. Separate total recovery time from the time required to finish reconciliation.
 
-Publish the baseline, exact test boundary, start and abort times, request count, thresholds and outcomes. If the exercise exposes a gap, nominate the owner, make one behavioural change and rerun the same comparison before exercising a second fault. For example, if pending orders cause retry pressure after recovery, validate that progress reporting and retry limits improve together. Include conditions this result leaves open, such as a longer outage, different traffic mix, or a simultaneous dependency failure. That list lets a future reader tell which next experiment is justified by the evidence.
+Publish the baseline, exact test boundary, start and abort times, request count, thresholds and outcomes. If the exercise exposes a gap, nominate the owner, make one behavioral change and rerun the same comparison before exercising a second fault. For example, if pending orders cause retry pressure after recovery, validate that progress reporting and retry limits improve together. Include conditions this result leaves open, such as a longer outage, different traffic mix, or a simultaneous dependency failure. That list lets a future reader tell which next experiment is justified by the evidence.
 
 Keep the dashboard queries and exercise inputs under version control beside the result. An incident reviewer should be able to identify which build, simulator configuration and workload produced the charts. Timestamp manual observations separately so delays in recording an event do not shift the measured timeline.

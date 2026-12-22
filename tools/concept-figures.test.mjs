@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { Resvg } from '@resvg/resvg-js';
 import assert from 'node:assert/strict';
-import { conceptSvg, conceptCsv, conceptDetails, validateConcept } from './concept-figures.mjs';
+import { axisFor, conceptSvg, conceptCsv, conceptDetails, validateConcept } from './concept-figures.mjs';
 import { renderEditorialPng } from './raster-art.mjs';
 
 const figure = { slug: 'worked-unit-cost', kind: 'bar', title: 'Cost for a completed order', unit: 'USD per order', points: [{ label: 'Scenario A', value: .025 }, { label: 'Scenario B', value: .03 }], method: 'Divide 3000 USD by 120000 attempts or 100000 completed orders. Illustrative counts, with the same cost scope.', alt: 'A worked comparison of two denominators.', dataOrigin: 'synthetic', steps: [], studyPaths: ['finops'] };
@@ -61,4 +61,15 @@ test('social chart backgrounds fill the viewport without transparent letterboxin
     const offset = (y * 1200 + x) * 4;
     assert.deepEqual([...bitmap.pixels.subarray(offset, offset + 4)], [243, 246, 250, 255]);
   }
+});
+
+test('chart axes use round steps that reach the largest value', () => {
+  for (const max of [0.05, 0.15, 1, 3, 12, 22, 25, 99, 540, 1200, 52000]) {
+    const { top, ticks } = axisFor(max);
+    assert.ok(top >= max && top <= max * 1.7, `${max} fits under ${top}`);
+    assert.ok(ticks.length >= 3 && ticks.length <= 6);
+    const step = ticks[1];
+    assert.ok([1, 2, 2.5, 5].some(n => Math.abs(step / 10 ** Math.floor(Math.log10(step) + 1e-9) - n) < 1e-6), `step ${step}`);
+  }
+  assert.deepEqual(axisFor(99.95, 'percent of requests').ticks, [0, 25, 50, 75, 100]);
 });

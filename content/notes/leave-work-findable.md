@@ -34,9 +34,9 @@ This also helps people reading under pressure. Someone recovering a service may 
 
 ## Make status visible
 
-Draft, proposed, accepted, superseded, and archived are different states. A polished page does not tell a reader which state it occupies. Neither does the fact that it was shared by a senior person. Status should be explicit when misunderstanding it would change behaviour.
+Draft, proposed, accepted, superseded, and archived are different states. A polished page does not tell a reader which state it occupies. Neither does the fact that it was shared by a senior person. Status should be explicit when misunderstanding it would change behavior.
 
-An accepted decision can also have a review condition. Perhaps it applies until a contract changes or until a test reveals an unmet requirement. Recording that condition gives the future reader a way to recognise when the document deserves attention.
+An accepted decision can also have a review condition. Perhaps it applies until a contract changes or until a test reveals an unmet requirement. Recording that condition gives the future reader a way to recognize when the document deserves attention.
 
 Ownership matters for the same reason. The owner need not be the original author forever. It should be a person or team able to answer whether the material still applies. If no one owns an old instruction, say so and avoid presenting it as a maintained operational route.
 
@@ -44,7 +44,7 @@ For architectural choices, [decision records](https://cognitect.com/blog/2011/11
 
 ## Connect the record to the place people already visit
 
-A beautifully organised folder is not enough if nobody knows to look there. Put the record near the workflow it supports. Link a release decision from the release checklist. Link an onboarding guide from the access request. Link an experiment's method from the chart that reports its outcome.
+A beautifully organized folder is not enough if nobody knows to look there. Put the record near the workflow it supports. Link a release decision from the release checklist. Link an onboarding guide from the access request. Link an experiment's method from the chart that reports its outcome.
 
 A useful test is to start from the reader's problem rather than the author's file location. If someone asks how to recover a failed deployment, where would they naturally begin? Can that entry point lead to the maintained procedure without private knowledge?
 

@@ -14,7 +14,7 @@
 <meta property="og:title" content="Retire a legacy API version without losing callers">
 <meta property="og:description" content="Hypothetical engagement. Preserve compatibility, migrate consumers with evidence, and use traffic logs to decide when retirement is safe.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/legacy-modernisation/api-contract-retirement/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-api-contract-retirement.png?v=f3a0e4b00d3c">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-api-contract-retirement.png?v=95fe6565fb0e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Retirement starts with named callers and versioned contract tests, then waits for evidence that legacy traffic has cleared across the relevant business cycles.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Retire a legacy API version without losing callers">
 <meta name="twitter:description" content="Hypothetical engagement. Preserve compatibility, migrate consumers with evidence, and use traffic logs to decide when retirement is safe.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-api-contract-retirement.png?v=f3a0e4b00d3c">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-api-contract-retirement.png?v=95fe6565fb0e">
 <meta name="twitter:image:alt" content="Retirement starts with named callers and versioned contract tests, then waits for evidence that legacy traffic has cleared across the relevant business cycles.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Retire a legacy API version without losing callers","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Preserve compatibility, migrate consumers with evidence, and use traffic logs to decide when retirement is safe.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/legacy-modernisation/api-contract-retirement/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Retire a legacy API version without losing callers","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Preserve compatibility, migrate consumers with evidence, and use traffic logs to decide when retirement is safe.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/legacy-modernisation/api-contract-retirement/"}</script>
 </head>
 <body class="article-frame" data-topic="Cloud Architecture">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -87,10 +87,10 @@ d.setAttribute('data-theme',t);
 <article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/legacy-modernisation/">Legacy modernisation</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/legacy-modernisation/">Legacy modernization</a></nav>
       <h1 class="h1">Retire a legacy API version without losing callers</h1>
       <p class="lede field-intro">Preserve compatibility, migrate consumers with evidence, and use traffic logs to decide when retirement is safe.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Cloud Architecture"><img src="/assets/cases/api-contract-retirement.png?v=0a94cac8c83d" alt="Retirement starts with named callers and versioned contract tests, then waits for evidence that legacy traffic has cleared across the relevant business cycles." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Cloud Architecture"><img src="/assets/cases/api-contract-retirement.png?v=ab0aed8eeb77" alt="Retirement starts with named callers and versioned contract tests, then waits for evidence that legacy traffic has cleared across the relevant business cycles." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#give-each-caller-an-independently-verifiable-exit-test">Give each caller an independently verifiable exit test</a></li><li><a href="#explain-the-decision-to-keep-the-old-version-available">Explain the decision to keep the old version available</a></li></ol>
@@ -113,14 +113,14 @@ d.setAttribute('data-theme',t);
       <div class="prose"><h2 id="situation-and-scope"><a class="h-anchor" href="#situation-and-scope" aria-hidden="true" tabindex="-1">#</a>Situation and scope</h2>
 <p>A partner API is replacing an ambiguous status field and needs a new response contract. Existing clients continue operating during the change. Define success as all known consumers passing their contracts and no old-version traffic in a window long enough to include monthly or quarterly consumers.</p>
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
-<p>Inventory callers with scoped access logs and named owners. Separate structural compatibility from behaviour: unknown enum values and reordered pagination may still break a caller. Keep the legacy version available, add a new contract and publish fixtures for cancellation, pagination and idempotent retries. Replay representative requests, and let downstream teams sign off on relevant cases.</p>
+<p>Inventory callers with scoped access logs and named owners. Separate structural compatibility from behavior: unknown enum values and reordered pagination may still break a caller. Keep the legacy version available, add a new contract and publish fixtures for cancellation, pagination and idempotent retries. Replay representative requests, and let downstream teams sign off on relevant cases.</p>
 <h2 id="rollout-and-handover"><a class="h-anchor" href="#rollout-and-handover" aria-hidden="true" tabindex="-1">#</a>Rollout and handover</h2>
 <p>Roll out behind a versioned route and monitor consumer-specific errors, latency and old-version calls. Give each owner the deadline and a recovery option. Keep contract negotiation in the gateway until legacy traffic reaches the agreed retirement gate. Return a deliberate retirement response only after the review is complete.</p>
 <h2 id="how-to-read-the-numbers"><a class="h-anchor" href="#how-to-read-the-numbers" aria-hidden="true" tabindex="-1">#</a>How to read the numbers</h2>
 <p>Old-version share falls from 26% to 0.8% across equal synthetic request samples. The 800 remaining requests are enough to hold retirement even though all version-two contracts pass. Investigate batch windows and unknown consumers before disabling the route.</p>
 <h2 id="give-each-caller-an-independently-verifiable-exit-test"><a class="h-anchor" href="#give-each-caller-an-independently-verifiable-exit-test" aria-hidden="true" tabindex="-1">#</a>Give each caller an independently verifiable exit test</h2>
 <p>Use a scoped identifier for each known integration and track its last old-version call, proposed rollout date, responsible owner and contract-test status. Capture a complete pagination walk, including equal sort keys and a boundary after a cancellation. Add a retry fixture that sends the same operation identifier following a lost response. The expected result should match the contract used by the client. Test up-to-date and supported older client versions where both exist. <a href="https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design" rel="noopener" target="_blank">Azure Architecture Center on web API design</a></p>
-<p>A header can announce a retirement date, with documentation and a named escalation channel. The HTTP Sunset field signals the time after which a resource is expected to become unresponsive. Send partner notices through the agreed support channel as well and follow up with owners of active outdated callers. <a href="https://www.rfc-editor.org/rfc/rfc8594" rel="noopener" target="_blank">RFC 8594 on the Sunset HTTP header</a></p>
+<p>A header can announce a retirement date, with documentation and a named escalation channel. The HTTP Sunset field signals the time after which a resource is expected to become unresponsive. Send partner notices through the agreed support channel as well and follow up with owners of active outdated callers. <a href="https://www.rfc-editor.org/rfc/rfc8594.html" rel="noopener" target="_blank">RFC 8594 on the Sunset HTTP header</a></p>
 <h2 id="explain-the-decision-to-keep-the-old-version-available"><a class="h-anchor" href="#explain-the-decision-to-keep-the-old-version-available" aria-hidden="true" tabindex="-1">#</a>Explain the decision to keep the old version available</h2>
 <p>A fall from 26% to 0.8% leaves 800 calls to investigate. The count alone cannot show how many integrations are still relying on that route. Group calls by authorized consumer and business function and examine them across the billing or batch cycle identified during planning. A synthetic check can be separated from live demand when its identity has been verified. A small remaining integration can still depend on essential quarterly processing. Record coverage of such windows and the owner who approved retirement after the gate passes.</p>
 </div>
@@ -150,7 +150,7 @@ d.setAttribute('data-theme',t);
     <h2 class="h3">Study this in more depth</h2>
     <ul class="series-list"><li><a href="/deep-dives/networks/">Networks and workload isolation <span>· Levels 2–4</span></a></li></ul>
   </nav>
-      <div class="row"><a class="btn btn-ghost" href="/case-studies/legacy-modernisation/">More legacy modernisation scenarios</a><a class="btn" href="/contact/">Discuss a similar engagement</a></div>
+      <div class="row"><a class="btn btn-ghost" href="/case-studies/legacy-modernisation/">More legacy modernization scenarios</a><a class="btn" href="/contact/">Discuss a similar engagement</a></div>
     </div>
     <aside class="writing-promos" aria-label="Promotions" data-ad-slot="case-study-rail">
   <p class="promo-label">From our projects</p>
@@ -215,7 +215,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

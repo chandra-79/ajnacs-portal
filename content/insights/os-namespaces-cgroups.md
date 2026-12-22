@@ -8,7 +8,7 @@ seriesOrder: 24
 format: article
 ---
 
-Containers are not a Linux feature. There is no `container` system call. What containers are is a combination of two existing kernel primitives — namespaces and cgroups — wrapped in a user-space runtime. Understanding these primitives explains why containers work, what their security boundaries actually are, and what happens when they fail.
+Containers are not a Linux feature. There is no `container` system call. What containers are is a combination of two existing kernel primitives (namespaces and cgroups) wrapped in a user-space runtime. Understanding these primitives explains why containers work, what their security boundaries are, and what happens when they fail.
 
 ## What to measure
 

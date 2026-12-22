@@ -6,9 +6,9 @@ tags: ["Java", "WebLogic", "Middleware", "Automation", "Platform Engineering"]
 format: article
 ---
 
-A long-lived WebLogic estate can accumulate a directory — usually called `scripts`, sometimes `bin`, occasionally `DO_NOT_DELETE` — holding years of WLST: Jython files with hardcoded passwords, copy-pasted connection blocks, and comments in three languages. The scripts work, mostly, which is why they never get replaced. But "works, mostly" is a fragile foundation for the thing these scripts actually are: the configuration management system for your most critical middleware.
+A long-lived WebLogic estate can accumulate a directory (usually called `scripts`, sometimes `bin`, occasionally `DO_NOT_DELETE`) holding years of WLST: Jython files with hardcoded passwords, copy-pasted connection blocks, and comments in three languages. The scripts work, mostly, which is why they never get replaced. But "works, mostly" is a fragile foundation for the thing these scripts actually are: the configuration management system for your most critical middleware.
 
-WLST deserves to be treated as what it became by accident — infrastructure as code — and it rewards the same disciplines. Here's how to run it that way.
+WLST deserves to be treated as what it became by accident (infrastructure as code), and it rewards the same disciplines. Here's how to run it that way.
 
 ## The tool, honestly described
 
@@ -16,7 +16,7 @@ WLST is a Jython (Python-on-JVM) shell wrapping WebLogic's JMX MBean trees. WLST
 
 **Offline mode** manipulates a domain's configuration *files* directly — no running server needed. This is how you create domains from templates, and it's the right mode for initial domain builds. Its model is a filesystem-like tree of config sections, and its coverage has gaps (some subsystems configure poorly offline).
 
-**Online mode** connects to a running admin server and works against the live MBean trees. Online mode supports many post-creation configuration and runtime tasks; some changes still require offline work or a restart according to the version-specific guidance. Online mode exposes configuration and runtime MBean operations — and the crucial edit workflow: `edit()`, `startEdit()`, make changes, `save()`, `activate()`. The edit workflow manages configuration changes and locks; failure handling must account for session ownership, saved changes, activation state, and timeouts. Mutating scripts should manage their own edit-session lifecycle deliberately; read-only scripts do not necessarily need an edit session.
+**Online mode** connects to a running admin server and works against the live MBean trees. Online mode supports many post-creation configuration and runtime tasks; some changes still require offline work or a restart according to the version-specific guidance. Online mode exposes configuration and runtime MBean operations, and the crucial edit workflow: `edit()`, `startEdit()`, make changes, `save()`, `activate()`. The edit workflow manages configuration changes and locks; failure handling must account for session ownership, saved changes, activation state, and timeouts. Mutating scripts should manage their own edit-session lifecycle deliberately; read-only scripts do not necessarily need an edit session.
 
 ## The architecture: three layers, not one pile
 
@@ -28,11 +28,11 @@ The transformation from snippet-pile to system is structural. The layout that wo
 
 **Layer 3 — thin entry-point scripts.** `build_domain.py`, `configure_resources.py`, `deploy_app.py` — each a page of orchestration calling the library with an environment file. These are what CI/CD invokes.
 
-Nonsecret source and desired configuration live in version control; changes go through review; and the pipeline — not a human at a terminal — runs the scripts. At that point you have GitOps-shaped middleware management, a decade before your estate gets to Kubernetes.
+Nonsecret source and desired configuration live in version control; changes go through review; and the pipeline, not a human at a terminal, runs the scripts. At that point you have GitOps-shaped middleware management, a decade before your estate gets to Kubernetes.
 
 ## Domain builds: the idempotent-from-template pattern
 
-The highest-value WLST automation is the one most estates never build: **the domain that can be recreated from scratch, unattended.** The pattern: start from a template (`selectTemplate`/`readTemplate` offline — the base WLS template plus any layered ones), script the topology (admin server, machines, managed servers, clusters — all from the environment data file), write the domain, then start the admin server and run the online resource configuration against it. Wrapped in a pipeline job, this gives you: disposable test domains built on a chosen cadence, with separate comparisons needed to detect production drift, a repeatable starting point for recovery, whose duration must be measured in rehearsal, and — quietly the biggest one — *a useful executable configuration record*, when their scope is complete and actual state is checked against them.
+The highest-value WLST automation is the one most estates never build: **the domain that can be recreated from scratch, unattended.** The pattern: start from a template (`selectTemplate`/`readTemplate` offline — the base WLS template plus any layered ones), script the topology (admin server, machines, managed servers, clusters — all from the environment data file), write the domain, then start the admin server and run the online resource configuration against it. Wrapped in a pipeline job, this gives you: disposable test domains built on a chosen cadence, with separate comparisons needed to detect production drift, a repeatable starting point for recovery, whose duration must be measured in rehearsal, and (quietly the biggest one) *a useful executable configuration record*, when their scope is complete and actual state is checked against them.
 
 Two useful rules for the build scripts. **Never encode secrets** — the scripts take credential file paths; the pipeline fetches from the vault and injects. And **validate at the end**: the build isn't done when scripts exit zero, but when a verification pass confirms the expected MBeans exist with expected values — a `verify.py` that asserts the environment file against the live domain, reusable anytime as a drift check.
 
@@ -44,11 +44,11 @@ A note on error handling, because Jython's age shows here: WLST failures surface
 
 ## Where the REST API fits (and where WLST still wins)
 
-WebLogic provides version-dependent REST management capabilities over HTTP. They can fit pipeline integrations without a Jython client runtime, but command coverage, authentication, TLS, and credential handling still require review. Compare REST, WLST, and WDT against the operations the workflow actually needs rather than assuming one interface is universally preferable.
+WebLogic provides version-dependent REST management capabilities over HTTP. They can fit pipeline integrations without a Jython client runtime, but command coverage, authentication, TLS, and credential handling still require review. Compare REST, WLST, and WDT against the operations the workflow needs rather than assuming one interface is universally preferable.
 
 WLST retains three durable advantages: **offline domain creation** (REST needs a running server; WLST creates the universe), **operation coverage** (some required tasks may be available through WLST but not the selected REST interface), and **the installed base** — your existing library, your team's fluency. The pragmatic posture: REST for deployment and simple lifecycle operations from pipelines; WLST for domain builds, complex configuration, and interrogation; both fed by the same environment data files so there's one source of truth about what an environment should look like.
 
-WDT — WebLogic Deploy Tooling — deserves the final mention: it's the modern, declarative evolution of exactly this article's philosophy (YAML domain models, discovery of existing domains into models, the foundation of WebLogic-on-Kubernetes). If your estate is heading toward containers, invest new effort in WDT models and keep WLST for the glue. If it's staying on VMs for years, a disciplined WLST library remains a useful investment when the measured recurring work and maintenance cost justify it — because it converts your most experienced administrator's knowledge from a retirement risk into a git repository.
+WDT (WebLogic Deploy Tooling) deserves the final mention: it's the modern, declarative evolution of exactly this article's philosophy (YAML domain models, discovery of existing domains into models, the foundation of WebLogic-on-Kubernetes). If your estate is heading toward containers, invest new effort in WDT models and keep WLST for the glue. If it's staying on VMs for years, a disciplined WLST library remains a useful investment when the measured recurring work and maintenance cost justify it, because it converts your most experienced administrator's knowledge from a retirement risk into a git repository.
 
 ## Treat desired configuration and runtime state separately
 

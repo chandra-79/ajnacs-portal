@@ -6,7 +6,7 @@ tags: ["Data Engineering", "Cloud Architecture"]
 format: article
 ---
 
-Database replication is often configured with a default setup — one primary, one replica — without clear thinking about whether the goal is availability, read scaling, geographic distribution, or disaster recovery. Different goals require different configurations, and the default is frequently suboptimal for the actual need.
+Database replication is often configured with a default setup (one primary, one replica) without clear thinking about whether the goal is availability, read scaling, geographic distribution, or disaster recovery. Different goals require different configurations, and the default is frequently suboptimal for the actual need.
 
 ## What to measure
 
@@ -64,7 +64,7 @@ Cloud-managed databases abstract much of the replication complexity:
 
 **GCP Cloud SQL**: similar primary-standby configuration with automatic failover within a region.
 
-Managed replication can remove some operating work. Establish RPO and RTO for your workload and failure boundaries, including impaired dependency zones. Read [AWS’s Aurora MySQL recovery guidance](https://docs.aws.amazon.com/whitepapers/latest/amazon-aurora-mysql-db-admin-handbook/designing-for-fault-tolerance-and-quick-recovery.html) and treat component failover and application recovery as separate measurements.
+Managed replication can remove some operating work. Establish RPO and RTO for your workload and failure boundaries, including impaired dependency zones. Read [AWS’s Aurora high-availability guidance](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html) and treat component failover and application recovery as separate measurements.
 
 ## Choosing the right configuration
 
@@ -82,7 +82,7 @@ The answers map to a specific configuration. A workload requiring zero data loss
 
 ## Follow a write through the replication pipeline
 
-Write down the guarantee for each read path before drawing the topology. A catalogue can show a price from a few seconds ago if the checkout rechecks it. An account screen reached directly after a password change has a different requirement. It may need to observe that specific transaction even when the usual replica is behind. A reporting query may allow ten minutes of staleness but must reconcile totals against a named cutoff. These are three different routing decisions even when the same database fleet supports them.
+Write down the guarantee for each read path before drawing the topology. A catalog can show a price from a few seconds ago if the checkout rechecks it. An account screen reached directly after a password change has a different requirement. It may need to observe that specific transaction even when the usual replica is behind. A reporting query may allow ten minutes of staleness but must reconcile totals against a named cutoff. These are three different routing decisions even when the same database fleet supports them.
 
 For PostgreSQL physical replication, inspect how far a standby has acknowledged receipt, written WAL, flushed it and replayed it. `pg_stat_replication` reports write, flush and replay locations for the standbys connected to that server. Gaps between stages distinguish a slow network or receiver from slow application of already durable WAL. A byte gap measures WAL distance. Its conversion to seconds depends on recent WAL generation and the replica’s apply rate. The lag timing fields measure the delay of observed WAL activity and can become null on idle systems. They are a poor substitute for probing the freshness of actual data. [PostgreSQL replication statistics](https://www.postgresql.org/docs/18/monitoring-stats.html)
 
@@ -96,11 +96,11 @@ A team that needs to retain more read traffic on replicas can track a replicatio
 
 Observe the percentage of requests that use the fallback and the increase in writer connections. An apparently responsive confirmation page can still hide a degraded replica if every request silently lands on the writer. Track fallback explicitly and bound the total fallback concurrency. When the standby catches up, send traffic back gradually and keep checking freshness while connections churn.
 
-## Match promotion to the acknowledgement policy
+## Match promotion to the acknowledgment policy
 
-With PostgreSQL synchronous replication configured, the selected commit mode determines what the client’s success means. `synchronous_commit = on` waits for an acknowledgement that the selected synchronous standby or standbys flushed the commit record. `remote_write` waits until the standby operating system receives the write, which does not promise survival of a standby OS crash. `remote_apply` additionally waits for replay so a new standby snapshot can see the committed work. Check the transaction’s effective setting and the selection policy in `synchronous_standby_names`. Waiting for one synchronous copy does not justify promoting a separate asynchronous copy. [PostgreSQL WAL settings](https://www.postgresql.org/docs/18/runtime-config-wal.html) · [Replication configuration](https://www.postgresql.org/docs/18/runtime-config-replication.html)
+With PostgreSQL synchronous replication configured, the selected commit mode determines what the client’s success means. `synchronous_commit = on` waits for an acknowledgment that the selected synchronous standby or standbys flushed the commit record. `remote_write` waits until the standby operating system receives the write, which does not promise survival of a standby OS crash. `remote_apply` additionally waits for replay so a new standby snapshot can see the committed work. Check the transaction’s effective setting and the selection policy in `synchronous_standby_names`. Waiting for one synchronous copy does not justify promoting a separate asynchronous copy. [PostgreSQL WAL settings](https://www.postgresql.org/docs/18/runtime-config-wal.html) · [Replication configuration](https://www.postgresql.org/docs/18/runtime-config-replication.html)
 
-Agree on what happens when the synchronous acknowledgement cannot arrive. A strict availability policy may leave writes waiting until quorum recovers. A controlled change to asynchronous acknowledgement can restore throughput, but changes the loss exposure and needs visible approval, timing and reconciliation. Use a test where the standby can still answer queries while it can no longer acknowledge WAL promptly. That separates a green instance check from the capability that the write contract actually needs.
+Agree on what happens when the synchronous acknowledgment cannot arrive. A strict availability policy may leave writes waiting until quorum recovers. A controlled change to asynchronous acknowledgment can restore throughput, but changes the loss exposure and needs visible approval, timing and reconciliation. Use a test where the standby can still answer queries while it can no longer acknowledge WAL promptly. That separates a green instance check from the capability that the write contract needs.
 
 ## Reconcile acknowledged work after a promotion
 

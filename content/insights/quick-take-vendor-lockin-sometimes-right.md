@@ -22,7 +22,7 @@ The principle is sound as a concern. Applied without analysis, it produces bad d
 
 A deliberate lock-in decision has three components:
 
-1. **Acknowledgement.** The team knows this is a lock-in. It is written down. Future engineers joining the team understand the dependency.
+1. **Acknowledgment.** The team knows this is a lock-in. It is written down. Future engineers joining the team understand the dependency.
 
 2. **Cost estimation.** Someone has estimated what migration would cost. Not in detail, but in order of magnitude. Weeks? Months? Years? This informs the risk.
 

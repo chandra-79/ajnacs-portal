@@ -7,7 +7,7 @@ format: note
 derived: true
 ---
 
-The first hire can strongly influence the standards later engineers inherit. The practices they introduced, the patterns they chose, the corners they cut — these become the baseline that the team normalises. Engineers three through ten inherit the architecture the first engineer built, the testing practices they established, and the on-call culture they modelled.
+The first hire can strongly influence the standards later engineers inherit. The practices they introduced, the patterns they chose, the corners they cut — these become the baseline that the team normalizes. Engineers three through ten inherit the architecture the first engineer built, the testing practices they established, and the on-call culture they modeled.
 
 This is why the first engineering hire deserves a different level of deliberation than the fifth or the tenth. The fifth engineer joins a functioning team with established practices and can adapt to them. The first engineer creates the practices.
 

@@ -47,7 +47,7 @@ This is particularly useful for multi-cloud Kubernetes management. An EKS cluste
 
 The strongest current use case for Arc is governance at scale across hybrid environments.
 
-Azure Policy applied through Arc can assess configuration compliance across your entire estate — Azure VMs, on-premises servers, other cloud providers — from a single policy assignment. Compliance reports show which resources are compliant across all environments.
+Azure Policy applied through Arc can assess configuration compliance across your entire estate (Azure VMs, on-premises servers, other cloud providers) from a single policy assignment. Compliance reports show which resources are compliant across all environments.
 
 Defender for Cloud security score extends to Arc-enrolled machines. You get a unified security posture view that includes your data center alongside your cloud environments.
 

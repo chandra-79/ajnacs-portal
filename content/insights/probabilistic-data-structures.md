@@ -6,7 +6,7 @@ tags: ["Algorithms", "Distributed Systems", "Performance", "Data Engineering", "
 format: article
 ---
 
-There's a family of data structures built on a bargain most engineers never consciously accept, even while operating systems full of them: **give up exactness — in a precisely bounded way — and questions that require gigabytes collapse into kilobytes.** How many distinct users this month? Is this URL in the malware set? What's the p99 latency across a billion requests? Answered exactly, each demands memory proportional to the data; answered *probabilistically*, each fits in a structure smaller than this article — with error bars you chose in advance. These structures hide inside Redis, Cassandra, ClickHouse, your CDN, and your observability stack, and knowing the four workhorses converts both design reviews and vendor documentation from magic to mechanism.
+There's a family of data structures built on a bargain most engineers never consciously accept, even while operating systems full of them: **give up exactness, in a precisely bounded way, and questions that require gigabytes collapse into kilobytes.** How many distinct users this month? Is this URL in the malware set? What's the p99 latency across a billion requests? Answered exactly, each demands memory proportional to the data; answered *probabilistically*, each fits in a structure smaller than this article — with error bars you chose in advance. These structures hide inside Redis, Cassandra, ClickHouse, your CDN, and your observability stack, and knowing the four workhorses converts both design reviews and vendor documentation from magic to mechanism.
 
 ## Bloom filters: "definitely not" as a superpower
 
@@ -32,7 +32,7 @@ The meta-point for the design review: exactness is a *requirement to be justifie
 
 ## Decide which wrong answer the system can tolerate
 
-Approximation is a property of a particular query, not a licence to make every result imprecise. A membership prefilter can tolerate false positives when they cause an extra exact lookup. An access-control decision cannot treat “probably present” as authorisation. A cardinality estimate may be useful for capacity planning while the underlying records still require exact accounting.
+Approximation is a property of a particular query, not a license to make every result imprecise. A membership prefilter can tolerate false positives when they cause an extra exact lookup. An access-control decision cannot treat “probably present” as authorization. A cardinality estimate may be useful for capacity planning while the underlying records still require exact accounting.
 
 Write the consequence of each error before choosing a structure. For a fictional document archive, a Bloom filter can avoid a database query when a checksum is definitely absent from the complete inserted set. A positive result triggers the database check. If the filter is stale and missing recent inserts, even a negative result is no longer authoritative about the current database. The mathematical guarantee applies to the filter's own correctly maintained set.
 
@@ -44,17 +44,17 @@ For the standard approximate analysis, let m be the number of bits, n the insert
 
 Use synthetic inputs m = 10,000 bits and k = 7. With n = 1,000 inserted items, the approximation gives about 0.82% false positives. At n = 2,000 it gives about 13.78%. The chart compares those two modeled probabilities. The filter size is 1,250 raw bytes before implementation metadata, and the second case deliberately overfills the original planning capacity.
 
-The difference illustrates why population growth matters. A fixed bit array does not maintain the same error rate as more items are inserted. A scalable implementation may allocate additional filters, changing memory use and query behaviour. Check the chosen library's contract rather than assuming the textbook fixed-size model applies unchanged.
+The difference illustrates why population growth matters. A fixed bit array does not maintain the same error rate as more items are inserted. A scalable implementation may allocate additional filters, changing memory use and query behavior. Check the chosen library's contract rather than assuming the textbook fixed-size model applies unchanged.
 
 ## Conditional probability changes the meaning of a hit
 
-Suppose only one in a thousand queried keys is actually present, while the filter's false-positive rate for absent keys is 1%. Among 100,000 hypothetical queries, about 100 are true members and 99,900 are absent. The expected false positives are about 999, so only about 100 / 1,099, or 9.1%, of positive answers correspond to actual members under this simplified model.
+Suppose only one in a thousand queried keys is present, while the filter's false-positive rate for absent keys is 1%. Among 100,000 hypothetical queries, about 100 are true members and 99,900 are absent. The expected false positives are about 999, so only about 100 / 1,099, or 9.1%, of positive answers correspond to actual members under this simplified model.
 
 This does not contradict the 1% false-positive rate. The denominator differs: the rate applies to absent queries, while the positive predictive value depends on prevalence. This is why a filter hit should trigger an exact check rather than be described to users as “99% certain to exist.” Query distribution matters as much as the configured error target.
 
 ## Distinguish estimator error from a hard bound
 
-HyperLogLog's standard error is a statistical characteristic under its assumptions, not a promise that every estimate lies within a fixed percentage. Implementation details, precision, hash quality, and cardinality regime affect behaviour. Compatible sketches can be merged without retaining original identifiers, but the resulting count remains an estimate.
+HyperLogLog's standard error is a statistical characteristic under its assumptions, not a promise that every estimate lies within a fixed percentage. Implementation details, precision, hash quality, and cardinality regime affect behavior. Compatible sketches can be merged without retaining original identifiers, but the resulting count remains an estimate.
 
 Merge only structures with compatible precision, hashing, representation, and semantics. A daily unique-user sketch and a daily unique-session sketch cannot meaningfully be combined just because both use HyperLogLog. Distinct counts also cannot generally be subtracted to recover intersections or deletions. Decide how window expiry and corrections are represented before adopting the structure.
 
@@ -62,7 +62,7 @@ A count-min sketch supports frequency estimates for supplied keys under a nonneg
 
 ## Percentile summaries have different guarantees
 
-A t-digest, DDSketch, fixed histogram, and HDR-style histogram are not interchangeable names for the same error contract. Some designs emphasise rank accuracy, others relative value error or configured bucket resolution. Tail behaviour and merge effects depend on the algorithm and implementation. Read the actual guarantee before using a sketch to make a threshold decision.
+A t-digest, DDSketch, fixed histogram, and HDR-style histogram are not interchangeable names for the same error contract. Some designs emphasize rank accuracy, others relative value error or configured bucket resolution. Tail behavior and merge effects depend on the algorithm and implementation. Read the actual guarantee before using a sketch to make a threshold decision.
 
 For a latency objective defined as a fraction of requests below 300 milliseconds, a histogram with an exact boundary at 300 milliseconds can directly count compliant requests within the instrument's semantics. An estimated p99 answers a different question. Do not replace the objective's required count with a percentile merely because the dashboard makes it convenient.
 

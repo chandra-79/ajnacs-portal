@@ -58,7 +58,7 @@ Record the final classification and the action taken. If a change is expected, a
 
 ### Figure methodology
 
-Synthetic model:1000×0.10=$100;1200×0.12=$144. Quantity-first bridge:(1200−1000)×0.10=$20;1200×(0.12−0.10)=$24. Components sum to $44; bridge order is explicit.
+Synthetic model: 1000 × 0.10 = $100; 1200 × 0.12 = $144. Quantity-first bridge: (1200−1000) × 0.10 = $20; 1200 × (0.12−0.10) = $24. Components sum to $44; bridge order is explicit.
 
 | Worked observation | USD |
 | --- | ---: |

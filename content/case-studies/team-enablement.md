@@ -9,7 +9,7 @@
 
 ### Situation and scope
 
-A team can apply a manifest in a prepared demo. The organisation wants learners to investigate and restore a service independently. Success requires a healthy application response, the intended previous image and an incident note that shows how the learner verified recovery. Use an isolated namespace and a 20-minute scored exercise.
+A team can apply a manifest in a prepared demo. The organization wants learners to investigate and restore a service independently. Success requires a healthy application response, the intended previous image and an incident note that shows how the learner verified recovery. Use an isolated namespace and a 20-minute scored exercise.
 
 ### Plan and execution
 
@@ -46,7 +46,7 @@ An operations team resolves incidents but leaves callers guessing who owns commu
 
 ### Plan and execution
 
-Give participants only the initial alert. Use scripted injects with a noisy dashboard and an uncertain dependency. Have one person coordinate, one person investigate, and one person communicate. Score direct observations, assignment of responsibilities and explicit decisions separately from the technical fix. Repeat the exercise with a different fault so participants cannot memorise the answer.
+Give participants only the initial alert. Use scripted injects with a noisy dashboard and an uncertain dependency. Have one person coordinate, one person investigate, and one person communicate. Score direct observations, assignment of responsibilities and explicit decisions separately from the technical fix. Repeat the exercise with a different fault so participants cannot memorize the answer.
 
 ### Rollout and handover
 
@@ -120,7 +120,7 @@ Assess each learner on a fresh repository with permissions limited to that exerc
 
 ### How to read the numbers
 
-Use fourteen paired learner attempts with equivalent workflows. Test time excludes running the later deployment exercise and measures the wait for the first useful result. An organisation would track production change and recovery measures separately.
+Use fourteen paired learner attempts with equivalent workflows. Test time excludes running the later deployment exercise and measures the wait for the first useful result. An organization would track production change and recovery measures separately.
 
 ### Freeze the candidate and replay the decision
 
@@ -182,7 +182,7 @@ Give mixed-discipline groups a scenario with incomplete demand figures and an av
 
 ### Rollout and handover
 
-Start with an accessible repository and a durable decision index. Ask an owner to close, supersede or reopen a record when its trigger fires. Leave anonymised exercise material, a rubric and example review comments. Score how long a different reviewer needs to recover the decision and consequence.
+Start with an accessible repository and a durable decision index. Ask an owner to close, supersede or reopen a record when its trigger fires. Leave anonymized exercise material, a rubric and example review comments. Score how long a different reviewer needs to recover the decision and consequence.
 
 ### How to read the numbers
 
@@ -190,7 +190,7 @@ Each round has 18 synthetic decision records, scored against the same rubric. Th
 
 ### Compare alternatives under the same constraint
 
-Give both groups the same fictional situation. A reporting service needs a recoverable data copy and has a nightly period of low traffic. One viable design favours a simpler restore procedure. Another pays for a warm replacement that can accept traffic sooner. Ask the groups to state how much data loss and downtime the service can tolerate. If nobody has that information, list it as missing and plan a way to obtain it. Each record should name the people who bear the extra cost or operational work, and an observation that could make the less attractive option preferable.
+Give both groups the same fictional situation. A reporting service needs a recoverable data copy and has a nightly period of low traffic. One viable design favors a simpler restore procedure. Another pays for a warm replacement that can accept traffic sooner. Ask the groups to state how much data loss and downtime the service can tolerate. If nobody has that information, list it as missing and plan a way to obtain it. Each record should name the people who bear the extra cost or operational work, and an observation that could make the less attractive option preferable.
 
 ### Give a future reviewer something to test
 
@@ -215,7 +215,7 @@ Provide a service map and two candidate allocation drivers. Ask learners to prov
 
 ### Rollout and handover
 
-Give one checkable dataset and one unseen transfer exercise. Leave a renamed CSV with definitions, formula calculations and validation checks. The owner should update the example when source billing columns or allocation policy change. Include a check that forecasts and chargeback use authorised policy.
+Give one checkable dataset and one unseen transfer exercise. Leave a renamed CSV with definitions, formula calculations and validation checks. The owner should update the example when source billing columns or allocation policy change. Include a check that forecasts and chargeback use authorized policy.
 
 ### How to read the numbers
 
@@ -240,7 +240,7 @@ Hand over the unmodified fixture, the allocation rules and effective date, a ver
 
 ### Situation and scope
 
-A new on-call rotation inherits a repeated operational task. Train operators to recognise eligible cases, verify effects and know when to escalate. Require the attempt record to show who acted, the chosen scope and a check of the downstream state. Seed cases where the correct action is to stop and escalate.
+A new on-call rotation inherits a repeated operational task. Train operators to recognize eligible cases, verify effects and know when to escalate. Require the attempt record to show who acted, the chosen scope and a check of the downstream state. Seed cases where the correct action is to stop and escalate.
 
 ### Plan and execution
 
@@ -256,7 +256,7 @@ The simulations have 24 tasks per round, including tasks for which the checked r
 
 ### Design cases where a stop is the right result
 
-Give the learner fictional cases with the same visible symptom and different downstream states. In a normal case, the task has never been applied to the target and the expected state is clear. A second case can show a completed first step and a missing acknowledgement. A third can present conflicting evidence about the target. Ask the learner to read back the scope and the last known safe state before acting. In the ambiguous case, award credit for preserving evidence and escalating rather than repeating an operation without knowing its effect.
+Give the learner fictional cases with the same visible symptom and different downstream states. In a normal case, the task has never been applied to the target and the expected state is clear. A second case can show a completed first step and a missing acknowledgment. A third can present conflicting evidence about the target. Ask the learner to read back the scope and the last known safe state before acting. In the ambiguous case, award credit for preserving evidence and escalating rather than repeating an operation without knowing its effect.
 
 ### Measure both completion and what it took to get there
 

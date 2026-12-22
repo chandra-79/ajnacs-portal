@@ -12,7 +12,7 @@ This is widely agreed upon. It is also, in practice, inconsistently applied. The
 
 ## What blameless actually means
 
-Blameless does not mean consequence-free. It means that the investigation focuses on systemic factors rather than individual fault. An engineer who deletes a production database is not absolved of professional responsibility — but the post-mortem asks why it was possible to delete a production database with a single command rather than focusing on the individual who did it.
+Blameless does not mean consequence-free. It means that the investigation focuses on systemic factors rather than individual fault. An engineer who deletes a production database is not absolved of professional responsibility, but the post-mortem asks why it was possible to delete a production database with a single command rather than focusing on the individual who did it.
 
 The useful question is: what would have to be true for another engineer, with different experience or context, to make the same mistake? If the answer is "very easily true," the system has a problem that transcends the individual.
 
@@ -32,7 +32,7 @@ The failure mode is when "blameless" becomes "nobody is accountable for anything
 
 ## The environment that makes blameless possible
 
-Blameless post-mortems require psychological safety. Engineers must believe that reporting honestly about what happened — including their own errors — will not result in punitive consequences. If the last engineer who wrote a candid post-mortem was informally penalized, the next post-mortem will be sanitized.
+Blameless post-mortems require psychological safety. Engineers must believe that reporting honestly about what happened, including their own errors, will not result in punitive consequences. If the last engineer who wrote a candid post-mortem was informally penalized, the next post-mortem will be sanitized.
 
 Signals worth examining when discussing psychological safety:
 - Engineers voluntarily report near-misses that had no customer impact
@@ -93,7 +93,7 @@ Prepare a concise record containing impact, timeline, evidence links, contributi
 
 Choose a review time that preserves useful memory while respecting responder recovery and evidence collection. A rigid deadline can be counterproductive after an exhausting event. Follow up on actions according to their risk and dependencies. The person accountable for progress may coordinate several contributors; ownership should clarify responsibility without implying that one person must do every task.
 
-Search prior reviews for the same mechanism, then ask whether previous actions addressed it, were never completed, or were bypassed by a new path. Repeated incidents do not automatically mean people ignored the lesson. They may reveal that the original model was incomplete. The goal is a learning system that changes its explanations when new evidence arrives and verifies whether chosen improvements actually work.
+Search prior reviews for the same mechanism, then ask whether previous actions addressed it, were never completed, or were bypassed by a new path. Repeated incidents do not automatically mean people ignored the lesson. They may reveal that the original model was incomplete. The goal is a learning system that changes its explanations when new evidence arrives and verifies whether chosen improvements work.
 
 ## Sources and further reading
 

@@ -228,7 +228,7 @@ type ls                          # shows whether it's an alias, function, or bin
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The next lesson covers the text processing tools — `grep`, `sed`, `awk`, `cut`, and `sort` — that let you extract and transform data from any text stream on the command line.
+The next lesson covers the text processing tools (`grep`, `sed`, `awk`, `cut`, and `sort`) that let you extract and transform data from any text stream on the command line.
 
 ## Understand expansion before automating a command
 
@@ -281,7 +281,7 @@ Opening an output file with the greater-than operator can truncate it before the
 
 Redirection order also matters. Sending standard output to a file and then duplicating standard error to that descriptor differs from duplicating standard error first and redirecting output afterward. When a diagnostic command mixes data and warnings, keep the streams separate if downstream processing expects only data. Discarding standard error may make a report look clean while hiding incomplete input.
 
-A privileged command does not automatically make the shell's redirection privileged. For example, sudo affects the process it launches, while the current shell normally opens a redirected file. Use an approved method for privileged file changes and understand which component owns the write. Do not solve a permission error by launching an unrestricted root shell unless that authority is actually needed.
+A privileged command does not automatically make the shell's redirection privileged. For example, sudo affects the process it launches, while the current shell normally opens a redirected file. Use an approved method for privileged file changes and understand which component owns the write. Do not solve a permission error by launching an unrestricted root shell unless that authority is needed.
 
 ## Build scripts around a narrow filesystem scope
 

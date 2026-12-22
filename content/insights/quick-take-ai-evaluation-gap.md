@@ -50,7 +50,7 @@ Code can validate a schema, enforce a numerical range, check that a cited source
 
 If an LLM judge is used, supply a narrow criterion and test it against human-labeled examples. Include verbose wrong answers, concise correct answers, and answers containing attempts to influence the judge. Keep the judge configuration stable during a release comparison. A change in the judge can move the score while the application remains unchanged.
 
-For the lab, create a CSV with case ID, slice, expected facts, permitted sources, candidate answer, automatic checks, and reviewer decision. Run two application versions against the same cases. Present a matrix of improvements, regressions, unchanged passes, and unchanged failures. This paired view directs attention to the cases the change actually affected.
+For the lab, create a CSV with case ID, slice, expected facts, permitted sources, candidate answer, automatic checks, and reviewer decision. Run two application versions against the same cases. Present a matrix of improvements, regressions, unchanged passes, and unchanged failures. This paired view directs attention to the cases the change affected.
 
 After release, sample traffic under a documented selection rule and add newly discovered failure patterns to a later evaluation version. Avoid evaluating only complaints or only enthusiastic users. The offline suite and production sampling answer complementary questions: whether a known requirement regressed and whether the real task distribution has moved beyond the suite's coverage.
 

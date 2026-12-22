@@ -6,13 +6,13 @@ tags: ["Security", "TLS", "Platform Engineering", "Reliability", "Architecture"]
 format: article
 ---
 
-The expired-certificate outage is the industry's most embarrassing recurring incident: predictable in timing but still dependent on discovery, renewal, deployment, and trust distribution, and yet it keeps taking down major services — because certificate management at enterprise scale is an *inventory and automation* problem being solved with calendars and heroics. The era of tolerating that is ending on a schedule: browser-mandated maximum certificate lifetimes are contracting stepwise toward **47 days by 2029**, which converts "renew annually, carefully" into "renew constantly, automatically" — covered public TLS deployments face increasingly frequent renewal requirements. Here's the discipline that replaces them.
+The expired-certificate outage is the industry's most embarrassing recurring incident: predictable in timing but still dependent on discovery, renewal, deployment, and trust distribution, and yet it keeps taking down major services, because certificate management at enterprise scale is an *inventory and automation* problem being solved with calendars and heroics. The era of tolerating that is ending on a schedule: browser-mandated maximum certificate lifetimes are contracting stepwise toward **47 days by 2029**, which converts "renew annually, carefully" into "renew constantly, automatically" — covered public TLS deployments face increasingly frequent renewal requirements. Here's the discipline that replaces them.
 
 ## The model: certificates are short-lived credentials, not installed artifacts
 
 The mental shift that everything else follows from: stop treating a certificate as a *thing you install* and start treating it as a *credential that rotates* — like the short-lived tokens of modern IAM practice, just at the transport layer. A certificate is a signed binding of a key to a name, valid briefly, renewed mechanically, deployed without human hands. Systems designed around that assumption (automated issuance, hot-reload of certs, no deploy required to rotate) reduce expiry risk but still require monitoring and recovery; systems where a renewal means a change ticket and a maintenance window are accumulating scheduled incidents.
 
-**ACME is the protocol that industrialized this** — the Let's Encrypt-popularized issue/renew automation supported by many public and private certificate services. The architecture it enables: certificates requested and renewed by software (cert-manager in Kubernetes, ACME clients on hosts, the load balancer's or CDN's built-in managed certificates — the "certificate as a checkbox" tier that should carry as much of your public surface as possible), validated by DNS or HTTP challenges (DNS-01 via your IaC-managed zones for wildcards and non-web services), renewed on a schedule appropriate to the issued lifetime and recovery margin with alerting on *failure to renew* with enough margin for the documented recovery procedure.
+**ACME is the protocol that industrialized this**: the Let's Encrypt-popularized issue/renew automation supported by many public and private certificate services. The architecture it enables: certificates requested and renewed by software (cert-manager in Kubernetes, ACME clients on hosts, the load balancer's or CDN's built-in managed certificates — the "certificate as a checkbox" tier that should carry as much of your public surface as possible), validated by DNS or HTTP challenges (DNS-01 via your IaC-managed zones for wildcards and non-web services), renewed on a schedule appropriate to the issued lifetime and recovery margin with alerting on *failure to renew* with enough margin for the documented recovery procedure.
 
 ## The inventory problem: you cannot rotate what you don't know exists
 
@@ -52,7 +52,7 @@ Each inventory record needs the endpoint name, port, protocol, SNI name where re
 
 Discover from several sources: service registries, ingress and load-balancer configuration, CA records, DNS, authorized endpoint scans, and applicable public certificate logs. No single source proves completeness. Certificate Transparency can reveal public issuance but does not inventory private PKI or prove that a certificate is currently served. Deduplicate certificates reused on multiple endpoints without losing the endpoint relationships.
 
-Inspect the chain actually presented to clients. A renewed leaf certificate paired with the wrong intermediate can fail validation. A file on disk may be new while a long-running process continues serving the old one. Test the relevant hostname and trust store, not only a TCP connection to the address. Different clients can have different roots and chain-building behavior, which matters during a CA transition.
+Inspect the chain presented to clients. A renewed leaf certificate paired with the wrong intermediate can fail validation. A file on disk may be new while a long-running process continues serving the old one. Test the relevant hostname and trust store, not only a TCP connection to the address. Different clients can have different roots and chain-building behavior, which matters during a CA transition.
 
 ## Rehearse a complete renewal in staging
 
@@ -74,7 +74,7 @@ For mTLS, both sides validate identity. Rotating the server certificate while fo
 
 ## Keep compromise response separate from expiry renewal
 
-Routine renewal assumes the old key was not exposed. A suspected key compromise may require replacement, revocation where supported and effective, session handling, investigation, and changes to the source of compromise. Do not merely issue another certificate using the same exposed key. Document what clients actually check and the delay before a revoked credential stops being accepted.
+Routine renewal assumes the old key was not exposed. A suspected key compromise may require replacement, revocation where supported and effective, session handling, investigation, and changes to the source of compromise. Do not merely issue another certificate using the same exposed key. Document what clients check and the delay before a revoked credential stops being accepted.
 
 Managed certificate services reduce some issuance and deployment work, but the application still owns its DNS, routing, trust assumptions, and endpoint inventory. Review limits and failure notifications, and test a domain or account change before the real migration. Algorithm choice should reflect supported clients and security requirements; one fashionable algorithm is not a compatibility policy.
 

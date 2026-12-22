@@ -2,13 +2,13 @@
 title: "Cloud Tagging Policy Template: The Foundation FinOps Actually Requires"
 description: "A tagging policy that nobody enforces is worse than no tagging policy. Here's how to design a tagging taxonomy that survives contact with real engineering teams — with enforcement mechanisms, exceptions handling, and the tags that actually drive cost allocation decisions."
 date: 2026-06-12
-tags: ["FinOps", "Cloud Architecture", "Cost Optimisation"]
+tags: ["FinOps", "Cloud Architecture", "Cost Optimization"]
 series: "FinOps from Zero to Production"
 seriesOrder: 1
 format: article
 ---
 
-Tagging is the unsexy foundation that FinOps sits on. Without reliable tags, you can't allocate costs to teams, you can't identify waste, and you can't build the chargeback or showback reports that give engineering leaders the visibility they need to make decisions. Everything else in FinOps — budgets, anomaly detection, commitment strategy — is undermined by poor tagging data.
+Tagging is the unsexy foundation that FinOps sits on. Without reliable tags, you can't allocate costs to teams, you can't identify waste, and you can't build the chargeback or showback reports that give engineering leaders the visibility they need to make decisions. Everything else in FinOps (budgets, anomaly detection, commitment strategy) is undermined by poor tagging data.
 
 Most organizations have tagging policies. Far fewer have tagging that's consistently applied. The gap is usually one of three things: the policy is too complex, enforcement is manual, or there's no clear owner.
 
@@ -50,25 +50,25 @@ Tag values need consistent casing and format to be useful. `PaymentsTeam`, `paym
 Establish the convention before you enforce it:
 - Use lowercase with hyphens: `payments-team`, `order-service`, `production`
 - No spaces, no special characters except hyphens
-- Consistent abbreviations: define them centrally (`cc-` for cost centres, standard short names for teams)
-- Document the allowed values for each tag — especially for `Environment` and `Team`, which have a finite set of valid values
+- Consistent abbreviations: define them centrally (`cc-` for cost centers, standard short names for teams)
+- Document the allowed values for each tag, especially for `Environment` and `Team`, which have a finite set of valid values
 
 ## Enforcement mechanisms
 
 A tagging policy documented in a wiki is not a tagging policy. Enforcement has to be automated.
 
 **AWS:**
-- **AWS Config rules** — `required-tags` managed rule detects resources missing required tags. Generates findings; can trigger automatic remediation (SNS notification, Lambda that tags the resource or stops it).
-- **Service Control Policies (SCPs)** — can deny resource creation if required tags are not specified in the request. On a supported creation action, use a condition on `aws:RequestTag/Team` to check the incoming tag. `aws:RequestedRegion` is the requested AWS region. Check which resources and actions support tag-on-create before enforcement, and test deployment roles and exceptions. See [EC2 tagging during creation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/supported-iam-actions-tagging.html).
-- **Tag Policies** — part of AWS Organizations, defines allowed values for specific tags. Provides reports on non-compliant resources.
+- **AWS Config rules**: `required-tags` managed rule detects resources missing required tags. Generates findings; can trigger automatic remediation (SNS notification, Lambda that tags the resource or stops it).
+- **Service Control Policies (SCPs)**: can deny resource creation if required tags are not specified in the request. On a supported creation action, use a condition on `aws:RequestTag/Team` to check the incoming tag. `aws:RequestedRegion` is the requested AWS region. Check which resources and actions support tag-on-create before enforcement, and test deployment roles and exceptions. See [EC2 tagging during creation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/supported-iam-actions-tagging.html).
+- **Tag Policies**: part of AWS Organizations, defines allowed values for specific tags. Provides reports on non-compliant resources.
 
 **Azure:**
-- **Azure Policy** — built-in policies "Require tag and its value on resource groups", "Append tag and its default value" for automatic tagging, "Inherit tag from resource group" for propagating tags. Deploy as an initiative (policy set) across subscriptions.
-- **Azure Blueprints** (deprecated in favour of Deployment Stacks) or Terraform modules that enforce tags on creation.
+- **Azure Policy**: built-in policies "Require tag and its value on resource groups", "Append tag and its default value" for automatic tagging, "Inherit tag from resource group" for propagating tags. Deploy as an initiative (policy set) across subscriptions.
+- **Azure Deployment Stacks**, template specs or Terraform modules that set tags on creation. Move off Azure Blueprints if you still use it: Microsoft [retires it on 31 January 2027](https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement-faq).
 
 **GCP:**
 - **Labels** are GCP's equivalent to tags (note: GCP also has "Tags" which are IAM policy attachments — different concept). Labels are not enforced by default.
-- **Organisation Policies** can require labels on resources. Custom constraints allow requiring specific label keys.
+- **Organization Policies** can require labels on resources. Custom constraints allow requiring specific label keys.
 - **Asset Inventory** with Label Monitor for compliance reporting.
 
 ## Handling exceptions
@@ -90,7 +90,7 @@ Quarterly:
 3. Count resources with tag values that don't match the approved list (stale teams, old project names)
 4. Generate a per-team report of untagged resources owned by that team (assign cleanup)
 
-A monthly compliance rate target — 95% of production resources have all required tags — gives teams something to aim for and a metric leadership can track.
+A monthly compliance rate target (95% of production resources have all required tags) gives teams something to aim for and a metric leadership can track.
 
 *Building or overhauling your tagging strategy? The implementation details matter more than the policy document. [Happy to share what's worked.](/contact/)*
 
@@ -126,4 +126,4 @@ Start with the decisions a reviewer must explain and eliminate fields that do no
 
 Rehearse one incident response that uses the mapping. Ask a responder to locate the owning team of a sudden charge, find the provisioning path, and show the cost before and after an authorized correction. Confirm that an old tag still joins correctly to a closed period. If responders must use an undocumented account name to do either, capture that dependency and give it an accountable owner.
 
-After a reorganisation, rerun an earlier allocation with the historical ownership mapping and compare its checksum with the closed view. If finance has approved a restatement, give the revised export a separate version. Publish both the affected scope and the day from which the new ownership rule applies.
+After a reorganization, rerun an earlier allocation with the historical ownership mapping and compare its checksum with the closed view. If finance has approved a restatement, give the revised export a separate version. Publish both the affected scope and the day from which the new ownership rule applies.

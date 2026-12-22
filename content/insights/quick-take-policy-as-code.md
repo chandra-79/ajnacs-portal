@@ -1,5 +1,5 @@
 ---
-title: "Policy-as-Code Without Organisational Champions: Why It Fails to Stick"
+title: "Policy-as-Code Without Organizational Champions: Why It Fails to Stick"
 description: "Policy-as-code is a powerful practice for encoding security, compliance, and operational requirements in enforceable rules. Without people who own and maintain it, it becomes configuration files nobody reads."
 date: 2028-08-28
 tags: ["DevSecOps", "Policy-as-Code", "Engineering Leadership"]
@@ -10,7 +10,7 @@ The policy-as-code initiative ships. OPA policies are written. Conftest runs in 
 
 Six months later, half the policies are in warn mode rather than enforce mode because teams were frustrated with failures they did not understand. New policies have not been added for four months. Two of the most important policies were disabled because they were producing false positives that nobody investigated. The engineers who wrote the original policies have moved to other teams.
 
-Policy-as-code without organisational ownership degrades into policy-as-configuration-files.
+Policy-as-code without organizational ownership degrades into policy-as-configuration-files.
 
 ## Why policy-as-code requires champions
 
@@ -30,7 +30,7 @@ Without this ownership, the natural entropy of any unowned system takes over. Po
 
 **Regular policy reviews.** Quarterly review of all active policies: are they still relevant? Are any producing excessive noise? Are there gaps in coverage for new infrastructure patterns?
 
-The policies are the easy part. The organisational practice that keeps them effective is the investment.
+The policies are the easy part. The organizational practice that keeps them effective is the investment.
 
 ## Give each rule a contract and a test fixture
 

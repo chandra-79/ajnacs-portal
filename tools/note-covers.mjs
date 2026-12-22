@@ -4,7 +4,7 @@ import { esc } from './lib.mjs';
 // photography-like scenes, paper cutouts and graphic metaphors can coexist.
 const covers = {
   'on-moving-countries': {
-    alt: 'An open rust-coloured suitcase holding a passport, a key and a family photograph',
+    alt: 'An open rust-colored suitcase holding a passport, a key and a family photograph',
     art: `<path fill="#67bcb7" d="M0 0h640v360H0z"/>
     <path fill="#a9d6cc" d="M0 78 194 0h446v126L0 329z"/><path fill="#2c777e" d="M441 360h199V200z"/>
     <g transform="translate(308 174) rotate(-15)">
@@ -49,7 +49,7 @@ const covers = {
     <path d="M439 294 570 229l7 13-131 65z" fill="#934835"/><path d="m439 294 7 13-17 1z" fill="#f6d8a4"/>`,
   },
   'on-imposter-syndrome': {
-    alt: 'A small figure stands next to an outsized shadow in a salmon-coloured doorway',
+    alt: 'A small figure stands next to an outsized shadow in a salmon-colored doorway',
     art: `<path fill="#efae9e" d="M0 0h640v360H0z"/>
     <path fill="#e08d86" d="M0 260h640v100H0z"/><path fill="#ffd5ac" d="M222 36h160v224H222z"/>
     <path fill="#b16b83" d="M382 36h27v224h-27zM222 36h187v17H222z"/>

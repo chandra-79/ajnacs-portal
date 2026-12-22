@@ -35,14 +35,14 @@ The illustrative handoff target of 80% needs at least 32 correct decisions out o
 
 ## Put human approval between an AI recommendation and a record update
 @meta approval-before-record-change | Let an assistant draft the change while an accountable user confirms the exact write.
-@flow Read current record | Draft validated change | Authorised reviewer approves | Write once and audit
+@flow Read current record | Draft validated change | Authorized reviewer approves | Write once and audit
 @metric Correct routing suggestions | % | 152/200 | 179/200
 @metric Changes recorded without required approval | changes | 12 | 0
 @ref NIST · Generative AI Profile | https://doi.org/10.6028/NIST.AI.600-1
 
 ### Situation and scope
 
-A support team wants suggestions for moving tickets between queues. The assistant may propose a routing change. The application authorises the write and ties it to a human approval of the exact record, current version and proposed queue. The release requires zero unapproved state changes in the fixture and a clear recovery path for a bad approval.
+A support team wants suggestions for moving tickets between queues. The assistant may propose a routing change. The application authorizes the write and ties it to a human approval of the exact record, current version and proposed queue. The release requires zero unapproved state changes in the fixture and a clear recovery path for a bad approval.
 
 ### Plan and execution
 
@@ -50,11 +50,11 @@ Define a finite set of queues and legitimate transitions. Build a read-only prop
 
 ### Rollout and handover
 
-Start with suggestions only. Observe how reviewers handle uncertain recommendations and add a feedback reason for overrides. Use scoped authorisation and audit records when enabling writes for one team. Hand over a reversible queue transition procedure and approve rollback ownership in the support platform before widening use.
+Start with suggestions only. Observe how reviewers handle uncertain recommendations and add a feedback reason for overrides. Use scoped authorization and audit records when enabling writes for one team. Hand over a reversible queue transition procedure and approve rollback ownership in the support platform before widening use.
 
 ### How to read the numbers
 
-Use 200 paired synthetic tickets, with separate failure cases to test the write boundary. Correct suggestion rate measures usefulness. Zero unauthorised writes in the fixture confirms the expected boundary for the cases tested. It cannot replace access review and ongoing monitoring.
+Use 200 paired synthetic tickets, with separate failure cases to test the write boundary. Correct suggestion rate measures usefulness. Zero unauthorized writes in the fixture confirms the expected boundary for the cases tested. It cannot replace access review and ongoing monitoring.
 
 ### Bind approval to the proposed change
 
@@ -66,22 +66,22 @@ Use a proposal identifier in the write transaction. If the reviewer loses the re
 
 A fictional review run uses five states for each transition. It tests an approved write, rejection, expiry, reviewer access removal, and version change. Score one outcome per proposal and inspect the stored ticket history, since an error message alone cannot tell whether the record was touched. Measure how often the model suggests the right queue separately from whether the application performs the right write. See the [NIST Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1) for ways to document human oversight and operational testing.
 
-Record the expected reviewer and authorisation scope beside each fixture outcome for audits.
+Record the expected reviewer and authorization scope beside each fixture outcome for audits.
 
 ## Promote a registered model with a versioned rollback
 @meta model-registry-canary | Pin the model and its features, test parity and route a stable canary with an explicit reversion.
 @flow Register artifacts | Validate feature parity | Route consistent cohort | Revert or promote
 @metric Serving p95 | ms | 155 | 141
-@metric Downstream acceptance in labelled sample | % | 907/1000 | 915/1000
+@metric Downstream acceptance in labeled sample | % | 907/1000 | 915/1000
 @ref MLflow · Model Registry | https://mlflow.org/docs/latest/ml/model-registry/workflow/
 
 ### Situation and scope
 
-A catalogue categorisation model receives a re-trained candidate. Its previous promotion procedure published weights independently of feature and label definitions. A new release has to preserve version lineage, remain within 180 ms p95, and avoid a drop of more than two percentage points in pre-defined critical category slices.
+A catalog categorization model receives a re-trained candidate. Its previous promotion procedure published weights independently of feature and label definitions. A new release has to preserve version lineage, remain within 180 ms p95, and avoid a drop of more than two percentage points in pre-defined critical category slices.
 
 ### Plan and execution
 
-Register the artifact with training run, feature schema, label mapping and serving image. Verify the deployed input transformation matches the one used in evaluation. Replay a frozen, independently labelled dataset and separate high-traffic labels from rare ones. Route a stable cohort to the candidate, capture both version identifiers, and verify that operators can restore traffic to the pinned last-good model and service image.
+Register the artifact with training run, feature schema, label mapping and serving image. Verify the deployed input transformation matches the one used in evaluation. Replay a frozen, independently labeled dataset and separate high-traffic labels from rare ones. Route a stable cohort to the candidate, capture both version identifiers, and verify that operators can restore traffic to the pinned last-good model and service image.
 
 ### Rollout and handover
 
@@ -89,7 +89,7 @@ Review latency and errors immediately. Wait for labels when judging output quali
 
 ### How to read the numbers
 
-Both models see the same 1,000 labelled synthetic requests. Aggregate acceptance rises by eight cases. That small change cannot establish a reliable improvement and can hide regressions in rare labels. Require evidence for the agreed slices before promotion.
+Both models see the same 1,000 labeled synthetic requests. Aggregate acceptance rises by eight cases. That small change cannot establish a reliable improvement and can hide regressions in rare labels. Require evidence for the agreed slices before promotion.
 
 ### Make a rollback restore the whole serving contract
 
@@ -103,14 +103,14 @@ Suppose 50 of the illustrative replay cases belong to a rarely used category. A 
 
 ## Revoke document access without leaving stale retrieval results
 @meta retrieval-permission-refresh | Test permission changes, deletion and cached results across ingestion, search and response.
-@flow Apply source entitlement | Version content and ACL | Authorise each retrieval | Revoke and verify
+@flow Apply source entitlement | Version content and ACL | Authorize each retrieval | Revoke and verify
 @metric Queries that returned withdrawn content | % | 16/120 | 0/120
 @metric p95 time to reflect a grant change | minutes | 67 | 6
 @ref NIST · Generative AI Profile | https://doi.org/10.6028/NIST.AI.600-1
 
 ### Situation and scope
 
-An internal search assistant indexes selected documents. Ownership changes can leave snippets active after a user loses access. Include the retrieval index, cached answers and source links. Target zero policy violations in the entitlement test and propagation within ten minutes for 95% of timed grant changes. Deny when the current authorisation cannot be resolved.
+An internal search assistant indexes selected documents. Ownership changes can leave snippets active after a user loses access. Include the retrieval index, cached answers and source links. Target zero policy violations in the entitlement test and propagation within ten minutes for 95% of timed grant changes. Deny when the current authorization cannot be resolved.
 
 ### Plan and execution
 
@@ -126,7 +126,7 @@ The 120 paired attempts begin after scripted entitlement changes. A separate 40-
 
 ### Separate revocation enforcement from cleanup
 
-An access change affects two different processes. The retrieval request must enforce the latest resolvable authorisation before it supplies text to the model. A worker can then update or remove stale search entries. The cleanup worker’s elapsed time is useful for operations, but the time until a revocation is respected depends on the request-time check. A result that begins before an access change needs an explicit rule about whether it may complete. For stronger revocation requirements, recheck before releasing any answer built from restricted passages.
+An access change affects two different processes. The retrieval request must enforce the latest resolvable authorization before it supplies text to the model. A worker can then update or remove stale search entries. The cleanup worker’s elapsed time is useful for operations, but the time until a revocation is respected depends on the request-time check. A result that begins before an access change needs an explicit rule about whether it may complete. For stronger revocation requirements, recheck before releasing any answer built from restricted passages.
 
 Inspect hybrid search results, generated summaries, browser history, and citation targets independently. A citation link protected by its source does not protect the sentence the application already displayed. Verify both a current member and a recently removed member against the same documents. Check that a stale cache cannot override a denial and that an unavailable authority service routes to the documented fallback.
 
@@ -165,7 +165,7 @@ A higher acceptance threshold can send more cases to review. Estimate the result
 
 ### Recheck calibration when the mix changes
 
-Split a calibration plot into score bands and show the number of cases and percentage correct in each. Sparse bands give little evidence about how a new threshold will behave. Keep the locked validation fixture for regression checks and gather a fresh, representative labelled sample after rollout. Record the share of arriving cases that are reviewed and the error share of automatic decisions. The [scikit-learn calibration guide](https://scikit-learn.org/stable/modules/calibration.html) explains why the reliability of a model’s reported probability requires separate evaluation.
+Split a calibration plot into score bands and show the number of cases and percentage correct in each. Sparse bands give little evidence about how a new threshold will behave. Keep the locked validation fixture for regression checks and gather a fresh, representative labeled sample after rollout. Record the share of arriving cases that are reviewed and the error share of automatic decisions. The [scikit-learn calibration guide](https://scikit-learn.org/stable/modules/calibration.html) explains why the reliability of a model’s reported probability requires separate evaluation.
 
 ## Evaluate demand forecasting with the calendars the model actually saw
 @meta time-aware-forecast-evaluation | Replace random holdouts with rolling cutoffs, point-in-time features and a seasonal baseline.
@@ -247,11 +247,11 @@ A documentation assistant sends every question to one model. The pilot tests che
 
 ### Plan and execution
 
-Define routing by observable workload attributes and permit escalation when the first response lacks the required evidence. Replay a sealed test mix with blinded reviewers. Count failed calls, escalation and human review cost in both scenarios. Analyse highly technical and ambiguous questions separately so changes on easy cases cannot hide drift where errors matter.
+Define routing by observable workload attributes and permit escalation when the first response lacks the required evidence. Replay a sealed test mix with blinded reviewers. Count failed calls, escalation and human review cost in both scenarios. Analyze highly technical and ambiguous questions separately so changes on easy cases cannot hide drift where errors matter.
 
 ### Rollout and handover
 
-Expose one opt-in cohort to the pilot and cap delays from double calls. Keep the previous route ready and track manual escalation load. Hand over cost reconciliation, a versioned evaluation set and the owner authorised to pause a route. Recompute the denominator through the [cloud cost guide](/insights/cloud-unit-economics/).
+Expose one opt-in cohort to the pilot and cap delays from double calls. Keep the previous route ready and track manual escalation load. Hand over cost reconciliation, a versioned evaluation set and the owner authorized to pause a route. Recompute the denominator through the [cloud cost guide](/insights/cloud-unit-economics/).
 
 ### How to read the numbers
 

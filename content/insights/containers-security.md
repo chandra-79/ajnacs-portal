@@ -99,7 +99,7 @@ spec:
 
 ## Never Mount the Docker Socket
 
-Mounting `/var/run/docker.sock` into a container gives that container full control over the Docker daemon — which means full control over the host and all other containers. This is a container escape by design.
+Mounting `/var/run/docker.sock` into a container gives that container full control over the Docker daemon, which means full control over the host and all other containers. This is a container escape by design.
 
 ```yaml
 ## Do not do this:
@@ -109,7 +109,7 @@ volumes:
   name: docker-socket
 ```
 
-If a CI/CD system needs to build images inside a container, use rootless build tools (Buildah, kaniko) that do not require the Docker socket.
+If a CI/CD system needs to build images inside a container, use a build tool that does not need the Docker socket, such as rootless Buildah or rootless BuildKit. The original kaniko project is [archived and no longer maintained](https://github.com/GoogleContainerTools/kaniko).
 
 ## Image Scanning in CI
 
@@ -188,7 +188,7 @@ Container security is not a security team's responsibility after deployment. It 
 
 ## Separate the controls you can verify
 
-Ask which layer makes each promise and what evidence proves it for the running Pod. A developer's Dockerfile can set a non-root user. Admission can validate the settings the team asks Kubernetes to run, and workload status can show which image the Pod actually started. Preserve evidence for all three because an image can change under a mutable tag and a deployer can override a Dockerfile default through workload configuration. [Kubernetes security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
+Ask which layer makes each promise and what evidence proves it for the running Pod. A developer's Dockerfile can set a non-root user. Admission can validate the settings the team asks Kubernetes to run, and workload status can show which image the Pod started. Preserve evidence for all three because an image can change under a mutable tag and a deployer can override a Dockerfile default through workload configuration. [Kubernetes security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 
 | Question | Where to verify | Expected record |
 | --- | --- | --- |

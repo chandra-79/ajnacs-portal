@@ -6,7 +6,7 @@ tags: ["Enterprise AI", "Emerging Technology"]
 format: article
 ---
 
-RAG is a useful architecture for supplying external evidence to a language-model application. The gap between what teams expect RAG to solve and what it actually solves is responsible for a class of RAG applications that disappoint in production.
+RAG is a useful architecture for supplying external evidence to a language-model application. The gap between what teams expect RAG to solve and what it solves is responsible for a class of RAG applications that disappoint in production.
 
 ## What RAG actually does
 
@@ -20,13 +20,13 @@ RAG's contribution is the retrieval step. It gives the model access to informati
 
 ## What RAG does not do
 
-Retrieval can improve a system's ability to answer by supplying missing evidence, but it does not guarantee correct reasoning over that evidence. If the question requires multi-step logical reasoning — drawing inferences, combining information from multiple sources, identifying what is implied but not stated — RAG surfaces the relevant context, but the model must still reason over it.
+Retrieval can improve a system's ability to answer by supplying missing evidence, but it does not guarantee correct reasoning over that evidence. If the question requires multi-step logical reasoning (drawing inferences, combining information from multiple sources, identifying what is implied but not stated), RAG surfaces the relevant context, but the model must still reason over it.
 
 The final result depends on the model, task framing, evidence selection, and application logic. Evaluate the complete system rather than treating retrieval as a guarantee.
 
 **Hallucination within retrieved context.** Even with accurate, relevant documents in the context, models sometimes generate statements that are not supported by the retrieved text or that contradict it. Relevant retrieved evidence can reduce some unsupported answers under a tested configuration, but retrieval can also introduce irrelevant or misleading material. Measure factual support and abstention rather than assuming hallucinations must decrease.
 
-**Multi-hop reasoning.** A question that requires combining fact A from document 1 with fact B from document 2 to derive conclusion C — where C is not stated in either document — requires genuine inference. The system must retrieve both relevant documents and correctly combine them. Either evidence coverage or synthesis can fail.
+**Multi-hop reasoning.** A question that requires combining fact A from document 1 with fact B from document 2 to derive conclusion C (where C is not stated in either document) requires genuine inference. The system must retrieve both relevant documents and correctly combine them. Either evidence coverage or synthesis can fail.
 
 **Numerical and logical precision.** LLMs are unreliable for precise calculations, logical proofs, and structured inference. Providing numerical data via RAG does not make the model reliably accurate at arithmetic.
 

@@ -24,7 +24,7 @@ When the source is available, prefer the original paper, documentation, dataset,
 
 ## Read the denominator
 
-Percentages are especially good at travelling without their luggage. A failure rate needs a denominator. A cost reduction needs a baseline and a boundary. A completion rate needs a definition of who was eligible and what counted as complete.
+Percentages are especially good at traveling without their luggage. A failure rate needs a denominator. A cost reduction needs a baseline and a boundary. A completion rate needs a definition of who was eligible and what counted as complete.
 
 Imagine a fictional onboarding report with eight successful deployments from ten attempts. The completion rate is 80% for that defined group. If two people abandoned the process before an “attempt” was recorded, the experience of everyone who started is different. The arithmetic may be correct while the definition hides an important part of the journey.
 
@@ -36,7 +36,7 @@ Do not assume that a missing denominator proves dishonesty. Summaries have limit
 
 A study's limitations are part of its result. They may explain which population was observed, which cases were removed, or which mechanisms were not tested. A careful author who states those limits is giving the reader material for judgment.
 
-Read the exclusions before using the conclusion to describe a different setting. A classroom exercise may suggest a useful learning practice without establishing how it works for every professional task. A single organisation's operating model may offer insight without being a universal staffing prescription.
+Read the exclusions before using the conclusion to describe a different setting. A classroom exercise may suggest a useful learning practice without establishing how it works for every professional task. A single organization's operating model may offer insight without being a universal staffing prescription.
 
 There is a difference between uncertainty and uselessness. Evidence with boundaries can still be valuable. The task is to apply it at the right strength. “This is worth testing in our setting” is often a more defensible conclusion than either “this proves it” or “this proves nothing.”
 
@@ -50,7 +50,7 @@ If the material contains a chart, note the units and the population before notin
 
 You do not need to perform this process for every interesting sentence. Use it when the claim will travel into a proposal, a lesson, an architecture choice, or a public article. The more consequential the reuse, the more valuable a traceable path becomes.
 
-That path also makes correction easier. When a result is challenged or updated, you can find the notes and decisions that depend on it. Without the path, the claim can persist as organisational folklore long after its original conditions have been forgotten.
+That path also makes correction easier. When a result is challenged or updated, you can find the notes and decisions that depend on it. Without the path, the claim can persist as organizational folklore long after its original conditions have been forgotten.
 
 ## Try one claim, not an entire reading backlog
 

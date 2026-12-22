@@ -10,7 +10,7 @@ AWS introduced Savings Plans in 2019 as a more flexible alternative to EC2 Reser
 
 ## What to measure
 
-**Coverage, utilisation and effective savings.** Record eligible usage covered by commitments and the share of committed spend actually used. If $80 of a $100 hourly commitment is used, utilisation is 80%. Calculate effective savings against an equivalent on-demand workload after accounting for the unused commitment.
+**Coverage, utilization and effective savings.** Record eligible usage covered by commitments and the share of committed spend used. If $80 of a $100 hourly commitment is used, utilization is 80%. Calculate effective savings against an equivalent on-demand workload after accounting for the unused commitment.
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
@@ -81,7 +81,7 @@ Now replay a quiet hour with 25 units. Only $1.75 of the commitment finds eligib
 
 ## Put flexibility and capacity in separate decisions
 
-A service may need both a billing discount and the ability to launch in a particular Availability Zone when another part of the system fails. Write those as separate requirements. A flexible billing plan can meet one without reserving the capacity required by the other. A zonal purchase, or an appropriately configured capacity reservation, must match the tenancy, platform, instance shape, and location that the recovery procedure actually uses. Run the recovery exercise using the architecture that will use the reservation.
+A service may need both a billing discount and the ability to launch in a particular Availability Zone when another part of the system fails. Write those as separate requirements. A flexible billing plan can meet one without reserving the capacity required by the other. A zonal purchase, or an appropriately configured capacity reservation, must match the tenancy, platform, instance shape, and location that the recovery procedure uses. Run the recovery exercise using the architecture that will use the reservation.
 
 For billing flexibility, test a workload mix change. Keep the same overall usage in a scenario that moves eligible compute from one EC2 family to another. Compare a family-and-region plan with a broader compute commitment under that scenario and under the existing estate. A deeper listed discount can lose in the migration case if too few eligible hours remain. Capture enough detail to show whether that loss comes from underuse or from paying On-Demand for newly ineligible work.
 
@@ -89,6 +89,6 @@ For billing flexibility, test a workload mix change. Keep the same overall usage
 
 Give the approver a short record with the export window, eligibility assumptions, existing commitments, sharing configuration, candidate purchases, and the On-Demand comparison. Include one low-demand forecast and one planned architecture change. Show the worst period of unused commitment alongside the median. A low monthly average can hide repeat waste every night or weekend.
 
-Separate the payment schedule from expected economic cost. An all-upfront quote includes an immediate cash outlay. Show that event and the per-period cost in different columns. Compare it with the no-upfront and partial-upfront alternatives using the same dates and term. End with a renewal owner, notice date, and a condition that would stop renewal. After purchase, use the observed benefit allocation in [Cost Explorer Savings Plans reporting](https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingSP.html) to check whether it follows the simulation. A mismatch is a reason to inspect eligibility, sharing and rate assumptions before increasing the commitment. Compare unblended cash charges and unused commitments as separate rows so the explanation stays reproducible even if the finance report uses different amortisation dates.
+Separate the payment schedule from expected economic cost. An all-upfront quote includes an immediate cash outlay. Show that event and the per-period cost in different columns. Compare it with the no-upfront and partial-upfront alternatives using the same dates and term. End with a renewal owner, notice date, and a condition that would stop renewal. After purchase, use the observed benefit allocation in [Savings Plans monitoring reports](https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-monitoring.html) to check whether it follows the simulation. A mismatch is a reason to inspect eligibility, sharing and rate assumptions before increasing the commitment. Compare unblended cash charges and unused commitments as separate rows so the explanation stays reproducible even if the finance report uses different amortization dates.
 
 Review one hourly record where the model predicts both unused commitment and uncovered spend. That combination can be legitimate if the uncovered service or rate is ineligible. A simultaneous surplus and shortfall on genuinely matching usage usually indicates that a rate, account boundary, or sharing preference was applied incorrectly. Trace the record from the underlying usage to the commitment and invoice, then turn that example into a reusable check for each future purchase.

@@ -14,7 +14,7 @@
 <meta property="og:title" content="Find the timeout budget that checkout can actually meet">
 <meta property="og:description" content="Hypothetical engagement. Trace a slow checkout through its retrying dependencies and verify a bounded request budget.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/architecture-audit/checkout-timeout-budget/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-checkout-timeout-budget.png?v=6367af70cda7">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-checkout-timeout-budget.png?v=c2d24ab1acf9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A single checkout deadline spans the gateway, inventory, pricing, payment, and order commit. Payment retries consume the remaining budget, and uncertain outcomes require reconciliation.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Find the timeout budget that checkout can actually meet">
 <meta name="twitter:description" content="Hypothetical engagement. Trace a slow checkout through its retrying dependencies and verify a bounded request budget.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-checkout-timeout-budget.png?v=6367af70cda7">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-checkout-timeout-budget.png?v=c2d24ab1acf9">
 <meta name="twitter:image:alt" content="A single checkout deadline spans the gateway, inventory, pricing, payment, and order commit. Payment retries consume the remaining budget, and uncertain outcomes require reconciliation.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Find the timeout budget that checkout can actually meet","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Trace a slow checkout through its retrying dependencies and verify a bounded request budget.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/checkout-timeout-budget/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Find the timeout budget that checkout can actually meet","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Trace a slow checkout through its retrying dependencies and verify a bounded request budget.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/checkout-timeout-budget/"}</script>
 </head>
 <body class="article-frame" data-topic="Architecture">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -90,7 +90,7 @@ d.setAttribute('data-theme',t);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/architecture-audit/">Architecture audit</a></nav>
       <h1 class="h1">Find the timeout budget that checkout can actually meet</h1>
       <p class="lede field-intro">Trace a slow checkout through its retrying dependencies and verify a bounded request budget.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/checkout-timeout-budget.png?v=5342ae164c53" alt="A single checkout deadline spans the gateway, inventory, pricing, payment, and order commit. Payment retries consume the remaining budget, and uncertain outcomes require reconciliation." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/checkout-timeout-budget.png?v=b126566e0125" alt="A single checkout deadline spans the gateway, inventory, pricing, payment, and order commit. Payment retries consume the remaining budget, and uncertain outcomes require reconciliation." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#allocate-the-stopwatch-before-the-first-call">Allocate the stopwatch before the first call</a></li><li><a href="#observe-the-durable-result-after-a-timeout">Observe the durable result after a timeout</a></li></ol>
@@ -108,14 +108,14 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <figure class="delivery-flow">
     <figcaption>Technical workflow</figcaption>
-    <ol><li>Checkout entry</li><li>Payment authorisation</li><li>Order commit</li><li>Trace and error-budget review</li></ol>
-  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Checkout entry&quot;},{&quot;label&quot;:&quot;Payment authorisation&quot;},{&quot;label&quot;:&quot;Order commit&quot;},{&quot;label&quot;:&quot;Trace and error-budget review&quot;}]}" hidden></div>
+    <ol><li>Checkout entry</li><li>Payment authorization</li><li>Order commit</li><li>Trace and error-budget review</li></ol>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Checkout entry&quot;},{&quot;label&quot;:&quot;Payment authorization&quot;},{&quot;label&quot;:&quot;Order commit&quot;},{&quot;label&quot;:&quot;Trace and error-budget review&quot;}]}" hidden></div>
       <div class="prose"><h2 id="situation-and-scope"><a class="h-anchor" href="#situation-and-scope" aria-hidden="true" tabindex="-1">#</a>Situation and scope</h2>
-<p>A retailer&#39;s checkout times out occasionally while its payment provider dashboard looks healthy. The audit covers one checkout route, from request receipt to committed order or terminal error. A good pilot sustains an end-to-end p95 below 900 ms at the same offered load, preserves idempotency, and keeps an uncertain authorisation from being mistaken for failure.</p>
+<p>A retailer&#39;s checkout times out occasionally while its payment provider dashboard looks healthy. The audit covers one checkout route, from request receipt to committed order or terminal error. A good pilot sustains an end-to-end p95 below 900 ms at the same offered load, preserves idempotency, and keeps an uncertain authorization from being mistaken for failure.</p>
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
-<p>Join order and payment spans with an opaque request identifier. Group by authorisation response class and inspect the critical path, including queueing and retry backoff. Avoid adding percentiles from separate hops. Construct a laboratory replay with the same request mix, a provider stub, and an explicit long tail. Compare an inherited retry policy to a route where the total deadline propagates and discretionary work runs after the response.</p>
+<p>Join order and payment spans with an opaque request identifier. Group by authorization response class and inspect the critical path, including queueing and retry backoff. Avoid adding percentiles from separate hops. Construct a laboratory replay with the same request mix, a provider stub, and an explicit long tail. Compare an inherited retry policy to a route where the total deadline propagates and discretionary work runs after the response.</p>
 <h2 id="rollout-and-handover"><a class="h-anchor" href="#rollout-and-handover" aria-hidden="true" tabindex="-1">#</a>Rollout and handover</h2>
-<p>Review payment semantics with the order owner. For a request with an uncertain result, query or reconcile by the stable idempotency key. Run the candidate route for a small, stable cohort and stop on rising terminal errors, failed reconciliation, or multiple authorisations. Deliver a latency breakdown, budget table, dashboard, and a runbook showing how to trace a failed checkout.</p>
+<p>Review payment semantics with the order owner. For a request with an uncertain result, query or reconcile by the stable idempotency key. Run the candidate route for a small, stable cohort and stop on rising terminal errors, failed reconciliation, or multiple authorizations. Deliver a latency breakdown, budget table, dashboard, and a runbook showing how to trace a failed checkout.</p>
 <h2 id="how-to-read-the-numbers"><a class="h-anchor" href="#how-to-read-the-numbers" aria-hidden="true" tabindex="-1">#</a>How to read the numbers</h2>
 <p>Each simulated 2,000-request run uses the same arrival schedule, workload and stub response sequence. Latency includes completion and timed-out responses. The improved timeout rate is consistent with a better budget in this replay. Provider outages and production demand are outside the experiment.</p>
 <h2 id="allocate-the-stopwatch-before-the-first-call"><a class="h-anchor" href="#allocate-the-stopwatch-before-the-first-call" aria-hidden="true" tabindex="-1">#</a>Allocate the stopwatch before the first call</h2>
@@ -216,7 +216,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

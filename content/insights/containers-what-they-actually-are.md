@@ -8,7 +8,7 @@ seriesOrder: 1
 format: article
 ---
 
-The most common misconception about containers: they are lightweight virtual machines. They are not. A container is a process — or a group of processes — running on the host OS, isolated by Linux kernel features and constrained in its resource usage. Understanding this distinction is foundational for every engineer who uses containers in production.
+The most common misconception about containers: they are lightweight virtual machines. They are not. A container is a process, or a group of processes, running on the host OS, isolated by Linux kernel features and constrained in its resource usage. Understanding this distinction is foundational for every engineer who uses containers in production.
 
 ## What to measure
 
@@ -44,7 +44,7 @@ Virtual Machine:                Container:
 **Implications**:
 - Container startup is fast (milliseconds) because there is no OS to boot
 - Containers use less memory than VMs because they share the kernel
-- Containers have a smaller attack surface than VMs in some respects — but they share the host kernel, which means a kernel vulnerability affects all containers on the host
+- Containers have a smaller attack surface than VMs in some respects, but they share the host kernel, which means a kernel vulnerability affects all containers on the host
 - You cannot run a Windows container on a Linux host (different kernels), but you can run multiple Linux distributions as containers on a Linux host (they share the kernel; the user-space libraries differ)
 
 ## The Two Linux Features That Make Containers Work
@@ -105,7 +105,7 @@ docker system df -v
 
 ## What Docker Actually Does
 
-Docker is a tool that wraps all of the above — namespace creation, cgroup configuration, image layer management, networking — into a usable interface. It is not the only container runtime: containerd, CRI-O, and podman are alternatives that Kubernetes commonly uses directly.
+Docker is a tool that wraps all of the above (namespace creation, cgroup configuration, image layer management, networking) into a usable interface. It is not the only container runtime: containerd, CRI-O, and podman are alternatives that Kubernetes commonly uses directly.
 
 ```bash
 ## Run a container with explicit resource limits
@@ -136,7 +136,7 @@ The next lesson covers writing production-quality Dockerfiles — the specific d
 
 ## Draw the boundary from the process outward
 
-When examining a container, identify the application process, the environment it sees, and the resources it can actually use. Compare the process ID shown inside the container with the host view in an environment you administer. The same task can have a process ID in both views because namespaces change how another process can name it. Work performed by that task still consumes resources on its host. Visibility and accounting can therefore disagree in a completely healthy deployment. A dashboard showing a busy host doesn't tell you which container used those resources. Start the diagnostic with per-workload counters.
+When examining a container, identify the application process, the environment it sees, and the resources it can use. Compare the process ID shown inside the container with the host view in an environment you administer. The same task can have a process ID in both views because namespaces change how another process can name it. Work performed by that task still consumes resources on its host. Visibility and accounting can therefore disagree in a completely healthy deployment. A dashboard showing a busy host doesn't tell you which container used those resources. Start the diagnostic with per-workload counters.
 
 A container's filesystem also comes in multiple parts. A runtime can mount an image, add a writable area, and place a separate volume at one of the visible paths. A file written to the volume does not have the same lifecycle as a file written to the container's default writable layer. Test that distinction by storing synthetic records in both locations and replacing the container with a new instance built from the same digest. Record which records survive and whether a new instance can read them with its configured user. Mounting over an existing application directory can hide the files already present in the image. If a configuration suddenly vanishes after adding storage, inspect the mount targets before rebuilding the image.
 

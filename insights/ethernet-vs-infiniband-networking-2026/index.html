@@ -14,7 +14,7 @@
 <meta property="og:title" content="Ethernet vs. InfiniBand: Choosing the Right Network Fabric in 2026">
 <meta property="og:description" content="A practical breakdown of when to use Ethernet and when InfiniBand makes sense — with key metrics, topology differences, and real-world guidance for cloud…">
 <meta property="og:url" content="https://ajnacs.com/insights/ethernet-vs-infiniband-networking-2026/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/ethernet-vs-infiniband-networking-2026.png?v=94b911701963">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/ethernet-vs-infiniband-networking-2026.png?v=525dded3ede5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The same collective workload runs with fixed placement and payload on Ethernet and InfiniBand, allowing a comparison by application step time and cost.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ethernet vs. InfiniBand: Choosing the Right Network Fabric in 2026">
 <meta name="twitter:description" content="A practical breakdown of when to use Ethernet and when InfiniBand makes sense — with key metrics, topology differences, and real-world guidance for cloud…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/ethernet-vs-infiniband-networking-2026.png?v=94b911701963">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/ethernet-vs-infiniband-networking-2026.png?v=525dded3ede5">
 <meta name="twitter:image:alt" content="The same collective workload runs with fixed placement and payload on Ethernet and InfiniBand, allowing a comparison by application step time and cost.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ethernet vs. InfiniBand: Choosing the Right Network Fabric in 2026","description":"A practical breakdown of when to use Ethernet and when InfiniBand makes sense — with key metrics, topology differences, and real-world guidance for cloud, HPC, and AI workloads.","datePublished":"2026-10-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/ethernet-vs-infiniband-networking-2026/","image":"https://ajnacs.com/assets/og/articles/ethernet-vs-infiniband-networking-2026.png?v=94b911701963","keywords":"Systems, Infrastructure, Enterprise AI, Cloud Architecture, HPC","articleSection":"Systems Architecture","wordCount":763}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ethernet vs. InfiniBand: Choosing the Right Network Fabric in 2026","description":"A practical breakdown of when to use Ethernet and when InfiniBand makes sense — with key metrics, topology differences, and real-world guidance for cloud, HPC, and AI workloads.","datePublished":"2026-10-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/ethernet-vs-infiniband-networking-2026/","image":"https://ajnacs.com/assets/og/articles/ethernet-vs-infiniband-networking-2026.png?v=525dded3ede5","keywords":"Systems, Infrastructure, Enterprise AI, Cloud Architecture, HPC","articleSection":"Systems Architecture","wordCount":763}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Systems Architecture","item":"https://ajnacs.com/learn/systems-architecture/"},{"@type":"ListItem","position":4,"name":"Ethernet vs. InfiniBand: Choosing the Right Network Fabric in 2026"}]}</script>
 </head>
 <body class="article-frame" data-topic="Infrastructure">
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Infrastructure"><img data-article-art="ethernet-vs-infiniband-networking-2026" src="/assets/covers/ethernet-vs-infiniband-networking-2026.svg?v=40d7afab4a83" width="1280" height="720" alt="The same collective workload runs with fixed placement and payload on Ethernet and InfiniBand, allowing a comparison by application step time and cost." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Infrastructure"><img data-article-art="ethernet-vs-infiniband-networking-2026" src="/assets/covers/ethernet-vs-infiniband-networking-2026.svg?v=42d14dcc4fd6" width="1280" height="720" alt="The same collective workload runs with fixed placement and payload on Ethernet and InfiniBand, allowing a comparison by application step time and cost." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#transport-and-topology">Transport and topology</a></li><li><a href="#decide-on-evidence">Decide on evidence</a></li><li><a href="#price-the-useful-workload-rather-than-the-advertised-port">Price the useful workload rather than the advertised port</a></li><li><a href="#match-the-experiment-to-your-operating-environment">Match the experiment to your operating environment</a></li><li><a href="#sources">Sources</a></li></ol>
@@ -120,12 +120,12 @@ d.setAttribute('data-theme',t);
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p>Track application step time and a representative collective over the same nodes, ranks and buffers. Report port line rate in Gb/s, collective payload in GB/s, and whether a figure is one-way, bidirectional or aggregated. <strong>Illustrative measurement.</strong> For two fictional clusters the median collective step drops from 51 ms to 43 ms with the same job configuration. That comparison does not establish an advantage for every deployment of either fabric.</p>
 <h2 id="transport-and-topology"><a class="h-anchor" href="#transport-and-topology" aria-hidden="true" tabindex="-1">#</a>Transport and topology</h2>
-<p>Ethernet supports many workloads and network designs. RDMA deployments can use RoCE, whose observed congestion and loss behaviour depends on the transport, adapters and switch configuration. Provision, configure and observe the path that the workload actually uses. The existing office network is not a stand-in for a dedicated GPU fabric.</p>
+<p>Ethernet supports many workloads and network designs. RDMA deployments can use RoCE, whose observed congestion and loss behavior depends on the transport, adapters and switch configuration. Provision, configure and observe the path that the workload uses. The existing office network is not a stand-in for a dedicated GPU fabric.</p>
 <p class="depth-reading"><a href="/deep-dives/networks/allreduce-bandwidth-budget/">Level 4 · Compare collective communication with the right bandwidth metric</a></p>
 <p>InfiniBand defines a fabric and native RDMA capabilities. Port speed depends on generation and lane count. For example, a four-lane NDR port is rated at 400 Gb/s, while four-lane XDR is rated at 800 Gb/s. Payload transfer, host injection and collective completion must be checked separately.</p>
 <p>Accelerator interconnects and cluster fabrics are distinct. An NVIDIA DGX H100 uses NVLink and NVSwitch within the system, and network interfaces for inter-node exchange. Read the cloud SKU: AWS EFA uses Scalable Reliable Datagram transport, while Azure ND H100 v5 documents dedicated InfiniBand per GPU. Compute configuration, topology and runtime determine whether a measured cross-cloud comparison is meaningful.</p>
 <h2 id="decide-on-evidence"><a class="h-anchor" href="#decide-on-evidence" aria-hidden="true" tabindex="-1">#</a>Decide on evidence</h2>
-<p>Freeze the run configuration and record congestion, errors and buffer behaviour on the relevant network. Compare training-step distribution, fraction of step blocked on communication, cost for the completed job and recovery on a bad link. Repeat across a small and representative job size. Scale from the comparison without assuming a fixed GPU count at which one fabric becomes preferable.</p>
+<p>Freeze the run configuration and record congestion, errors and buffer behavior on the relevant network. Compare training-step distribution, fraction of step blocked on communication, cost for the completed job and recovery on a bad link. Repeat across a small and representative job size. Scale from the comparison without assuming a fixed GPU count at which one fabric becomes preferable.</p>
 <h2 id="price-the-useful-workload-rather-than-the-advertised-port"><a class="h-anchor" href="#price-the-useful-workload-rather-than-the-advertised-port" aria-hidden="true" tabindex="-1">#</a>Price the useful workload rather than the advertised port</h2>
 <p>Write an acceptance sheet with the accelerator count, placement tolerance, required throughput and recovery behavior. Include network adapter and switch capacity, any separate storage fabric, observability, cabling and power. Treat vendor peak numbers as component specifications. A 400 Gb/s interface has a nominal one-direction conversion of 50 GB/s before implementation and protocol effects. A runtime report in GB/s may be using a collective normalization or counting payloads per rank, so it is unsafe to divide one value by the other as though they described the same link.</p>
 <p>Suppose 64 accelerators cost an illustrative $2 per accelerator-hour, and two matched jobs take 9.5 hours and 8.5 hours. The accelerator-time component is $1,216 and $1,088 respectively. This hypothetical $128 gap excludes fabric prices, storage and recovery. If the faster configuration needs special nodes that sit idle between runs, the effective cost of complete work can change. Price realistic reservations and availability, then check that both runs met the same correctness and output criteria.</p>
@@ -270,7 +270,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

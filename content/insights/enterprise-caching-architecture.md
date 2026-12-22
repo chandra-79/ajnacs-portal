@@ -6,9 +6,9 @@ tags: ["Data Engineering", "Architecture", "Performance", "Infrastructure"]
 format: article
 ---
 
-In most enterprise systems I've worked on, the database is the first thing that breaks under load. Not because the database is bad — but because everything hits it directly, and disks are slow.
+In most enterprise systems I've worked on, the database is the first thing that breaks under load. Not because the database is bad, but because everything hits it directly, and disks are slow.
 
-Caching is the answer, but "add Redis" isn't a strategy. Here's how to think about multi-tier caching properly, and what actually matters in production.
+Caching is the answer, but "add Redis" isn't a strategy. Here's how to think about multi-tier caching properly, and what matters in production.
 
 ## What to measure
 
@@ -104,10 +104,10 @@ A 92% hit ratio means 92 out of every 100 requests return from cache — fast, c
 
 Below 80%, your caching strategy probably needs rethinking. The most common causes:
 
-1. **TTL too short** — data expires before users access it again
-2. **Key design is wrong** — too many unique cache keys, not enough reuse
-3. **Cache too small** — eviction is happening before data is accessed again
-4. **Warm-up not done** — cold start after a deployment or restart
+1. **TTL too short**: data expires before users access it again
+2. **Key design is wrong**: too many unique cache keys, not enough reuse
+3. **Cache too small**: eviction is happening before data is accessed again
+4. **Warm-up not done**: cold start after a deployment or restart
 
 Monitor this metric in production. It's a leading indicator — a dropping hit ratio often predicts an upcoming incident before anything else does.
 
@@ -129,7 +129,7 @@ This is how you get from a 70% hit ratio to 92%+.
 
 **Don't cache without a TTL.** Memory fills up, the cache becomes stale, and you'll have a confusing incident where users see outdated data for hours.
 
-**Test your cache-miss path.** The sad path — when the cache is cold, wrong, or expired — needs to handle gracefully. If your app can't run without a warm cache, that's a fragility you'll regret.
+**Test your cache-miss path.** The sad path (when the cache is cold, wrong, or expired) needs to handle gracefully. If your app can't run without a warm cache, that's a fragility you'll regret.
 
 **Redis isn't free.** Memory is finite. Get your eviction policy right (`allkeys-lru` is usually the right default for a cache-only Redis instance). Monitor memory usage. Set `maxmemory`.
 
@@ -143,13 +143,13 @@ The 95% database load reduction that caching enables isn't magic — it's the co
 
 Give each value a source of truth, an allowed age and a consequence if that age is exceeded. A search result might tolerate a slightly older projection. A permissions decision and the final amount charged to a customer need fresh decisions from the appropriate authority. A dashboard needs a stated reporting version so the figures in its components agree. These choices determine which layers can cache a response, which identity and version belong in its key, and where to check correctness.
 
-In a multilevel design, copying an object from one cache to another can restart its lifetime. Suppose an item can be 110 seconds old at a distributed-cache hit, and a local cache stores that response for a fresh 60 seconds. A local response could then be almost 170 seconds old. This illustrative bound ignores any age already accumulated upstream. Carry an origin version or an authoritative expiry when the local layer needs to honour a common freshness budget. Verify the record age at the application response, not only the TTL of each copy.
+In a multilevel design, copying an object from one cache to another can restart its lifetime. Suppose an item can be 110 seconds old at a distributed-cache hit, and a local cache stores that response for a fresh 60 seconds. A local response could then be almost 170 seconds old. This illustrative bound ignores any age already accumulated upstream. Carry an origin version or an authoritative expiry when the local layer needs to honor a common freshness budget. Verify the record age at the application response, not only the TTL of each copy.
 
-Within application caches, keep keys tied to the values that actually affect the data, including access scope where relevant. In analytical workloads, also identify dataset version, reporting time zone, filters and semantic-model version. A cached February close can remain intentionally stable even after March data arrives, but corrections to February should have a defined publication path. Check which data can be served while a source temporarily fails and which requests should be deferred. [Azure Cache-Aside pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+Within application caches, keep keys tied to the values that affect the data, including access scope where relevant. In analytical workloads, also identify dataset version, reporting time zone, filters and semantic-model version. A cached February close can remain intentionally stable even after March data arrives, but corrections to February should have a defined publication path. Check which data can be served while a source temporarily fails and which requests should be deferred. [Azure Cache-Aside pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
 
 ## Decide whether a refresh protects the hot path
 
-Measure the amount of work a miss creates. A request may fan out to several database queries, and miss costs can be concentrated in a few expensive reports. Consider an illustrative run where cache A serves 9,500 of 10,000 requests from storage. The 500 misses cause one database call each. Cache B serves 9,800, but its 200 misses cause ten calls each. Cache B has a better request hit ratio and generates four times as many calls. Compare origin concurrency, query cost and successful requests within the latency budget before choosing which behaviour to optimise.
+Measure the amount of work a miss creates. A request may fan out to several database queries, and miss costs can be concentrated in a few expensive reports. Consider an illustrative run where cache A serves 9,500 of 10,000 requests from storage. The 500 misses cause one database call each. Cache B serves 9,800, but its 200 misses cause ten calls each. Cache B has a better request hit ratio and generates four times as many calls. Compare origin concurrency, query cost and successful requests within the latency budget before choosing which behavior to optimize.
 
 Coalesce concurrent fills for the same key when the origin can compute one result for the waiting group. Add a deadline for waiters and a distinct policy if the fill fails. A group that immediately starts individual fills on timeout recreates the original overload. Bound the number of refreshes across different keys as well. Read deadlines matter because a cache hit can still be slow when a caller queues behind a hot lock or a busy shard. In a controlled rehearsal, test one viral key, a diverse miss workload and a simultaneous wave of expiry. [AWS guidance on caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
 
@@ -163,9 +163,9 @@ For a durable invalidation feed, record an event alongside the database change s
 
 ## Publish the capacity and correctness envelope
 
-Run controlled tests with a warm cache, newly invalidated content, unavailable cache and a recovering origin. Record logical requests, attempts, origin work by query family, cache age at delivery, errors and end-user latency. Run the analysis by tenant size and by endpoint. An acceptable aggregate may hide events where a small customer receives an older response or a report consumes most origin concurrency. Use simulated identities and fixtures for publication. Apply production traffic distributions only where the data can be summarised safely.
+Run controlled tests with a warm cache, newly invalidated content, unavailable cache and a recovering origin. Record logical requests, attempts, origin work by query family, cache age at delivery, errors and end-user latency. Run the analysis by tenant size and by endpoint. An acceptable aggregate may hide events where a small customer receives an older response or a report consumes most origin concurrency. Use simulated identities and fixtures for publication. Apply production traffic distributions only where the data can be summarized safely.
 
-In a hypothetical example, a database has been tested at 240 affordable fills per second while an empty cache would generate 800. An improvement that reduces the burst to 300 still exceeds that budget by 60. Document which workloads are admitted, which are deferred and what observation allows the team to expand traffic. Include both a traffic chart and a short timeline of recovery, with exact sample window, arrival pattern and capacity assumptions. Readers should be able to understand why a hit-rate target does not establish resilient behaviour.
+In a hypothetical example, a database has been tested at 240 affordable fills per second while an empty cache would generate 800. An improvement that reduces the burst to 300 still exceeds that budget by 60. Document which workloads are admitted, which are deferred and what observation allows the team to expand traffic. Include both a traffic chart and a short timeline of recovery, with exact sample window, arrival pattern and capacity assumptions. Readers should be able to understand why a hit-rate target does not establish resilient behavior.
 
 Revisit the design when products change their freshness commitments or the database becomes faster. Removing or bypassing one cache for a low-volume path can simplify correctness and reduce incident load. Measure maintenance time, stale-response investigations and memory or storage cost alongside the latency and traffic saved. The selected cache tier should pay for its own failure modes.
 

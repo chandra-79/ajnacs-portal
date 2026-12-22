@@ -8,7 +8,7 @@ format: article
 
 NGINX is a widely used web server and proxy but often isn't well understood by the teams using it. It gets added to the stack, it works, and nobody looks at it again until something breaks.
 
-This is a practical walkthrough of what NGINX actually does and how to configure it for the two most common use cases: reverse proxy and load balancing.
+This is a practical walkthrough of what NGINX does and how to configure it for the two most common use cases: reverse proxy and load balancing.
 
 ## What NGINX is doing
 
@@ -20,9 +20,9 @@ The two roles it plays most often:
 
 ![NGINX as a Reverse Proxy](/images/nginx-reverse-proxy.svg)
 
-**Reverse proxy** — sits between clients and your application servers. Clients talk to NGINX; NGINX forwards requests to your backend and returns the response. The client never directly connects to your application.
+**Reverse proxy**: sits between clients and your application servers. Clients talk to NGINX; NGINX forwards requests to your backend and returns the response. The client never directly connects to your application.
 
-**Load balancer** — when you have multiple backend servers, NGINX distributes incoming requests across them, distributing work according to configured policy; capacity and overload controls remain necessary.
+**Load balancer**: when you have multiple backend servers, NGINX distributes incoming requests across them, distributing work according to configured policy; capacity and overload controls remain necessary.
 
 ![NGINX Load Balancing Architecture](/images/nginx-load-balancing.svg)
 
@@ -90,7 +90,7 @@ server {
 }
 ```
 
-Certbot with Let's Encrypt is one option for certificate automation; other public and private CA workflows may fit the deployment. Certbot can write this config for you — but understanding what it generates helps when things break.
+Certbot with Let's Encrypt is one option for certificate automation; other public and private CA workflows may fit the deployment. Certbot can write this config for you, but understanding what it generates helps when things break.
 
 ## Load balancing configuration
 
@@ -124,9 +124,9 @@ The default upstream method uses weighted round-robin. Observed order and short-
 
 NGINX supports several algorithms via the `upstream` block:
 
-**Weighted round-robin (default)** — distributes requests according to configured weights among eligible servers. Equal weights target equal shares under comparable conditions.
+**Weighted round-robin (default)**: distributes requests according to configured weights among eligible servers. Equal weights target equal shares under comparable conditions.
 
-**Least connections** — considers active connections and configured weights. It may help with uneven request durations, but measure workload behavior before choosing it.
+**Least connections**: considers active connections and configured weights. It may help with uneven request durations, but measure workload behavior before choosing it.
 
 ```nginx
 upstream backend_servers {
@@ -137,7 +137,7 @@ upstream backend_servers {
 }
 ```
 
-**IP hash** — the same client IP tends to select the same backend while the available upstream set and configuration remain stable. Useful for stateful applications where session data is stored locally rather than in a shared store.
+**IP hash**: the same client IP tends to select the same backend while the available upstream set and configuration remain stable. Useful for stateful applications where session data is stored locally rather than in a shared store.
 
 ```nginx
 upstream backend_servers {
@@ -147,7 +147,7 @@ upstream backend_servers {
 }
 ```
 
-**Weighted** — send more traffic to more capable servers.
+**Weighted**: send more traffic to more capable servers.
 
 ```nginx
 upstream backend_servers {
@@ -230,7 +230,7 @@ A reverse proxy terminates one connection and creates another toward the upstrea
 
 The proxy also creates a trust boundary for headers. A client can send its own X-Forwarded-For value. Appending an address produces a chain, not a magically authenticated client identity. Configure the application to trust only known proxy hops, or overwrite the header at the appropriate trusted edge according to the architecture. If another load balancer precedes NGINX, configure real-client-address handling only for that trusted source range.
 
-Host and scheme handling affect redirects, absolute URLs, and security decisions. Test the values the application actually receives through the full path. A proxy behind another TLS terminator may see an HTTP connection even though the original client used HTTPS. Do not trust an arbitrary forwarded-protocol header from the public internet to resolve that difference.
+Host and scheme handling affect redirects, absolute URLs, and security decisions. Test the values the application receives through the full path. A proxy behind another TLS terminator may see an HTTP connection even though the original client used HTTPS. Do not trust an arbitrary forwarded-protocol header from the public internet to resolve that difference.
 
 ## Worked example: weighted routing is a traffic allocation
 

@@ -26,9 +26,9 @@ The available work blocks may affect completion, but the size and direction of t
 
 ## What actually helps
 
-**Meeting clustering.** Scheduling all meetings to the same part of the day — typically mornings — protects the remaining hours as deep work time. This is more effective than trying to reduce meeting count.
+**Meeting clustering.** Scheduling all meetings to the same part of the day, typically mornings, protects the remaining hours as deep work time. This is more effective than trying to reduce meeting count.
 
-**Asynchronous by default.** Most coordination questions that trigger interruptions can wait for a written response. Not all — but most. Defaulting to async for non-urgent coordination increases the available deep work time for the whole team.
+**Asynchronous by default.** Most coordination questions that trigger interruptions can wait for a written response. Not all, but most. Defaulting to async for non-urgent coordination increases the available deep work time for the whole team.
 
 **Task commitments shorter than a day.** A developer who commits to completing a specific task within a focus block (rather than committing to a day's work across multiple tasks) can context-switch between tasks at natural transition points rather than mid-problem.
 

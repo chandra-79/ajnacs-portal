@@ -20,9 +20,9 @@ In the [2025 Stack Overflow Developer Survey](https://survey.stackoverflow.co/20
 
 | Workflow | Products to include in a trial | What to verify |
 |---|---|---|
-| Editor completion, chat and repository work | [GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans), [Cursor](https://cursor.com/docs), [Devin Desktop](https://docs.devin.ai/desktop/getting-started) | Editor support, organisation policy and whether a workflow requires a different plan |
+| Editor completion, chat and repository work | [GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans), [Cursor](https://cursor.com/docs), [Devin Desktop](https://docs.devin.ai/desktop/getting-started) | Editor support, organization policy and whether a workflow requires a different plan |
 | Agent work from the terminal or a delegated task | [Claude Code](https://code.claude.com/docs/en/overview), [OpenAI Codex](https://openai.com/codex/) | Approval boundaries, execution environment, repository access and audit trail |
-| AWS-heavy development | [Amazon Q Developer](https://aws.amazon.com/q/developer/) | AWS context, migration eligibility and your review burden on infrastructure changes |
+| AWS-heavy development | [Kiro](https://kiro.dev/), which AWS recommends in place of [Amazon Q Developer IDE plugins, supported until April 30, 2027](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html) | AWS context, the effort of moving from Amazon Q and your review burden on infrastructure changes |
 | Codebase navigation | [Sourcegraph Cody](https://sourcegraph.com/docs/cody) | Current product availability and indexing exposure for the repositories you need |
 
 ## Run a trial you can score
@@ -49,7 +49,7 @@ Exclude neither setup failures nor time spent rescuing a patch. Record developer
 
 ## Inspect how the tool behaves when it needs authority
 
-Use separate repositories with representative fixtures and no production credentials. Give each integration only the access needed to complete those tasks. Record which permissions remain in effect after the session and verify the expected access removal. Separate what the assistant proposed from what the execution tool actually did. Keep the initial rollout in human-reviewed patches until the team has evidence for a narrower exception process.
+Use separate repositories with representative fixtures and no production credentials. Give each integration only the access needed to complete those tasks. Record which permissions remain in effect after the session and verify the expected access removal. Separate what the assistant proposed from what the execution tool did. Keep the initial rollout in human-reviewed patches until the team has evidence for a narrower exception process.
 
 Include a task that should stop with an open question or a documented limitation. A tool may look more productive if it chooses a risky default rather than asking for evidence. Treat a correctly bounded stop as its own outcome instead of counting every incomplete request as the same kind of failure.
 

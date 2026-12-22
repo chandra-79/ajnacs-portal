@@ -70,7 +70,7 @@ DuckDB can be an effective component when its execution and deployment model fit
 
 ### Figure methodology
 
-Synthetic 100 GiB dataset assumes ten equally sized columns. Selecting two gives 100×2/10=20 GiB; skipping 90% of projected data gives 2 GiB. Ignores metadata, compression differences and incomplete pushdown. Not an observed benchmark.
+Synthetic 100 GiB dataset assumes ten equally sized columns. Selecting two gives 100 × 2/10 = 20 GiB; skipping 90% of projected data gives 2 GiB. Ignores metadata, compression differences and incomplete pushdown. Not an observed benchmark.
 
 | Worked observation | GiB |
 | --- | ---: |

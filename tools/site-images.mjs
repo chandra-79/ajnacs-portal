@@ -44,10 +44,10 @@ export function siteImagePath(urlPath,title='',description='',topic=null) {
 }
 const pageSubjects={
   '/': ['Architecture, AI & enablement','architecture','architecture',['Architecture','Enterprise AI','Team enablement']],
-  '/services/': ['Engineering services','architecture','architecture',['Modernisation','AI & MLOps','Technical training']],
+  '/services/': ['Engineering services','architecture','architecture',['Modernization','AI & MLOps','Technical training']],
   '/about/': ['An engineering partner','people','people',['Chandra Lanka','Delivery experience','Shared practice']],
   '/contact/': ['Start a conversation','conversation','conversation',['Your system','Your constraint','An engineering reply']],
-  '/privacy/': ['Privacy & your information','security','security',['Enquiry information','Limited use','Your privacy']],
+  '/privacy/': ['Privacy & your information','security','security',['Inquiry information','Limited use','Your privacy']],
   '/terms/': ['Terms of use','governance','governance',['Website terms','Content use','Responsibilities']],
   '/404.html': ['Find your way back','journey','journey',['Missing page','Home','Browse insights']],
   '/insights/': ['Engineering, written down','library','library',['Production experience','Architecture','Trade-offs']],

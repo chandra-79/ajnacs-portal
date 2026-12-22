@@ -14,7 +14,7 @@
 <meta property="og:title" content="Choose a threshold for review instead of accepting every suggestion">
 <meta property="og:description" content="Hypothetical engagement. Compare harmful errors and coverage after routing low-confidence predictions to people.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/ai-into-production/selective-classification-threshold/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-selective-classification-threshold.png?v=8f064b72f4aa">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-selective-classification-threshold.png?v=11099f888b84">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A calibrated score cutoff sends confident classifications to automatic routing and ambiguous cases to a review queue sized for its workload.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Choose a threshold for review instead of accepting every suggestion">
 <meta name="twitter:description" content="Hypothetical engagement. Compare harmful errors and coverage after routing low-confidence predictions to people.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-selective-classification-threshold.png?v=8f064b72f4aa">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-selective-classification-threshold.png?v=11099f888b84">
 <meta name="twitter:image:alt" content="A calibrated score cutoff sends confident classifications to automatic routing and ambiguous cases to a review queue sized for its workload.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Choose a threshold for review instead of accepting every suggestion","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Compare harmful errors and coverage after routing low-confidence predictions to people.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/ai-into-production/selective-classification-threshold/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Choose a threshold for review instead of accepting every suggestion","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Compare harmful errors and coverage after routing low-confidence predictions to people.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/ai-into-production/selective-classification-threshold/"}</script>
 </head>
 <body class="article-frame" data-topic="Enterprise AI">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -90,7 +90,7 @@ d.setAttribute('data-theme',t);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/ai-into-production/">AI into production</a></nav>
       <h1 class="h1">Choose a threshold for review instead of accepting every suggestion</h1>
       <p class="lede field-intro">Compare harmful errors and coverage after routing low-confidence predictions to people.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Enterprise AI"><img src="/assets/cases/selective-classification-threshold.png?v=2c87d02f90b7" alt="A calibrated score cutoff sends confident classifications to automatic routing and ambiguous cases to a review queue sized for its workload." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Enterprise AI"><img src="/assets/cases/selective-classification-threshold.png?v=3a829cccb22f" alt="A calibrated score cutoff sends confident classifications to automatic routing and ambiguous cases to a review queue sized for its workload." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#translate-the-decision-into-reviewer-capacity">Translate the decision into reviewer capacity</a></li><li><a href="#recheck-calibration-when-the-mix-changes">Recheck calibration when the mix changes</a></li></ol>
@@ -122,7 +122,7 @@ d.setAttribute('data-theme',t);
 <p>The example’s 135 routed requests leave room for 15 more cases under the limit of 150 per 500 arrivals. At an illustrative three minutes per review, that is 405 minutes of work for the pilot block. If arrivals bunch at peak time, seven reviewer hours spread across a week may not meet the queue’s deadline. Estimate the peak arrival rate and work that reviewers can clear in that interval. Record escalations and reassignments so the capacity forecast includes the work that falls outside a normal first pass.</p>
 <p>A higher acceptance threshold can send more cases to review. Estimate the resulting workload for each relevant queue. If staffing is limited, defer eligible traffic or keep a queue on manual processing rather than dropping a guardrail for higher-risk tickets. The decision belongs with the owner of that queue.</p>
 <h2 id="recheck-calibration-when-the-mix-changes"><a class="h-anchor" href="#recheck-calibration-when-the-mix-changes" aria-hidden="true" tabindex="-1">#</a>Recheck calibration when the mix changes</h2>
-<p>Split a calibration plot into score bands and show the number of cases and percentage correct in each. Sparse bands give little evidence about how a new threshold will behave. Keep the locked validation fixture for regression checks and gather a fresh, representative labelled sample after rollout. Record the share of arriving cases that are reviewed and the error share of automatic decisions. The <a href="https://scikit-learn.org/stable/modules/calibration.html" rel="noopener" target="_blank">scikit-learn calibration guide</a> explains why the reliability of a model’s reported probability requires separate evaluation.</p>
+<p>Split a calibration plot into score bands and show the number of cases and percentage correct in each. Sparse bands give little evidence about how a new threshold will behave. Keep the locked validation fixture for regression checks and gather a fresh, representative labeled sample after rollout. Record the share of arriving cases that are reviewed and the error share of automatic decisions. The <a href="https://scikit-learn.org/stable/modules/calibration.html" rel="noopener" target="_blank">scikit-learn calibration guide</a> explains why the reliability of a model’s reported probability requires separate evaluation.</p>
 </div>
       <figure class="field-chart case-chart">
     <figcaption>Worked comparison <span>Simulated figures</span></figcaption>
@@ -215,7 +215,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

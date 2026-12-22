@@ -141,7 +141,7 @@ A missing `.dockerignore` on a large repository can send gigabytes of context to
 ## Useful Image Analysis
 
 ```bash
-## Analyse image layers and size contributions
+## Analyze image layers and size contributions
 docker history --no-trunc my-image:latest
 
 ## Deep dive with dive (install separately)
@@ -185,10 +185,10 @@ Ensure the policies apply to every stage that can influence the output. If a bui
 
 Consider a fictional rollout of 20 nodes. A runtime image has 150 decimal MB of transferable layers missing on each node during a cold rollout. The nominal transfer for those layers is 3,000 MB, or three decimal GB, if each node pulls them once. After a routine code update, only a 35 MB application layer changes and all shared layers remain present. The nominal transfer is about 700 MB across all nodes under those assumptions. These figures leave out protocol overhead, retries, compression differences, and caching elsewhere. They explain why a cold-pull test and a routine release test are different and why total image size alone does not predict either one.
 
-Time the path from creating a container to an eligible user request. Separate scheduling, downloading layers, starting the process, warming caches, and reaching the first successful response. If download accounts for a small share of the total and application startup dominates, prioritize where time actually goes. Also capture rebuild time for a small source edit, a dependency update, and a base refresh. Build caches are beneficial only when the right step is reused. Compare results on the same architecture and test a clean build with no local cache before declaring inputs complete.
+Time the path from creating a container to an eligible user request. Separate scheduling, downloading layers, starting the process, warming caches, and reaching the first successful response. If download accounts for a small share of the total and application startup dominates, prioritize where time goes. Also capture rebuild time for a small source edit, a dependency update, and a base refresh. Build caches are beneficial only when the right step is reused. Compare results on the same architecture and test a clean build with no local cache before declaring inputs complete.
 
 ## Review the release artifact and recovery path
 
 Test the resulting image with explicit access boundaries, using only the capabilities and mounts the application needs. Exercise shutdown with an in-flight request and verify the exit behavior of the actual entrypoint. Some lightweight images omit a shell, so choose an approved debugging mechanism ahead of the incident. It could be a purpose-built test image, runtime diagnostics, or an observability signal that eliminates the need to inspect a running task interactively. Keep the debug workflow authorized and distinct from the image approved for routine production.
 
-Write a short acceptance record containing the image and test digests, relevant compatibility checks, inventory results, and downgrade or rollback plan. Inspect the size increase of a new release in context. An intentional addition to support a critical compatibility requirement differs from an unnecessary compiler accidentally bundled into the runtime image. [Docker's build best practices](https://docs.docker.com/build/building/best-practices/) describes how build context, stages, and base-image choices affect the artifact. Verify the decisions against what the image actually does when the service is deployed.
+Write a short acceptance record containing the image and test digests, relevant compatibility checks, inventory results, and downgrade or rollback plan. Inspect the size increase of a new release in context. An intentional addition to support a critical compatibility requirement differs from an unnecessary compiler accidentally bundled into the runtime image. [Docker's build best practices](https://docs.docker.com/build/building/best-practices/) describes how build context, stages, and base-image choices affect the artifact. Verify the decisions against what the image does when the service is deployed.

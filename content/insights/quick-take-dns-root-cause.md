@@ -20,9 +20,9 @@ Because the failure is indistinguishable from the downstream system's failure at
 
 ## The common failure patterns
 
-**Stale records after failover.** A database fails over to a new IP address. The DNS record is updated. But the application's DNS resolver has cached the old IP with a TTL of 3600 seconds. For the next hour, the application continues attempting to connect to the old (now unreachable) IP address. The fix — restart the application, flush the resolver cache — is not obvious if the investigator does not know the failover happened and does not know to check DNS TTLs.
+**Stale records after failover.** A database fails over to a new IP address. The DNS record is updated. But the application's DNS resolver has cached the old IP with a TTL of 3600 seconds. For the next hour, the application continues attempting to connect to the old (now unreachable) IP address. The fix (restart the application, flush the resolver cache) is not obvious if the investigator does not know the failover happened and does not know to check DNS TTLs.
 
-**Resolver failure.** The internal DNS resolver — a corporate DNS server or a cloud VPC resolver — fails or becomes overloaded. Every DNS lookup times out or fails. Every service-to-service call fails because service discovery is DNS-based. Kubernetes environments are particularly exposed to this: CoreDNS failure takes down service discovery across the cluster.
+**Resolver failure.** The internal DNS resolver, a corporate DNS server or a cloud VPC resolver, fails or becomes overloaded. Every DNS lookup times out or fails. Every service-to-service call fails because service discovery is DNS-based. Kubernetes environments are particularly exposed to this: CoreDNS failure takes down service discovery across the cluster.
 
 **Split-horizon DNS inconsistency.** An internal hostname resolves to a private IP from inside the network and a public IP from outside. A misconfiguration or replication failure between internal and external DNS zones produces inconsistent resolution depending on where the query originates. Intermittent failures that appear to be network-dependent are often split-horizon DNS inconsistencies.
 

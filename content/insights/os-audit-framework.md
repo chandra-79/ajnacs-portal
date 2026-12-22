@@ -14,9 +14,9 @@ The Linux Audit Framework (`auditd`) is a kernel-level logging subsystem that re
 
 The audit subsystem has three parts:
 
-1. **Kernel audit subsystem** — generates selected syscall and other audit records under the active configuration
+1. **Kernel audit subsystem**: generates selected syscall and other audit records under the active configuration
 2. **auditd** daemon — receives records from the kernel audit subsystem over its audit transport and writes them to `/var/log/audit/audit.log`
-3. **audit tools** — `auditctl` (rule management), `ausearch` (querying logs), `aureport` (summarising), `audit2allow`/`audit2why` (SELinux integration)
+3. **audit tools**: `auditctl` (rule management), `ausearch` (querying logs), `aureport` (summarizing), `audit2allow`/`audit2why` (SELinux integration)
 
 ```bash
 ## Install and start
@@ -97,7 +97,7 @@ Rules tell the kernel what to log. They are defined in `/etc/audit/rules.d/` (pe
 
 ```
 
-Select rules for paths and syscall architectures that actually exist on the target. Do not paste the whole inventory into a production host. After reviewing the rule file, load and inspect it using shell commands:
+Select rules for paths and syscall architectures that exist on the target. Do not paste the whole inventory into a production host. After reviewing the rule file, load and inspect it using shell commands:
 
 ```bash
 augenrules --load   # loads all files in /etc/audit/rules.d/
@@ -160,7 +160,7 @@ aureport -l --failed -ts last-week   # failed logins last week
 ausearch -k root-commands --interpret   # -i shorthand
 ```
 
-## Centralising Logs and Protecting Them
+## Centralizing Logs and Protecting Them
 
 Audit logs on the local machine can be tampered with by a root-level attacker. Forward them to an external SIEM or log aggregator immediately.
 
@@ -255,7 +255,7 @@ A multi-record event changes the interpretation of throughput. If an example wor
 
 In a controlled environment, interrupt the forwarding destination and observe local queue growth. Restore it and verify whether events arrive in order, whether duplicates appear, and whether the receiver can detect missing intervals. Record the maximum supported outage at the observed rate. A queue with sufficient space for a quiet weekend may be insufficient during an incident that produces far more records.
 
-Test low-disk thresholds without filling a production filesystem. Confirm that the configured email or alert actually reaches an accountable person. Document whether the chosen response suspends logging, rotates files, stops a service, or affects the host. There is no universally correct availability-versus-evidence tradeoff; it depends on the system's approved operating requirements.
+Test low-disk thresholds without filling a production filesystem. Confirm that the configured email or alert reaches an accountable person. Document whether the chosen response suspends logging, rotates files, stops a service, or affects the host. There is no universally correct availability-versus-evidence tradeoff; it depends on the system's approved operating requirements.
 
 Track lost-event counters, backlog behavior, receiver freshness, and a periodic known test event. A heartbeat proves a narrow path is working, not that every important event class is covered. Combine it with rule-inventory checks and periodic samples of expected behavior. Preserve machine-readable identifiers and clock information needed to investigate discrepancies.
 

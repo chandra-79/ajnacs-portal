@@ -28,7 +28,7 @@ Dedicated secrets management improves access, audit and rotation controls, while
 
 ## The bootstrap problem
 
-Every secrets management solution has a bootstrap problem: something needs credentials to access the secrets manager before it can retrieve the application secrets. How you solve this determines how good your security posture actually is.
+Every secrets management solution has a bootstrap problem: something needs credentials to access the secrets manager before it can retrieve the application secrets. How you solve this determines how good your security posture is.
 
 The patterns that work:
 - **Cloud-native identity**: AWS IAM roles for EC2/ECS/Lambda, Azure Managed Identities, GCP service accounts attached to resources. The platform proves the identity; no separately stored long-lived application credential is required for that supported identity path; short-lived tokens and access policies still apply.

@@ -14,7 +14,7 @@
 <meta property="og:title" content="GCP Cost Management: Committed Use Discounts, Recommenders, and What Cloud Billing Doesn&#39;t Show You">
 <meta property="og:description" content="Google Cloud&#39;s cost optimization tools are extensive but spread across multiple products. Here&#39;s how Committed Use Discounts, the Recommender API, and bill…">
 <meta property="og:url" content="https://ajnacs.com/insights/gcp-cost-management/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/gcp-cost-management.png?v=91f0cdd63622">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/gcp-cost-management.png?v=e9888e2463e4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A Google Cloud billing export is joined to labeled BigQuery usage, then recommendations are checked against the workload’s usage and pricing model.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GCP Cost Management: Committed Use Discounts, Recommenders, and What Cloud Billing Doesn&#39;t Show You">
 <meta name="twitter:description" content="Google Cloud&#39;s cost optimization tools are extensive but spread across multiple products. Here&#39;s how Committed Use Discounts, the Recommender API, and bill…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/gcp-cost-management.png?v=91f0cdd63622">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/gcp-cost-management.png?v=e9888e2463e4">
 <meta name="twitter:image:alt" content="A Google Cloud billing export is joined to labeled BigQuery usage, then recommendations are checked against the workload’s usage and pricing model.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GCP Cost Management: Committed Use Discounts, Recommenders, and What Cloud Billing Doesn't Show You","description":"Google Cloud's cost optimization tools are extensive but spread across multiple products. Here's how Committed Use Discounts, the Recommender API, and billing export to BigQuery work together for a complete FinOps practice.","datePublished":"2025-11-11","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/gcp-cost-management/","image":"https://ajnacs.com/assets/og/articles/gcp-cost-management.png?v=91f0cdd63622","keywords":"FinOps, Cloud Architecture","articleSection":"Cloud & FinOps","wordCount":1727}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GCP Cost Management: Committed Use Discounts, Recommenders, and What Cloud Billing Doesn't Show You","description":"Google Cloud's cost optimization tools are extensive but spread across multiple products. Here's how Committed Use Discounts, the Recommender API, and billing export to BigQuery work together for a complete FinOps practice.","datePublished":"2025-11-11","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/gcp-cost-management/","image":"https://ajnacs.com/assets/og/articles/gcp-cost-management.png?v=e9888e2463e4","keywords":"FinOps, Cloud Architecture","articleSection":"Cloud & FinOps","wordCount":1727}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Cloud & FinOps","item":"https://ajnacs.com/learn/cloud-finops/"},{"@type":"ListItem","position":4,"name":"GCP Cost Management: Committed Use Discounts, Recommenders, and What Cloud Billing Doesn't Show You"}]}</script>
 </head>
 <body class="article-frame" data-topic="FinOps">
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="FinOps"><img data-article-art="gcp-cost-management" src="/assets/covers/gcp-cost-management.svg?v=05b82733459f" width="1280" height="720" alt="A Google Cloud billing export is joined to labeled BigQuery usage, then recommendations are checked against the workload’s usage and pricing model." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="FinOps"><img data-article-art="gcp-cost-management" src="/assets/covers/gcp-cost-management.svg?v=fb022326b221" width="1280" height="720" alt="A Google Cloud billing export is joined to labeled BigQuery usage, then recommendations are checked against the workload’s usage and pricing model." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#sustained-use-discounts-the-automatic-discount-nobody-talks-">Sustained Use Discounts: the automatic discount nobody talks about</a></li><li><a href="#committed-use-discounts">Committed Use Discounts</a></li><li><a href="#bigquery-billing-export">BigQuery billing export</a></li><li><a href="#the-recommender-api">The Recommender API</a></li><li><a href="#labels-as-finops-infrastructure">Labels as FinOps infrastructure</a></li><li><a href="#build-an-invoice-view-and-a-usage-view">Build an invoice view and a usage view</a></li><li><a href="#count-a-repeated-credit-only-once">Count a repeated credit only once</a></li><li><a href="#verify-discount-eligibility-by-sku-and-workload">Verify discount eligibility by SKU and workload</a></li><li><a href="#turn-recommendations-into-verified-changes">Turn recommendations into verified changes</a></li><li><a href="#diagnose-missing-labels-before-reallocating-costs">Diagnose missing labels before reallocating costs</a></li></ol>
@@ -116,7 +116,7 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <div class="prose">
 <p class="article-opening">A billing recommendation should reconcile to service usage before changing commitments or architecture.</p>
-<p>GCP cost management has a different character than AWS or Azure FinOps. GCP&#39;s pricing model (particularly Sustained Use Discounts and Committed Use Discounts) is less visible than AWS Reserved Instances but often results in lower effective compute prices for workloads with consistent usage. The tooling — Recommender API, Active Assist, billing export to BigQuery — is sophisticated once you know where to find it.</p>
+<p>GCP cost management has a different character than AWS or Azure FinOps. GCP&#39;s pricing model (particularly Sustained Use Discounts and Committed Use Discounts) is less visible than AWS Reserved Instances but often results in lower effective compute prices for workloads with consistent usage. The tooling (Recommender API, Active Assist, billing export to BigQuery) is sophisticated once you know where to find it.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>BigQuery bytes and cost per workload.</strong> If a representative query drops from 4 TB to 0.5 TB scanned, the scan reduction is 87.5%. Translate that to billed cost only if the pricing model charges for the billed bytes. Record slot time separately for capacity-based pricing.</p>
 <p class="depth-reading"><a href="/deep-dives/finops/cost-per-successful-order/">Level 2 · Build a unit-cost denominator that survives an audit</a></p>
@@ -177,7 +177,7 @@ cost-centre: engineering | data-science
 <p>GCP billing export + labels = team-level cost showback without requiring separate projects per team.</p>
 <p><em>Managing GCP costs at scale or building a FinOps practice across GCP projects? <a href="/contact/">Happy to compare approaches for your specific usage patterns.</a></em></p>
 <h2 id="build-an-invoice-view-and-a-usage-view"><a class="h-anchor" href="#build-an-invoice-view-and-a-usage-view" aria-hidden="true" tabindex="-1">#</a>Build an invoice view and a usage view</h2>
-<p>First identify which export you have. Google Cloud documents both <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage" rel="noopener" target="_blank">standard usage cost data</a> and <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage" rel="noopener" target="_blank">detailed usage cost data</a>. Detailed fields can identify individual resources where the product provides them. Missing resource identifiers are a real attribution outcome. Do not turn them into fake resources or allocate them to the current project owner without recording the rule. Check which service and SKU fields are available for the data you actually query.</p>
+<p>First identify which export you have. Google Cloud documents both <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage" rel="noopener" target="_blank">standard usage cost data</a> and <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage" rel="noopener" target="_blank">detailed usage cost data</a>. Detailed fields can identify individual resources where the product provides them. Missing resource identifiers are a real attribution outcome. Do not turn them into fake resources or allocate them to the current project owner without recording the rule. Check which service and SKU fields are available for the data you query.</p>
 <p>Build an invoice view grouped by invoice month and currency, including cost types such as taxes and adjustments where they belong in the reconciliation. Build an operational view grouped by usage time with an explicit late-arrival policy. A record used last month can arrive or be invoiced later. Do not explain the difference by telling finance that its invoice period is wrong or telling engineering that the work took place in the month the bill landed. Show the amount in transit and resolve it when the export and invoice cutoff are known.</p>
 <h2 id="count-a-repeated-credit-only-once"><a class="h-anchor" href="#count-a-repeated-credit-only-once" aria-hidden="true" tabindex="-1">#</a>Count a repeated credit only once</h2>
 <p>Billing rows can contain arrays of credits. Unnesting the array and summing the parent cost in the resulting rows can repeat that charge. Sum the credits within each parent row or pre-aggregate them before adding them to the parent cost. Check using the examples in the <a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage" rel="noopener" target="_blank">standard export schema</a>. Keep source cost and credit amount available as distinct columns so the net cost can be explained.</p>
@@ -333,7 +333,7 @@ cost-centre: engineering | data-science
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

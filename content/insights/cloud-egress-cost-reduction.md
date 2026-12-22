@@ -76,7 +76,7 @@ Choose decimal GB or binary GiB according to the billed meter and preserve that 
 
 Keep the cost basis consistent as well. A negotiated rate, a tiered rate and a public list rate answer different questions. Use the rate that applies to the decision and show how free allowances or commitments are allocated. If an allowance is shared across services, assigning it independently to every service understates the total. Reconcile the modeled sum to the account-level treatment before presenting team comparisons.
 
-Record currency and exchange-rate handling. A rate comparison across providers or regions can become misleading when one side includes taxes, support or processing fees and the other does not. Preserve the exclusions in the model so the reviewer can add them when the deployment's commercial terms are known. These details are part of the engineering estimate because they determine whether the proposed architecture actually changes the payable amount.
+Record currency and exchange-rate handling. A rate comparison across providers or regions can become misleading when one side includes taxes, support or processing fees and the other does not. Preserve the exclusions in the model so the reviewer can add them when the deployment's commercial terms are known. These details are part of the engineering estimate because they determine whether the proposed architecture changes the payable amount.
 
 ## A worksheet that survives review
 
@@ -86,7 +86,7 @@ Recompute the baseline with the same rules used for the proposed design. Have an
 
 ### Figure methodology
 
-Synthetic decimal-volume model:50,000×20 MB=1,000 GB and 50,000×2 MB=100 GB. At assumed $0.08/GB costs are $80 and $8. Adding $40 of query capability leaves $32 net modeled reduction. Rates are illustrative, not provider prices.
+Synthetic decimal-volume model: 50,000 × 20 MB = 1,000 GB and 50,000 × 2 MB = 100 GB. At assumed $0.08/GB costs are $80 and $8. Adding $40 of query capability leaves $32 net modeled reduction. Rates are illustrative, not provider prices.
 
 | Worked observation | USD/month |
 | --- | ---: |

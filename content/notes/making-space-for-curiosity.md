@@ -16,7 +16,7 @@ There is a middle practice: give curiosity a modest, honest place. Explore becau
 
 An exploratory session should not accidentally create a delivery commitment. “I want to see how this works” is different from “we should build this.” Make that distinction explicit when involving colleagues or using shared resources.
 
-In a fictional example, a developer spends a bounded session comparing two ways to visualise a dependency graph. The purpose is to understand the representations and their limits. The session does not establish that either tool is ready for adoption or that the team now owes a migration plan.
+In a fictional example, a developer spends a bounded session comparing two ways to visualize a dependency graph. The purpose is to understand the representations and their limits. The session does not establish that either tool is ready for adoption or that the team now owes a migration plan.
 
 This protects the exploration from premature evaluation. A result can be valuable because it clarifies a mechanism or reveals that an idea is unsuitable. It need not become a feature to justify having been considered.
 

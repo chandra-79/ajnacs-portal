@@ -56,11 +56,11 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
     return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 ```
 
-**Vector databases** (Pinecone, Weaviate, Qdrant, pgvector) store pre-computed embeddings and retrieve nearest neighbours at query time.
+**Vector databases** (Pinecone, Weaviate, Qdrant, pgvector) store pre-computed embeddings and retrieve nearest neighbors at query time.
 
 ## Prompt Engineering That Matters in Production
 
-The system prompt can guide answers. Enforce source entitlements, tool authorisation and write permissions in application code outside the model.
+The system prompt can guide answers. Enforce source entitlements, tool authorization and write permissions in application code outside the model.
 
 ```python
 SYSTEM_PROMPT = """You are a cloud cost analysis assistant for Acme Corp.
@@ -103,6 +103,8 @@ Assistant: AWS accounts for 62% of cloud spend, Azure 31%, and GCP 7%.
 Unstructured text is difficult to parse reliably. For applications that need to process model output programmatically, enforce structured output:
 
 ```python
+import os
+
 from pydantic import BaseModel
 from openai import OpenAI
 
@@ -116,7 +118,7 @@ class CostSummary(BaseModel):
     anomalies_detected: bool
 
 response = client.chat.completions.parse(
-    model="gpt-4o",
+    model=os.environ["EXTRACTION_MODEL"],  # a current model with structured outputs
     messages=[
         {"role": "system", "content": "Extract cost summary from the provided bill."},
         {"role": "user", "content": bill_text},
@@ -173,9 +175,9 @@ Add an abstention slice with a separate denominator. For an illustrative set of 
 
 ## Decide what happens when the number will drive a decision
 
-Use application logic for current user entitlements at retrieval, while building context, and at response release where revocation policy requires it. Cache eligible results using identity scope and policy or index version, then invalidate promptly when the records change. Retention policy applies to the request, the evidence and the model response. Store enough metadata for authorised review, with trace identifiers and versioned document references. For sensitive documents, count eligible sources and capture failures without retaining the underlying snippets by default.
+Use application logic for current user entitlements at retrieval, while building context, and at response release where revocation policy requires it. Cache eligible results using identity scope and policy or index version, then invalidate promptly when the records change. Retention policy applies to the request, the evidence and the model response. Store enough metadata for authorized review, with trace identifiers and versioned document references. For sensitive documents, count eligible sources and capture failures without retaining the underlying snippets by default.
 
-For a financial rate, permit structured fields carrying the amount, currency, unit, interval, source reference and whether evidence is missing or conflicting. Use exact decimals or integer minor units when the domain permits it, track rounding conventions and reconcile totals against the source. If one approved contract uses binary units and a later price list uses decimal units, refuse automatic comparison until the billing basis is resolved. If two authorised passages disagree for the same scope and interval, show both references and route the conflict to the content owner. Count how often conflicts occur, including outcomes cached before the correction.
+For a financial rate, permit structured fields carrying the amount, currency, unit, interval, source reference and whether evidence is missing or conflicting. Use exact decimals or integer minor units when the domain permits it, track rounding conventions and reconcile totals against the source. If one approved contract uses binary units and a later price list uses decimal units, refuse automatic comparison until the billing basis is resolved. If two authorized passages disagree for the same scope and interval, show both references and route the conflict to the content owner. Count how often conflicts occur, including outcomes cached before the correction.
 
 Run release reviews against evidence diffs. When a user flags a wrong answer, classify it as stale source, wrong scope, missed retrieval, discarded context, unsupported generation, or ambiguous policy. The same symptom, such as an incorrect rate, can require very different repairs. Publish a small set of examples internally that includes source snapshots and recorded outcomes, then re-run those cases whenever the indexer, permissions, prompts or model changes. Add an end-to-end latency budget with separate timings for retrieval, reranking, generation and validation. Under load, a system can return a source link or a clarification path when it cannot collect enough evidence before the deadline. Record that deferral so a faster-looking release cannot mask a declining answer rate.
 

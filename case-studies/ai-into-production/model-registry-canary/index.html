@@ -14,7 +14,7 @@
 <meta property="og:title" content="Promote a registered model with a versioned rollback">
 <meta property="og:description" content="Hypothetical engagement. Pin the model and its features, test parity and route a stable canary with an explicit reversion.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/ai-into-production/model-registry-canary/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-model-registry-canary.png?v=ebe5b9c61903">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-model-registry-canary.png?v=b2f9562b511f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The previous serving release restores the pinned model, its feature transformations, its label dictionary, and the serving image and endpoint configuration used with it.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Promote a registered model with a versioned rollback">
 <meta name="twitter:description" content="Hypothetical engagement. Pin the model and its features, test parity and route a stable canary with an explicit reversion.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-model-registry-canary.png?v=ebe5b9c61903">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-ai-into-production-model-registry-canary.png?v=b2f9562b511f">
 <meta name="twitter:image:alt" content="The previous serving release restores the pinned model, its feature transformations, its label dictionary, and the serving image and endpoint configuration used with it.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Promote a registered model with a versioned rollback","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Pin the model and its features, test parity and route a stable canary with an explicit reversion.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/ai-into-production/model-registry-canary/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Promote a registered model with a versioned rollback","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Pin the model and its features, test parity and route a stable canary with an explicit reversion.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/ai-into-production/model-registry-canary/"}</script>
 </head>
 <body class="article-frame" data-topic="Enterprise AI">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -90,7 +90,7 @@ d.setAttribute('data-theme',t);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/ai-into-production/">AI into production</a></nav>
       <h1 class="h1">Promote a registered model with a versioned rollback</h1>
       <p class="lede field-intro">Pin the model and its features, test parity and route a stable canary with an explicit reversion.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Enterprise AI"><img src="/assets/cases/model-registry-canary.png?v=3ff1265f3569" alt="The previous serving release restores the pinned model, its feature transformations, its label dictionary, and the serving image and endpoint configuration used with it." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Enterprise AI"><img src="/assets/cases/model-registry-canary.png?v=0b5805d0b1f3" alt="The previous serving release restores the pinned model, its feature transformations, its label dictionary, and the serving image and endpoint configuration used with it." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#make-a-rollback-restore-the-whole-serving-contract">Make a rollback restore the whole serving contract</a></li><li><a href="#inspect-a-slice-big-enough-to-matter">Inspect a slice big enough to matter</a></li></ol>
@@ -111,13 +111,13 @@ d.setAttribute('data-theme',t);
     <ol><li>Register artifacts</li><li>Validate feature parity</li><li>Route consistent cohort</li><li>Revert or promote</li></ol>
   </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Register artifacts&quot;},{&quot;label&quot;:&quot;Validate feature parity&quot;},{&quot;label&quot;:&quot;Route consistent cohort&quot;},{&quot;label&quot;:&quot;Revert or promote&quot;}]}" hidden></div>
       <div class="prose"><h2 id="situation-and-scope"><a class="h-anchor" href="#situation-and-scope" aria-hidden="true" tabindex="-1">#</a>Situation and scope</h2>
-<p>A catalogue categorisation model receives a re-trained candidate. Its previous promotion procedure published weights independently of feature and label definitions. A new release has to preserve version lineage, remain within 180 ms p95, and avoid a drop of more than two percentage points in pre-defined critical category slices.</p>
+<p>A catalog categorization model receives a re-trained candidate. Its previous promotion procedure published weights independently of feature and label definitions. A new release has to preserve version lineage, remain within 180 ms p95, and avoid a drop of more than two percentage points in pre-defined critical category slices.</p>
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
-<p>Register the artifact with training run, feature schema, label mapping and serving image. Verify the deployed input transformation matches the one used in evaluation. Replay a frozen, independently labelled dataset and separate high-traffic labels from rare ones. Route a stable cohort to the candidate, capture both version identifiers, and verify that operators can restore traffic to the pinned last-good model and service image.</p>
+<p>Register the artifact with training run, feature schema, label mapping and serving image. Verify the deployed input transformation matches the one used in evaluation. Replay a frozen, independently labeled dataset and separate high-traffic labels from rare ones. Route a stable cohort to the candidate, capture both version identifiers, and verify that operators can restore traffic to the pinned last-good model and service image.</p>
 <h2 id="rollout-and-handover"><a class="h-anchor" href="#rollout-and-handover" aria-hidden="true" tabindex="-1">#</a>Rollout and handover</h2>
 <p>Review latency and errors immediately. Wait for labels when judging output quality. Keep the old model and schema-compatible features available through the observation period. Hand over the dashboard with per-slice views, a release record, and the action needed for upstream feature incompatibility.</p>
 <h2 id="how-to-read-the-numbers"><a class="h-anchor" href="#how-to-read-the-numbers" aria-hidden="true" tabindex="-1">#</a>How to read the numbers</h2>
-<p>Both models see the same 1,000 labelled synthetic requests. Aggregate acceptance rises by eight cases. That small change cannot establish a reliable improvement and can hide regressions in rare labels. Require evidence for the agreed slices before promotion.</p>
+<p>Both models see the same 1,000 labeled synthetic requests. Aggregate acceptance rises by eight cases. That small change cannot establish a reliable improvement and can hide regressions in rare labels. Require evidence for the agreed slices before promotion.</p>
 <h2 id="make-a-rollback-restore-the-whole-serving-contract"><a class="h-anchor" href="#make-a-rollback-restore-the-whole-serving-contract" aria-hidden="true" tabindex="-1">#</a>Make a rollback restore the whole serving contract</h2>
 <p>A registry entry should point to a model artifact and a record of the feature order, transformations, and label dictionary it expects. Store the serving image digest and the revision of the endpoint configuration with the release. Before the canary, replay a small set of known requests through both deployments and log the transformation version beside the predicted class. A correct model running against differently encoded inputs can fail before traffic or latency gives an obvious clue.</p>
 <p>Keep the previous feature path readable while its model is still the fallback. Rehearse rollback with one request already in flight and a second arriving after the switch. Confirm which deployment answers each and verify that downstream systems interpret both outputs correctly. A rollback procedure that restores the image but leaves new preprocessing enabled is incomplete.</p>
@@ -135,7 +135,7 @@ d.setAttribute('data-theme',t);
         <strong>141</strong></li></ul>
       <p class="chart-difference">Pilot is 14 ms lower than Baseline (−9.032%).</p>
     </li><li class="case-metric">
-      <h3>Downstream acceptance in labelled sample <small>%</small></h3>
+      <h3>Downstream acceptance in labeled sample <small>%</small></h3>
       <ul class="chart-rows"><li><span>Baseline</span>
         <span class="chart-bar" aria-hidden="true"><i style="--bar-width:90.7%"></i></span>
         <strong>90.7% <small>(907/1000)</small></strong></li><li><span>Pilot</span>
@@ -143,7 +143,7 @@ d.setAttribute('data-theme',t);
         <strong>91.5% <small>(915/1000)</small></strong></li></ul>
       <p class="chart-difference">Pilot is 0.8 percentage points higher than Baseline.</p>
     </li></ul>
-  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;metrics&quot;:[{&quot;label&quot;:&quot;Serving p95&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Baseline&quot;,&quot;value&quot;:155},{&quot;label&quot;:&quot;Pilot&quot;,&quot;value&quot;:141}]},{&quot;label&quot;:&quot;Downstream acceptance in labelled sample&quot;,&quot;unit&quot;:&quot;%&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Baseline&quot;,&quot;value&quot;:90.7},{&quot;label&quot;:&quot;Pilot&quot;,&quot;value&quot;:91.5}]}]}" hidden></div>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;metrics&quot;:[{&quot;label&quot;:&quot;Serving p95&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Baseline&quot;,&quot;value&quot;:155},{&quot;label&quot;:&quot;Pilot&quot;,&quot;value&quot;:141}]},{&quot;label&quot;:&quot;Downstream acceptance in labeled sample&quot;,&quot;unit&quot;:&quot;%&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Baseline&quot;,&quot;value&quot;:90.7},{&quot;label&quot;:&quot;Pilot&quot;,&quot;value&quot;:91.5}]}]}" hidden></div>
       <p class="case-download"><a href="/case-studies/ai-into-production/model-registry-canary.csv" download>Download the simulated measurements (CSV)</a></p>
       <p class="case-download"><a href="https://mlflow.org/docs/latest/ml/model-registry/workflow/">MLflow · Model Registry</a></p>
       <nav class="series-box" aria-label="Study paths">
@@ -215,7 +215,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

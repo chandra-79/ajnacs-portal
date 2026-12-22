@@ -30,7 +30,7 @@ The input counts are illustrative. Client and server clocks may describe differe
 @value 80 requests/s | 50
 @value 90 requests/s | 100
 @value 95 requests/s | 200
-@match queueing | utilization | utilisation | little s law | saturation | service rate | capacity planning
+@match queueing | utilization | utilization | little s law | saturation | service rate | capacity planning
 @source MIT OpenCourseWare · Queuing models | https://ocw.mit.edu/courses/1-203j-logistical-and-transportation-planning-methods-fall-2006/pages/lecture-notes/
 
 ## State the model

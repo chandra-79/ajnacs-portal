@@ -8,7 +8,7 @@ seriesOrder: 21
 format: article
 ---
 
-Discretionary access control — the standard Unix permission model — lets the owner of a file or process decide who can access it. Mandatory access control (MAC) removes that discretion. The kernel enforces a policy that applies regardless of what the owner wants. A confined root process can still be restricted by policy, but privileged policy administration, unconfined domains, and kernel compromise affect the boundary. MAC can reduce a compromised process's permitted actions; it is not a universal escape prevention guarantee.
+Discretionary access control, the standard Unix permission model, lets the owner of a file or process decide who can access it. Mandatory access control (MAC) removes that discretion. The kernel enforces a policy that applies regardless of what the owner wants. A confined root process can still be restricted by policy, but privileged policy administration, unconfined domains, and kernel compromise affect the boundary. MAC can reduce a compromised process's permitted actions; it is not a universal escape prevention guarantee.
 
 ## Why MAC Matters
 
@@ -93,7 +93,7 @@ semanage port -l | grep http
 # semanage port -a -t http_port_t -p tcp 8443
 semanage port -l | grep http    # verify
 
-## Boolean switches — toggle common behaviour without writing policy
+## Boolean switches — toggle common behavior without writing policy
 getsebool -a | grep httpd
 ## Enable only the required, reviewed permission; the general network boolean is broader.
 setsebool -P httpd_can_network_connect_db on  # persistent database-connect permission
@@ -214,7 +214,7 @@ sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.nginx
 | Container ecosystem | containerd/Docker/Kubernetes all support SELinux | Kubernetes supports the appArmorProfile security-context field |
 | Effectiveness | Depends on policy coverage and enforcement | Depends on policy coverage and enforcement |
 
-Both are effective. The question is not which is theoretically better; it is which you can actually maintain for your environment. An enforced AppArmor policy you understand is better than a permissive SELinux installation you do not.
+Both are effective. The question is not which is theoretically better; it is which you can maintain for your environment. An enforced AppArmor policy you understand is better than a permissive SELinux installation you do not.
 
 ## MAC in Kubernetes
 
@@ -243,7 +243,7 @@ Kubernetes also supports Seccomp profiles (syscall filtering) as a complementary
 
 A permission-denied error does not identify which control rejected the operation. Ordinary mode bits, ACLs, mount options, capabilities, namespaces, SELinux, and AppArmor can all contribute. Begin by recording the process identity, object path, requested operation, and relevant denial record. Check the ordinary permissions too. Making a MAC policy more permissive cannot repair every access failure, and it may unnecessarily widen authority.
 
-For SELinux, inspect both the process domain and the object's label. A file copied into a custom path may have a label that does not match its intended role. Restoring an established file-context mapping may be the correct fix. For AppArmor, inspect the loaded profile and the path actually used by the process. A symlink, renamed path, or alternate executable location can affect how the policy applies.
+For SELinux, inspect both the process domain and the object's label. A file copied into a custom path may have a label that does not match its intended role. Restoring an established file-context mapping may be the correct fix. For AppArmor, inspect the loaded profile and the path used by the process. A symlink, renamed path, or alternate executable location can affect how the policy applies.
 
 Do not assume the package's example policy exactly matches a customized deployment. A web server writing uploads, reading certificates, and proxying to a backend needs different permissions from a static-file server. Document those functions before adding rules. The policy should express intended behavior, not simply accumulate everything the process happened to attempt during one observation window.
 
@@ -285,7 +285,7 @@ Use a disposable VM or test node with a harmless sample service and synthetic fi
 
 Add one operational path, such as rotating a test log or restarting the service after a configuration update. Observe whether the policy permits the intended transition. If a new denial appears, classify it before changing the policy. Keep a record of each permission added and the workflow that requires it. This creates an explanation future maintainers can use when the application changes.
 
-Avoid switching an entire production host to permissive mode as the first troubleshooting action. It changes the protection of unrelated workloads and can hide which policy adjustment was actually necessary. Use scoped testing and the distribution's supported debugging mechanisms. If an emergency exception is required, give it an owner, scope, expiry, and verification plan.
+Avoid switching an entire production host to permissive mode as the first troubleshooting action. It changes the protection of unrelated workloads and can hide which policy adjustment was necessary. Use scoped testing and the distribution's supported debugging mechanisms. If an emergency exception is required, give it an owner, scope, expiry, and verification plan.
 
 ## Maintain policy as application behavior evolves
 
@@ -296,5 +296,5 @@ The practical takeaway is to preserve the distinction between an application req
 ## Sources and further reading
 
 - [Red Hat · Using SELinux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index)
-- [Ubuntu · AppArmor](https://documentation.ubuntu.com/server/how-to/security/apparmor/)
+- [Ubuntu · AppArmor](https://ubuntu.com/server/docs/how-to/security/apparmor/)
 - [Kubernetes · AppArmor profiles](https://kubernetes.io/docs/tutorials/security/apparmor/)

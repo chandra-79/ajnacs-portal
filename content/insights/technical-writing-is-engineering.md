@@ -7,7 +7,7 @@ format: article
 derived: true
 ---
 
-The framing of writing as a "soft skill" in engineering has produced decades of engineers who regard documentation as an obligation to be minimised and clear communication as optional. The framing is wrong and the consequences are expensive.
+The framing of writing as a "soft skill" in engineering has produced decades of engineers who regard documentation as an obligation to be minimized and clear communication as optional. The framing is wrong and the consequences are expensive.
 
 Writing forces precision in a way that conversation does not. You can discuss an architectural approach in a meeting and leave with everyone nodding in apparent agreement while holding genuinely different mental models of what was decided. Writing down the design forces the author to commit to specifics: which service owns which data, what happens when the external API is unavailable, how the system behaves at twice the expected traffic volume. The gaps in the reasoning become visible in the writing before they become visible in production.
 
@@ -33,7 +33,7 @@ Keep the remaining approval step explicit. Removing a legitimate control merely 
 
 Select a procedure that can be executed safely in a sandbox. Ask the reviewer to read it without the author explaining it aloud. The reviewer should mark every ambiguous noun, missing prerequisite and unexpected result. Observe where they stop, but avoid silently helping them through the gap. The purpose is to test the artifact, not to evaluate the person.
 
-Revise the most consequential gaps first. Replace “restart the service” with the exact service identity, the approved environment and the observable sign that it restarted successfully. Replace “check the logs” with the relevant event, time range and decision the log is intended to support. Keep sensitive identifiers out of public examples and use clearly labelled placeholders that cannot be mistaken for production values.
+Revise the most consequential gaps first. Replace “restart the service” with the exact service identity, the approved environment and the observable sign that it restarted successfully. Replace “check the logs” with the relevant event, time range and decision the log is intended to support. Keep sensitive identifiers out of public examples and use clearly labeled placeholders that cannot be mistaken for production values.
 
 ## Keep reasoning close to the change
 

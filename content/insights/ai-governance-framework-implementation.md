@@ -34,14 +34,14 @@ Not everything in an AI workflow needs a governance layer. The areas that do:
 
 ## The Approval Process That Doesn't Kill Velocity
 
-The common mistake: requiring an approval for every AI project, with a centralised AI governance board that reviews each one. This creates a bottleneck that teams learn to route around.
+The common mistake: requiring an approval for every AI project, with a centralized AI governance board that reviews each one. This creates a bottleneck that teams learn to route around.
 
 The pattern that works: **pre-approved patterns with a lightweight registration requirement**.
 
 How it works:
 1. The governance team defines pre-approved patterns: "RAG pipeline using approved embedding model, approved vector store, on data classified as Internal or lower" is pre-approved. No separate approval needed.
 2. Teams building within approved patterns complete a lightweight registration: document the pattern, data classification, and output use case in a shared registry. No committee review.
-3. Teams building outside approved patterns (new model, new data type, novel architecture) submit a structured review request. a published review target and asynchronous review where appropriate.
+3. Teams building outside approved patterns (new model, new data type, novel architecture) submit a structured review request, with a published review target and asynchronous review where appropriate.
 4. The governance team publishes new approved patterns based on what they see coming through reviews.
 
 This model means most AI work proceeds without a governance gate. Edge cases get reviewed efficiently. The governance team builds context that improves the framework iteratively.
@@ -61,7 +61,7 @@ This illustrative table must be replaced by the organization's reviewed policy. 
 
 ## Measuring Whether the Governance Is Working
 
-Most governance programmes measure compliance inputs: number of reviews completed, percentage of AI projects registered. The output that matters is risk reduction: compliance incidents prevented, data boundary violations detected, PII exposure events.
+Most governance programs measure compliance inputs: number of reviews completed, percentage of AI projects registered. The output that matters is risk reduction: compliance incidents prevented, data boundary violations detected, PII exposure events.
 
 Track:
 - Governance exception rate (teams requesting departures from approved patterns) — high rates indicate the approved patterns don't fit actual use cases
@@ -70,7 +70,7 @@ Track:
 
 High exception rates, unregistered use and incidents require investigation. They can reflect unclear patterns, missing capabilities, weak enforcement or changing demand; the metrics alone do not establish which policy change is appropriate.
 
-*Building an AI governance programme for an enterprise organization? [This conversation is worth having before the first incident.](/contact)*
+*Building an AI governance program for an enterprise organization? [This conversation is worth having before the first incident.](/contact)*
 
 ## Define the boundary of a pre-approved pattern
 
@@ -84,7 +84,7 @@ Registration should produce useful operational metadata: owner, service identifi
 
 Imagine a hypothetical month with 50 proposed workflows. Thirty fit a documented pattern and each require 15 minutes of registration review. Fifteen need a two-hour focused review. Five need a four-hour specialist review. The chart reports the total hours in each lane: 30 × 0.25 = 7.5 hours, 15 × 2 = 30 hours and 5 × 4 = 20 hours.
 
-Total review effort is 57.5 hours. Reviewing every workflow for two hours would take 100 hours, so this invented triage model uses 42.5 fewer hours. That is a planning comparison, not evidence that lighter review achieves equal risk control. The model works only if pattern eligibility is correctly assessed and the pattern's controls are actually enforced.
+Total review effort is 57.5 hours. Reviewing every workflow for two hours would take 100 hours, so this invented triage model uses 42.5 fewer hours. That is a planning comparison, not evidence that lighter review achieves equal risk control. The model works only if pattern eligibility is correctly assessed and the pattern's controls are enforced.
 
 The specialist lane receives more effort per case because those cases are assumed to need it. Do not optimize solely for the lowest review time. Measure rework, missed findings and incidents as well as lead time. A fast approval that later requires an emergency redesign can be slower over the full delivery cycle.
 

@@ -8,7 +8,7 @@ seriesOrder: 10
 format: article
 ---
 
-Package management is how software gets onto Linux systems — and how it stays current, consistent, and removable. Understanding how package managers work, not just which commands to run, lets you diagnose installation failures, manage dependency conflicts, and maintain clean systems at scale.
+Package management is how software gets onto Linux systems, and how it stays current, consistent, and removable. Understanding how package managers work, not just which commands to run, lets you diagnose installation failures, manage dependency conflicts, and maintain clean systems at scale.
 
 ## How Package Management Works
 
@@ -20,7 +20,7 @@ The **package repository** is a server that hosts packages and their metadata. T
 
 ## Debian/Ubuntu: apt
 
-`apt` is the high-level interface. `dpkg` is the low-level tool that actually installs `.deb` files.
+`apt` is the high-level interface. `dpkg` is the low-level tool that installs `.deb` files.
 
 ```bash
 ## Update package index (always do this before installing)
@@ -152,7 +152,7 @@ snap info code                      # package details
 
 **When to use snap**: when the upstream provides a snap (often more current than distro packages), or when you need multiple versions of a tool side-by-side.
 
-**What to assess**: startup behaviour for the actual application, confinement requirements, update policy, and availability in restricted networks. Measure rather than assuming every snap has unsuitable performance.
+**What to assess**: startup behavior for the actual application, confinement requirements, update policy, and availability in restricted networks. Measure rather than assuming every snap has unsuitable performance.
 
 ## Building from Source
 
@@ -237,7 +237,7 @@ Imagine a fictional fleet of 100 identical application hosts. A proposed staged 
 
 A five-host canary is not automatically representative. Include the configurations and traffic classes that matter, such as a host using a particular driver or a worker handling larger files. Define the observation window according to the failure you want to detect. A ten-minute HTTP check cannot establish that a nightly batch remains compatible.
 
-Record the package version, repository origin, dependency changes, and restart or reboot requirement for each stage. A package installation can succeed while the running service still uses an older library until restarted. Conversely, maintainer scripts may restart a service immediately. The deployment plan needs to account for both behaviours and preserve enough capacity during disruption.
+Record the package version, repository origin, dependency changes, and restart or reboot requirement for each stage. A package installation can succeed while the running service still uses an older library until restarted. Conversely, maintainer scripts may restart a service immediately. The deployment plan needs to account for both behaviors and preserve enough capacity during disruption.
 
 ## Pinning needs an owner and an expiry
 
@@ -249,7 +249,7 @@ Automated security updates can be appropriate when accompanied by tested restart
 
 ## Understand what removal and rollback mean
 
-Removing a package does not necessarily remove application data, user-created configuration, credentials, or external resources. Purging package-managed configuration can have a larger effect than removal, but it is not a universal data-erasure operation. Read the package's behaviour and take a verified backup before a consequential change.
+Removing a package does not necessarily remove application data, user-created configuration, credentials, or external resources. Purging package-managed configuration can have a larger effect than removal, but it is not a universal data-erasure operation. Read the package's behavior and take a verified backup before a consequential change.
 
 Downgrading a binary may not reverse a database or configuration migration performed during an upgrade. A rollback plan should identify the state format and whether the previous version can still read it. Sometimes recovery means restoring a compatible backup or deploying a forward fix. A package manager's transaction history is useful evidence, not a guarantee that all application state can be undone.
 

@@ -6,7 +6,7 @@ tags: ["Cloud Architecture"]
 format: article
 ---
 
-Azure networking is one of the areas where "I'll figure it out as I go" produces expensive rework. The decisions made at the beginning — how VNets are structured, whether peering is hub-and-spoke or full mesh, which services use Private Endpoints — are difficult to change without downtime once workloads are running on top of them.
+Azure networking is one of the areas where "I'll figure it out as I go" produces expensive rework. The decisions made at the beginning (how VNets are structured, whether peering is hub-and-spoke or full mesh, which services use Private Endpoints) are difficult to change without downtime once workloads are running on top of them.
 
 This article covers the design decisions that matter most for enterprise Azure networking architectures.
 

@@ -6,7 +6,7 @@ tags: ["Programming", "Developer Experience", "Product Engineering", "Architectu
 format: article
 ---
 
-Internationalization has a reputation as a translation task — swap the strings, ship the locale — and that reputation is why i18n retrofits rank among product engineering's most expensive projects. Strings are only the visible portion; beneath them, locale assumptions are *load-bearing* throughout any codebase that grew up monolingual: concatenated sentences that no grammar but English survives, layouts that assume text width and direction, date handling that assumes one calendar and timezone shape, sorting that assumes ASCII, name fields that assume first-and-last, and a database quietly storing formatted values that should have been canonical ones. The economic asymmetry is stark — the disciplines cost little adopted early and enormously retrofitted — which makes i18n-readiness a foundational-architecture decision even for products with no immediate international roadmap.
+Internationalization has a reputation as a translation task (swap the strings, ship the locale), and that reputation is why i18n retrofits rank among product engineering's most expensive projects. Strings are only the visible portion; beneath them, locale assumptions are *load-bearing* throughout any codebase that grew up monolingual: concatenated sentences that no grammar but English survives, layouts that assume text width and direction, date handling that assumes one calendar and timezone shape, sorting that assumes ASCII, name fields that assume first-and-last, and a database quietly storing formatted values that should have been canonical ones. The economic asymmetry is stark, the disciplines cost little adopted early and enormously retrofitted, which makes i18n-readiness a foundational-architecture decision even for products with no immediate international roadmap.
 
 ## Strings: externalization is the easy part, grammar is the real part
 
@@ -24,7 +24,7 @@ The strategic frame: i18n is the textbook case of architecture-as-option-pricing
 
 ## Separate language, region, currency, and time zone
 
-A locale is not a complete profile of a person. Someone may read English, live in India, pay an invoice in euros, and manage a service running in a different time zone. Store the preferences and business facts that the application actually needs rather than deriving them all from an IP address or one language tag. Provide a visible way to override an automatically suggested language.
+A locale is not a complete profile of a person. Someone may read English, live in India, pay an invoice in euros, and manage a service running in a different time zone. Store the preferences and business facts that the application needs rather than deriving them all from an IP address or one language tag. Provide a visible way to override an automatically suggested language.
 
 Distinguish an instant from a civil date and a recurring local-time rule. A completed event can be represented as an instant. A birthday is usually a calendar date, not midnight UTC. “Run at 09:00 every business day in this office” needs a named time zone and rules for calendar exceptions and daylight-saving transitions. Converting everything to UTC does not by itself preserve these different meanings.
 
@@ -64,7 +64,7 @@ Preserve original user-entered text where required, and choose normalization for
 
 Choose locale fallback deliberately. A missing regional translation might fall back to a related language resource or to the source language, depending on product policy. Show usable content and collect missing-key telemetry without exposing raw internal keys to readers. Do not let fallback conceal an incomplete critical journey indefinitely.
 
-Cache keys must represent the dimensions that actually select the response. If a locale is in the URL, that may be the primary cache dimension; if negotiation uses a header, the response and intermediary policy must reflect that behavior. Avoid casually varying on every cookie or full language-header string, which can fragment caches. Private account preferences also need appropriate privacy-aware cache handling.
+Cache keys must represent the dimensions that select the response. If a locale is in the URL, that may be the primary cache dimension; if negotiation uses a header, the response and intermediary policy must reflect that behavior. Avoid casually varying on every cookie or full language-header string, which can fragment caches. Private account preferences also need appropriate privacy-aware cache handling.
 
 The durable deliverable is a small set of explicit contracts: what each stored value means, how messages are reviewed, how locale is selected, and which journeys were tested. Those contracts make expansion to another market a controlled product change instead of a hunt for hidden assumptions.
 

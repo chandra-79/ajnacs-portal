@@ -14,11 +14,11 @@ The platform teams that work well think of themselves as product teams building 
 
 A platform team operating as a service desk has predictable pathologies:
 
-**Reactive backlog**: the team works on whatever has been requested most recently or most loudly. Strategic infrastructure work — improving reliability, modernizing tooling, reducing platform complexity — never makes it to the top because there is always a more urgent request in the queue.
+**Reactive backlog**: the team works on whatever has been requested most recently or most loudly. Strategic infrastructure work (improving reliability, modernizing tooling, reducing platform complexity) never makes it to the top because there is always a more urgent request in the queue.
 
 **Feature accumulation without coherence**: individual requests produce individual features that are not part of a coherent platform. The result is a sprawling set of capabilities that is complex to learn, hard to maintain, and inconsistent in design.
 
-**No feedback loop on outcomes**: the team ships a feature, closes the ticket, and moves to the next request. Whether the feature was actually used, whether it solved the problem it was built for, whether it created new problems — this information never comes back.
+**No feedback loop on outcomes**: the team ships a feature, closes the ticket, and moves to the next request. Whether the feature was used, whether it solved the problem it was built for, whether it created new problems — this information never comes back.
 
 **Dependency on platform team as a bottleneck**: other engineering teams cannot move forward without platform team action. When the platform team is overloaded, the entire organization slows.
 
@@ -36,7 +36,7 @@ A platform team operating as a product team has a fundamentally different operat
 
 ## The developer experience mandate
 
-Developer experience is a product problem. The platform's interface — the APIs, tools, documentation, and defaults that engineers encounter — is the product. A platform that is technically capable but cumbersome to use is a bad product.
+Developer experience is a product problem. The platform's interface (the APIs, tools, documentation, and defaults that engineers encounter) is the product. A platform that is technically capable but cumbersome to use is a bad product.
 
 The specific metrics worth tracking:
 - **Time to onboard**: how long does it take a new engineer to go from access to first deployment on the platform?
@@ -57,7 +57,7 @@ The practices that work:
 
 **An SLA**: platform teams should publish and hold themselves to availability and response time commitments. Publish appropriate service objectives, support expectations, and escalation paths; contractual SLAs are a separate choice.
 
-*Restructuring a platform team or trying to improve the developer experience provided by an existing platform? [Happy to compare models and what the transition actually looks like.](/contact)*
+*Restructuring a platform team or trying to improve the developer experience provided by an existing platform? [Happy to compare models and what the transition looks like.](/contact)*
 
 ## Define the platform's supported journey
 
@@ -77,7 +77,7 @@ Define assistance consistently. A scheduled introductory session may be part of 
 
 ## Discover problems through observed work
 
-Ask a user to perform a representative task while explaining what they expect to happen. Observe where terminology, permissions, or feedback becomes unclear. A request for a dashboard may actually reflect an inability to find deployment status. A request for another template may reflect a missing extension point. Investigate the underlying task before accepting the proposed feature as the requirement.
+Ask a user to perform a representative task while explaining what they expect to happen. Observe where terminology, permissions, or feedback becomes unclear. A request for a dashboard may reflect an inability to find deployment status. A request for another template may reflect a missing extension point. Investigate the underlying task before accepting the proposed feature as the requirement.
 
 Collect operational evidence with privacy and purpose limits. Platform analytics should help improve workflows, not become covert individual productivity surveillance. Aggregate common errors and support causes. Avoid collecting source contents, secrets, or unnecessary personal information. Explain what is measured and how the team uses it.
 

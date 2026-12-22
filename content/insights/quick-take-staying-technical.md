@@ -14,7 +14,7 @@ But "let go of technical work" and "stop engaging with the technical reality of 
 
 ## What happens when technical depth degrades
 
-**Trade-off conversations become abstract.** An engineering leader who cannot evaluate the technical specifics of a build-vs-buy decision, a database selection, or an architecture approach can only manage the process of making the decision — facilitating the conversation, ensuring stakeholders are present — but cannot substantively contribute to the quality of the outcome. Engineers may need technical perspective, process facilitation or organizational support depending on the decision.
+**Trade-off conversations become abstract.** An engineering leader who cannot evaluate the technical specifics of a build-vs-buy decision, a database selection, or an architecture approach can only manage the process of making the decision (facilitating the conversation, ensuring stakeholders are present), but cannot substantively contribute to the quality of the outcome. Engineers may need technical perspective, process facilitation or organizational support depending on the decision.
 
 **Credibility with engineers erodes.** Engineers trust leaders who understand what they do. The leader who asks questions that reveal technical misunderstanding, who makes commitments about what engineering can do without checking, who cannot follow a technical discussion — loses the respect that enables them to lead effectively. This is not about ego. It is about whether engineers believe their leader understands what they are dealing with.
 

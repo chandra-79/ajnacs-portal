@@ -1,6 +1,6 @@
 ---
 title: "Spring Boot Service Reliability: Patterns and Failure Rehearsals"
-description: "Design deadlines, duplicate handling, dependency isolation and health probes around explicit failure behaviour."
+description: "Design deadlines, duplicate handling, dependency isolation and health probes around explicit failure behavior."
 date: 2027-12-29
 tags: ["Programming", "Spring Boot", "Java", "Distributed Systems"]
 format: article
@@ -8,7 +8,7 @@ format: article
 
 Spring Boot provides useful service-building mechanisms, but reliability depends on how their contracts interact with the application and its dependencies.
 
-The following patterns are design guidance with hypothetical exercises, not claims about named or anonymised customer deliveries.
+The following patterns are design guidance with hypothetical exercises, not claims about named or anonymized customer deliveries.
 
 ## Pattern 1: Resilience Over Optimism
 
@@ -30,7 +30,7 @@ public ResponseEntity<ServiceResponse> callDownstream(Request request) {
 }
 ```
 
-The fallback is as important as the circuit breaker. If you can't reach the downstream service, what does a graceful degraded response look like? Deciding this at design time — not after the first P1 — is the difference between a resilient system and a fragile one.
+The fallback is as important as the circuit breaker. If you can't reach the downstream service, what does a graceful degraded response look like? Deciding this at design time, not after the first P1, is the difference between a resilient system and a fragile one.
 
 ## Pattern 2: Idempotency Is Not Optional
 
@@ -55,7 +55,7 @@ Database ownership should match the intended service boundary. Common violations
 - Services reach directly into each other's schemas "just for reads"
 - "Own database" is enforced at the schema level but not at the connection level
 
-Done properly: each service has its own database (or schema with strictly isolated connection credentials), no cross-service database calls, and data integration happens via APIs or events — not joins.
+Done properly: each service has its own database (or schema with strictly isolated connection credentials), no cross-service database calls, and data integration happens via APIs or events, not joins.
 
 Sharing a physical database cluster can still be a deliberate implementation when credentials and data ownership are isolated; shared capacity and failure risks must be documented. Frequent coordinated deployments can reveal coupling, but are not alone a formal classification. Assess whether the independence gained justifies the operational cost.
 
@@ -63,7 +63,7 @@ Sharing a physical database cluster can still be a deliberate implementation whe
 
 Spring Boot Actuator's `/actuator/health` endpoint is a good starting point and a poor ending point. The health endpoint aggregates configured indicators; its meaning depends on those indicators and does not automatically establish that the main serving path works.
 
-**Readiness probes** should validate that the service is ready to handle requests: the selected local state and any deliberately included dependencies. Shared dependency failures need careful treatment to avoid removing every instance unnecessarily. Pool saturation needs an explicit overload policy, such as bounded admission or rejection. Removing a saturated instance from readiness can shift load to peers, so test that behaviour rather than assuming it always helps.
+**Readiness probes** should validate that the service is ready to handle requests: the selected local state and any deliberately included dependencies. Shared dependency failures need careful treatment to avoid removing every instance unnecessarily. Pool saturation needs an explicit overload policy, such as bounded admission or rejection. Removing a saturated instance from readiness can shift load to peers, so test that behavior rather than assuming it always helps.
 
 **Liveness probes** should detect local failures for which restarting is an appropriate remedy, such as a verified unrecoverable deadlock. Memory pressure or an external outage may recur after a restart, so they need diagnosis and a deliberate policy rather than an automatic liveness failure.
 
@@ -81,7 +81,7 @@ The second attempt is permitted only when the operation is safe to repeat and th
 
 ## Verify the composition order
 
-Retry, circuit-breaker, rate-limit, and bulkhead policies can be composed in different orders. The order changes whether each attempt consumes a rate-limit permit, whether failures are counted per request or per attempt, and whether a waiting retry occupies scarce concurrency. Consult the chosen integration's documented aspect order and test the effective behaviour rather than assuming the annotation order in source controls execution.
+Retry, circuit-breaker, rate-limit, and bulkhead policies can be composed in different orders. The order changes whether each attempt consumes a rate-limit permit, whether failures are counted per request or per attempt, and whether a waiting retry occupies scarce concurrency. Consult the chosen integration's documented aspect order and test the effective behavior rather than assuming the annotation order in source controls execution.
 
 A fallback needs a truthfulness contract. Returning cached product information may be acceptable with an age indicator; returning a fabricated successful payment result is not. If a required operation cannot complete, a clear unavailable or pending state can be the correct response. Graceful degradation does not mean every failure should be disguised as success.
 
@@ -97,7 +97,7 @@ A liveness failure asks the platform to restart the process. Including a shared 
 
 Spring Boot provides availability state indicators and configurable health groups. They are not annotations named `@ReadinessStateHealthIndicator` or `@LivenessStateHealthIndicator`. Use the documented configuration for the installed version, expose only the intended endpoints, and ensure probes exercise the serving path sufficiently. A separate management port can remain healthy while the main application port is unable to serve requests.
 
-Test startup, graceful shutdown, and overload separately. A slow warm-up may require an appropriate startup policy rather than aggressive liveness restarts. During shutdown, stop admitting new work and allow bounded completion where supported. Verify that the orchestrator's termination grace period and the application's shutdown behaviour agree.
+Test startup, graceful shutdown, and overload separately. A slow warm-up may require an appropriate startup policy rather than aggressive liveness restarts. During shutdown, stop admitting new work and allow bounded completion where supported. Verify that the orchestrator's termination grace period and the application's shutdown behavior agree.
 
 ## A disposable dependency-failure lab
 

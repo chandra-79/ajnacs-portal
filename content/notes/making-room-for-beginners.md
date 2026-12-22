@@ -8,7 +8,7 @@ format: article
 
 A beginner can spend a great deal of energy pretending not to be one. The vocabulary arrives faster than the explanation. A familiar acronym sends everyone else into the next topic. Asking for a definition feels like stopping traffic on a road that has already decided its speed.
 
-That experience does not require someone to be new to the profession. An experienced engineer can be a beginner in a particular codebase. A capable teacher can be unfamiliar with a new assessment system. A leader joining a different organisation may understand the discipline and still lack the local map.
+That experience does not require someone to be new to the profession. An experienced engineer can be a beginner in a particular codebase. A capable teacher can be unfamiliar with a new assessment system. A leader joining a different organization may understand the discipline and still lack the local map.
 
 Making room for beginners starts by separating unfamiliarity from inability. Someone can lack a fact without lacking judgment. The way a group responds to a basic question tells newcomers whether they can reveal what they need to learn or must spend their attention concealing it.
 
@@ -24,7 +24,7 @@ The [platform onboarding guide](/insights/platform-engineering-idp-2026/) examin
 
 ## Do not turn every question into a lesson
 
-A well-intentioned expert can answer a simple question with the entire history of a system. That history may be fascinating and still arrive at the wrong moment. The learner asked how to proceed. The expert answered how the organisation became what it is.
+A well-intentioned expert can answer a simple question with the entire history of a system. That history may be fascinating and still arrive at the wrong moment. The learner asked how to proceed. The expert answered how the organization became what it is.
 
 Start by establishing the immediate need. Give enough information to make the next action safe. Then offer the larger explanation with a clear choice about whether to go further now. This respects both the learner's attention and the complexity of the subject.
 
@@ -34,7 +34,7 @@ The useful distinction is between necessary context and available context. Exper
 
 ## Let the learner keep the task
 
-Helping often becomes taking over. The expert can type faster, recognises the error immediately, and wants to remove frustration. Ten minutes later the task is complete and the learner has mostly watched a pair of hands.
+Helping often becomes taking over. The expert can type faster, recognizes the error immediately, and wants to remove frustration. Ten minutes later the task is complete and the learner has mostly watched a pair of hands.
 
 Sometimes taking over is necessary, especially during an incident or when an unsafe action is imminent. Name that exception. In an ordinary learning session, try asking the learner to explain what they expect before they act. Offer a hint that exposes the relevant distinction. Let them perform the next step and interpret the result.
 
@@ -58,4 +58,4 @@ Choose a small real task that a newcomer should be able to complete. Ask someone
 
 Record three kinds of gap: a missing explanation, a missing permission, and an unclear route for help. Repair one of each if they appear. Then ask a different person to try the revised path. This is an exercise in making work legible, not a test of the volunteer's intelligence.
 
-The accompanying diagram follows that movement from welcome to independent action. Independence does not mean never asking again. It means knowing enough to recognise a problem, take a reasonable next step, and seek help without pretending. For the longer relationship behind that progression, read [the note on mentorship](/notes/on-mentorship/).
+The accompanying diagram follows that movement from welcome to independent action. Independence does not mean never asking again. It means knowing enough to recognize a problem, take a reasonable next step, and seek help without pretending. For the longer relationship behind that progression, read [the note on mentorship](/notes/on-mentorship/).

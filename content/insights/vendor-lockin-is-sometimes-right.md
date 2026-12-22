@@ -1,10 +1,10 @@
 ---
 title: "Vendor lock-in is not always a mistake. Sometimes it's the correct trade."
-description: "The anti-lock-in argument is intuitively appealing and frequently overstated."
+description: "Avoiding lock-in sounds prudent, but portability has a price too. How to compare the cost of leaving with the value of staying."
 date: 2029-03-21
 tags: ["Cloud Architecture", "Architecture", "Engineering Leadership"]
 format: note
-derived: true
+derived: false
 ---
 
 The anti-lock-in argument is intuitively appealing and frequently overstated.
@@ -15,7 +15,7 @@ The services that are most likely to bind you to a vendor are also often the ser
 
 The right question is not "does this create lock-in?" but "what would migration actually cost, and what is the realistic probability we'd need to migrate?" For a particular workload, compare the managed-service benefit with explicit exit scenarios, obligations and operating costs; the outcome is not universal.
 
-Make the trade consciously — understanding what you are giving up and why — rather than avoiding lock-in reflexively and paying for portability you will likely never use.
+Make the trade consciously (understanding what you are giving up and why) rather than avoiding lock-in reflexively and paying for portability you will likely never use.
 
 ## Price the exit option explicitly
 

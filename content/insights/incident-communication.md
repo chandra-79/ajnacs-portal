@@ -7,7 +7,7 @@ format: article
 derived: true
 ---
 
-The technical response to a production incident gets most of the engineering attention. Runbooks, incident tooling, on-call rotation design, escalation policies, chaos engineering — these are well-documented practices that most mature engineering organisations invest in. The communication dimension of incident response gets a fraction of that attention and causes a disproportionate fraction of the organisational damage when incidents occur.
+The technical response to a production incident gets most of the engineering attention. Runbooks, incident tooling, on-call rotation design, escalation policies, chaos engineering — these are well-documented practices that most mature engineering organizations invest in. The communication dimension of incident response gets a fraction of that attention and causes a disproportionate fraction of the organizational damage when incidents occur.
 
 During an active incident, poor communication creates secondary problems. Stakeholders who cannot get status updates from the status page or a designated incident channel start paging individual engineers directly, fragmenting attention during the period when focused technical work matters most. Incident channels without structure devolve into simultaneous commentary from observers, making it harder for responders to coordinate. The lack of a distinct incident commander role means the person driving the technical response is also managing communication, which degrades both.
 

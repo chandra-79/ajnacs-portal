@@ -8,11 +8,11 @@ import { caseIllustration } from "./case-illustrations.mjs";
 import { depthLinks } from "./deep-dives.mjs";
 
 const base = "/case-studies/";
-export const simulationNotice = "Hypothetical engagement. The organisation, delivery events, and measurements are simulated.";
+export const simulationNotice = "Hypothetical engagement. The organization, delivery events, and measurements are simulated.";
 
 export const caseCategories = [
   ["architecture-audit", "Architecture audit", "Architecture", "A magnifying glass reveals a bottleneck in a layered system", "Find the constraint, gather enough evidence to make a decision, and hand the engineering team an ordered remediation plan."],
-  ["legacy-modernisation", "Legacy modernisation", "Cloud Architecture", "A routing switch diverts work from a mainframe to modular services", "Replace one capability at a time. Protect data integrity, rehearse recovery, and define the conditions for retiring the old path."],
+  ["legacy-modernisation", "Legacy modernization", "Cloud Architecture", "A routing switch diverts work from a mainframe to modular services", "Replace one capability at a time. Protect data integrity, rehearse recovery, and define the conditions for retiring the old path."],
   ["ai-into-production", "AI into production", "Enterprise AI", "A model moves through a validation gate to production servers", "Measure quality, safety, cost and operability before giving a model or workflow production traffic."],
   ["team-enablement", "Team enablement", "Engineering Leadership", "Lab workstations share a training bench and an open runbook", "Turn instruction into a repeatable capability. Assess what participants can do unaided, including recovery and handover."],
 ].map(([id, title, topic, alt, description]) => ({ id, title, topic, alt, description }));
@@ -62,7 +62,7 @@ export async function caseLibrary(out, promotions, studyPaths) {
   ${crumbs([base, "Case studies"], [null, category.title])}
   <h1 class="h-display">${esc(category.title)}</h1>
   <p class="lede field-intro">${esc(category.description)}</p>
-  <p class="case-notice">These ${cases.length} worked examples use simulated organisations, events and results.</p>
+  <p class="case-notice">These ${cases.length} worked examples use simulated organizations, events and results.</p>
 </div></section>
 <section class="publication-wrap case-library" aria-label="Scenarios">
   <div class="grid g-2 capability-grid">${cases.map(item => `<article class="card case-card">

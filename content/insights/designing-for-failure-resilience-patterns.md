@@ -6,7 +6,7 @@ tags: ["Cloud Architecture", "Infrastructure", "Observability"]
 format: article
 ---
 
-Something shifts in how you think about system design after you've been in enough production incidents. You stop trying to prevent all failure and start designing for recovery. The question changes from "how do we make sure this never breaks" to "when this breaks — and it will — how fast do we get back?"
+Something shifts in how you think about system design after you've been in enough production incidents. You stop trying to prevent all failure and start designing for recovery. The question changes from "how do we make sure this never breaks" to "when this breaks, and it will, how fast do we get back?"
 
 Here are the patterns I've found worth investing in, and a few that sound better in theory than they perform under pressure.
 
@@ -36,7 +36,7 @@ Named after the watertight compartments in a ship's hull. If one compartment flo
 
 In software: isolate resources (thread pools, connection pools, process boundaries) so that failure in one part of the system doesn't cascade into others.
 
-The most common failure mode I've seen: a single shared database connection pool. One slow query (or one database under load) backs up the connection pool, all queries queue waiting for connections, the entire application grinds to a halt — including endpoints that don't touch the slow part of the database.
+The most common failure mode I've seen: a single shared database connection pool. One slow query (or one database under load) backs up the connection pool, all queries queue waiting for connections, the entire application grinds to a halt, including endpoints that don't touch the slow part of the database.
 
 Bulkheads fix this by giving critical paths their own resource pools. Your user authentication endpoint has its own connection pool. Your analytics queries have theirs. When analytics are slow, authentication keeps working.
 
@@ -46,9 +46,9 @@ This requires more configuration upfront and more resource allocation. It's wort
 
 Retrying failed requests is reasonable. Retrying without care causes thundering herd problems that make outages worse.
 
-The pattern that causes problems: naive retries with fixed delays. A downstream service fails. All clients retry simultaneously after 1 second. The downstream — which was just recovering — gets hit with a spike of concurrent retries and fails again. Loop repeats.
+The pattern that causes problems: naive retries with fixed delays. A downstream service fails. All clients retry simultaneously after 1 second. The downstream (which was just recovering) gets hit with a spike of concurrent retries and fails again. Loop repeats.
 
-**Exponential backoff with jitter** breaks the synchronisation. Each retry waits exponentially longer, plus a random component that spreads retries across time rather than synchronising them. This is the implementation AWS, Google, and Azure all recommend in their SDKs, and it's the implementation most internal code gets wrong.
+**Exponential backoff with jitter** breaks the synchronization. Each retry waits exponentially longer, plus a random component that spreads retries across time rather than synchronizing them. This is the implementation AWS, Google, and Azure all recommend in their SDKs, and it's the implementation most internal code gets wrong.
 
 ```python
 import random
@@ -81,14 +81,14 @@ The tricky part: timeouts need to be set at every layer. A 5-second HTTP timeout
 
 The principle: when a non-critical dependency is unavailable, the system should continue functioning with reduced capability rather than failing entirely.
 
-In practice: teams add the circuit breaker, implement the fallback — and the fallback path is a stub that was written in 10 minutes and never tested. It throws a NullPointerException, or returns an empty object that downstream code wasn't written to handle, or logs an error message and returns a 500.
+In practice: teams add the circuit breaker, implement the fallback, and the fallback path is a stub that was written in 10 minutes and never tested. It throws a NullPointerException, or returns an empty object that downstream code wasn't written to handle, or logs an error message and returns a 500.
 
 Graceful degradation requires treating the degraded path as a first-class concern:
 - Write the fallback code with the same care as the happy path
-- Test the fallback explicitly — including in staging under load
+- Test the fallback explicitly, including in staging under load
 - Monitor the degraded state so you know when you're running in it
 
-The systems that handle failures elegantly aren't the ones with the most sophisticated patterns — they're the ones where the degraded paths are actually used in drills and tested regularly.
+The systems that handle failures elegantly aren't the ones with the most sophisticated patterns — they're the ones where the degraded paths are used in drills and tested regularly.
 
 ## Chaos engineering — valuable, but start small
 
@@ -104,13 +104,13 @@ Grow to production experiments only when your monitoring is good enough to detec
 
 The resilience patterns above matter. But in practice, when I've seen MTTR improve meaningfully, it almost never came from one pattern landing well. It came from three operational investments happening together:
 
-**Observability first** — Prometheus + Grafana + distributed tracing with OpenTelemetry, set up before anything else. You cannot recover fast from something you cannot see.
+**Observability first**: Prometheus + Grafana + distributed tracing with OpenTelemetry, set up before anything else. You cannot recover fast from something you cannot see.
 
-**Runbooks for the top failure modes** — documented, tested, and actually maintained. When an incident happens at 3am, the engineer on call should be following a tested procedure, not doing diagnosis from a blank state. Runbooks that are six months out of date are worse than no runbooks — they create false confidence.
+**Runbooks for the top failure modes**: documented, tested, and maintained. When an incident happens at 3am, the engineer on call should be following a tested procedure, not doing diagnosis from a blank state. Runbooks that are six months out of date are worse than no runbooks — they create false confidence.
 
-**Narrow auto-remediation** — specific scripts that restart a specific service when a specific metric crosses a specific threshold, triggered by alerting rules. Not general "fix anything" automation, which fails unpredictably. The scope has to match the confidence level.
+**Narrow auto-remediation**: specific scripts that restart a specific service when a specific metric crosses a specific threshold, triggered by alerting rules. Not general "fix anything" automation, which fails unpredictably. The scope has to match the confidence level.
 
-The patterns are the architecture. The operational discipline — the runbooks, the drills, the regular review cycles — is what makes them work under pressure.
+The patterns are the architecture. The operational discipline (the runbooks, the drills, the regular review cycles) is what makes them work under pressure.
 
 *What's your current MTTR, and what's the biggest contributor to it? [I'd like to hear.](/about/)*
 
@@ -120,7 +120,7 @@ Begin with the deadline at the boundary customers experience. Then reserve time 
 
 Here is an illustrative 800 ms budget. Reserve 100 ms for admission and serialization and 100 ms for response processing or a small fallback. The dependency path gets 600 ms. An initial attempt capped at 240 ms, a pause of at most 80 ms, and a second attempt capped at 240 ms use at most 560 ms inside that path. The 40 ms remainder covers observed scheduling variation only if the bound remains true under load. If a queued operation has already consumed 300 ms more than expected, a second attempt has no useful time left. Do not launch it merely because a library allows two tries. Propagate the deadline to downstream work rather than allowing every hop to start its own full timer.
 
-Identify requests by a stable operation reference when a repeat may be appropriate. The client can lose a response after the server commits. A repeat then needs the recorded result or an explicit indication that the first operation is still being resolved. Keep operation state for an agreed retry horizon and bind reuse to the same intent. Where the provider has no supported method to reconcile uncertain completion, prefer an operator-visible pending outcome over another blind attempt. Do not retry all exceptions. A permanent validation error and a temporary throttling response have different meanings. Observe what the dependency actually recommends for overload, including any retry guidance, and compare it with the time left.
+Identify requests by a stable operation reference when a repeat may be appropriate. The client can lose a response after the server commits. A repeat then needs the recorded result or an explicit indication that the first operation is still being resolved. Keep operation state for an agreed retry horizon and bind reuse to the same intent. Where the provider has no supported method to reconcile uncertain completion, prefer an operator-visible pending outcome over another blind attempt. Do not retry all exceptions. A permanent validation error and a temporary throttling response have different meanings. Observe what the dependency recommends for overload, including any retry guidance, and compare it with the time left.
 
 ## Test the retry budget at the dependency rather than one client
 

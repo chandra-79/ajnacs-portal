@@ -1,10 +1,10 @@
 ---
 title: "On reading — and what I had to stop doing to do it better"
-description: "I read a lot — always have. But for most of my career, I read in the same way I approached most things: with efficiency as the primary goal."
+description: "For most of my career I read for efficiency. What I had to stop doing before reading became useful, and enjoyable, again."
 date: 2026-05-04
 tags: ["Learning", "Reflection", "Books"]
 format: article
-derived: true
+derived: false
 ---
 
 I read a lot — always have. But for most of my career, I read in the same way I approached most things: with efficiency as the primary goal. Get through the book, extract the relevant ideas, move on.
@@ -17,9 +17,9 @@ The things I changed:
 
 **I stopped keeping up with the pace of technical publication.** There is an infinite amount of technical content to read. The value of staying current diminishes quickly — most newly published material is incremental. I read fewer technical books now and read them more carefully. Selectivity about what counts as worth the attention is the higher-order skill.
 
-**I started taking notes with actual synthesis in them, not just highlights.** Highlights capture what the author said. Synthesis notes force you to say what the idea means in your own words, which is when you find out whether you understood it or just recognised it. That distinction matters. Recognition without understanding is common and easy to mistake for learning.
+**I started taking notes with actual synthesis in them, not just highlights.** Highlights capture what the author said. Synthesis notes force you to say what the idea means in your own words, which is when you find out whether you understood it or just recognized it. That distinction matters. Recognition without understanding is common and easy to mistake for learning.
 
-**I started reading things I disagree with.** The books that have changed my thinking the most haven't been the ones that confirmed what I already thought. They've been the well-argued cases for positions I initially resisted. The discipline of engaging seriously with those — rather than reading for ammunition against the argument — produces something useful. I don't always change my mind. But I understand the territory better.
+**I started reading things I disagree with.** The books that have changed my thinking the most haven't been the ones that confirmed what I already thought. They've been the well-argued cases for positions I initially resisted. The discipline of engaging seriously with those (rather than reading for ammunition against the argument) produces something useful. I don't always change my mind. But I understand the territory better.
 
 **I started reading more slowly in the evenings.** Not as a time-management strategy — as a deliberate change of register. Evenings spent reading fiction or history rather than technical material are not time away from learning. They're a different kind of input: narrative, slower, less instrumentally structured. The brain needs that.
 

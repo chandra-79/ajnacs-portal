@@ -42,4 +42,4 @@ Record the cost of checking as well as the time saved in production. An output t
 
 Keep a way to notice when the boundary changes. Inputs, policies, teams, and tools evolve. A method that was adequate for a small internal report may not be adequate for a public claim or a consequential customer decision. Revisit the assumptions when the use changes, rather than carrying confidence from the old context into the new one without inspection.
 
-The note on [reading with attention](/notes/on-reading/) offers a related habit: remain interested in what an explanation actually supports. Tools deserve the same attention. Use them to make difficult work more manageable, and keep the questions of purpose and responsibility close enough that convenience does not answer them by accident.
+The note on [reading with attention](/notes/on-reading/) offers a related habit: remain interested in what an explanation supports. Tools deserve the same attention. Use them to make difficult work more manageable, and keep the questions of purpose and responsibility close enough that convenience does not answer them by accident.

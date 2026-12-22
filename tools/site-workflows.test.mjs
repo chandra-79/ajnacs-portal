@@ -147,7 +147,7 @@ test('repeated successful copy returns to the original button label', async () =
 
 function formFixture(fetch) {
   const field = new Element({ name: 'email', type: 'email', required: true, value: 'reader@example.com' });
-  const status = new Element(), submit = new Element({ textContent: 'Send enquiry' }), error = new Element();
+  const status = new Element(), submit = new Element({ textContent: 'Send inquiry' }), error = new Element();
   const form = new Element({ action: 'https://example.invalid/contact', queries: { '[data-form-status]': [status], '[type=submit]': [submit], 'input,textarea,select': [field], '[data-error-for="email"]': [error], '[aria-invalid="true"]': [field] } });
   form.reset = () => { form.resetCalled = true; field.value = ''; };
   return { ...browser({ queries: { '[data-formspree]': [form] }, fetch }), form, field, status, submit, error };
@@ -174,7 +174,7 @@ test('contact success resets the form; rejection and network failures retain the
     assert.equal(b.field.value, success ? '' : 'reader@example.com');
     assert.match(b.status.textContent, message);
     assert.equal(b.submit.disabled, false);
-    assert.equal(b.submit.textContent, 'Send enquiry');
+    assert.equal(b.submit.textContent, 'Send inquiry');
   }
 });
 

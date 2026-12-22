@@ -8,7 +8,7 @@ format: article
 
 Asking for help can become harder the longer a problem remains private. At first it is a small obstacle. Then it is something you should have solved by now. Eventually the request seems to require explaining not only the problem but also the time already spent on it.
 
-That extra burden is often unnecessary. A useful help request is not a defence of your competence. It is a description that allows another person to contribute. The goal is to make the problem enterable, not to demonstrate that every possible route has been exhausted alone.
+That extra burden is often unnecessary. A useful help request is not a defense of your competence. It is a description that allows another person to contribute. The goal is to make the problem enterable, not to demonstrate that every possible route has been exhausted alone.
 
 There is still work to do before asking. Gather the relevant context, distinguish what you observed from what you suspect, and identify the kind of help you need. These steps respect the other person's time while keeping the request proportionate.
 
@@ -38,7 +38,7 @@ You may need an explanation, a second pair of eyes, an approval, a missing permi
 
 Name the immediate need. “Can you help me distinguish whether this is an input problem or a permission problem?” is bounded. “Can you fix this?” may be appropriate when handing over ownership, but it should be clear that a handover is intended.
 
-Give the real timing. If the issue blocks a scheduled exercise, state when the exercise begins and what alternative is available. Do not label every uncertainty urgent. Repeated false urgency makes it harder for people to recognise a request that genuinely needs interruption.
+Give the real timing. If the issue blocks a scheduled exercise, state when the exercise begins and what alternative is available. Do not label every uncertainty urgent. Repeated false urgency makes it harder for people to recognize a request that genuinely needs interruption.
 
 When the helper cannot respond immediately, ask for the next appropriate route rather than repeatedly sending the same message. Respect their capacity while keeping the dependency visible to the person responsible for the broader work.
 
@@ -48,13 +48,13 @@ Receiving help does not require surrendering the task. Unless ownership is being
 
 If a suggestion does not fit the environment, explain the mismatch rather than silently abandoning it. The helper may have assumed a prerequisite that is missing. That information can be the key to the problem.
 
-Ask for an explanation when a fix works but the mechanism remains unclear. Choose a suitable moment; an active incident may require stabilising the system first. Later, a short account of why the change worked can turn a rescue into learning.
+Ask for an explanation when a fix works but the mechanism remains unclear. Choose a suitable moment; an active incident may require stabilizing the system first. Later, a short account of why the change worked can turn a rescue into learning.
 
-The companion note on [teaching without taking over](/notes/teaching-without-rescuing/) describes the helper's side. Both people benefit when assistance preserves the learner's ability to recognise and handle a related situation next time.
+The companion note on [teaching without taking over](/notes/teaching-without-rescuing/) describes the helper's side. Both people benefit when assistance preserves the learner's ability to recognize and handle a related situation next time.
 
 ## Close the request with the result
 
-A solved problem should leave a useful trace. Thank the person who helped, state what resolved the issue, and correct any earlier hypothesis that turned out to be wrong. A future reader should not have to guess which of the suggestions actually mattered.
+A solved problem should leave a useful trace. Thank the person who helped, state what resolved the issue, and correct any earlier hypothesis that turned out to be wrong. A future reader should not have to guess which of the suggestions mattered.
 
 If the answer belongs in maintained documentation, put it there with the appropriate review. A chat thread is useful evidence, but it may be a poor permanent home for an instruction that others will need regularly.
 

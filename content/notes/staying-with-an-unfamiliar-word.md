@@ -20,7 +20,7 @@ A useful reading note therefore contains more than a copied definition. It inclu
 
 The example does not need to be clever. It should be small enough to inspect. A complicated scenario can introduce so many other uncertainties that the original distinction disappears. Use simple objects, a short sequence of actions, or a concrete passage from the material being read. The aim is to understand the boundary, not to demonstrate imagination.
 
-Then return to the original sentence. Does the definition actually make its claim clearer? If not, the problem may be the author's use of the term, a missing prerequisite, or an ambiguity that a dictionary cannot solve. A word can be correctly defined and still be used loosely. Reading carefully includes the possibility that the confusion is not entirely the reader's fault.
+Then return to the original sentence. Does the definition make its claim clearer? If not, the problem may be the author's use of the term, a missing prerequisite, or an ambiguity that a dictionary cannot solve. A word can be correctly defined and still be used loosely. Reading carefully includes the possibility that the confusion is not entirely the reader's fault.
 
 ## Ask what the word excludes
 

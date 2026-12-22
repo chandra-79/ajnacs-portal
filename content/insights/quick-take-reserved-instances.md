@@ -32,7 +32,7 @@ RI strategy is a FinOps discipline, not a one-time purchase decision. Review it 
 
 ## Separate coverage from utilization
 
-Coverage measures how much eligible usage receives a commitment benefit. Utilization measures how much of the purchased commitment is actually used. A purchase can increase coverage and simultaneously create unused obligation. The two measures need the same clearly stated billing scope but different denominators.
+Coverage measures how much eligible usage receives a commitment benefit. Utilization measures how much of the purchased commitment is used. A purchase can increase coverage and simultaneously create unused obligation. The two measures need the same clearly stated billing scope but different denominators.
 
 In a synthetic one-month model, a team buys 1,000 commitment-hours at $0.60 each. Eligible workloads use 750 of them. The purchase costs $600. At an assumed on-demand rate of $1 per hour, the used workload would cost $750, yielding a $150 modeled benefit. The nominal rate reduction is 40%, but the realized benefit relative to that $750 alternative is 20%. Utilization is 75%. These are teaching rates, not an offer from any provider.
 

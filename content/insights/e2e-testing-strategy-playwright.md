@@ -6,7 +6,7 @@ tags: ["Programming", "Engineering Practice", "Quality Engineering", "Developer 
 format: article
 ---
 
-A common failure pattern for end-to-end suites is initial enthusiasm (tests that click through the app like users!), rapid growth (every bug spawns a scenario), creeping flake (the suite intermittently fails for reasons that are hard to reproduce), institutional distrust (reruns as ritual, red builds ignored), and quiet abandonment (the suite still runs; nobody reads it — negative-value testing, per the trust-decay math). The lifecycle isn't fate — modern tooling addresses several common sources of timing instability — but tooling only enables the fix; the strategy decisions do the fixing.
+A common failure pattern for end-to-end suites is initial enthusiasm (tests that click through the app like users!), rapid growth (every bug spawns a scenario), creeping flake (the suite intermittently fails for reasons that are hard to reproduce), institutional distrust (reruns as ritual, red builds ignored), and quiet abandonment (the suite still runs; nobody reads it — negative-value testing, per the trust-decay math). The lifecycle isn't fate (modern tooling addresses several common sources of timing instability), but tooling only enables the fix; the strategy decisions do the fixing.
 
 ## Scope: thin, critical, and deliberately incomplete
 
@@ -22,11 +22,11 @@ Historical E2E flakiness had knowable causes, and the modern stack addresses eac
 
 The abandonment lifecycle is an operations failure, and the counter-program is familiar: **flake tracked as a first-class metric with quarantine-and-fix** (the pass-rate dashboard per test; a test below threshold auto-quarantines — out of the merge gate, into a fix queue with an owner — because intermittent failures can accumulate across a suite; the explicit probability model below shows the assumptions and arithmetic; retries are a diagnostic instrument — retry-once-and-flag — never a masking default), **runtime budgets** (the merge-blocking tier stays under minutes via parallelism and sharding; the extended matrix — cross-browser, visual regression — runs post-merge or nightly, per the test-tiering economics), **artifacts on failure as the debuggability floor** (the trace-viewer capture — DOM snapshots, network, console, video — attached to every red run; a failed E2E test without a trace is an accusation without evidence, and it trains the rerun reflex), and **ownership** (the suite has a maintainer rotation; an unowned E2E suite decays at the rate of the UI's change velocity, which is the fastest-moving surface in the estate).
 
-The AI-era postscript, calibrated: assistants generate page objects, selectors, and scenario drafts well (mechanical-shape work), self-healing-selector tooling reduces the maintenance tax — and the strategy layer moves the other direction: generated tests inflate suite size *exactly* against the thin-scope budget, so the review gate ("does this journey earn E2E?") matters more, not less. The end state worth building: a small, fast, deterministic suite the team *trusts enough to block merges* — because trust, once again, is the entire product; a smaller reliable suite can be more useful than a larger suite whose failures are routinely ignored, and the difference between them is not tooling but the discipline to keep saying no.
+The AI-era postscript, calibrated: assistants generate page objects, selectors, and scenario drafts well (mechanical-shape work), self-healing-selector tooling reduces the maintenance tax, and the strategy layer moves the other direction: generated tests inflate suite size *exactly* against the thin-scope budget, so the review gate ("does this journey earn E2E?") matters more, not less. The end state worth building: a small, fast, deterministic suite the team *trusts enough to block merges* — because trust, once again, is the entire product; a smaller reliable suite can be more useful than a larger suite whose failures are routinely ignored, and the difference between them is not tooling but the discipline to keep saying no.
 
 ## Define the journey's observable outcome
 
-For an editorial website, a critical journey might be finding a topic, opening a guide, following a deeper explanation, and downloading a worksheet. The test should verify the destination and useful content, not merely that a click handler ran. A card that changes colour without navigating is not a successful reading journey.
+For an editorial website, a critical journey might be finding a topic, opening a guide, following a deeper explanation, and downloading a worksheet. The test should verify the destination and useful content, not merely that a click handler ran. A card that changes color without navigating is not a successful reading journey.
 
 Choose assertions that correspond to what a user can perceive: an accessible heading, a named link, a completed download, or a visible validation message. Avoid binding the test to incidental CSS class names when a semantic locator expresses the intention. Stable test identifiers can still be useful where the interface has no unique accessible target, but they should not conceal an inaccessible control.
 
@@ -66,7 +66,7 @@ Add a mobile viewport and keyboard-driven path where those are part of the produ
 
 ## Keep artifacts useful and private
 
-Traces, screenshots, videos, and network logs can expose account data or credentials. Use synthetic accounts, minimise captured secrets, and apply an appropriate retention policy. A failed test artifact should help explain the discrepancy without becoming a permanent copy of sensitive production information.
+Traces, screenshots, videos, and network logs can expose account data or credentials. Use synthetic accounts, minimize captured secrets, and apply an appropriate retention policy. A failed test artifact should help explain the discrepancy without becoming a permanent copy of sensitive production information.
 
 Record the application revision, browser version, test seed, environment configuration, and worker identity. These details make a failure reproducible. If a test is quarantined, retain an owner, reason, and repair deadline, and state which journey temporarily lacks a merge gate. Quarantine is a maintenance action, not evidence that the product is safe.
 
@@ -75,6 +75,6 @@ The suite earns trust when a failure usually corresponds to a meaningful discrep
 ## Further reading and source boundaries
 
 - [Playwright: best practices](https://playwright.dev/docs/best-practices)
-- [Playwright: retries and worker behaviour](https://playwright.dev/docs/test-retries)
+- [Playwright: retries and worker behavior](https://playwright.dev/docs/test-retries)
 - [Playwright: authentication and shared state](https://playwright.dev/docs/auth)
 - [Playwright: clock controls](https://playwright.dev/docs/clock)

@@ -6,7 +6,7 @@ tags: ["API Design", "Programming", "Reliability", "Developer Experience", "Dist
 format: article
 ---
 
-Read any API's documentation and you'll find the success cases lovingly specified — every field, every example — while the errors get a table of status codes and a shrug. Then read the client code consuming that API: half of it is error handling, written by inference, guesswork, and bitter experience. Errors are not the exception path of an API; they're **half its behavioral surface**, the half that determines whether integrations degrade gracefully or catastrophically — and designing them deserves the same contract discipline as the happy path, because the client engineer at 2 AM is reading your error body, and what they find there decides how long their incident lasts.
+Read any API's documentation and you'll find the success cases lovingly specified (every field, every example) while the errors get a table of status codes and a shrug. Then read the client code consuming that API: half of it is error handling, written by inference, guesswork, and bitter experience. Errors are not the exception path of an API; they're **half its behavioral surface**, the half that determines whether integrations degrade gracefully or catastrophically, and designing them deserves the same contract discipline as the happy path, because the client engineer at 2 AM is reading your error body, and what they find there decides how long their incident lasts.
 
 ## The transport layer: status codes and problem details
 
@@ -24,11 +24,11 @@ That correlation-ID habit deserves its sentence of emphasis: every error respons
 
 The external contract is only as good as the internal error architecture beneath it: **map at the boundary, once** (domain exceptions translated to problem-details in one exception-handling layer — the hexagonal edge doing its job — rather than per-endpoint improvisation; this is where the one-shape-everywhere rule is enforced structurally), **preserve useful error categories at the source** (internal error types carrying enough context for the operation boundary to decide safe recovery, so the boundary mapping and the retry middleware and the circuit-breaker logic all read one classification instead of re-deriving it — the same taxonomy serving the API, the queue consumers' dead-letter decisions, and the alert routing), **preserve the cause chain internally** (wrapped errors with context accumulating toward the boundary — then *truncated* at it, per the leak rule), and **treat error rates as the product metric they are** (per-type error dashboards — a spike in `validation_failed` after a client's deploy is *their* incident surfaced in *your* telemetry, and the good-API-citizen move is alerting that supports asking them; a rising `conflict` rate is a concurrency lesson arriving, per the isolation-levels curriculum). And test the error paths with the same seriousness as success paths — the contract tests that assert error shape and code per scenario are the ones that catch the framework upgrade quietly changing your 422s to 400s, which is a breaking change that no happy-path suite will ever see.
 
-The closing reframe: an API's errors are its behavior under the conditions that matter most — contention, overload, bad input, partial failure — which is to say, the conditions every other discipline in this series exists to manage. Design them as a first-class contract (stable types, honest retryability, field-level specificity, correlation IDs, one shape), and your API composes into resilient systems; leave them as the shrug table, and every consumer rebuilds the missing contract by trial, error, and incident — at their expense first, and eventually at yours.
+The closing reframe: an API's errors are its behavior under the conditions that matter most (contention, overload, bad input, partial failure) which is to say, the conditions every other discipline in this series exists to manage. Design them as a first-class contract (stable types, honest retryability, field-level specificity, correlation IDs, one shape), and your API composes into resilient systems; leave them as the shrug table, and every consumer rebuilds the missing contract by trial, error, and incident — at their expense first, and eventually at yours.
 
 ## Separate a rejected request from an uncertain outcome
 
-A request can fail before any effect occurs, after an effect commits, or while the caller cannot tell which happened. Those states require different recovery behaviour. An invalid amount can be corrected and resubmitted. A lost response after an accepted transfer requires lookup or idempotent replay, not a new operation identifier and blind retry.
+A request can fail before any effect occurs, after an effect commits, or while the caller cannot tell which happened. Those states require different recovery behavior. An invalid amount can be corrected and resubmitted. A lost response after an accepted transfer requires lookup or idempotent replay, not a new operation identifier and blind retry.
 
 HTTP status alone cannot encode that full distinction. A 429 response can invite a delayed retry, even though it is a 4xx status. A 500 response does not establish that no side effect occurred. A client receiving no HTTP response has even less information. Document recovery at the operation and problem-type level, including the idempotency and reconciliation mechanism.
 
@@ -44,9 +44,9 @@ Track original operations and attempts separately. A dashboard showing 300 reque
 
 ## Make problem types stable and messages changeable
 
-Clients should branch on a documented machine identifier, not an English sentence. Human-readable detail can change for clarity or localisation. A problem type should explain the condition, expected status, relevant extension fields, and recovery guidance. Keep the actual HTTP status consistent with the response's semantics; the problem body's status member does not replace the transport status.
+Clients should branch on a documented machine identifier, not an English sentence. Human-readable detail can change for clarity or localization. A problem type should explain the condition, expected status, relevant extension fields, and recovery guidance. Keep the actual HTTP status consistent with the response's semantics; the problem body's status member does not replace the transport status.
 
-A validation extension can identify field paths and stable constraint codes. Avoid echoing a secret value, authentication token, or an entire rejected document. A message such as “the supplied credential is invalid” can be sufficient even when internal diagnostics know more. Account enumeration and authorisation boundaries may require deliberately limited detail.
+A validation extension can identify field paths and stable constraint codes. Avoid echoing a secret value, authentication token, or an entire rejected document. A message such as “the supplied credential is invalid” can be sufficient even when internal diagnostics know more. Account enumeration and authorization boundaries may require deliberately limited detail.
 
 An `instance` identifier or request correlation value can help support investigation, but it should not itself grant access to internal logs. Treat externally supplied correlation identifiers as untrusted input: constrain length and format, and avoid letting them inject log structure. Generated identifiers should be non-sensitive and useful across the actual observability pipeline.
 
@@ -60,9 +60,9 @@ Distinguish errors that can be exposed from errors that must remain internal. A 
 
 ## A contract test matrix
 
-For one state-changing operation, create fixtures for malformed JSON, a missing required field, an unauthenticated caller, an authenticated but unauthorised caller, a stale precondition, an exhausted quota, a downstream timeout, and an unexpected internal failure. For each, assert the status, content type, stable problem identifier, required headers, and absence of sensitive detail.
+For one state-changing operation, create fixtures for malformed JSON, a missing required field, an unauthenticated caller, an authenticated but unauthorized caller, a stale precondition, an exhausted quota, a downstream timeout, and an unexpected internal failure. For each, assert the status, content type, stable problem identifier, required headers, and absence of sensitive detail.
 
-Then test recovery. Correct the validation input, refresh an expired credential through the documented flow, retry an eligible operation with the same key, and reconcile an ambiguous result. A schema-only test can confirm the error body's shape while leaving the client unable to recover. The behaviour after the error is part of the contract.
+Then test recovery. Correct the validation input, refresh an expired credential through the documented flow, retry an eligible operation with the same key, and reconcile an ambiguous result. A schema-only test can confirm the error body's shape while leaving the client unable to recover. The behavior after the error is part of the contract.
 
 Include concurrent duplicate requests and a failure after the business transaction commits but before the response is delivered. These cases expose whether the API can distinguish duplicate completion from a new operation. Use a disposable environment and synthetic effects so the test cannot create real charges or notifications.
 
@@ -70,7 +70,7 @@ Include concurrent duplicate requests and a failure after the business transacti
 
 A rise in validation failures may indicate a client deployment, changed server validation, malicious traffic, or incorrect documentation. The status family is not a complete assignment of blame. Segment by operation, problem type, client version where appropriate, and time window. Keep identifiers out of high-cardinality metric labels unless the monitoring design explicitly supports them.
 
-Define which outcomes count toward the service's availability objective. Expected business rejections may be valid service responses, while an unexpected authentication outage is not merely normal client error. Publish the classification and review changes when API behaviour evolves. Otherwise an error-mapping change can improve a dashboard without improving the user experience.
+Define which outcomes count toward the service's availability objective. Expected business rejections may be valid service responses, while an unexpected authentication outage is not merely normal client error. Publish the classification and review changes when API behavior evolves. Otherwise an error-mapping change can improve a dashboard without improving the user experience.
 
 End the design review by giving another engineer only the public error documentation and the fixture responses. Ask them to implement recovery without reading server code. The places where they have to guess are missing parts of the API. Filling those gaps is a concrete improvement in reliability and developer experience.
 

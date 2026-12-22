@@ -13,7 +13,7 @@ If you haven't used `gcloud` commands in anger, the exam will be harder than the
 ## Exam domains and emphasis
 
 **Setting up a cloud solution environment:**
-- Creating and managing projects, billing accounts, and resource hierarchy (Organisation → Folders → Projects → Resources)
+- Creating and managing projects, billing accounts, and resource hierarchy (Organization → Folders → Projects → Resources)
 - IAM: roles (primitive, predefined, custom), service accounts, workload identity. Know the difference between roles/viewer, roles/editor, roles/owner, and why you shouldn't use primitive roles in production.
 - APIs: enabling and disabling Google Cloud APIs per project
 
@@ -61,7 +61,7 @@ Know the flags. Know that `--zone` vs `--region` matters. Know how to SSH to a C
 Google offers free credits and a free tier. The exercises worth completing before the exam:
 
 1. Deploy a Compute Engine VM, SSH in, install a web server, create a firewall rule to allow HTTP traffic.
-2. Create a GKE cluster, deploy a containerised application from Cloud Run or with kubectl, expose it via a Load Balancer.
+2. Create a GKE cluster, deploy a containerized application from Cloud Run or with kubectl, expose it via a Load Balancer.
 3. Create a Cloud SQL instance, connect from a Compute Engine VM in the same VPC using private IP.
 4. Set up a service account, grant it Cloud Storage access, create a VM that uses the service account, and verify it can read from a bucket without a key file.
 5. Create a Cloud Monitoring dashboard with CPU utilization and an alert policy.
@@ -130,4 +130,4 @@ Before booking, re-open the official guide and confirm changes since study began
 
 - [Google certification requirements](https://cloud.google.com/learn/certification/cloud-engineer)
 - [Official standard exam guide](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf)
-- [Google Cloud Spot VM behavior](https://cloud.google.com/compute/docs/instances/spot)
+- [Google Cloud Spot VM behavior](https://docs.cloud.google.com/compute/docs/instances/spot)

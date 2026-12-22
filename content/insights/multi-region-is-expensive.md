@@ -1,10 +1,10 @@
 ---
 title: "Multi-region is not a reliability upgrade. It is a completely different operational model."
-description: "Multi-region architecture is presented as a natural evolution from single-region deployment, the logical next step in a reliability maturity model."
+description: "Multi-region is often presented as the next step after a single region. It is a different way of operating, with different costs and failure modes."
 date: 2028-10-20
 tags: ["Cloud Architecture"]
 format: article
-derived: true
+derived: false
 ---
 
 Multi-region architecture is presented as a natural evolution from single-region deployment, the logical next step in a reliability maturity model. In practice, it is a different operational category with requirements that do not exist in single-region deployments and costs that compound across every component of the system.

@@ -14,7 +14,7 @@ Enough is not the same as the minimum one can get away with. It is a deliberate 
 
 ## Choose an outcome, not a collection of intentions
 
-“Work on the proposal” can describe almost any amount of effort. “Make the recovery assumptions clear enough for review” identifies an outcome that can be recognised. A meaningful daily target should be specific enough to guide attention without pretending that all uncertainty has been removed.
+“Work on the proposal” can describe almost any amount of effort. “Make the recovery assumptions clear enough for review” identifies an outcome that can be recognized. A meaningful daily target should be specific enough to guide attention without pretending that all uncertainty has been removed.
 
 Choose a small number of outcomes that fit the actual day. Include the fixed obligations that consume time and the coordination the work requires. A plan that ignores meetings, support, or preparation may look ambitious while being disconnected from the hours available.
 
@@ -40,7 +40,7 @@ At the same time, invisible activity should not be protected from examination me
 
 A day spent discovering that a proposed approach is unsuitable may prevent more work than a day spent implementing it. The record should explain the evidence and the consequence. Otherwise the useful result may be mistaken for an absence of progress.
 
-Avoid turning every hour into a performance report. A brief account at the end of the day can be enough. The aim is to recognise meaningful work, not to build a second job documenting the first one.
+Avoid turning every hour into a performance report. A brief account at the end of the day can be enough. The aim is to recognize meaningful work, not to build a second job documenting the first one.
 
 ## Give unfinished work a place to wait
 

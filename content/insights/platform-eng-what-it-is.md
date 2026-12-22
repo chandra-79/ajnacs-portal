@@ -1,6 +1,6 @@
 ---
 title: "Platform Engineering: What It Is, Why It Emerged, and What Makes It Different from DevOps"
-description: "Platform engineering is not rebranded DevOps. It is a specific organisational and technical discipline that treats internal infrastructure as a product. Here is what that actually means."
+description: "Platform engineering is not rebranded DevOps. It is a specific organizational and technical discipline that treats internal infrastructure as a product. Here is what that actually means."
 date: 2026-10-16
 tags: ["Engineering Leadership", "Architecture", "Fundamentals"]
 series: "Platform Engineering: From Concept to Internal Developer Platform"
@@ -22,7 +22,7 @@ Further reading: [DORA’s software delivery performance metrics](https://dora.d
 
 The DevOps movement succeeded in establishing that development and operations should not be siloed functions. It did not fully answer the question of how to scale operational excellence across dozens or hundreds of application teams.
 
-As organisations adopted cloud-native architectures — Kubernetes, microservices, observability tooling, CI/CD pipelines, service meshes — the operational complexity grew. Each application team was expected to configure their own pipelines, set up their own monitoring, manage their own Kubernetes manifests, handle their own secrets management, and comply with security policies. This is an enormous cognitive burden. It is also inefficient: if 20 teams are all figuring out the same Kubernetes Ingress configuration, the organisation has repeated implementation and maintenance work that a shared capability could reduce. Measure the local work and ongoing platform cost before estimating the savings.
+As organizations adopted cloud-native architectures (Kubernetes, microservices, observability tooling, CI/CD pipelines, service meshes), the operational complexity grew. Each application team was expected to configure their own pipelines, set up their own monitoring, manage their own Kubernetes manifests, handle their own secrets management, and comply with security policies. This is an enormous cognitive burden. It is also inefficient: if 20 teams are all figuring out the same Kubernetes Ingress configuration, the organization has repeated implementation and maintenance work that a shared capability could reduce. Measure the local work and ongoing platform cost before estimating the savings.
 
 Platform engineering emerged as the answer to this scaling problem. Instead of expecting every application team to be experts in infrastructure, a dedicated platform team builds the abstractions, self-service interfaces, and guardrails that let application teams move fast without needing that expertise.
 
@@ -32,7 +32,7 @@ The output of a platform engineering team is an Internal Developer Platform: a c
 
 What an IDP typically provides:
 
-**Compute and deployment**: standardised ways to deploy a service (a Helm chart template, a GitHub Actions workflow, an infrastructure module) that produce correctly configured, policy-compliant deployments without the developer needing to write Kubernetes YAML or Terraform from scratch.
+**Compute and deployment**: standardized ways to deploy a service (a Helm chart template, a GitHub Actions workflow, an infrastructure module) that produce correctly configured, policy-compliant deployments without the developer needing to write Kubernetes YAML or Terraform from scratch.
 
 **Observability**: pre-configured dashboards, alerting rules, log aggregation, and distributed tracing that work automatically for any service deployed through the platform. The developer does not configure Grafana — they get a working dashboard.
 
@@ -46,13 +46,13 @@ What an IDP typically provides:
 
 The distinctions that matter:
 
-**DevOps** is a philosophy and a set of practices — breaking down the wall between development and operations, automating delivery, sharing responsibility for production. It describes how organisations should work.
+**DevOps** is a philosophy and a set of practices — breaking down the wall between development and operations, automating delivery, sharing responsibility for production. It describes how organizations should work.
 
 **SRE** (Site Reliability Engineering) is a specific implementation of DevOps principles at scale, focused on reliability. SRE teams set SLOs, manage error budgets, own reliability tooling, and respond to incidents. Their customers are production users.
 
 **Platform engineering** builds the infrastructure that other engineers consume. Platform engineers are product managers and software engineers for internal tools. Their customers are application developers. Assess developer productivity and reduced toil alongside reliability objectives for capabilities the platform owns.
 
-An organisation can have all three. Platform engineering provides the infrastructure and tooling; SRE provides the reliability standards and incident response; DevOps describes the cultural operating model connecting all of it.
+An organization can have all three. Platform engineering provides the infrastructure and tooling; SRE provides the reliability standards and incident response; DevOps describes the cultural operating model connecting all of it.
 
 ## The Product Mindset Distinction
 

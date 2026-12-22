@@ -6,7 +6,7 @@ tags: ["Java", "WebLogic", "Middleware", "Performance", "Architecture"]
 format: article
 ---
 
-WebLogic tuning advice on the internet is mostly cargo cult: lists of parameters copied from a 2011 forum post, applied wholesale, with no measurement before or after. Meanwhile the actual levers that govern throughput in a WebLogic estate — thread management, connection pool sizing, and the JVM underneath — go untouched because the defaults "seem fine."
+WebLogic tuning advice on the internet is mostly cargo cult: lists of parameters copied from a 2011 forum post, applied wholesale, with no measurement before or after. Meanwhile the actual levers that govern throughput in a WebLogic estate (thread management, connection pool sizing, and the JVM underneath) go untouched because the defaults "seem fine."
 
 Here's the short list of what matters, why, and how to know when to change it.
 
@@ -20,7 +20,7 @@ Here's the short list of what matters, why, and how to know when to change it.
 
 Modern WebLogic uses a **single self-tuning thread pool** per server. There is no servlet thread pool to size, no execute queue count to guess (those died with WebLogic 8.1). The pool grows and shrinks based on measured throughput: WebLogic samples how throughput responds to thread count and adjusts.
 
-The tuning surface is therefore not "how many threads" but "which work gets threads when there aren't enough" — and that's what **work managers** are for.
+The tuning surface is therefore not "how many threads" but "which work gets threads when there aren't enough", and that's what **work managers** are for.
 
 ## Work managers: protecting the work that matters
 
@@ -28,11 +28,11 @@ By default every application shares the default work manager, with equal fair sh
 
 Work managers apply policy to thread allocation:
 
-- **Fair share request class** — proportional weighting. Give checkout a fair share of 80 and reporting 20, and under contention checkout gets four times the thread time. This is relative, not a cap; idle capacity is available to everyone.
-- **Response time request class** — declare a goal (say 500 ms) and WebLogic prioritizes to meet it. Harder to reason about than fair shares; most estates are better served by shares.
-- **Max threads constraint** — a hard ceiling, and the single most valuable protective control. Tie one to the JDBC pool feeding a slow backend, and a stalled database bounds its damage to N threads instead of consuming the entire pool. This is bulkhead isolation, WebLogic-style.
-- **Min threads constraint** — guarantees threads for must-run work even under starvation. Use sparingly; every guarantee here is capacity removed from the shared pool's flexibility.
-- **Capacity constraint** — beyond this many queued-plus-running requests, WebLogic rejects work (503). An explicit overload contract beats an unbounded queue melting down.
+- **Fair share request class**: proportional weighting. Give checkout a fair share of 80 and reporting 20, and under contention checkout gets four times the thread time. This is relative, not a cap; idle capacity is available to everyone.
+- **Response time request class**: declare a goal (say 500 ms) and WebLogic prioritizes to meet it. Harder to reason about than fair shares; most estates are better served by shares.
+- **Max threads constraint**: a hard ceiling, and the single most valuable protective control. Tie one to the JDBC pool feeding a slow backend, and a stalled database bounds its damage to N threads instead of consuming the entire pool. This is bulkhead isolation, WebLogic-style.
+- **Min threads constraint**: guarantees threads for must-run work even under starvation. Use sparingly; every guarantee here is capacity removed from the shared pool's flexibility.
+- **Capacity constraint**: beyond this many queued-plus-running requests, WebLogic rejects work (503). An explicit overload contract beats an unbounded queue melting down.
 
 Minimum viable setup for a shared JVM: one work manager per criticality tier, a max threads constraint on anything that calls a backend capable of stalling, and a capacity constraint on the default work manager so overload produces fast 503s rather than a queue of doomed requests.
 
@@ -48,13 +48,13 @@ A decade of WebLogic incident reviews compresses to: it was usually the connecti
 
 - `Test Connections On Reserve` with a cheap test — the pool hands out validated connections after network blips instead of dead ones.
 - `Seconds to Trust an Idle Pool Connection` (10–15 s) — rate-limits that testing so it doesn't become its own load.
-- **Statement timeout** — a query that runs forever holds a connection forever, and enough of those empty the pool. Bound it.
-- **Inactive connection timeout** — reclaims connections leaked by code that never calls close. Alert on reclamations; each one is a bug with a stack trace waiting in the log.
-- **Connection creation retry** — so a database restart doesn't require a WebLogic restart to recover.
+- **Statement timeout**: a query that runs forever holds a connection forever, and enough of those empty the pool. Bound it.
+- **Inactive connection timeout**: reclaims connections leaked by code that never calls close. Alert on reclamations; each one is a bug with a stack trace waiting in the log.
+- **Connection creation retry**: so a database restart doesn't require a WebLogic restart to recover.
 
 And measure `Active Connections Current`, `Waiting For Connection Current`, and wait time. Waiters mean the pool is a bottleneck; whether the fix is a bigger pool or a faster query is what the SQL monitoring tells you.
 
-**XA pools** get one extra rule: keep the transaction timeout hierarchy sane — statement timeout inside JTA timeout inside anything the client enforces — so timeouts fire innermost-first and produce clean rollbacks instead of in-doubt transactions to resolve by hand.
+**XA pools** get one extra rule: keep the transaction timeout hierarchy sane (statement timeout inside JTA timeout inside anything the client enforces), so timeouts fire innermost-first and produce clean rollbacks instead of in-doubt transactions to resolve by hand.
 
 ## The JVM: where the biggest wins hide
 
@@ -74,9 +74,9 @@ A handful of defaults deserve a deliberate decision per estate: **domain-wide ad
 
 ## The diagnostic loop
 
-Tuning without measurement is redecorating. The tools that close the loop are all built in. WLDF (the diagnostic framework) harvests MBean metrics — thread pool throughput, pending requests, pool waiters, stuck counts — into archives you can chart; pair it with dashboards before incidents, not during. Thread dumps remain the highest-value-per-effort diagnostic in existence: three dumps ten seconds apart during a slowdown nearly always show the pattern — fifty threads parked in the same JDBC call is a database problem wearing a WebLogic costume. JFR flight recordings answer the questions thread dumps can't, with production-safe overhead.
+Tuning without measurement is redecorating. The tools that close the loop are all built in. WLDF (the diagnostic framework) harvests MBean metrics (thread pool throughput, pending requests, pool waiters, stuck counts) into archives you can chart; pair it with dashboards before incidents, not during. Thread dumps remain the highest-value-per-effort diagnostic in existence: three dumps ten seconds apart during a slowdown nearly always show the pattern — fifty threads parked in the same JDBC call is a database problem wearing a WebLogic costume. JFR flight recordings answer the questions thread dumps can't, with production-safe overhead.
 
-The order of operations for any WebLogic performance complaint: thread dumps first (where is time going?), pool metrics second (are we waiting on connections?), GC log third (are we pausing?), and only then — with evidence — turn a knob. One knob. Then measure again.
+The order of operations for any WebLogic performance complaint: thread dumps first (where is time going?), pool metrics second (are we waiting on connections?), GC log third (are we pausing?), and only then, with evidence, turn a knob. One knob. Then measure again.
 
 The estates that run fast aren't the ones with the longest `java` command lines. They're the ones where every parameter that differs from default has a sentence of justification, a date, and a measurement attached.
 
@@ -84,7 +84,7 @@ The estates that run fast aren't the ones with the longest `java` command lines.
 
 Instrument a business route where unhappy customers are visible. From ingress, collect scheduled arrival, application entry, first data source reserve start and end, completion of the database operation, and response sent. Record the application version and server identity. This separates time spent waiting to run from time spent reserving a connection and time spent using it. A thread working on one request can wait inside a dependency without using appreciable CPU.
 
-Make separate series for requests completed by the deadline, completed late, cancelled, and rejected. Timed-out requests still occupy whatever resources the implementation keeps until cleanup finishes. During a rehearsal, find whether client timeouts stop downstream work or leave it running. Add a panel for attempts made by clients between the first request and its eventual outcome. Rising attempts per logical request can turn a minor delay into increased load across two tiers.
+Make separate series for requests completed by the deadline, completed late, canceled, and rejected. Timed-out requests still occupy whatever resources the implementation keeps until cleanup finishes. During a rehearsal, find whether client timeouts stop downstream work or leave it running. Add a panel for attempts made by clients between the first request and its eventual outcome. Rising attempts per logical request can turn a minor delay into increased load across two tiers.
 
 Use consistent aggregation windows across ingress traces, diagnostic counters, and the database. Show per-host data when the aggregate p95 changes. A database pool on a single hot server can reach its limit while the domain average looks comfortable. Retain time-series metadata for the source version and collection method. An average from a cumulative MBean counter and a p95 from sampled request traces answer different questions. Compare like periods that served a similar mix.
 

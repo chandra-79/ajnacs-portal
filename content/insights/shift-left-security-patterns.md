@@ -1,6 +1,6 @@
 ---
 title: "Shift-Left Security: Beyond the Slogan"
-description: "Shift-left is the right idea. Most implementations are too shallow to matter. Here's what actually moving security earlier requires — technically and organisationally."
+description: "Shift-left is the right idea. Most implementations are too shallow to matter. Here's what actually moving security earlier requires — technically and organizationally."
 date: 2027-11-17
 tags: ["DevSecOps", "Security", "CI/CD", "Cloud Architecture"]
 format: article
@@ -10,7 +10,7 @@ format: article
 
 That's not shift-left security. That's a scanner that generates findings which slow down developers and gradually get suppressed into background noise.
 
-Here's what actually shifting security earlier requires.
+Here's what shifting security earlier requires.
 
 ## What Shallow Shift-Left Looks Like
 
@@ -28,13 +28,13 @@ Effective security shift-left requires four things working together:
 
 **1. Developer-relevant findings, not raw scanner output**
 
-The difference is precision. Default configurations can require tuning for the codebase; measure precision and missed cases rather than assuming a fixed false-positive rate. Tuned configurations, scoped to the frameworks and language patterns your codebase actually uses, produce findings developers can action without security expertise.
+The difference is precision. Default configurations can require tuning for the codebase; measure precision and missed cases rather than assuming a fixed false-positive rate. Tuned configurations, scoped to the frameworks and language patterns your codebase uses, produce findings developers can action without security expertise.
 
 This requires initial investment from your security team to configure, tune, and maintain scanning rules. It's the step most organizations skip.
 
 **2. Secrets scanning from day one**
 
-Secrets leaking into git history is among the most common, highest-impact security failures in engineering organizations — and almost entirely preventable. Pre-commit hooks (gitleaks, truffleHog, detect-secrets) plus CI-level validation.
+Secrets leaking into git history is among the most common, highest-impact security failures in engineering organizations, and almost entirely preventable. Pre-commit hooks (gitleaks, truffleHog, detect-secrets) plus CI-level validation.
 
 Treat credential detection and response as planned controls with maintenance, tuning and incident-response costs.
 
@@ -44,24 +44,24 @@ OWASP Dependency Check, Snyk, or Dependabot catching known CVEs in third-party l
 
 **4. Infrastructure scanning before deployment**
 
-tfsec, Checkov, or OPA/Rego validating Terraform or Bicep before it touches a cloud environment. Policy violations caught at PR review time, not in a post-deployment audit.
+Trivy, Checkov, or OPA/Rego validating Terraform or Bicep before it touches a cloud environment. Policy violations caught at PR review time, not in a post-deployment audit.
 
-## The Organisational Side
+## The Organizational Side
 
 Technical tools without organizational adoption are noise generators.
 
 The patterns that make shift-left stick:
 
-**Security as a platform service, not a gate.** Security teams that function as blockers get routed around. Security teams that function as enablers — maintaining the toolchain, tuning the rules, providing clear remediation guidance — get embedded into engineering workflow.
+**Security as a platform service, not a gate.** Security teams that function as blockers get routed around. Security teams that function as enablers (maintaining the toolchain, tuning the rules, providing clear remediation guidance) get embedded into engineering workflow.
 
-**Security training for developers, not security awareness training.** There's a difference. Awareness training tells developers security exists. Practical training — here's how SQL injection works in the framework you use, here's how to write parameterised queries, here's what the scanner found and how to fix it — produces competence.
+**Security training for developers, not security awareness training.** There's a difference. Awareness training tells developers security exists. Practical training — here's how SQL injection works in the framework you use, here's how to write parameterized queries, here's what the scanner found and how to fix it — produces competence.
 
 **Fix-velocity tracking, not finding-velocity tracking.** Most security dashboards track the number of open findings. The metric that matters is how quickly findings are remediated after discovery. That's the number that tells you whether shift-left is working or just generating paperwork.
 
 ## The Honest Ceiling
 
 Shift-left catches a class of issues early. It doesn't replace:
-- Threat modelling at design time
+- Threat modeling at design time
 - Regular penetration testing by competent external teams
 - Runtime security monitoring
 - Incident response capability
@@ -70,7 +70,7 @@ Shift-left is the cost-of-entry layer. What it enables, when implemented properl
 
 That's the actual goal: move the noise out so the signal can be heard.
 
-*Building a DevSecOps programme from the ground up, or trying to mature an existing one? [I'd find this conversation useful.](/contact)*
+*Building a DevSecOps program from the ground up, or trying to mature an existing one? [I'd find this conversation useful.](/contact)*
 
 ## Start with a threat and a test oracle
 

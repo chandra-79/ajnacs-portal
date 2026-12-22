@@ -20,11 +20,11 @@ Good observability, fast deployments, and limited blast radius compress MTTR in 
 
 **Escalation friction.** The on-call engineer identifies the problem and knows the fix. The fix requires a database schema change. The DBA team is asleep. The engineer does not have the access to make the change. The incident continues.
 
-Escalation paths that require waking up a specific person to make a change — because only that person has the authority or the access — add directly to MTTR. Each escalation can add investigation, communication and handoff delay; measure that delay from the actual incident timeline.
+Escalation paths that require waking up a specific person to make a change (because only that person has the authority or the access) add directly to MTTR. Each escalation can add investigation, communication and handoff delay; measure that delay from the actual incident timeline.
 
 **Decision authority on-call.** The on-call engineer can see the problem and knows that the fastest fix is to roll back the last deployment. Do they have the authority to roll back without approval? If the answer is no, or if the answer is "yes but I would want to check with the team lead first," then MTTR includes the time to reach the team lead at 3am.
 
-**Runbook quality.** The on-call engineer encounters an incident type that has happened before. Is there a runbook? Is the runbook current? Is the runbook specific enough to be actionable without prior knowledge of the system? Runbooks that say "investigate and escalate as appropriate" are not runbooks. They are acknowledgements that a runbook should exist.
+**Runbook quality.** The on-call engineer encounters an incident type that has happened before. Is there a runbook? Is the runbook current? Is the runbook specific enough to be actionable without prior knowledge of the system? Runbooks that say "investigate and escalate as appropriate" are not runbooks. They are acknowledgments that a runbook should exist.
 
 **Post-incident follow-through.** MTTR for recurring incident types does not improve unless recurring incidents are addressed at the root cause level. Post-mortems that produce action items that are then deprioritized produce systems that recover at the same speed from the same failures indefinitely.
 

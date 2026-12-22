@@ -6,7 +6,7 @@ tags: ["Data Engineering", "Cloud Architecture", "Architecture"]
 format: article
 ---
 
-Kafka's appeal is straightforward: high-throughput, durable, distributed message streaming. The production reality is that the choices you make during initial setup — partition count, retention policy, consumer group design — are expensive to change later and have significant operational consequences.
+Kafka's appeal is straightforward: high-throughput, durable, distributed message streaming. The production reality is that the choices you make during initial setup (partition count, retention policy, consumer group design) are expensive to change later and have significant operational consequences.
 
 ## Partitions: the most consequential early decision
 
@@ -31,7 +31,7 @@ Monitor lag per partition, not just total. A total lag of 10,000 spread evenly a
 Kafka offers three delivery semantics:
 
 - **At-most-once within the stated delivery boundary**: a record is not retried after an uncertain attempt, so it may be lost. Producer-created duplicates and external side effects remain separate concerns. Use this only where loss is acceptable.
-- **At-least-once**: records may be redelivered under the configured durability and recovery assumptions, and suitable for most use cases with idempotent consumers.
+- **At-least-once**: records may be redelivered under the configured durability and recovery assumptions. This suits most use cases when consumers are idempotent.
 - **Exactly-once**: atomic processing effects within a defined supported transaction boundary; external effects need cooperation.
 
 For most applications, idempotent consumers with at-least-once delivery is the right approach. Design your consumer to detect and discard duplicate messages (use the event ID as an idempotency key in your database) rather than relying on Kafka's EOS.
@@ -103,7 +103,7 @@ The handoff should name durability settings, key contract, schema policy, lag ob
 
 ### Figure methodology
 
-Synthetic arrival 1,200 records/s minus processing 1,000/s gives 200/s backlog growth. At 60 s backlog=12,000; at 300 s=60,000. Recovery at 1,500/s leaves 300/s net drain and takes 200 s. Constant rates and no data loss assumed.
+Synthetic arrival 1,200 records/s minus processing 1,000/s gives 200/s backlog growth. At 60 s backlog = 12,000; at 300 s = 60,000. Recovery at 1,500/s leaves 300/s net drain and takes 200 s. Constant rates and no data loss assumed.
 
 | Worked observation | records |
 | --- | ---: |

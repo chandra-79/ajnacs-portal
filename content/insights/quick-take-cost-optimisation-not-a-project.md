@@ -1,5 +1,5 @@
 ---
-title: "Cloud Cost Optimisation Is Not a Project — It's an Engineering Practice"
+title: "Cloud Cost Optimization Is Not a Project — It's an Engineering Practice"
 description: "Treat cost control as a recurring engineering practice, measure normalized outcomes, and verify that savings preserve service requirements."
 date: 2028-07-28
 tags: ["FinOps", "Engineering Leadership"]
@@ -56,7 +56,7 @@ A practical monthly review follows a few completed actions through a full worklo
 
 ### Figure methodology
 
-Synthetic monthly windows: $12,000/600,000 completed jobs=$0.02; $10,000/400,000=$0.025. Unit cost rises 25% although spend falls. Same allocation basis and currency; workload complexity is assumed comparable and must be checked in real data.
+Synthetic monthly windows: $12,000/600,000 completed jobs = $0.02; $10,000/400,000 = $0.025. Unit cost rises 25% although spend falls. Same allocation basis and currency; workload complexity is assumed comparable and must be checked in real data.
 
 | Worked observation | USD/job |
 | --- | ---: |

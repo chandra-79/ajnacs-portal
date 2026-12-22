@@ -26,13 +26,13 @@ The public cloud cost is visible: the monthly invoice. The private cloud cost re
 
 Private cloud economics work when:
 
-- **Utilisation is high and stable.** Public cloud is expensive at high, consistent utilisation. Private cloud amortises capital cost over high utilisation. An organisation running 10,000 cores at 80% utilisation 24/7 has a different calculation than one running 2,000 cores at 30% average utilisation.
+- **Utilization is high and stable.** Public cloud is expensive at high, consistent utilization. Private cloud amortises capital cost over high utilization. An organization running 10,000 cores at 80% utilization 24/7 has a different calculation than one running 2,000 cores at 30% average utilization.
 
 - **The team already exists.** Existing staff may reduce immediate hiring needs, but their future time has opportunity cost. Distinguish incremental cash expenditure from long-run capacity and staffing cost. Building the team from scratch to run private cloud is a large up-front investment.
 
-- **The workload characteristics are stable and predictable.** Private cloud can autoscale workloads within available physical capacity; expanding the underlying hardware has a different lead time. If the workload has large and unpredictable spikes, the capacity must be sized for the peak — which is expensive and idle most of the time.
+- **The workload characteristics are stable and predictable.** Private cloud can autoscale workloads within available physical capacity; expanding the underlying hardware has a different lead time. If the workload has large and unpredictable spikes, the capacity must be sized for the peak, which is expensive and idle most of the time.
 
-- **The calculation is actually done.** Most private-cloud decisions are made on intuition or on partial cost models. The organization that actually calculates total cost of ownership — including all the factors above — makes a much better decision regardless of which direction it goes.
+- **The calculation is done.** Most private-cloud decisions are made on intuition or on partial cost models. The organization that calculates total cost of ownership, including all the factors above, makes a much better decision regardless of which direction it goes.
 
 ## Divide total service cost by useful capacity
 

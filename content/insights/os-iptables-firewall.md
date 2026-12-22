@@ -8,7 +8,7 @@ seriesOrder: 14
 format: article
 ---
 
-A Linux host needs an explicit network trust boundary, implemented through the appropriate host, network, and platform controls. Understanding how Linux packet filtering works at the netfilter level — not just which tool to run — lets you write correct rules, diagnose unexpected packet drops, and understand what Docker or Kubernetes is doing when they add rules automatically.
+A Linux host needs an explicit network trust boundary, implemented through the appropriate host, network, and platform controls. Understanding how Linux packet filtering works at the netfilter level, not just which tool to run, lets you write correct rules, diagnose unexpected packet drops, and understand what Docker or Kubernetes is doing when they add rules automatically.
 
 ## netfilter: The Kernel Packet Filter
 
@@ -278,7 +278,7 @@ cat /proc/sys/net/netfilter/nf_conntrack_max     # maximum tracked connections
 ## Do not increase limits solely because usage is close to the current maximum.
 ```
 
-Understanding the netfilter architecture — hooks, tables, chains — means you can read and write firewall rules at the level where they actually work, diagnose unexpected drops, and understand the rules that Docker, Kubernetes, and cloud agents add automatically to your system.
+Understanding the netfilter architecture (hooks, tables, chains) means you can read and write firewall rules at the level where they work, diagnose unexpected drops, and understand the rules that Docker, Kubernetes, and cloud agents add automatically to your system.
 
 ## Establish ownership before editing the packet path
 
@@ -286,7 +286,7 @@ A host may have several components contributing rules: the operating-system fire
 
 Inspect the active backend and the manager's configuration. The `iptables` command may use a legacy backend or an nftables compatibility backend. A familiar command name does not prove which rules are active. Read both the manager's view and the kernel ruleset when necessary, and document which interface is authoritative for changes. Mixing manual edits with a reconciler can produce changes that disappear at the next reload.
 
-Use a disposable network namespace or virtual machine for the exercises below. A remote administration session is a poor place to discover that a new policy blocks its own connection. For a real change, retain an authorised recovery channel, save the relevant configuration, and define a rollback that does not depend on the connection being changed. A transaction can prevent partial updates; it cannot prevent a logically incorrect complete update.
+Use a disposable network namespace or virtual machine for the exercises below. A remote administration session is a poor place to discover that a new policy blocks its own connection. For a real change, retain an authorized recovery channel, save the relevant configuration, and define a rollback that does not depend on the connection being changed. A transaction can prevent partial updates; it cannot prevent a logically incorrect complete update.
 
 ## Follow the packet's direction and final verdict
 
@@ -296,7 +296,7 @@ Within nftables, base-chain hooks and priorities determine where evaluation occu
 
 Connection tracking also changes interpretation. A rule admitting established traffic can preserve an existing session while a new connection with the same addresses and port is blocked. Testing only the session used to apply the change may therefore miss the new-connection failure. Test a fresh permitted connection as well as a deliberately denied one.
 
-Address families matter. An IPv4-only test does not demonstrate that the IPv6 policy is correct. IPv6 depends on ICMPv6 functions beyond echo requests, including neighbour discovery and path-related signalling. A copied policy that admits ping but blocks required control traffic can create confusing partial connectivity. Use a reviewed policy appropriate to the actual role of the host rather than assuming one minimal snippet fits every deployment.
+Address families matter. An IPv4-only test does not demonstrate that the IPv6 policy is correct. IPv6 depends on ICMPv6 functions beyond echo requests, including neighbor discovery and path-related signaling. A copied policy that admits ping but blocks required control traffic can create confusing partial connectivity. Use a reviewed policy appropriate to the actual role of the host rather than assuming one minimal snippet fits every deployment.
 
 ## Worked example: a policy test matrix, not a security score
 
@@ -310,7 +310,7 @@ Suppose eleven tests pass and the new IPv6 management connection fails. Reportin
 
 ## A namespace lab that leaves the host policy alone
 
-Prepare two disposable Linux network namespaces connected by a veth pair, or use an equivalent isolated virtual-machine network. Use documentation addresses and a local test service. Keep the namespace names unique to the exercise and confirm that no production interface or service is involved. Creating namespaces and filtering rules requires suitable privileges; use only an environment in which you are authorised to make those changes.
+Prepare two disposable Linux network namespaces connected by a veth pair, or use an equivalent isolated virtual-machine network. Use documentation addresses and a local test service. Keep the namespace names unique to the exercise and confirm that no production interface or service is involved. Creating namespaces and filtering rules requires suitable privileges; use only an environment in which you are authorized to make those changes.
 
 Inside the server namespace, inspect the empty or exercise-owned ruleset and create a dedicated table. Add an input base chain with the intended default, a loopback allowance, established-connection handling, and one explicit test-service allowance. Include the control traffic needed by the address families under test. Load the complete exercise table from one file rather than constructing a production policy through an unreviewed sequence of shell commands.
 
@@ -322,7 +322,7 @@ Then change one condition: the permitted source, destination port, or chain prio
 
 Runtime behavior and persisted configuration can diverge. In firewalld, runtime and permanent settings are distinct. A change made only to one does not prove that the other contains it. Decide which state should be committed, apply it through the supported workflow, and verify what a reload will produce before relying on persistence.
 
-The same principle applies to direct nftables configurations and other managers. Saving a kernel listing to a file is not enough unless the boot process actually loads that file and no later component overwrites the relevant rules. Confirm the service ownership and ordering in the environment being operated.
+The same principle applies to direct nftables configurations and other managers. Saving a kernel listing to a file is not enough unless the boot process loads that file and no later component overwrites the relevant rules. Confirm the service ownership and ordering in the environment being operated.
 
 A rollback should restore the intended policy, not indiscriminately erase all filtering. Preserve the previous reviewed configuration and record which table or manager owns the change. If other components update their rules concurrently, a whole-system snapshot restore may overwrite legitimate changes. Narrow the ownership boundary where possible and coordinate when it cannot be narrowed.
 

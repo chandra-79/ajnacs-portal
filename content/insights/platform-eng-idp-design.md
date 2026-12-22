@@ -31,7 +31,7 @@ Golden path for deploying a service:
    → Configures CI pipeline with security gates
    → Creates Kubernetes namespace with resource quotas
    → Sets up basic monitoring (RED metrics, logs, traces)
-   → Registers service in the service catalogue
+   → Registers service in the service catalog
 
 2. Write your application code
 3. Push to main → automated deployment to staging
@@ -67,23 +67,23 @@ Rigid platforms break when developers encounter legitimate requirements outside 
 
 **Tiered access model**:
 - **Tier 1 (default)**: use the golden path. Fully managed, compliant, no infrastructure knowledge required.
-- **Tier 2 (advanced)**: customise parameters within the golden path. Override specific resource limits, add custom health check paths, configure environment-specific variables.
+- **Tier 2 (advanced)**: customize parameters within the golden path. Override specific resource limits, add custom health check paths, configure environment-specific variables.
 - **Tier 3 (escape hatch)**: access the underlying infrastructure directly, with approval and documentation requirements. "I need a sidecar container for X reason" or "I need a custom network policy for Y integration."
 
 Escape hatches prevent the platform from becoming an obstacle while keeping usage visible. If 30% of services are using Tier 3 regularly, that is a signal that the golden path does not cover a common requirement — time to add it to Tier 2.
 
-## Service Catalogues: Making the Platform Discoverable
+## Service Catalogs: Making the Platform Discoverable
 
-A service catalogue is the discovery layer for the platform. It answers: what services exist, who owns them, what do they depend on, and how do they behave?
+A service catalog is the discovery layer for the platform. It answers: what services exist, who owns them, what do they depend on, and how do they behave?
 
-Backstage (from Spotify, now a CNCF project) is the most widely adopted open-source service catalogue. It provides:
+Backstage (from Spotify, now a CNCF project) is the most widely adopted open-source service catalog. It provides:
 - A registry of all services with ownership, contact, and documentation
 - Integration with CI/CD pipelines to show deployment status
 - Plugin ecosystem for integrating monitoring, on-call schedules, and runbooks
 - Software templates that generate new services from golden paths
 
 ```yaml
-## backstage/catalog-info.yaml — registered with the catalogue
+## backstage/catalog-info.yaml — registered with the catalog
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:

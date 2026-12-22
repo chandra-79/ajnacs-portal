@@ -67,9 +67,9 @@ These questions are as important as the technical implementation. A feature stor
 
 ## A feature is a contract with a clock
 
-Define the entity, measurement, unit, time window, availability time and missing-value behavior. A field named `purchase_count_30d` is incomplete without saying whether the current transaction is included, which timezone defines the boundary and whether cancelled purchases count. Those choices can change the model input while leaving the column name and type unchanged.
+Define the entity, measurement, unit, time window, availability time and missing-value behavior. A field named `purchase_count_30d` is incomplete without saying whether the current transaction is included, which timezone defines the boundary and whether canceled purchases count. Those choices can change the model input while leaving the column name and type unchanged.
 
-Event time and availability time answer different questions. An event may occur at 10:00 but arrive in the data platform at 10:15. A prediction made at 10:05 could not have used it, even though its event timestamp precedes the prediction. Historical reconstruction needs to respect what the serving path actually knew, including late arrivals and later corrections.
+Event time and availability time answer different questions. An event may occur at 10:00 but arrive in the data platform at 10:15. A prediction made at 10:05 could not have used it, even though its event timestamp precedes the prediction. Historical reconstruction needs to respect what the serving path knew, including late arrivals and later corrections.
 
 Document whether the feature is computed from a mutable source or an immutable event history. A backfill can repair analytics while unintentionally leaking future knowledge into a training set. Keep the original availability metadata and define the retrieval semantics. The fact that a feature store offers point-in-time joins does not guarantee that every configured source captures this distinction correctly.
 

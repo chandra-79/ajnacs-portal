@@ -6,7 +6,7 @@ tags: ["CDN & Caching", "Infrastructure", "Architecture"]
 format: article
 ---
 
-Varnish Cache sits in front of your web servers and caches responses in memory. For content-heavy sites with high read traffic, a correctly configured Varnish instance absorbs most of the load that would otherwise hit your application servers. The challenge is "correctly configured" — Varnish's Varnish Configuration Language (VCL) is C-like and the default behavior needs adjustment for most real workloads.
+Varnish Cache sits in front of your web servers and caches responses in memory. The original open source project is [now called Vinyl Cache](https://vinyl-cache.org/organization/on_vinyl_cache_and_varnish_cache.html), and Varnish Software publishes its own Varnish Cache distribution. Check which one your packages come from, because names and versions now differ. For content-heavy sites with high read traffic, a correctly configured Varnish instance absorbs most of the load that would otherwise hit your application servers. The challenge is "correctly configured" — Varnish's Varnish Configuration Language (VCL) is C-like and the default behavior needs adjustment for most real workloads.
 
 ## What to measure
 
@@ -29,7 +29,7 @@ You override behavior by adding logic to these subroutines in your VCL file.
 
 ## The minimum config that makes Varnish useful
 
-Default Varnish won't cache requests with cookies. Since most modern applications set cookies, this means nothing gets cached by default. The first VCL customisation: strip cookies for assets that don't need them.
+Default Varnish won't cache requests with cookies. Since most modern applications set cookies, this means nothing gets cached by default. The first VCL customization: strip cookies for assets that don't need them.
 
 ```vcl
 sub vcl_recv {
@@ -53,7 +53,7 @@ The default cache key is `Host` + `URL`. For most applications this is correct, 
 
 **Vary headers**: if your application serves different content based on `Accept-Encoding` or `Accept-Language`, the `Vary` response header tells Varnish to cache separate versions per value. A `Vary: Accept-Encoding` header means Varnish caches both the gzip and non-gzip versions of each URL separately. Too many Vary headers fragment the cache and reduce hit rates.
 
-**Normalise query strings**: URLs with different query parameter orderings are cached separately by default. `?sort=name&page=2` and `?page=2&sort=name` produce different cache entries. Normalise query strings to increase cache hits:
+**Normalize query strings**: URLs with different query parameter orderings are cached separately by default. `?sort=name&page=2` and `?page=2&sort=name` produce different cache entries. Normalize query strings to increase cache hits:
 
 ```vcl
 sub vcl_recv {
@@ -107,7 +107,7 @@ sub vcl_recv {
 
 `return (pass)` sends the request to the backend without caching the response and without serving from cache. The backend handles authentication; Varnish is bypassed for these requests.
 
-For applications with a mix of public and personalised content on the same page, Edge Side Includes (ESI) allow caching the public parts:
+For applications with a mix of public and personalized content on the same page, Edge Side Includes (ESI) allow caching the public parts:
 
 ```vcl
 sub vcl_backend_response {
@@ -121,7 +121,7 @@ Your backend includes ESI tags in the HTML:
 <esi:include src="/content/article-body" />
 ```
 
-Set each fragment’s freshness using its origin response headers and VCL. A personalised fragment must bypass shared caching. Treat the assembled response as personalised as well and verify it cannot be reused by a shared cache downstream. Start with two synthetic identities and test both request orders. See [Varnish ESI](https://www.varnish.org/docs/users-guide/esi/).
+Set each fragment’s freshness using its origin response headers and VCL. A personalized fragment must bypass shared caching. Treat the assembled response as personalized as well and verify it cannot be reused by a shared cache downstream. Start with two synthetic identities and test both request orders. See [Varnish ESI](https://www.varnish.org/docs/users-guide/esi/).
 
 ## Purging cached content
 
@@ -153,7 +153,7 @@ Prefer a URL parser or well-scoped VMOD for normalization that needs to understa
 
 ## Test expiry with representative timing
 
-Grace specifies how long a stored response can remain available beyond its freshness lifetime, subject to the selected VCL and circumstances. Keep gives the cache additional opportunity to retain an expired object for a conditional backend request when a validator is available. An expired object that was evicted for storage pressure may be unavailable for either. Document the desired behaviour separately for healthy origin, busy origin and failed origin, then assert it in a harness that can control backend timing. [Varnish grace and keep](https://www.varnish.org/docs/users-guide/vcl-grace/)
+Grace specifies how long a stored response can remain available beyond its freshness lifetime, subject to the selected VCL and circumstances. Keep gives the cache additional opportunity to retain an expired object for a conditional backend request when a validator is available. An expired object that was evicted for storage pressure may be unavailable for either. Document the desired behavior separately for healthy origin, busy origin and failed origin, then assert it in a harness that can control backend timing. [Varnish grace and keep](https://www.varnish.org/docs/users-guide/vcl-grace/)
 
 Consider a public article with a 60-second fresh lifetime and 120 seconds of permitted grace. A test introduced after 75 seconds can check a request against an expired object within the configured window. Another introduced after 190 seconds tests a period beyond both allowances. Use a body with a revision marker, begin with a known warm object and record whether and when a backend fetch occurs. Repeat from cold storage and under concurrent requests. In Varnish, tests written for `varnishtest` can simulate clients, backends and response timing in a repeatable run. [Varnish test-file reference](https://www.varnish.org/docs/reference/vtc/)
 
@@ -163,7 +163,7 @@ Include negative responses in the policy. A public missing asset can justify a v
 
 An assembled page can couple the public shell to several backend resources. Enumerate the independently fetched fragments and give each a cache policy at the fragment endpoint or in explicit VCL. An HTML attribute on an ESI include alone does not set the response freshness lifetime in Varnish. For a personalized fragment, use an explicit bypass and test controlled sessions with distinct expected output. When composition would require delicate propagation of user context, a separately fetched account panel can preserve the public shell and simplify verification. [Varnish Edge Side Includes](https://www.varnish.org/docs/users-guide/esi/)
 
-Test missing and slow fragments against the publisher’s intended experience. A catalogue page might continue to work with recommendations omitted. An error on the asset that holds the main content could be required to show a controlled error instead. Measure first byte, completed transfers and correct visible output together. A header can already have been sent when a streamed include fails, so monitoring just the original HTTP status misses some of the customer-facing result. Limit and observe the number of backend fetches that one assembly can trigger.
+Test missing and slow fragments against the publisher’s intended experience. A catalog page might continue to work with recommendations omitted. An error on the asset that holds the main content could be required to show a controlled error instead. Measure first byte, completed transfers and correct visible output together. A header can already have been sent when a streamed include fails, so monitoring just the original HTTP status misses some of the customer-facing result. Limit and observe the number of backend fetches that one assembly can trigger.
 
 ## Count the requests that actually reach the origin
 

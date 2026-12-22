@@ -22,7 +22,7 @@ export const SERVICE_CATEGORIES = Object.freeze({
   training: { title: "Engineering enablement", topic: "Engineering Leadership" },
 });
 
-export const serviceScenarioNotice = "Hypothetical industry scenario. The organisation and engagement are invented. Any numbers are synthetic inputs, not customer results or industry benchmarks.";
+export const serviceScenarioNotice = "Hypothetical industry scenario. The organization and engagement are invented. Any numbers are synthetic inputs, not customer results or industry benchmarks.";
 export const serviceMethodNotice = "Delivery methodology. The industry scenarios and numerical examples are illustrative; they do not describe named or unnamed customer engagements.";
 
 const defaultDirectory = fileURLToPath(new URL("../content/services/", import.meta.url));

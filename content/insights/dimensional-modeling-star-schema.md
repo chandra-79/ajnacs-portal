@@ -6,7 +6,7 @@ tags: ["Data Engineering", "Analytics", "Data Modeling", "Architecture"]
 format: article
 ---
 
-Every few years a new platform arrives with the same implicit promise — columnar engines, then big data, then the lakehouse: *storage is cheap and compute is elastic now, so you can skip the modeling*. And every few years, organizations that believed it rediscover the same swamp: a thousand bespoke tables nobody can join, seventeen definitions of revenue, dashboards that disagree, and analysts spending most of their time re-deriving what a modeled layer would have made a lookup. Dimensional modeling — the Kimball-lineage discipline of facts and dimensions — keeps outliving its obituaries for a reason the platform pitches miss: **it provides an interface for people asking questions of data, alongside physical-design tradeoffs**, and humans haven't changed.
+Every few years a new platform arrives with the same implicit promise — columnar engines, then big data, then the lakehouse: *storage is cheap and compute is elastic now, so you can skip the modeling*. And every few years, organizations that believed it rediscover the same swamp: a thousand bespoke tables nobody can join, seventeen definitions of revenue, dashboards that disagree, and analysts spending most of their time re-deriving what a modeled layer would have made a lookup. Dimensional modeling, the Kimball-lineage discipline of facts and dimensions, keeps outliving its obituaries for a reason the platform pitches miss: **it provides an interface for people asking questions of data, alongside physical-design tradeoffs**, and humans haven't changed.
 
 ## The core: facts, dimensions, and the grain declaration
 
@@ -24,7 +24,7 @@ Honest scorekeeping on the platform era's claims: **columnar storage changes the
 
 The placement judgment, because the discipline has boundaries: dimensional modeling is particularly useful for *human and BI analytical consumption*. Its governed facts and historical dimensions can also feed ML features or streaming projections, whose point-in-time joins, freshness and serving contracts need additional design. It does not replace the transactional model merely because an analytical star is convenient to query. The estates that thrive run the layered flow: raw → cleaned → *dimensional core as the semantic contract* → purpose-shaped serving projections — with the middle layer as the only place "what does revenue mean" gets decided.
 
-The closing argument mirrors every interface discipline in this series: cheap storage and elastic compute made it *possible* to skip modeling, and simultaneously made the cost of skipping it larger — because the bottleneck was never the terabytes; it was the humans (and now the models) trying to ask questions and trust answers. Facts, dimensions, declared grains, and versioned history are how a data platform states its meaning once, legibly, for every consumer that follows. Platforms keep changing; the questions — and the questioners — keep needing the interface.
+The closing argument mirrors every interface discipline in this series: cheap storage and elastic compute made it *possible* to skip modeling, and simultaneously made the cost of skipping it larger, because the bottleneck was never the terabytes; it was the humans (and now the models) trying to ask questions and trust answers. Facts, dimensions, declared grains, and versioned history are how a data platform states its meaning once, legibly, for every consumer that follows. Platforms keep changing; the questions, and the questioners, keep needing the interface.
 
 ## Start with a business event and an exact grain
 
@@ -74,7 +74,7 @@ Modeling is an ongoing interface responsibility. When a definition changes, vers
 
 ### Figure methodology
 
-Synthetic store A sells 10 units for 100; B sells 90 for 450. Their averages are 10 and 5. Unweighted(10+5)/2=7.5; combined(100+450)/(10+90)=5.5. Uses common currency and comparable units; no customer sales data.
+Synthetic store A sells 10 units for 100; B sells 90 for 450. Their averages are 10 and 5. Unweighted (10+5)/2 = 7.5; combined (100+450)/(10+90) = 5.5. Uses common currency and comparable units; no customer sales data.
 
 | Worked observation | currency units per unit |
 | --- | ---: |

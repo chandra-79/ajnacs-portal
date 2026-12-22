@@ -14,7 +14,7 @@
 <meta property="og:title" content="Deliver domain events from a committed outbox">
 <meta property="og:description" content="Hypothetical engagement. Replace separate database and broker writes with a transactional outbox and verified consumer deduplication.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/legacy-modernisation/committed-order-events/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-committed-order-events.png?v=496506825f63">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-committed-order-events.png?v=252db0b5f763">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The order transaction commits the order and its outbox row together, then the publisher forwards the event for consumer deduplication by event ID.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Deliver domain events from a committed outbox">
 <meta name="twitter:description" content="Hypothetical engagement. Replace separate database and broker writes with a transactional outbox and verified consumer deduplication.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-committed-order-events.png?v=496506825f63">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-legacy-modernisation-committed-order-events.png?v=252db0b5f763">
 <meta name="twitter:image:alt" content="The order transaction commits the order and its outbox row together, then the publisher forwards the event for consumer deduplication by event ID.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Deliver domain events from a committed outbox","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Replace separate database and broker writes with a transactional outbox and verified consumer deduplication.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/legacy-modernisation/committed-order-events/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Deliver domain events from a committed outbox","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Replace separate database and broker writes with a transactional outbox and verified consumer deduplication.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/legacy-modernisation/committed-order-events/"}</script>
 </head>
 <body class="article-frame" data-topic="Cloud Architecture">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -87,10 +87,10 @@ d.setAttribute('data-theme',t);
 <article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/legacy-modernisation/">Legacy modernisation</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/legacy-modernisation/">Legacy modernization</a></nav>
       <h1 class="h1">Deliver domain events from a committed outbox</h1>
       <p class="lede field-intro">Replace separate database and broker writes with a transactional outbox and verified consumer deduplication.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Cloud Architecture"><img src="/assets/cases/committed-order-events.png?v=3a237f3f6755" alt="The order transaction commits the order and its outbox row together, then the publisher forwards the event for consumer deduplication by event ID." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Cloud Architecture"><img src="/assets/cases/committed-order-events.png?v=94c4a797fde4" alt="The order transaction commits the order and its outbox row together, then the publisher forwards the event for consumer deduplication by event ID." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#trace-one-order-across-four-durable-records">Trace one order across four durable records</a></li><li><a href="#find-the-boundary-of-each-unresolved-event">Find the boundary of each unresolved event</a></li></ol>
@@ -113,7 +113,7 @@ d.setAttribute('data-theme',t);
       <div class="prose"><h2 id="situation-and-scope"><a class="h-anchor" href="#situation-and-scope" aria-hidden="true" tabindex="-1">#</a>Situation and scope</h2>
 <p>An order service writes to its database and then publishes to a broker. A failure between the two can leave an order without an event. Accept no duplicate downstream effects in the replay and reconcile every committed order by its event ID within ten minutes, including restore and restart.</p>
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
-<p>Write the outbox row in the order transaction. Preserve an aggregate identifier and sequence if downstream order matters. Publish using a controlled polling or change-data-capture process. Test failures before commit, after commit and after publish but before acknowledgement. The consumer records a unique event ID and its local effect transactionally where possible. Effects in external systems need an idempotency contract or an independent reconciliation step.</p>
+<p>Write the outbox row in the order transaction. Preserve an aggregate identifier and sequence if downstream order matters. Publish using a controlled polling or change-data-capture process. Test failures before commit, after commit and after publish but before acknowledgment. The consumer records a unique event ID and its local effect transactionally where possible. Effects in external systems need an idempotency contract or an independent reconciliation step.</p>
 <p class="depth-reading"><a href="/deep-dives/migration/cutover-replay-window/">Level 2 · Calculate how much replay time a cutover needs</a></p>
 <h2 id="rollout-and-handover"><a class="h-anchor" href="#rollout-and-handover" aria-hidden="true" tabindex="-1">#</a>Rollout and handover</h2>
 <p>Keep the old publisher active only for cohorts that have not migrated. Compare broker, outbox and consumer ledgers by immutable event ID. Stop on growing oldest-event age or incorrect effects. Leave a bounded replay process, offset recovery procedure and retention policy with the on-call team.</p>
@@ -122,7 +122,7 @@ d.setAttribute('data-theme',t);
 <h2 id="trace-one-order-across-four-durable-records"><a class="h-anchor" href="#trace-one-order-across-four-durable-records" aria-hidden="true" tabindex="-1">#</a>Trace one order across four durable records</h2>
 <p>Store an immutable order identity, event identifier and schema version when the order transaction commits. Follow it into the outbox, the broker, and the consumer&#39;s local effect ledger. A useful reconciliation report shows the latest observed position at each step. Use the appropriate ordering key when a consumer must process successive changes to the same order in sequence. Validate retention for replay before trimming publication evidence. If a replay can outlive the consumer&#39;s deduplication records, establish another safe recovery method for the older events. <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" rel="noopener" target="_blank">AWS Prescriptive Guidance on the transactional outbox</a></p>
 <h2 id="find-the-boundary-of-each-unresolved-event"><a class="h-anchor" href="#find-the-boundary-of-each-unresolved-event" aria-hidden="true" tabindex="-1">#</a>Find the boundary of each unresolved event</h2>
-<p>Take the four misses in the fixture and classify them by the furthest durable record seen at the ten-minute cutoff. A pending outbox row suggests checking the publisher, while a delivered event without a recorded effect directs the investigation toward consumer handling. A sent acknowledgement without a downstream audit record remains an unresolved finding. At replay time, preserve the original event identity and log a separate replay attempt. Prove that republishing a delivered event does not repeat the business effect.</p>
+<p>Take the four misses in the fixture and classify them by the furthest durable record seen at the ten-minute cutoff. A pending outbox row suggests checking the publisher, while a delivered event without a recorded effect directs the investigation toward consumer handling. A sent acknowledgment without a downstream audit record remains an unresolved finding. At replay time, preserve the original event identity and log a separate replay attempt. Prove that republishing a delivered event does not repeat the business effect.</p>
 <p>The baseline misses 71 of 50,000 events, or 0.142%. The candidate misses four, or 0.008%. The improved rate still fails the requirement to reconcile every order by cutoff. Capture what happens after minute ten to distinguish eventual delivery from a persistent loss. Report both categories so that quicker processing and successful recovery can be assessed independently.</p>
 </div>
       <figure class="field-chart case-chart">
@@ -151,7 +151,7 @@ d.setAttribute('data-theme',t);
     <h2 class="h3">Study this in more depth</h2>
     <ul class="series-list"><li><a href="/deep-dives/migration/">Database migration and recovery <span>· Levels 2–4</span></a></li></ul>
   </nav>
-      <div class="row"><a class="btn btn-ghost" href="/case-studies/legacy-modernisation/">More legacy modernisation scenarios</a><a class="btn" href="/contact/">Discuss a similar engagement</a></div>
+      <div class="row"><a class="btn btn-ghost" href="/case-studies/legacy-modernisation/">More legacy modernization scenarios</a><a class="btn" href="/contact/">Discuss a similar engagement</a></div>
     </div>
     <aside class="writing-promos" aria-label="Promotions" data-ad-slot="case-study-rail">
   <p class="promo-label">From our projects</p>
@@ -216,7 +216,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

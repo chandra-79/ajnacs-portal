@@ -26,19 +26,19 @@ These are not administrative tasks. They are ongoing operational responsibilitie
 
 ## The rotation problem
 
-Data ownership tied to individuals rather than to roles fails whenever the individual changes positions. The institutional knowledge that made the person a sensible owner — knowing why the data model was designed the way it was, knowing which consumers are sensitive to changes — does not automatically transfer to the new owner.
+Data ownership tied to individuals rather than to roles fails whenever the individual changes positions. The institutional knowledge that made the person a sensible owner (knowing why the data model was designed the way it was, knowing which consumers are sensitive to changes) does not automatically transfer to the new owner.
 
 The governance framework that survives personnel changes is built around role-based ownership with documented context rather than person-based ownership with tacit knowledge. The documentation carries what the owner carries, and the documentation outlasts the owner.
 
 ## The honest starting point
 
-Most organizations do not have the capacity to implement full data ownership across every dataset simultaneously. The honest approach is to start with the data that causes the most pain when it is wrong — the revenue-affecting datasets, the compliance-sensitive data, the tables that three teams depend on — and build ownership practices there first.
+Most organizations do not have the capacity to implement full data ownership across every dataset simultaneously. The honest approach is to start with the data that causes the most pain when it is wrong (the revenue-affecting datasets, the compliance-sensitive data, the tables that three teams depend on), and build ownership practices there first.
 
 Governance that covers 20% of the data with genuine accountability is more valuable than governance that nominally covers 100% with none.
 
 ## Put a real change through the ownership model
 
-A dataset owner needs authority over meaning and a route to coordinate changes. The person operating the storage platform may not be able to decide whether a cancelled order counts toward a commercial metric. Separate business-definition ownership from technical operation, while making their collaboration explicit.
+A dataset owner needs authority over meaning and a route to coordinate changes. The person operating the storage platform may not be able to decide whether a canceled order counts toward a commercial metric. Separate business-definition ownership from technical operation, while making their collaboration explicit.
 
 In a fictional review of 25 critical datasets,15 have a named owner. Only nine have both an owner and a tested process for notifying consumers and correcting prior data. Name coverage is 60%; operational coverage is 36%. The gap is not an argument against catalogs. It shows which capability the catalog entry still needs to represent.
 
@@ -60,7 +60,7 @@ A good ownership model makes disagreement manageable. It states who decides, wha
 
 ### Figure methodology
 
-Synthetic 25-dataset review.15 named owners imply 60% name coverage;9 with tested notification and correction imply 36% operational coverage. Categories are disjoint and definitions should remain stable across reviews.
+Synthetic 25-dataset review. 15 named owners imply 60% name coverage; 9 with tested notification and correction imply 36% operational coverage. Categories are disjoint and definitions should remain stable across reviews.
 
 | Worked observation | datasets |
 | --- | ---: |

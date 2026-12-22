@@ -20,7 +20,7 @@ Keep three roles in mind as you read:
 
 The twist in this family story is a happy one. The mother did not die when the children burst out. She watched them, learned from them, and slowly grew new limbs of her own.
 
-In the picture at the top of this post, each child cracks through the JVM's wall and grows its own way. Kotlin, marked in colour, is the one that took over a room of the house. The dashed path shows the best ideas travelling back to the mother.
+In the picture at the top of this post, each child cracks through the JVM's wall and grows its own way. Kotlin, marked in color, is the one that took over a room of the house. The dashed path shows the best ideas traveling back to the mother.
 
 ## Why the JVM made such a good host
 
@@ -47,7 +47,7 @@ In the early 2000s, writing a small Java program meant a class, a `public static
 - **JRuby** put Ruby on the JVM. It had a real moment around 2008 to 2012, when teams ran Rails apps on JVM servers for better threads and deployment. It is still maintained today, but it is a niche choice.
 - **Groovy** (2003) was the one that stuck. It looked almost like Java, so a Java developer could read it on day one, but it dropped the semicolons, added closures and made lists and maps feel natural.
 
-Groovy found its home in build and test tooling. Gradle build scripts were written in Groovy for years, Jenkins pipelines still are, and the Spock testing framework is a favourite in many Java shops. It is still alive and well: [Apache Groovy 5.0](https://groovy-lang.org/releasenotes/groovy-5.0.html) supports JDK 11 to 25, and it now adds more than 2000 helper methods to over 150 JDK classes. In our story, Groovy is the cheerful first child who never left the house. It helps with chores and gets along with everyone.
+Groovy found its home in build and test tooling. Gradle build scripts were written in Groovy for years, Jenkins pipelines still are, and the Spock testing framework is a favorite in many Java shops. It is still alive and well: [Apache Groovy 5.0](https://groovy-lang.org/releasenotes/groovy-5.0.html) supports JDK 11 to 25, and it now adds more than 2000 helper methods to over 150 JDK classes. In our story, Groovy is the cheerful first child who never left the house. It helps with chores and gets along with everyone.
 
 ## Scala: the clever child who argued at the dinner table
 
@@ -119,7 +119,7 @@ In 2017 Java switched to a release every six months. Since then it has borrowed 
 
 To be fair to the mother, she rarely copied exactly. Virtual threads, for example, keep the plain blocking style that Java developers already know, instead of asking them to learn async keywords. Records are deliberately simpler than Scala case classes. Java's habit is to wait until an idea has been tested in the wild, then build a version that will still work in twenty years.
 
-The newest long-term support mother, [Java 25](https://www.infoq.com/news/2025/09/java25-released/), arrived on 16 September 2025 as the first long-term support release since Java 21, with 18 JEPs. Feature releases kept coming after it: [Java 27](https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/) shipped on 15 September 2026, and Project Valhalla is now previewing in JDK 28 early-access builds. Java 25 even lets beginners write a program with just `void main()`. [Groovy 5 supported that same style](https://heise.de/-10421922) right away, which is a nice reversal: now the child copies the mother.
+The newest long-term support mother, [Java 25](https://www.infoq.com/news/2025/09/java25-released/), arrived on 16 September 2025 as the first long-term support release since Java 21, with 18 JEPs. Feature releases kept coming after it: [Java 27](https://www.oracle.com/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/) shipped on 15 September 2026, and Project Valhalla is now previewing in JDK 28 early-access builds. Java 25 even lets beginners write a program with just `void main()`. [Groovy 5 supported that same style](https://heise.de/-10421922) right away, which is a nice reversal: now the child copies the mother.
 
 One gap remains. Java still has no built-in null safety like Kotlin's `String?`. Work on null-restricted types is under way as part of Project Valhalla, but it has not shipped yet.
 
@@ -166,7 +166,7 @@ The best part of the story is that you are not really choosing between enemies. 
 - [Kotlin K2 compiler migration guide](https://kotlinlang.org/docs/k2-compiler-migration-guide.html) (kotlinlang.org)
 - [Java 25 released](https://www.infoq.com/news/2025/09/java25-released/) (InfoQ, September 2025)
 - [Oracle Releases Java 25](https://www.oracle.com/news/announcement/oracle-releases-java-25-2025-09-16/) (Oracle press release)
-- [Oracle Releases Java 27](https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/) (Oracle press release, September 2026)
+- [Oracle Releases Java 27](https://www.oracle.com/news/announcement/oracle-releases-java-27-and-strengthens-post-quantum-cryptography-support-2026-09-15/) (Oracle press release, September 2026)
 - [A Java Champion's guide to JDK 25 features](https://www.azul.com/blog/a-java-champions-guide-to-jdk-25-features/) (Azul)
 - [Scala release history](https://endoflife.date/scala) (endoflife.date)
 - [State of Scala 2026](https://devnewsletter.com/p/state-of-scala-2026/) (Dev Newsletter, February 2026)

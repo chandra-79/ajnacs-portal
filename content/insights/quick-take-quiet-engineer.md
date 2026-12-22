@@ -20,7 +20,7 @@ The engineer who finds and eliminates a class of bugs before they reach producti
 
 ## The organizational cost
 
-The measurement problem produces an incentive problem. Engineers learn, over time, what is valued. What is visible is valued. What is invisible is not valued. The invisible work — the careful operational engineering, the defensive architecture, the proactive monitoring — is rationalized away in favor of work that will appear in a status update.
+The measurement problem produces an incentive problem. Engineers learn, over time, what is valued. What is visible is valued. What is invisible is not valued. The invisible work (the careful operational engineering, the defensive architecture, the proactive monitoring) is rationalized away in favor of work that will appear in a status update.
 
 Organizations that systematically undervalue prevention accumulate operational fragility. The work that would have prevented the fragility was not rewarded, so it was not done.
 
@@ -56,7 +56,7 @@ Include collaborators. The person who noticed the trend, the person who implemen
 
 Quietness is not evidence of careful work, and visibility is not evidence of superficial work. Provide several ways to communicate contribution: a written note, a demonstration or a discussion with reviewers. People should not need the same presentation style to have their work understood.
 
-Finally, inspect whether the organization actually funds the preventive work it praises. If every maintenance item is displaced by new features, recognition alone will not improve the service. Select important risks, assign capacity and revisit the results. The goal is a reliable habit of observing and improving the system, with credit grounded in evidence that other engineers can inspect.
+Finally, inspect whether the organization funds the preventive work it praises. If every maintenance item is displaced by new features, recognition alone will not improve the service. Select important risks, assign capacity and revisit the results. The goal is a reliable habit of observing and improving the system, with credit grounded in evidence that other engineers can inspect.
 
 ## Sources and further reading
 

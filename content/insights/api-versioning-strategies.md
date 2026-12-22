@@ -6,7 +6,7 @@ tags: ["Architecture", "Engineering Leadership"]
 format: article
 ---
 
-Every API that has external consumers (and most that have internal consumers) will eventually need to change in a way that breaks backward compatibility. How you handle that change — or more precisely, how you designed the API to accommodate change before the change became necessary — determines how painful that moment is.
+Every API that has external consumers (and most that have internal consumers) will eventually need to change in a way that breaks backward compatibility. How you handle that change (or more precisely, how you designed the API to accommodate change before the change became necessary) determines how painful that moment is.
 
 ## The main versioning approaches
 
@@ -50,7 +50,7 @@ Publishing a new API version is the easy part. Deprecating and retiring old vers
 
 **Migration window**: the time between announcing deprecation and removing the old version. Choose the window from contractual obligations, consumer upgrade cycles, and the actual migration effort; no single duration fits all APIs.
 
-**Usage monitoring**: before retiring a version, verify that traffic has actually migrated. Retiring a version that still has active consumers because the migration deadline passed is a bad outcome. Check actual traffic, not just whether migration notices were sent.
+**Usage monitoring**: before retiring a version, verify that traffic has migrated. Retiring a version that still has active consumers because the migration deadline passed is a bad outcome. Check actual traffic, not just whether migration notices were sent.
 
 **Hard cutoff vs. graceful degradation**: on the retirement date, does the old version return an error, redirect to the new version, or just stop working? Error with a clear message is usually the right approach. Silently redirecting can mask migration issues.
 
@@ -70,9 +70,9 @@ The best versioning strategy is to need fewer version bumps. API design choices 
 
 ## Specify the contract before selecting the version marker
 
-The version marker is a routing and negotiation mechanism. The contract includes much more: validation rules, defaults, ordering, pagination, authorisation, error types, side effects, and event delivery. An implementation can keep the same JSON schema and still break clients by changing a default sort order or interpreting a timestamp in another timezone. Review behaviour as well as field names.
+The version marker is a routing and negotiation mechanism. The contract includes much more: validation rules, defaults, ordering, pagination, authorization, error types, side effects, and event delivery. An implementation can keep the same JSON schema and still break clients by changing a default sort order or interpreting a timestamp in another timezone. Review behavior as well as field names.
 
-Create a compatibility table from supported consumer expectations. For each proposed change, identify which clients may be affected and the evidence that establishes compatibility. An optional field can be safe for a tolerant parser and unsafe for a client that rejects unknown fields. Relaxing validation can also change behaviour if consumers depend on a previously rejected input producing an error. The support policy should say which assumptions clients may rely on.
+Create a compatibility table from supported consumer expectations. For each proposed change, identify which clients may be affected and the evidence that establishes compatibility. An optional field can be safe for a tolerant parser and unsafe for a client that rejects unknown fields. Relaxing validation can also change behavior if consumers depend on a previously rejected input producing an error. The support policy should say which assumptions clients may rely on.
 
 Distinguish the product's release version from the API contract version. A deployment can fix an internal defect without changing the public contract. A library package can have its own semantic version while selecting a particular server contract. Conflating these identifiers makes migration guidance difficult to interpret: a client upgrade does not necessarily mean an API-version upgrade, and the reverse can also be true.
 
@@ -90,7 +90,7 @@ Deprecation announces that a resource or contract should no longer be adopted fo
 
 For an actual implementation, generate the dates from one reviewed configuration and test their syntax. Ensure that the sunset does not precede the deprecation date. Link to the migration guidance and describe the scope: one resource, a group of resources, or the entire version. Headers supplement release notes and direct communication with known consumers; they do not ensure that a human will notice a notice in an automated client's response.
 
-The support window should follow the product's agreements, consumer deployment constraints, and risk. There is no universally correct number of months for all external or internal APIs. A mobile application with infrequent upgrades differs from a centrally managed internal service. Estimate the migration work before choosing a date that the provider cannot realistically honour.
+The support window should follow the product's agreements, consumer deployment constraints, and risk. There is no universally correct number of months for all external or internal APIs. A mobile application with infrequent upgrades differs from a centrally managed internal service. Estimate the migration work before choosing a date that the provider cannot realistically honor.
 
 ## Test the version boundary through the deployed path
 

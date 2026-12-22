@@ -14,15 +14,15 @@ Before picking a language, it is worth spending an hour with the model that all 
 
 ## What a CPU Actually Does
 
-A sequential instruction stream is a useful introductory model. Modern CPUs can overlap, speculate on, and reorder internal execution while preserving the architecture's required observable behaviour. Examples include moving values, arithmetic, comparisons and branches. This is an introductory subset: real instruction sets also include operations such as floating-point computation, vector processing and atomic memory access, with architecture-specific semantics.
+A sequential instruction stream is a useful introductory model. Modern CPUs can overlap, speculate on, and reorder internal execution while preserving the architecture's required observable behavior. Examples include moving values, arithmetic, comparisons and branches. This is an introductory subset: real instruction sets also include operations such as floating-point computation, vector processing and atomic memory access, with architecture-specific semantics.
 
-Everything a program does — displaying a web page, training a machine learning model, running a database query — is built from combinations of those primitive operations. The programming language is what lets you describe complex behaviour without writing every primitive operation by hand.
+Everything a program does (displaying a web page, training a machine learning model, running a database query) is built from combinations of those primitive operations. The programming language is what lets you describe complex behavior without writing every primitive operation by hand.
 
 ## Memory: The Two Models
 
 The most consequential thing a programming language decides is how it manages memory: where data lives and who is responsible for reclaiming it when it is no longer needed.
 
-**Stack memory** is fast, automatically managed, and limited in size. Some local values or references may be stored here; actual placement depends on the language implementation and optimisation. When the function returns, the stack frame is cleaned up automatically.
+**Stack memory** is fast, automatically managed, and limited in size. Some local values or references may be stored here; actual placement depends on the language implementation and optimization. When the function returns, the stack frame is cleaned up automatically.
 
 **Heap memory** supports allocations whose lifetime need not follow one call frame. A heap is often larger than an individual thread stack, but both have limits. Longer-lived data can also occupy static storage or other mappings. Ownership, a runtime or a garbage collector determines when heap allocations can be reclaimed.
 
@@ -43,17 +43,17 @@ Neither is universally better. Static checking can catch useful classes of mista
 
 ## Compiled vs Interpreted
 
-**Ahead-of-time compilation**, commonly used for C, C++, Go and Rust, translates a program before execution, often to machine code. It changes startup and optimisation opportunities, but does not guarantee that an arbitrary program is fast.
+**Ahead-of-time compilation**, commonly used for C, C++, Go and Rust, translates a program before execution, often to machine code. It changes startup and optimization opportunities, but does not guarantee that an arbitrary program is fast.
 
 **Interpreted languages** (Python, Ruby, JavaScript in a basic sense) are commonly executed through an interpreter or virtual machine, often after compilation to an intermediate form. They are not necessarily translated to machine code line by line.
 
-**Just-in-time compilation** produces machine code during execution. Common JVM and JavaScript engine configurations combine interpretation and compilation, but implementations and modes differ, including ahead-of-time options. Warm-up and optimisation can affect measured performance.
+**Just-in-time compilation** produces machine code during execution. Common JVM and JavaScript engine configurations combine interpretation and compilation, but implementations and modes differ, including ahead-of-time options. Warm-up and optimization can affect measured performance.
 
 ## Why This Matters Before You Start
 
 Knowing this model helps explain why Python-level loops can incur more runtime overhead than comparable compiled loops, while work delegated to native libraries may behave differently. It also explains why object representation affects memory use and why an invalid memory access in a C program may cause a segmentation fault. That context turns error messages from frustrating noise into diagnostic information.
 
-The next lesson covers how to actually choose the right first language given your goals — and which common first choices are worth avoiding.
+The next lesson covers how to choose the right first language given your goals, and which common first choices are worth avoiding.
 
 ## Separate a language from its implementation
 
@@ -75,7 +75,7 @@ The chart makes one relationship visible: duplicating payloads increases that pa
 
 Write a function that appends a marker to an input list and returns its length. Call it using the original list, a second reference, and a shallow copy. Before each call, predict the original list's contents. Use assertions to compare prediction and result. Then repeat with a nested list to see which inner objects remain shared.
 
-Next, use CPython's `dis` module on a tiny arithmetic function. Treat its output as implementation-specific bytecode rather than native CPU instructions. Change the function from addition to a conditional and identify the altered control flow. Record the interpreter version because bytecode details can change between releases. There is no need to memorise opcode names to learn the boundary between source semantics and execution machinery.
+Next, use CPython's `dis` module on a tiny arithmetic function. Treat its output as implementation-specific bytecode rather than native CPU instructions. Change the function from addition to a conditional and identify the altered control flow. Record the interpreter version because bytecode details can change between releases. There is no need to memorize opcode names to learn the boundary between source semantics and execution machinery.
 
 Finally, introduce an invalid input and observe where it fails. In Python, a type annotation alone does not enforce runtime validation. In a statically checked program, type checking still does not prove that network input is valid or that an array index is in range. Compile-time checks, runtime validation, tests, and error handling protect different obligations.
 

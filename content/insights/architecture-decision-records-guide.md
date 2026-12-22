@@ -8,7 +8,7 @@ format: article
 
 A year after a decision is made, most teams can reconstruct what was decided. Few can reconstruct why. Why did we choose PostgreSQL over MongoDB for this service? Why is authentication handled at the gateway rather than in each service? Why did we adopt this particular pattern for event publishing?
 
-Without a record, that context lives in the heads of the engineers who made the decision — and when they move on, it's gone. New engineers make changes that violate implicit assumptions. Old decisions get relitigated from scratch. The same trade-offs get evaluated again without the context of why they were resolved the way they were.
+Without a record, that context lives in the heads of the engineers who made the decision, and when they move on, it's gone. New engineers make changes that violate implicit assumptions. Old decisions get relitigated from scratch. The same trade-offs get evaluated again without the context of why they were resolved the way they were.
 
 Architecture Decision Records (ADRs) are a lightweight way to preserve this context.
 
@@ -128,7 +128,7 @@ Consequences should include ongoing work. The relay needs monitoring, backlog li
 
 ## A review worksheet for an ADR
 
-Ask whether the context includes the constraints that actually drove the choice. Check that each important claim has evidence or is marked as an assumption. Verify that the alternatives are plausible and described fairly. Identify the condition under which another option would become preferable. A decision made for a small workload may deserve review if scale or regulatory requirements change.
+Ask whether the context includes the constraints that drove the choice. Check that each important claim has evidence or is marked as an assumption. Verify that the alternatives are plausible and described fairly. Identify the condition under which another option would become preferable. A decision made for a small workload may deserve review if scale or regulatory requirements change.
 
 Then examine the verification plan. For the outbox example, test a crash after database commit but before publication, a crash after publication but before progress recording, and a consumer restart during processing. Use a disposable environment and synthetic records. Check both missing effects and duplicate effects. A happy-path integration test alone does not examine the failure window that motivated the design.
 

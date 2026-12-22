@@ -7,11 +7,11 @@ format: article
 derived: true
 ---
 
-The most experienced engineers in any organisation have accumulated something that is difficult to reproduce from documentation: the pattern recognition that comes from having been wrong in specific ways and corrected over time. They know why a particular architectural choice fails under a particular load pattern because they watched it fail. They know why a particular organisational intervention backfires because they tried it. That knowledge is the most valuable thing they can transmit.
+The most experienced engineers in any organization have accumulated something that is difficult to reproduce from documentation: the pattern recognition that comes from having been wrong in specific ways and corrected over time. They know why a particular architectural choice fails under a particular load pattern because they watched it fail. They know why a particular organizational intervention backfires because they tried it. That knowledge is the most valuable thing they can transmit.
 
 Knowledge transfer can be missed when evaluation considers only individual output. An engineer who supports colleagues while delivering a feature contributes work that a simple feature count does not distinguish. Whether that support produces greater independence should be assessed through later evidence, not a promise that two colleagues will become independent within six months.
 
-The mentorship that compounds is specific rather than general. General encouragement — "you're doing great, keep learning" — is pleasant and does not transfer knowledge. Specific feedback transfers knowledge: "This plan uses a scan because the current table is small. Let us test how a different data distribution changes the plan before choosing an index." The mentee who receives that feedback internalises a decision framework, not a single decision.
+The mentorship that compounds is specific rather than general. General encouragement ("you're doing great, keep learning") is pleasant and does not transfer knowledge. Specific feedback transfers knowledge: "This plan uses a scan because the current table is small. Let us test how a different data distribution changes the plan before choosing an index." The mentee who receives that feedback internalizes a decision framework, not a single decision.
 
 Making your own mistakes visible is an underused practice. Experienced engineers may present a conclusion without its uncertainty or discarded alternatives. The reasoning that led to those conclusions, including the wrong turns, is more educational than the conclusion. A senior engineer who describes a design they were confident about, why they were wrong, and what the correcting signal looked like teaches the mentee how to be wrong productively.
 

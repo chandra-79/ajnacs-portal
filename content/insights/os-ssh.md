@@ -242,7 +242,7 @@ grep "Failed password" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | 
 
 ## SSH Certificate Authority
 
-For organisations with many servers, managing `authorized_keys` files individually is fragile. SSH certificates allow a central CA to sign user keys, and servers validate certificates against the CA and applicable principals, validity, and policy.
+For organizations with many servers, managing `authorized_keys` files individually is fragile. SSH certificates allow a central CA to sign user keys, and servers validate certificates against the CA and applicable principals, validity, and policy.
 
 ```bash
 ## Generate a CA key pair (store offline, use carefully)
@@ -328,7 +328,7 @@ A SOCKS proxy covers traffic configured to use it. Applications can bypass the p
 
 ## A safe access-change lab
 
-Use a disposable Linux VM with console access and a non-root test account. Create a dedicated key, verify the host fingerprint, and confirm a baseline login. Record the client and server versions. Apply one policy change, validate syntax, inspect effective configuration, and test a new connection. Include a denied case, such as an account outside the allowed group, to verify that the boundary is actually enforced.
+Use a disposable Linux VM with console access and a non-root test account. Create a dedicated key, verify the host fingerprint, and confirm a baseline login. Record the client and server versions. Apply one policy change, validate syntax, inspect effective configuration, and test a new connection. Include a denied case, such as an account outside the allowed group, to verify that the boundary is enforced.
 
 Next, create a local forward to a harmless test service and inspect the listening address. Stop the service and observe the difference between establishing the SSH forward and successfully reaching its destination. ExitOnForwardFailure can detect failure to establish the forwarding listener, but it does not guarantee that every later target connection succeeds. This distinction is useful when troubleshooting an apparently healthy tunnel.
 
@@ -339,4 +339,4 @@ Finally remove the test key or certificate authorization, verify that a new logi
 - [OpenSSH · Server configuration](https://man.openbsd.org/sshd_config)
 - [OpenSSH · Client configuration](https://man.openbsd.org/ssh_config)
 - [OpenSSH · Key and certificate utility](https://man.openbsd.org/ssh-keygen)
-- [IETF · SSH authentication protocol](https://www.rfc-editor.org/rfc/rfc4252)
+- [IETF · SSH authentication protocol](https://www.rfc-editor.org/rfc/rfc4252.html)

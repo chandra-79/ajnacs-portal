@@ -6,7 +6,7 @@ tags: ["Personal Practice", "Collaboration"]
 format: article
 ---
 
-The calendar meeting ends. A few people remain on the call, or move into a message thread, or talk while walking away. The conversation changes. Someone names the concern that did not fit the agenda. Someone admits that the agreed plan is not actually workable. The meeting after the meeting begins.
+The calendar meeting ends. A few people remain on the call, or move into a message thread, or talk while walking away. The conversation changes. Someone names the concern that did not fit the agenda. Someone admits that the agreed plan is not workable. The meeting after the meeting begins.
 
 Small conversations are not inherently a problem. People need room to clarify, think aloud, and prepare a sensitive concern. The problem appears when the official conversation becomes a performance and the consequential decisions reliably happen somewhere else.
 
@@ -38,7 +38,7 @@ When a useful concern emerges afterward, do not insist that it is invalid becaus
 
 Then return the relevant result to the people affected. A short update can say that a dependency was identified, the rollout is paused until it is checked, and the owner will report back. It need not reproduce every private remark or disclose a sensitive conversation.
 
-This distinction matters. Transparency is not a licence to publish another person's unfinished thought or confidential information. Share the operational consequence and the evidence necessary to understand it, while respecting the boundaries of the conversation that surfaced it.
+This distinction matters. Transparency is not a license to publish another person's unfinished thought or confidential information. Share the operational consequence and the evidence necessary to understand it, while respecting the boundaries of the conversation that surfaced it.
 
 If the second conversation changes nothing, that can also be recorded. A concern may be valid but already addressed by a control the participant had not seen. Connecting the concern to that evidence strengthens the shared understanding without pretending there was never uncertainty.
 

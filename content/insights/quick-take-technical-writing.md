@@ -16,7 +16,7 @@ This is wrong. Technical writing is an engineering skill in the same sense that 
 
 **Design documents.** A design document that clearly states the problem, articulates the constraints, describes the options considered and why each was accepted or rejected, and specifies what will be built — this is the artifact that prevents a three-week implementation from ending in a disagreement about what was supposed to be built.
 
-**Incident reports.** An incident report that communicates what happened, what the impact was, what was done to resolve it, and what will prevent recurrence — clearly and without jargon — determines whether the organization learns from the incident or files it.
+**Incident reports.** An incident report that communicates what happened, what the impact was, what was done to resolve it, and what will prevent recurrence (clearly and without jargon) determines whether the organization learns from the incident or files it.
 
 **Architecture documentation.** The system that is documented clearly enough for a competent engineer to understand, maintain, and extend without the original author — this system outlasts the original author productively.
 
@@ -46,7 +46,7 @@ Keep the scoring concrete. “The author sounded confident” is not a criterion
 
 ## Build a short feedback loop
 
-Ask a reader to summarize the proposed behavior before reviewing the implementation. If their summary differs from the author's intent, correct the description first. This can reveal an ambiguous requirement as well as unclear writing. A document is not merely a translation of a finished thought; writing and reviewing it can expose a decision that was never actually made.
+Ask a reader to summarize the proposed behavior before reviewing the implementation. If their summary differs from the author's intent, correct the description first. This can reveal an ambiguous requirement as well as unclear writing. A document is not merely a translation of a finished thought; writing and reviewing it can expose a decision that was never made.
 
 Use examples to teach the expected level of detail. A small copy correction may need one sentence and a visual check. A concurrency change may need a scenario, invariants, failure behavior and the evidence from tests. Requiring the same long template for every change creates empty sections and teaches authors to treat the process as form filling.
 

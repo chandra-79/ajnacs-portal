@@ -1,4 +1,4 @@
-# Legacy modernisation
+# Legacy modernization
 
 ## Extract the order-status endpoint a cohort at a time
 @meta order-status-strangler | Route one read use case to a new service while the order system retains write authority.
@@ -17,7 +17,7 @@ Identify every consumer using gateway and application logs. Document status mapp
 
 ### Rollout and handover
 
-Move a small cohort after validating fallback behaviour, then expand only after freshness and error gates hold during a peak period. Route back to legacy on sustained lag, semantic mismatches or elevated errors. Remove the route from the monolith only after dependent clients are accounted for and fallback ownership is agreed.
+Move a small cohort after validating fallback behavior, then expand only after freshness and error gates hold during a peak period. Route back to legacy on sustained lag, semantic mismatches or elevated errors. Remove the route from the monolith only after dependent clients are accounted for and fallback ownership is agreed.
 
 ### How to read the numbers
 
@@ -46,7 +46,7 @@ An order service writes to its database and then publishes to a broker. A failur
 
 ### Plan and execution
 
-Write the outbox row in the order transaction. Preserve an aggregate identifier and sequence if downstream order matters. Publish using a controlled polling or change-data-capture process. Test failures before commit, after commit and after publish but before acknowledgement. The consumer records a unique event ID and its local effect transactionally where possible. Effects in external systems need an idempotency contract or an independent reconciliation step.
+Write the outbox row in the order transaction. Preserve an aggregate identifier and sequence if downstream order matters. Publish using a controlled polling or change-data-capture process. Test failures before commit, after commit and after publish but before acknowledgment. The consumer records a unique event ID and its local effect transactionally where possible. Effects in external systems need an idempotency contract or an independent reconciliation step.
 
 ### Rollout and handover
 
@@ -62,7 +62,7 @@ Store an immutable order identity, event identifier and schema version when the 
 
 ### Find the boundary of each unresolved event
 
-Take the four misses in the fixture and classify them by the furthest durable record seen at the ten-minute cutoff. A pending outbox row suggests checking the publisher, while a delivered event without a recorded effect directs the investigation toward consumer handling. A sent acknowledgement without a downstream audit record remains an unresolved finding. At replay time, preserve the original event identity and log a separate replay attempt. Prove that republishing a delivered event does not repeat the business effect.
+Take the four misses in the fixture and classify them by the furthest durable record seen at the ten-minute cutoff. A pending outbox row suggests checking the publisher, while a delivered event without a recorded effect directs the investigation toward consumer handling. A sent acknowledgment without a downstream audit record remains an unresolved finding. At replay time, preserve the original event identity and log a separate replay attempt. Prove that republishing a delivered event does not repeat the business effect.
 
 The baseline misses 71 of 50,000 events, or 0.142%. The candidate misses four, or 0.008%. The improved rate still fails the requirement to reconcile every order by cutoff. Capture what happens after minute ten to distinguish eventual delivery from a persistent loss. Report both categories so that quicker processing and successful recovery can be assessed independently.
 
@@ -145,7 +145,7 @@ A partner API is replacing an ambiguous status field and needs a new response co
 
 ### Plan and execution
 
-Inventory callers with scoped access logs and named owners. Separate structural compatibility from behaviour: unknown enum values and reordered pagination may still break a caller. Keep the legacy version available, add a new contract and publish fixtures for cancellation, pagination and idempotent retries. Replay representative requests, and let downstream teams sign off on relevant cases.
+Inventory callers with scoped access logs and named owners. Separate structural compatibility from behavior: unknown enum values and reordered pagination may still break a caller. Keep the legacy version available, add a new contract and publish fixtures for cancellation, pagination and idempotent retries. Replay representative requests, and let downstream teams sign off on relevant cases.
 
 ### Rollout and handover
 
@@ -159,7 +159,7 @@ Old-version share falls from 26% to 0.8% across equal synthetic request samples.
 
 Use a scoped identifier for each known integration and track its last old-version call, proposed rollout date, responsible owner and contract-test status. Capture a complete pagination walk, including equal sort keys and a boundary after a cancellation. Add a retry fixture that sends the same operation identifier following a lost response. The expected result should match the contract used by the client. Test up-to-date and supported older client versions where both exist. [Azure Architecture Center on web API design](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)
 
-A header can announce a retirement date, with documentation and a named escalation channel. The HTTP Sunset field signals the time after which a resource is expected to become unresponsive. Send partner notices through the agreed support channel as well and follow up with owners of active outdated callers. [RFC 8594 on the Sunset HTTP header](https://www.rfc-editor.org/rfc/rfc8594)
+A header can announce a retirement date, with documentation and a named escalation channel. The HTTP Sunset field signals the time after which a resource is expected to become unresponsive. Send partner notices through the agreed support channel as well and follow up with owners of active outdated callers. [RFC 8594 on the Sunset HTTP header](https://www.rfc-editor.org/rfc/rfc8594.html)
 
 ### Explain the decision to keep the old version available
 
@@ -174,7 +174,7 @@ A fall from 26% to 0.8% leaves 800 calls to investigate. The count alone cannot 
 
 ### Situation and scope
 
-A regional inventory writer has an asynchronous replica. The rehearsal includes loss of routing to the primary while old clients might still reach it. The service target is less than 25 minutes to restore writes and a documented data loss boundary. An additional acceptance test verifies only one writer remains authorised.
+A regional inventory writer has an asynchronous replica. The rehearsal includes loss of routing to the primary while old clients might still reach it. The service target is less than 25 minutes to restore writes and a documented data loss boundary. An additional acceptance test verifies only one writer remains authorized.
 
 ### Plan and execution
 
@@ -194,7 +194,7 @@ Use a promotion design whose decision can be checked at the point that accepts a
 
 ### Reconcile the consequence of asynchronous replication
 
-The fixture records 19 minutes to resume approved writes, leaving six minutes below the target. The 19 acknowledged records missing from the promoted ledger need individual disposition. Capture their timestamps and sequence identities from the independent test ledger. Distinguish writes absent from the promoted state from requests that were never acknowledged, and deduplicate any replay of approved business events. Report the earliest and latest missing acknowledgements alongside the last contiguous intact record. [AWS disaster recovery strategies](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)
+The fixture records 19 minutes to resume approved writes, leaving six minutes below the target. The 19 acknowledged records missing from the promoted ledger need individual disposition. Capture their timestamps and sequence identities from the independent test ledger. Distinguish writes absent from the promoted state from requests that were never acknowledged, and deduplicate any replay of approved business events. Report the earliest and latest missing acknowledgments alongside the last contiguous intact record. [AWS disaster recovery strategies](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)
 
 Define what happens before reconnecting the previous region. It may need to rejoin from the current authoritative state after disputed writes are reconciled. Ask the operator to explain which role is allowed to accept each write throughout the recovery. A repeated attempt should pause if the team cannot establish that fact from its evidence.
 
@@ -244,7 +244,7 @@ A department depends on a shared queue for repositories, identity and target env
 
 ### Plan and execution
 
-Capture what the tickets actually authorise. Build a versioned template that provisions ownership, pipeline and runtime prerequisites, references approved secrets, and runs a health check. Start timing from an accepted request and use the same end gate. Require platform owners to review unresolved requests and watch support load. Keep track of opt-outs.
+Capture what the tickets actually authorize. Build a versioned template that provisions ownership, pipeline and runtime prerequisites, references approved secrets, and runs a health check. Start timing from an accepted request and use the same end gate. Require platform owners to review unresolved requests and watch support load. Keep track of opt-outs.
 
 ### Rollout and handover
 

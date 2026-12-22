@@ -14,7 +14,7 @@ const thumbnail=(title,tags,slug='')=>`<div class="content-thumbnail">${artwork(
 const SERVICES = [
   {
     id: "architecture", topic: "Architecture", eyebrow: "Enterprise Architecture",
-    title: "Strategic IT execution and infrastructure modernisation",
+    title: "Strategic IT execution and infrastructure modernization",
     lede: "Assess dependencies and operating constraints, agree measurable service objectives, and execute changes with recovery and ownership in view.",
   },
   {
@@ -31,7 +31,7 @@ const SERVICES = [
 
 const METHOD = [
   ["Assess & Audit", "Technical audits of existing middleware, cloud expenditure and systemic bottlenecks."],
-  ["Architect & Modernise", "Resilient, decoupled cloud-native architecture on Kubernetes and serverless frameworks."],
+  ["Architect & Modernize", "Resilient, decoupled cloud-native architecture on Kubernetes and serverless frameworks."],
   ["Automate & Govern", "CI/CD, MLOps and FinOps pipelines that keep operational excellence self-sustaining."],
   ["Educate & Empower", "Upskilling internal teams so the capability stays after we leave."],
 ];
@@ -55,7 +55,7 @@ const contactForm = (id, compact = false) => `
   </div>
   <div class="grid g-2" style="gap:1.1rem">
     <div class="field">
-      <label for="${id}-org">Organisation <span class="muted">(optional)</span></label>
+      <label for="${id}-org">Organization <span class="muted">(optional)</span></label>
       <input id="${id}-org" aria-describedby="${id}-org-error" name="organisation" type="text" autocomplete="organization">
       <p class="field-error" id="${id}-org-error" data-error-for="organisation"></p>
     </div>
@@ -63,7 +63,7 @@ const contactForm = (id, compact = false) => `
       <label for="${id}-interest">Engagement area</label>
       <select id="${id}-interest" name="interest">
         <option data-area="architecture">Enterprise architecture</option>
-        <option>Cloud modernisation</option>
+        <option>Cloud modernization</option>
         <option data-area="ai">AI &amp; MLOps</option>
         <option>FinOps &amp; cost governance</option>
         <option data-area="training">Corporate technical training</option>
@@ -77,7 +77,7 @@ const contactForm = (id, compact = false) => `
     <p class="field-error" id="${id}-message-error" data-error-for="message"></p>
   </div>
   <div class="row" style="justify-content:space-between">
-    <button class="btn btn-lg" type="submit">Send enquiry ${icon.arrow}</button>
+    <button class="btn btn-lg" type="submit">Send inquiry ${icon.arrow}</button>
     <p class="form-note" data-form-status role="status" aria-live="polite"></p>
   </div>
   <p class="form-note">We use what you send only to reply. No lists, no resale — see our <a href="/privacy/">privacy notice</a>.</p>
@@ -92,7 +92,7 @@ export function staticPages({ notes, laneDirectory, tickerItems, services }) {
   /* ---------------- home ---------------- */
   pages["index.html"] = page({
     title: `${SITE.name} | Enterprise Architecture, AI & MLOps`,
-    description: "Ajna Consulting Services is a specialised engineering partner for enterprise architecture, AI and MLOps, and corporate technical enablement.",
+    description: "Ajna Consulting Services is a specialized engineering partner for enterprise architecture, AI and MLOps, and corporate technical enablement.",
     path: "/",
     body: `
 <section class="hero band band-deep portal-hero">
@@ -198,7 +198,7 @@ ${topicScroller(tickerItems)}
       "@context": "https://schema.org", "@type": "Organization",
       "@id": SITE.url + "/#org", name: SITE.name, url: SITE.url,
       email: SITE.email, logo: SITE.url + "/images/icon-512.png",
-      description: "Specialised engineering partner for enterprise architecture, AI and MLOps, and corporate technical enablement.",
+      description: "Specialized engineering partner for enterprise architecture, AI and MLOps, and corporate technical enablement.",
       sameAs: [SITE.youtube, SITE.blog],
       founder: { "@type": "Person", name: "Chandra Lanka" },
     }, {
@@ -219,7 +219,7 @@ ${topicScroller(tickerItems)}
   ${crumbs([null, "Services"])}
   <h1 class="h-display">From a clear scope to an operable outcome.</h1>
   <p class="lede field-intro">Explore how we plan, execute, measure and hand over engineering work. Each service includes a detailed methodology, five industry scenarios, explanatory charts and primary references.</p>
-  <p class="case-notice">12 service methodologies · 60 hypothetical industry scenarios. Scenario organisations, delivery events and numbers are invented for explanation; they are not customer results.</p>
+  <p class="case-notice">12 service methodologies · 60 hypothetical industry scenarios. Scenario organizations, delivery events and numbers are invented for explanation; they are not customer results.</p>
   <nav class="service-category-nav" aria-label="Service areas">${SERVICES.map(s => `<a class="chip" href="#${s.id}">${esc(s.eyebrow)}</a>`).join("")}</nav>
 </div></section>
 
@@ -251,14 +251,14 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
   /* ---------------- case studies ---------------- */
   pages["case-studies"] = page({
     title: "Engineering case studies",
-    description: "Hypothetical engineering scenarios on architecture audits, legacy modernisation, production AI and team enablement.",
+    description: "Hypothetical engineering scenarios on architecture audits, legacy modernization, production AI and team enablement.",
     path: "/case-studies/",
     body: `
 <section class="section mesh menu-intro"><div class="publication-wrap">
   ${crumbs([null, "Case studies"])}
   <h1 class="h-display">Engineering case studies</h1>
   <p class="lede field-intro">See how we would scope, execute, and hand over an engagement. Each scenario includes a delivery sequence, acceptance criteria, and measurements you can inspect.</p>
-  <p class="case-notice">The public scenarios are hypothetical. Organisations, delivery events and results are simulated.</p>
+  <p class="case-notice">The public scenarios are hypothetical. Organizations, delivery events and results are simulated.</p>
 </div></section>
 
 <section class="publication-wrap case-library" aria-label="Engagement categories">
@@ -347,7 +347,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
   /* ---------------- about ---------------- */
   pages["about"] = page({
     title: "About",
-    description: "Ajna Consulting Services is a specialised engineering firm led by Chandra Lanka, working with Tier-1 financial, telecommunications and aviation organisations.",
+    description: "Ajna Consulting Services is a specialized engineering firm led by Chandra Lanka, working with Tier-1 financial, telecommunications and aviation organizations.",
     path: "/about/",
     body: `
 <section class="section mesh menu-intro"><div class="publication-wrap">
@@ -356,14 +356,14 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
   <p class="lede field-intro">We design, secure and recover production systems alongside the teams that run them.</p>
 </div></section>
 <section class="publication-wrap menu-content"><div class="prose menu-prose">
-  <p>Ajna Consulting Services operates as a dedicated engineering partner. Our technical leadership has extensive experience designing, securing and recovering mission-critical infrastructure for Tier-1 financial, telecommunications and aviation organisations.</p>
-  <p>We specialise in transitioning complex legacy architectures into highly distributed, event-driven microservices. We engage directly alongside client engineering teams to execute deployments, configure CI/CD pipelines and establish operational governance — the work itself, not a recommendation about the work.</p>
+  <p>Ajna Consulting Services operates as a dedicated engineering partner. Our technical leadership has extensive experience designing, securing and recovering mission-critical infrastructure for Tier-1 financial, telecommunications and aviation organizations.</p>
+  <p>We specialize in transitioning complex legacy architectures into highly distributed, event-driven microservices. We engage directly alongside client engineering teams to execute deployments, configure CI/CD pipelines and establish operational governance — the work itself, not a recommendation about the work.</p>
   <h2>Why the writing exists</h2>
   <p>The <a href="/insights/">Insights</a> section is not marketing. It is the working material: architecture decisions, production failures and the trade-offs behind them, written down so they can be argued with. If you disagree with something there, that is a reasonable way to start a conversation.</p>
   <h2 id="chandra-lanka">Who writes it</h2>
   <p>Chandra Lanka leads the practice — twenty-five years across enterprise middleware, cloud platforms and, more recently, putting AI systems somewhere they can be operated rather than demonstrated. Reflections on learning, craft and career appear in <a href="/notes/">Personal notes</a>.</p>
   <h2>Contact</h2>
-  <p>Email <a href="mailto:${SITE.email}">${SITE.email}</a>, or use the <a href="/contact/">enquiry form</a>. We reply to specifics faster than to introductions.</p>
+  <p>Email <a href="mailto:${SITE.email}">${SITE.email}</a>, or use the <a href="/contact/">inquiry form</a>. We reply to specifics faster than to introductions.</p>
   <div class="row"><a class="btn" href="/contact/">Engage engineering ${icon.arrow}</a><a class="btn btn-ghost" href="/services/">See what we do</a></div>
 </div></section>`,
   });
@@ -371,7 +371,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
   /* ---------------- contact ---------------- */
   pages["contact"] = page({
     title: "Contact",
-    description: "Start an engagement with Ajna Consulting Services — architecture, cloud modernisation, AI and MLOps, or corporate technical training.",
+    description: "Start an engagement with Ajna Consulting Services — architecture, cloud modernization, AI and MLOps, or corporate technical training.",
     path: "/contact/",
     body: `
 <section class="section mesh menu-intro"><div class="publication-wrap">
@@ -403,16 +403,17 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
 <section class="publication-wrap menu-content"><div class="prose menu-prose">
   <h2>What this site collects</h2>
   <p>This website has no analytics, no advertising tags and no third-party trackers. It sets no cookies.</p>
+  <p>The site is hosted on GitHub Pages. GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitors’ IP addresses for security purposes</a>. We do not receive those logs.</p>
   <p>Your browser stores your reading preferences locally, including theme, text size, column width and typeface. The site uses those settings on later visits. It does not send them to us. Archive search terms and filters appear in the page URL so you can return to or share the same results.</p>
 
   <p>Your browser also keeps a list of up to 200 pages you have started or finished here, with the title, the time and how far you read. It lets the site mark finished articles and offer to resume one. The list stays in your browser and is never sent to us. Choose "Clear reading history" in the reading settings on any article to delete it, or clear this site's data in your browser.</p>
 
   <h2>When you contact us</h2>
-  <p>The enquiry form collects your name, email address, optionally your organisation, the engagement area you select, and your message. Submissions are delivered to us through <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, which processes the message in order to deliver it.</p>
+  <p>The inquiry form collects your name, email address, optionally your organization, the engagement area you select, and your message. Submissions are delivered to us through <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, which processes the message in order to deliver it.</p>
   <p>We use what you send for one purpose: to reply and, if it goes further, to run the engagement. We do not add you to a mailing list, sell it, or share it with anyone outside the firm.</p>
 
   <h2>How long we keep it</h2>
-  <p>Enquiries that do not lead to an engagement are deleted within twelve months. Engagement correspondence is retained for as long as the contract and our legal obligations require.</p>
+  <p>Inquiries that do not lead to an engagement are deleted within twelve months. Engagement correspondence is retained for as long as the contract and our legal obligations require.</p>
 
   <h2>Your rights</h2>
   <p>You can ask what we hold about you, ask for it to be corrected, or ask for it to be deleted. Email <a href="mailto:${SITE.email}">${SITE.email}</a> and we will action it within thirty days.</p>

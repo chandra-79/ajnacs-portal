@@ -1,15 +1,15 @@
 ---
 title: "Architecture decision records are only useful if people read them when making new decisions"
-description: "Architecture decision records are only valuable if they're consulted when new decisions are being made in the same domain."
+description: "A decision record earns its keep when someone reads it before the next decision. How to make that likely."
 date: 2029-03-09
 tags: ["Software Engineering", "Engineering Leadership"]
 format: article
-derived: true
+derived: false
 ---
 
 Architecture decision records are only valuable if they're consulted when new decisions are being made in the same domain. A well-written ADR that nobody reads when designing a new system is archival documentation, not institutional knowledge.
 
-The failure mode: ADRs are written after decisions are implemented and socialised, capturing what was decided without the reasoning about what was considered and rejected. They're stored in a Confluence space that requires knowing to look for them. Nobody references them in design reviews because nobody remembers they exist.
+The failure mode: ADRs are written after decisions are implemented and socialized, capturing what was decided without the reasoning about what was considered and rejected. They're stored in a Confluence space that requires knowing to look for them. Nobody references them in design reviews because nobody remembers they exist.
 
 An ADR needs the context, decision, status, and consequences; the **alternatives section** is especially useful when it records: we considered A, B, and C; we rejected A because of X, B because of Y; we chose C with the trade-offs Z, which we accepted because of W. This is the knowledge that prevents decisions from being relitigated by a team that arrives later without the context.
 
@@ -19,7 +19,7 @@ The practices that make ADRs work: store them in the repository so they're disco
 
 ## Keep facts and assumptions visibly different
 
-A decision record should not imply that a database product is unsuitable for a requirement without explaining the actual deployment options considered. Data residency, for example, depends on region, replication, backups, logs, support access, and organisational policy. Name the concrete constraint and tested configuration instead of using a product name as shorthand for non-compliance.
+A decision record should not imply that a database product is unsuitable for a requirement without explaining the actual deployment options considered. Data residency, for example, depends on region, replication, backups, logs, support access, and organizational policy. Name the concrete constraint and tested configuration instead of using a product name as shorthand for non-compliance.
 
 For a fictional search service, record four assumptions: daily data size, required freshness, query types, and support ownership. Three are backed by a measurement or an assigned owner; freshness remains a stakeholder estimate. The chart shows that evidence gap. It is not a maturity score. The unresolved assumption may matter more than all three confirmed ones if it determines the architecture.
 

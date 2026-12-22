@@ -8,7 +8,7 @@ format: article
 
 A quick answer can feel like competence. The conversation keeps moving, the silence disappears, and the person who answered appears to have a map. Sometimes they do. Sometimes they have supplied the first plausible route because the room made uncertainty uncomfortable.
 
-There is value in being able to answer quickly when the matter is familiar and the consequences are bounded. There is also value in recognising when the question deserves a slower response. The skill is choosing between them without making speed or caution into a permanent identity.
+There is value in being able to answer quickly when the matter is familiar and the consequences are bounded. There is also value in recognizing when the question deserves a slower response. The skill is choosing between them without making speed or caution into a permanent identity.
 
 A slow answer does not have to mean an unexplained delay. It can begin with a useful immediate response: what is known, what is uncertain, what needs checking, and when a more complete answer will arrive. That gives other people something to plan around while preserving the space to think.
 
@@ -20,7 +20,7 @@ This does not mean that every consequential decision requires weeks of analysis.
 
 In a fictional example, someone asks whether a database can be moved during the coming weekend. A fast answer based on the volume of stored data may miss the recovery process, application dependencies, and ownership of the cutover. A responsible immediate response could identify those checks and commit to a readiness assessment, rather than treating a guessed duration as approval.
 
-[NASA's decision-analysis guidance](https://www.nasa.gov/reference/6-8-decision-analysis/) discusses uncertainty that can affect the ranking of alternatives. A small practical lesson is to ask which missing information could actually change the choice. Investigate that information first instead of collecting facts simply to make the eventual answer look thorough.
+[NASA's decision-analysis guidance](https://www.nasa.gov/reference/6-8-decision-analysis/) discusses uncertainty that can affect the ranking of alternatives. A small practical lesson is to ask which missing information could change the choice. Investigate that information first instead of collecting facts simply to make the eventual answer look thorough.
 
 ## Say what kind of waiting is happening
 
@@ -52,7 +52,7 @@ A bounded test can be more useful than a comprehensive argument. Choose a safe, 
 
 This is where judgment becomes visible: acting with enough evidence while remaining open to correction. Neither immediate certainty nor indefinite analysis is a substitute for that choice.
 
-## Practise a useful pause
+## Practice a useful pause
 
 The next time a consequential question arrives unexpectedly, try answering in three parts. State the part you can answer now. Name the uncertainty that prevents a responsible full answer. Commit to the next check and a time for an update.
 

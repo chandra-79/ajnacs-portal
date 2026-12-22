@@ -12,7 +12,7 @@ Here's how I think about testing Java services built for cloud deployment.
 
 ## What to measure
 
-**Escaped failures and signal latency.** Review a month of service incidents. If 8 of 20 regressions could have been detected by published contract checks, prioritise those integration boundaries. Report the feedback time of the new tests and flaky reruns so higher coverage does not hide slower delivery.
+**Escaped failures and signal latency.** Review a month of service incidents. If 8 of 20 regressions could have been detected by published contract checks, prioritize those integration boundaries. Report the feedback time of the new tests and flaky reruns so higher coverage does not hide slower delivery.
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
@@ -84,7 +84,7 @@ The containers add startup time — typically 10-15 seconds per container on fir
 
 ## Contract tests: for services with multiple consumers
 
-In microservice architectures, the hardest testing problem is the consumer-producer contract: ensuring that when Service A changes its API, Service B — which it doesn't know about — doesn't break.
+In microservice architectures, the hardest testing problem is the consumer-producer contract: ensuring that when Service A changes its API, Service B (which it doesn't know about) doesn't break.
 
 **Pact** (or Spring Cloud Contract) solves this. Consumers define a contract specifying what they expect from the producer API. The producer verifies that contract as part of their test suite. If the producer's change breaks a consumer contract, the producer's tests fail — before deployment.
 
@@ -94,8 +94,8 @@ This is more valuable than end-to-end tests for catching API compatibility issue
 
 Spring provides test slice annotations for testing specific layers in isolation with minimal context loading:
 
-- `@WebMvcTest` — loads only the web layer (controllers, filters), not the service or repository layer. Useful for testing request/response mapping, validation, and error handling.
-- `@DataJpaTest` — loads only JPA repositories and an in-memory database. Fast; useful for testing queries.
+- `@WebMvcTest`: loads only the web layer (controllers, filters), not the service or repository layer. Useful for testing request/response mapping, validation, and error handling.
+- `@DataJpaTest`: loads only JPA repositories and an in-memory database. Fast; useful for testing queries.
 - `@RestClientTest` — loads only REST client configuration. Useful for testing `@FeignClient` or `RestTemplate` wiring.
 
 These are dramatically faster than `@SpringBootTest` for testing a single layer. A `@WebMvcTest` loads in under 2 seconds; a full Spring Boot test context can take 15-30 seconds.
@@ -141,7 +141,7 @@ For a Spring Boot suite with suitable dependencies, a Testcontainers service con
 
 Compatibility during rolling deployment is a matrix. Verify the previously deployed consumer against the proposed provider when that combination can run in production. Verify the proposed consumer against the previous provider before deploying consumers independently. Keep provider state setup explicit so a contract test describes the data it needs. For an additive field, check whether older consumers ignore it and whether newer consumers handle its absence. For a changed type or meaning, consider whether the writer and reader need a transitional format.
 
-Choose a fixed delay schedule when testing retries. Instead of sleeping long enough and hoping each attempt occurred, introduce controllable points before and after a response or acknowledgement. For an illustrative publisher that uses a 5-second test deadline, make the first attempt return an ambiguous failure and verify that later processing eventually produces one durable order effect. Capture attempted sends separately from successful effects. A queue with delivery retries can carry more than one copy even when the application’s business behavior is correct.
+Choose a fixed delay schedule when testing retries. Instead of sleeping long enough and hoping each attempt occurred, introduce controllable points before and after a response or acknowledgment. For an illustrative publisher that uses a 5-second test deadline, make the first attempt return an ambiguous failure and verify that later processing eventually produces one durable order effect. Capture attempted sends separately from successful effects. A queue with delivery retries can carry more than one copy even when the application’s business behavior is correct.
 
 Probe startup and shutdown too. Force a migration error and verify that readiness remains false. Stop the service while a worker has received a message and check how that message is recovered when work resumes. Keep environmental faults small and bounded so a failed test can stop and clean up reliably. Pact’s [documentation on verifying deployed versions](https://docs.pact.io/pact_broker/can_i_deploy) describes how contract evidence can gate a release.
 

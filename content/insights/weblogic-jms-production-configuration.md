@@ -6,7 +6,7 @@ tags: ["Java", "WebLogic", "Middleware", "Messaging", "Architecture"]
 format: article
 ---
 
-WebLogic JMS is one of the most battle-tested message brokers in existence, and also one of the most misconfigured. The domain model gives you a lot of knobs — JMS servers, persistent stores, modules, subdeployments, distributed destinations — and the relationships between them are where production incidents are born.
+WebLogic JMS is one of the most battle-tested message brokers in existence, and also one of the most misconfigured. The domain model gives you a lot of knobs (JMS servers, persistent stores, modules, subdeployments, distributed destinations), and the relationships between them are where production incidents are born.
 
 This is the explainer for people who have to keep messages flowing at 2 AM, not pass a certification exam.
 
@@ -44,9 +44,9 @@ Producers send to the logical name and WebLogic load-balances messages across me
 
 Plan service recovery for the targeting model you use. In a classic configuration, a JMS service and its store must be available on a viable host after failure. Oracle also documents policies for cluster-targeted deployments.
 
-**Whole server migration** — the entire managed server, IP address included, restarts on another machine. Heavyweight, requires Node Manager and network configuration, but conceptually simple.
+**Whole server migration**: the entire managed server, IP address included, restarts on another machine. Heavyweight, requires Node Manager and network configuration, but conceptually simple.
 
-**Automatic service migration** — just the JMS server and its persistent store migrate to another cluster member. This is usually the right choice. A classic migratable-target configuration has these prerequisites:
+**Automatic service migration**: just the JMS server and its persistent store migrate to another cluster member. This is usually the right choice. A classic migratable-target configuration has these prerequisites:
 
 - The persistent store must be reachable from every candidate server: a JDBC store, or a file store on shared storage (NFS, cluster file system, or cloud file service). A file store on local disk cannot migrate.
 - The JMS server targets a **migratable target**, not a plain managed server.
@@ -66,7 +66,7 @@ Whichever you choose: **one store per JMS server**, never shared, and monitor st
 
 The failure mode that takes down JVMs isn't message loss — it's message *pileup*. A downstream consumer stalls, messages accumulate, heap fills, and the managed server hosting the JMS server dies, taking every other application on it along.
 
-Three layers of defence, all off or too generous by default:
+Three layers of defense, all off or too generous by default:
 
 **Quotas.** Set bytes and message quotas at the JMS server level, sized so that a full JMS server fits comfortably in heap alongside everything else. When quota is reached, producers get an exception or block (configurable via send timeout). A producer receiving `ResourceAllocationException` is a much better outcome than an OutOfMemoryError.
 
@@ -74,7 +74,7 @@ Three layers of defence, all off or too generous by default:
 
 **Flow control.** Connection factories can throttle producers as destinations approach thresholds, degrading gracefully instead of hitting a wall.
 
-Size all three together, then load-test the stall scenario: stop consumers, run producers at production rate, and verify the system degrades in the order you designed — flow control first, then paging, then quota exceptions — with no JVM casualties.
+Size all three together, then load-test the stall scenario: stop consumers, run producers at production rate, and verify the system degrades in the order you designed (flow control first, then paging, then quota exceptions) with no JVM casualties.
 
 ## Connection factories: the client-side settings that matter
 
@@ -95,13 +95,13 @@ Most WebLogic message consumption happens through message-driven beans, and two 
 
 ## The checklist
 
-For a production-ready WebLogic JMS estate: dedicated persistent store per JMS server on shared-accessible storage, uniform distributed destinations with subdeployments pinning members correctly, automatic service migration configured with database leasing and actually tested, quotas plus paging plus flow control sized against heap, MDBs targeted at the cluster with redelivery limits and error destinations, and monitoring on queue depth, store size, and error destinations.
+For a production-ready WebLogic JMS estate: dedicated persistent store per JMS server on shared-accessible storage, uniform distributed destinations with subdeployments pinning members correctly, automatic service migration configured with database leasing and tested, quotas plus paging plus flow control sized against heap, MDBs targeted at the cluster with redelivery limits and error destinations, and monitoring on queue depth, store size, and error destinations.
 
 None of it is exotic. All of it is the difference between "a server failed and nobody noticed" and "a server failed and we spent the weekend replaying messages from database backups."
 
 ## Trace one message all the way to its durable effect
 
-Begin with a business event that has a stable identifier, such as a request to generate an invoice. Document the producer’s configuration, JNDI name, destination, delivery mode, and transaction boundary. Then record the destination member, persistence backing, consuming application, acknowledgement boundary, and business record written downstream. Use the same event identifier across these observations. Choose an identifier from the application’s event contract so the operator can trace a resend even when a provider generates a different JMS message identifier.
+Begin with a business event that has a stable identifier, such as a request to generate an invoice. Document the producer’s configuration, JNDI name, destination, delivery mode, and transaction boundary. Then record the destination member, persistence backing, consuming application, acknowledgment boundary, and business record written downstream. Use the same event identifier across these observations. Choose an identifier from the application’s event contract so the operator can trace a resend even when a provider generates a different JMS message identifier.
 
 Separate the evidence a producer received from what happened next. A successful send or producer transaction commit is evidence about acceptance by the broker under the configured delivery semantics. A committed invoice record is evidence about the business effect. A healthy destination can still deliver late when a database pool or third-party integration is saturated. Build an external check which sends a synthetic event with a disposable identity, waits for its durable effect, and reports elapsed time. Retain member-level telemetry behind the same check for diagnosis.
 
@@ -123,9 +123,9 @@ Make a map of each store instance to its persistent files or tables, lease depen
 
 Run a second drill with the persistence dependency unavailable to every candidate. An automatic migration policy cannot recover an inaccessible store. Identify the expected alarms and verify operators can distinguish a failed owner from failed persistence. After restoring access, reconcile accepted identifiers, durable effects, expected expirations, and error-destination entries. Keep the prior owner excluded according to the documented fencing and ownership mechanism so two processes cannot independently manipulate the same store. See Oracle’s [service migration guide](https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/14.1.2/clust/service_migration.html).
 
-## Verify the ambiguous acknowledgement window
+## Verify the ambiguous acknowledgment window
 
-Compare three test points around a consumer’s business write. The first failure happens before writing. The next happens after the business record commits but before acknowledgement completes. The third happens after acknowledgement. In an isolated environment, force each interruption with a controlled hook, then restore consumption. Compare durable results to the originally submitted identifiers. If database commit and messaging acknowledgement are independent, an interruption between them can trigger redelivery after the business effect already exists.
+Compare three test points around a consumer’s business write. The first failure happens before writing. The next happens after the business record commits but before acknowledgment completes. The third happens after acknowledgment. In an isolated environment, force each interruption with a controlled hook, then restore consumption. Compare durable results to the originally submitted identifiers. If database commit and messaging acknowledgment are independent, an interruption between them can trigger redelivery after the business effect already exists.
 
 A transactional design using supported XA resources can coordinate work within an enlisted transaction. Check every actual participant and failure mode, including transaction-coordinator recovery. An external HTTP call or an email request is not automatically an XA participant. Those effects need their own idempotency or a durable handoff that lets the consumer retry without duplicating the business action. A test that exercises only successful processing cannot verify these distinctions.
 
@@ -141,6 +141,6 @@ For configuration cutover, store a reviewed export and a mapping of old and new 
 
 Publish the drills with assumptions and outcomes. Record the number of test events, the first restored durable completion, how long the oldest queued event waited, and why any event took an exception path. Save enough correlation evidence for another operator to rerun the procedure. Retest when the store, cluster targeting, client library, or transaction boundaries change.
 
-During capacity exercises, record exactly which events the producer stores locally before attempting the send. A durable outbox written with the upstream transaction can support a resend after process restart, but the publishing worker can still repeat its send if it loses the acknowledgement. Use a representative interruption to show the worker resumes and the consumer evaluates the same event identifier. Include a redeploy with an old envelope already present in the queue. Retrying an outdated event in a mixed-version cluster can expose an incompatible field mapping long after the rollout itself reports success.
+During capacity exercises, record exactly which events the producer stores locally before attempting the send. A durable outbox written with the upstream transaction can support a resend after process restart, but the publishing worker can still repeat its send if it loses the acknowledgment. Use a representative interruption to show the worker resumes and the consumer evaluates the same event identifier. Include a redeploy with an old envelope already present in the queue. Retrying an outdated event in a mixed-version cluster can expose an incompatible field mapping long after the rollout itself reports success.
 
 Compare the deadlines of separate business flows before putting them on the same destination. A slow nightly batch can fill shared quotas and delay urgent requests even when the daily average send rate remains low. Decide whether to isolate the flows by destination or scheduling policy, and apply the same reconciliation checks to both.

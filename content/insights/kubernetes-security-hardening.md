@@ -47,7 +47,7 @@ Developers can view and update their deployments; they can't read secrets, modif
 
 ## Pod Security Standards: replacing PodSecurityPolicy
 
-PodSecurityPolicy (PSP) is deprecated and removed in Kubernetes 1.25. The replacement is Pod Security Standards (PSS) with the Pod Security Admission controller.
+PodSecurityPolicy (PSP) was deprecated in Kubernetes 1.21 and removed in 1.25. The replacement is Pod Security Standards (PSS) with the Pod Security Admission controller.
 
 Three policy levels:
 - **Privileged**: unrestricted, no security controls. For system-level infrastructure pods.
@@ -132,7 +132,7 @@ spec:
 
 This is more to maintain but significantly reduces the blast radius of a compromised pod. A compromised payments service that can only reach the database and the gateway is contained; one that can reach any cluster resource is a more serious incident.
 
-Network policies require a CNI plugin that implements them — Calico, Cilium, or Weave Net. The default networking in many managed Kubernetes services (EKS with VPC CNI, GKE in some configurations) may not enforce network policies without additional configuration or plugin installation.
+Network policies require a CNI plugin that implements them — Calico or Cilium, for example. The default networking in many managed Kubernetes services (EKS with VPC CNI, GKE in some configurations) may not enforce network policies without additional configuration or plugin installation.
 
 ## Image security: admission control and signed images
 
@@ -181,7 +181,7 @@ Verify that releases still work after changing enforcement. Keep a known compati
 
 Default-deny policies are useful only when paired with a working application and a tested communication model. In a controlled cluster, keep a matrix of the routes required for a request, scheduled task, or recovery action. Include name resolution, identity exchange, approved service dependencies, and telemetry endpoints. Check traffic from the intended source to the actual destination and port. Verify both allowed and denied cases using owned test workloads with known-ready endpoints. A timeout to an unavailable service is not proof that policy blocked a reachable service. Save the test context and avoid relying on traffic that predates an enforcement change.
 
-A namespace boundary organizes resources and policies. Treat it as one layer in the isolation design. When two workloads have different trust requirements, compare service identities, network controls, host privileges, and administrative ownership. Network policies apply through a supporting plugin. Confirm their behavior on the platform and version actually running the workload, particularly for cross-node traffic and interfaces whose paths differ from a simple Pod-to-Pod test. Preserve a route for emergency operation that can be used and reviewed without granting a broad permanent exception.
+A namespace boundary organizes resources and policies. Treat it as one layer in the isolation design. When two workloads have different trust requirements, compare service identities, network controls, host privileges, and administrative ownership. Network policies apply through a supporting plugin. Confirm their behavior on the platform and version running the workload, particularly for cross-node traffic and interfaces whose paths differ from a simple Pod-to-Pod test. Preserve a route for emergency operation that can be used and reviewed without granting a broad permanent exception.
 
 ## Separate secret storage, consumption, and logging
 

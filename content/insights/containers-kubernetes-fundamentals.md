@@ -8,7 +8,7 @@ seriesOrder: 4
 format: article
 ---
 
-Kubernetes is a container orchestration platform. That description is accurate and tells you very little about what it actually does. A more useful description: Kubernetes is a system that continuously compares the state you want (declared in YAML files) with the state that actually exists (running containers, network rules, storage volumes) and makes changes to close the gap.
+Kubernetes is a container orchestration platform. That description is accurate and tells you very little about what it does. A more useful description: Kubernetes is a system that continuously compares the state you want (declared in YAML files) with the state that exists (running containers, network rules, storage volumes) and makes changes to close the gap.
 
 ## What to measure
 

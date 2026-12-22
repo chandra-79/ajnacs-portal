@@ -90,7 +90,7 @@ Everything in PostgreSQL performance tuning starts here.
 
 ## WAL Configuration for Write-Heavy Workloads
 
-- `checkpoint_completion_target = 0.9` — smooth checkpoint I/O spread over 90% of the checkpoint interval
+- `checkpoint_completion_target = 0.9`: smooth checkpoint I/O spread over 90% of the checkpoint interval
 - `max_wal_size` should be large enough to avoid frequent checkpoints
 
 Frequent checkpoints manifest as I/O spikes and elevated write latency. Monitor timed versus requested checkpoints using the deployed release's checkpoint statistics view — if `checkpoints_req` is significant, increase `max_wal_size`.
@@ -123,7 +123,7 @@ For checkpoints, use the monitoring views and column names documented for the de
 
 ## Prove an index change with both reads and writes
 
-A partial index helps only when the query predicate can use it. Test parameterized application queries as they are actually sent, including their planning behavior. A covering index can make an index-only scan possible, but visibility checks may still require heap fetches. Record heap fetches in the plan rather than assuming INCLUDE columns eliminate them.
+A partial index helps only when the query predicate can use it. Test parameterized application queries as they are sent, including their planning behavior. A covering index can make an index-only scan possible, but visibility checks may still require heap fetches. Record heap fetches in the plan rather than assuming INCLUDE columns eliminate them.
 
 Measure the candidate index's disk footprint, build duration, WAL impact and effect on write latency. Creating an index concurrently reduces some blocking but introduces its own constraints and failure cleanup. Rehearse interruption and inspect validity afterward. An unused index can still be needed by an infrequent reconciliation or incident query; review a representative observation period before removal.
 
@@ -135,7 +135,7 @@ Finally restore a backup to an independent instance and measure recovery. Read-r
 
 ### Figure methodology
 
-Synthetic stable workload completes 400 transactions/second. Little’s Law L=λW gives 8, 20 and 40 average active transactions for mean service times 0.020, 0.050 and 0.100 seconds. Excludes pool wait and is not a pool-size recommendation.
+Synthetic stable workload completes 400 transactions/second. Little’s Law L = λW gives 8, 20 and 40 average active transactions for mean service times 0.020, 0.050 and 0.100 seconds. Excludes pool wait and is not a pool-size recommendation.
 
 | Worked observation | active transactions |
 | --- | ---: |

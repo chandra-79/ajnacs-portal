@@ -10,7 +10,7 @@ A saved article is a pleasant object. It promises that a future version of you w
 
 A growing collection can be useful. It can also become a record of postponed encounters rather than a source of learning. The distinction is not the number of bookmarks. It is whether the collection leads to questions, practice, or decisions that make the material usable.
 
-One alternative is to collect less for a while and turn one item into a small experiment. The experiment need not be ambitious. It can be an attempt to explain a concept, reproduce a calculation, test an example, or notice whether a suggested practice fits the work you actually do.
+One alternative is to collect less for a while and turn one item into a small experiment. The experiment need not be ambitious. It can be an attempt to explain a concept, reproduce a calculation, test an example, or notice whether a suggested practice fits the work you do.
 
 ## Give the material a job
 
@@ -20,11 +20,11 @@ A specific question makes it easier to choose the relevant part of a long resour
 
 Some reading has no immediate job, and that is fine. Pleasure, surprise, and wandering are legitimate reasons to read. The useful move is to distinguish open exploration from deliberate practice so neither has to impersonate the other.
 
-If everything is labelled essential, the label stops helping. Separate material for a current question from material you may want later. Let the later list remain optional. A bookmark is not a promise to its author or a debt owed to your future self.
+If everything is labeled essential, the label stops helping. Separate material for a current question from material you may want later. Let the later list remain optional. A bookmark is not a promise to its author or a debt owed to your future self.
 
 ## Turn an idea into something observable
 
-Suppose a fictional reader saves an article about retry behaviour. A small experiment could use a local toy service that records an operation identifier and deliberately drops a response. The reader can then observe what happens when the client sends the same operation again.
+Suppose a fictional reader saves an article about retry behavior. A small experiment could use a local toy service that records an operation identifier and deliberately drops a response. The reader can then observe what happens when the client sends the same operation again.
 
 The value lies in the question and the observation, not in building a miniature production platform. State what the example leaves out: concurrent callers, durable storage, authentication, and a network with more complicated failures. A bounded exercise can clarify a mechanism while remaining an incomplete model.
 
@@ -38,7 +38,7 @@ An experiment deserves a brief record of what you expected, what you tried, and 
 
 Include enough detail to repeat the exercise. For code, that may mean the relevant version and command. For a worksheet, it may mean inputs and units. For a working habit, it may mean the setting and the limits of what you could observe.
 
-You do not need a dashboard for every personal experiment. A short note can be enough. Excessive tracking can become another way to postpone contact with the material. The record serves the learning question; it should not become the main product unless the record itself is what you are practising.
+You do not need a dashboard for every personal experiment. A short note can be enough. Excessive tracking can become another way to postpone contact with the material. The record serves the learning question; it should not become the main product unless the record itself is what you are practicing.
 
 Also record a result that did not help. A practice may be useful in one setting and awkward in another. That boundary is knowledge. Keeping only successful examples creates a personal archive that is encouraging but less trustworthy.
 

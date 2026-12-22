@@ -41,13 +41,13 @@ registry = {
 endpoint = registry["auth-service"]    # O(1) average
 ```
 
-**How it works**: a hash function converts the key to an integer, which is used as an index into an underlying array. Different keys that hash to the same index — a collision — are handled by chaining (a linked list at that bucket) or open addressing (probing adjacent slots).
+**How it works**: a hash function converts the key to an integer, which is used as an index into an underlying array. Different keys that hash to the same index, a collision, are handled by chaining (a linked list at that bucket) or open addressing (probing adjacent slots).
 
 **What hash maps are fast at**: lookup by key, insertion, deletion. This makes them the right choice for caches, indexes, counting, grouping, and any problem that involves "find the thing associated with this key."
 
 **Tradeoffs**: hash maps do not inherently support sorted range queries. Ordering depends on the implementation: Python dictionaries preserve insertion order. Memory overhead also depends on representation and capacity.
 
-**When to use**: whenever lookup by a specific key matters more than ordering. For repeated equality lookups, a hash map is a candidate. Small collections, ordered queries, update costs and memory overhead can favour a different structure, so compare the actual operation mix.
+**When to use**: whenever lookup by a specific key matters more than ordering. For repeated equality lookups, a hash map is a candidate. Small collections, ordered queries, update costs and memory overhead can favor a different structure, so compare the actual operation mix.
 
 ## Sets: Unique Membership
 
@@ -134,13 +134,13 @@ If there is only one query against a tiny collection, constructing a map may be 
 
 Order has several meanings. Insertion order, sorted key order, priority order, and arbitrary iteration are different contracts. Python dictionaries preserve insertion order, but that does not make a dictionary a sorted index. Sorting dictionary keys before every range query introduces extra work that a suitable ordered structure may avoid.
 
-A queue also needs a capacity and ownership policy. An unbounded deque is convenient in a toy program but can accumulate enough work to exhaust memory when arrival exceeds processing. A queue between threads or processes may require synchronisation and durability beyond the collection's basic operations. A FIFO container does not guarantee end-to-end ordering once multiple workers process items concurrently.
+A queue also needs a capacity and ownership policy. An unbounded deque is convenient in a toy program but can accumulate enough work to exhaust memory when arrival exceeds processing. A queue between threads or processes may require synchronization and durability beyond the collection's basic operations. A FIFO container does not guarantee end-to-end ordering once multiple workers process items concurrently.
 
 The earlier event set is an illustration of membership, not a durable exactly-once processor. Marking an identifier before processing can suppress a retry after failure. Marking it afterward can permit duplicate side effects if the process crashes between the effect and the mark. A production design must connect deduplication state and business effects through a transaction, an idempotent operation, or another explicit recovery protocol.
 
 ## A collection-choice worksheet
 
-For one application operation, write down the lookup key, required order, maximum size, update frequency, duplicate rule, and concurrent writers. Add the failure behaviour if memory is exhausted or a write is interrupted. This turns a general question such as “should we use a tree?” into a contract a structure can satisfy.
+For one application operation, write down the lookup key, required order, maximum size, update frequency, duplicate rule, and concurrent writers. Add the failure behavior if memory is exhausted or a write is interrupted. This turns a general question such as “should we use a tree?” into a contract a structure can satisfy.
 
 Suppose a dashboard needs the ten earliest due tasks and continually changes deadlines. A plain list can be entirely reasonable for fifty tasks. At much larger scale, a priority queue or indexed database query may fit better. A heap efficiently exposes an extremum, but arbitrary updates and deletion need careful handling of stale entries or extra indexing. The structure should match the operation mix, not the largest number in a tutorial table.
 

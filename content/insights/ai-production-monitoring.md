@@ -6,14 +6,14 @@ tags: ["AI & MLOps", "Observability", "Infrastructure"]
 format: article
 ---
 
-Application observability for AI models is a different problem from infrastructure observability. Prometheus and Grafana will tell you if your inference endpoint is down, response times are high, or error rates have spiked. Without application-specific quality signals, they cannot show that a model has been degrading — giving answers that are plausible but wrong — for the past four weeks.
+Application observability for AI models is a different problem from infrastructure observability. Prometheus and Grafana will tell you if your inference endpoint is down, response times are high, or error rates have spiked. Without application-specific quality signals, they cannot show that a model has been degrading (giving answers that are plausible but wrong) for the past four weeks.
 
 That's the monitoring gap that matters for AI systems, and it requires a different approach.
 
 ## The three things you actually need to monitor
 
 **1. Input distribution drift**  
-The distribution of data coming into your model should look similar to the distribution it was trained on. When it doesn't — when new categories appear, when feature distributions shift, when seasonal patterns change — the model's performance may change in ways that may not be visible in your accuracy metrics (because you often don't have ground truth labels for real-time inference data).
+The distribution of data coming into your model should look similar to the distribution it was trained on. When it doesn't (when new categories appear, when feature distributions shift, when seasonal patterns change), the model's performance may change in ways that may not be visible in your accuracy metrics (because you often don't have ground truth labels for real-time inference data).
 
 Practical approach: log a representative sample of inference inputs. Compute statistical summaries (mean, standard deviation, percentile distributions) for numerical features and frequency distributions for categorical features. Compare these against the baseline from your training data on a scheduled basis. Alert when distributions diverge significantly.
 
@@ -23,7 +23,7 @@ The distribution of model predictions should also stay relatively stable. If you
 **3. Model quality metrics against delayed ground truth**  
 For many business use cases, you can get ground truth eventually — just not in real time. Fraud predictions can be evaluated against confirmed fraud outcomes (days later). Churn predictions can be evaluated against actual churn (weeks later). Recommendation predictions can be evaluated against click and conversion data (hours later).
 
-Build pipelines that join predictions to delayed ground truth and compute quality metrics on a regular schedule. This is the most direct measure of whether your model is actually performing — and it's what most teams skip.
+Build pipelines that join predictions to delayed ground truth and compute quality metrics on a regular schedule. This is the most direct measure of whether your model is performing, and it's what most teams skip.
 
 ## Practical instrumentation
 
@@ -64,14 +64,14 @@ Use profiling, experiment tracking and telemetry tools that can preserve the coh
 
 Detection without a response plan isn't useful. Before you deploy a model to production, define:
 
-- **Alert thresholds** — at what level of drift do you alert? At what level do you escalate to model retraining?
-- **Investigation runbook** — when drift is detected, who investigates, and what do they look for?
-- **Rollback procedure** — if the model is actively degrading, can you roll back to a previous version? How fast?
-- **Retraining triggers** — what conditions trigger model retraining? Who approves the new model before it replaces the current one?
+- **Alert thresholds**: at what level of drift do you alert? At what level do you escalate to model retraining?
+- **Investigation runbook**: when drift is detected, who investigates, and what do they look for?
+- **Rollback procedure**: if the model is actively degrading, can you roll back to a previous version? How fast?
+- **Retraining triggers**: what conditions trigger model retraining? Who approves the new model before it replaces the current one?
 
 The teams that handle model drift well are the ones where these questions were answered before the first incident, not during one.
 
-Monitoring AI models in production is not glamorous work. Nobody talks about it the way they talk about model architectures or training techniques. But it's what determines whether your model is actually delivering value three months after deployment or quietly becoming a liability.
+Monitoring AI models in production is not glamorous work. Nobody talks about it the way they talk about model architectures or training techniques. But it's what determines whether your model is delivering value three months after deployment or quietly becoming a liability.
 
 *Building monitoring for a production model? [Reach out — happy to help think through the design.](/about)*
 
@@ -79,19 +79,19 @@ Monitoring AI models in production is not glamorous work. Nobody talks about it 
 
 Infrastructure telemetry remains essential. A model endpoint that times out cannot deliver a useful prediction, and an overloaded feature service can change the data supplied to the model. The additional requirement is a quality-observation path that connects requests to outcomes and identifies the population represented by each metric. Standard monitoring tools can display these metrics once the application produces them.
 
-For a classifier, preserve the original score and threshold used at decision time. For a generated answer, preserve enough version and source metadata to evaluate the answer under an approved retention policy. Do not overwrite historical predictions when a model is updated. Otherwise the monitoring pipeline evaluates what the current model would say rather than what users actually received.
+For a classifier, preserve the original score and threshold used at decision time. For a generated answer, preserve enough version and source metadata to evaluate the answer under an approved retention policy. Do not overwrite historical predictions when a model is updated. Otherwise the monitoring pipeline evaluates what the current model would say rather than what users received.
 
 A shift in input distribution is a diagnostic signal, not proof of degraded accuracy. Seasonal demand can change while a model remains useful. Conversely, the relationship between inputs and outcomes can change without a conspicuous shift in any single feature. Combine drift signals with delayed outcomes, data-quality checks and operational context.
 
 ## Worked example: label delay changes the denominator
 
-Suppose a hypothetical classifier issues 1,000 predictions in each of two weekly cohorts. The older cohort has 900 matured labels, of which 810 predictions are correct. The newer cohort has only 300 matured labels, of which 276 are correct. The chart shows labelled and correct counts for both cohorts.
+Suppose a hypothetical classifier issues 1,000 predictions in each of two weekly cohorts. The older cohort has 900 matured labels, of which 810 predictions are correct. The newer cohort has only 300 matured labels, of which 276 are correct. The chart shows labeled and correct counts for both cohorts.
 
 Observed accuracy is 810/900, or 90%, in the older cohort and 276/300, or 92%, in the newer one. Label coverage is 90% and 30% respectively. It would be misleading to claim the model improved by two percentage points without checking why labels arrived sooner for some cases. Easy outcomes or quickly resolved requests may be overrepresented in the newer cohort.
 
 These are invented monitoring counts. A better comparison uses cohorts with the same outcome-maturity rule or explicitly models incomplete observation. Publish the number of predictions still awaiting labels and the reasons for missingness where known. A dashboard that quietly drops pending cases makes an immature cohort appear more certain than it is.
 
-The denominator also matters for alerts. If one important segment has ten labelled cases, one error changes its observed accuracy by ten percentage points. Treat that as limited evidence and inspect the case rather than reacting as though it were a precise population estimate. Rare critical failures may still justify immediate action even when the sample is small; severity and statistical precision are separate considerations.
+The denominator also matters for alerts. If one important segment has ten labeled cases, one error changes its observed accuracy by ten percentage points. Treat that as limited evidence and inspect the case rather than reacting as though it were a precise population estimate. Rare critical failures may still justify immediate action even when the sample is small; severity and statistical precision are separate considerations.
 
 ## Build a joinable event record
 
@@ -111,11 +111,11 @@ Avoid logging raw confidential input merely because it simplifies debugging. Sum
 
 ## A practical delayed-label lab
 
-Generate 100 synthetic predictions with request identifiers, timestamps, scores and eventual binary outcomes. Release the outcomes in two batches, deliberately making the first batch easier than the second. Compute accuracy after each batch and compare it with the final fully labelled cohort. The exercise shows how early observations can be biased without any change to the model.
+Generate 100 synthetic predictions with request identifiers, timestamps, scores and eventual binary outcomes. Release the outcomes in two batches, deliberately making the first batch easier than the second. Compute accuracy after each batch and compare it with the final fully labeled cohort. The exercise shows how early observations can be biased without any change to the model.
 
 Add a duplicate outcome event and a corrected label. Verify that the join process does not double-count the case and that reports identify the correction. Then remove labels from a chosen subgroup and confirm that coverage monitoring detects the gap. A pipeline that produces a score despite missing an entire population needs a visible warning in the report.
 
-Use a worksheet with cohort start, maturity cutoff, total predictions, eligible labels, labelled count, correct count, exclusions and unresolved records. Save the calculation alongside the synthetic dataset. Another engineer should be able to reproduce every plotted value and explain which records were excluded.
+Use a worksheet with cohort start, maturity cutoff, total predictions, eligible labels, labeled count, correct count, exclusions and unresolved records. Save the calculation alongside the synthetic dataset. Another engineer should be able to reproduce every plotted value and explain which records were excluded.
 
 ## Respond without automatically retraining
 

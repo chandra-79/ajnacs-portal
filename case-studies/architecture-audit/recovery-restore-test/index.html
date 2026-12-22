@@ -14,7 +14,7 @@
 <meta property="og:title" content="Prove a restore meets the recovery objectives">
 <meta property="og:description" content="Hypothetical engagement. Recover a clean database snapshot and measure service restoration and the latest recoverable commit.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/architecture-audit/recovery-restore-test/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-recovery-restore-test.png?v=9d5ce660a31c">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-recovery-restore-test.png?v=6ff909a51e2d">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A restore runs from snapshots and replay logs to an isolated environment. The team locates the latest recoverable write and stops the service recovery clock after a representative transaction passes.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prove a restore meets the recovery objectives">
 <meta name="twitter:description" content="Hypothetical engagement. Recover a clean database snapshot and measure service restoration and the latest recoverable commit.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-recovery-restore-test.png?v=9d5ce660a31c">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-recovery-restore-test.png?v=6ff909a51e2d">
 <meta name="twitter:image:alt" content="A restore runs from snapshots and replay logs to an isolated environment. The team locates the latest recoverable write and stops the service recovery clock after a representative transaction passes.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Prove a restore meets the recovery objectives","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Recover a clean database snapshot and measure service restoration and the latest recoverable commit.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/recovery-restore-test/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Prove a restore meets the recovery objectives","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Recover a clean database snapshot and measure service restoration and the latest recoverable commit.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/recovery-restore-test/"}</script>
 </head>
 <body class="article-frame" data-topic="Architecture">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -90,7 +90,7 @@ d.setAttribute('data-theme',t);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/architecture-audit/">Architecture audit</a></nav>
       <h1 class="h1">Prove a restore meets the recovery objectives</h1>
       <p class="lede field-intro">Recover a clean database snapshot and measure service restoration and the latest recoverable commit.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/recovery-restore-test.png?v=7a6632bd9e79" alt="A restore runs from snapshots and replay logs to an isolated environment. The team locates the latest recoverable write and stops the service recovery clock after a representative transaction passes." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/recovery-restore-test.png?v=e4463566a474" alt="A restore runs from snapshots and replay logs to an isolated environment. The team locates the latest recoverable write and stops the service recovery clock after a representative transaction passes." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#build-a-test-ledger-independent-of-the-service">Build a test ledger independent of the service</a></li><li><a href="#review-the-evidence-before-making-the-next-drill-harder">Review the evidence before making the next drill harder</a></li></ol>
@@ -115,7 +115,7 @@ d.setAttribute('data-theme',t);
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
 <p>Inventory database snapshots, replay logs, key access, application configuration and object versions. Restore into an isolated environment and point the application at the recovered data. Compare checksums and count sampled documents against snapshot metadata. Introduce a deliberately broken credential and a missing object version in separate rehearsals to verify that the runbook detects incomplete recovery gates.</p>
 <h2 id="rollout-and-handover"><a class="h-anchor" href="#rollout-and-handover" aria-hidden="true" tabindex="-1">#</a>Rollout and handover</h2>
-<p>Update the restore job, staged credentials and owner escalation. Require a service owner to perform the second rehearsal using the runbook. Deliver the measured timeline, latest safe transaction timestamp, exception method and recurring test schedule. For a production disaster decision, identify who authorises traffic cutover and confirms write reconciliation.</p>
+<p>Update the restore job, staged credentials and owner escalation. Require a service owner to perform the second rehearsal using the runbook. Deliver the measured timeline, latest safe transaction timestamp, exception method and recurring test schedule. For a production disaster decision, identify who authorizes traffic cutover and confirms write reconciliation.</p>
 <h2 id="how-to-read-the-numbers"><a class="h-anchor" href="#how-to-read-the-numbers" aria-hidden="true" tabindex="-1">#</a>How to read the numbers</h2>
 <p>Compare one simulated initial and one improved exercise against the same failure and restored data size. The time and data gap are separate objectives. Rehearse more than once and vary workload volume before treating the results as a reliable recovery commitment.</p>
 <h2 id="build-a-test-ledger-independent-of-the-service"><a class="h-anchor" href="#build-a-test-ledger-independent-of-the-service" aria-hidden="true" tabindex="-1">#</a>Build a test ledger independent of the service</h2>
@@ -215,7 +215,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

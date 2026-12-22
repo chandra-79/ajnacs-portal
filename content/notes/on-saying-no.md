@@ -1,10 +1,10 @@
 ---
 title: "On Saying No"
-description: "Saying no is a skill that most people in professional settings are systematically trained against."
+description: "What saying yes to everything costs over a long career, and the requests I now turn down more readily."
 date: 2025-02-21
 tags: ["Personal", "Career", "Reflection"]
 format: article
-derived: true
+derived: false
 ---
 
 Early in a career, most of the signals at work encourage you to say yes.
@@ -15,7 +15,7 @@ At some point this becomes a problem.
 
 The problem is not that saying yes is wrong. It is that unconditional yes-saying removes discretion from your schedule. When you cannot say no, other people are effectively setting your priorities for you. You work on what arrives rather than what matters.
 
-This becomes more visible as the career progresses. Junior roles have relatively bounded responsibilities. Senior roles — especially leadership roles — involve a theoretically unbounded set of things that could be worked on. The constraint is always time and attention. What you say yes to determines what you have the capacity to do well.
+This becomes more visible as the career progresses. Junior roles have relatively bounded responsibilities. Senior roles, especially leadership roles, involve a theoretically unbounded set of things that could be worked on. The constraint is always time and attention. What you say yes to determines what you have the capacity to do well.
 
 The specific things I've noticed I say no to more readily now:
 
@@ -43,6 +43,6 @@ The conversation changes depending on who is entitled to make the decision. When
 
 Declining an outcome, a deadline, and a way of working are different decisions. You may agree that a proposal needs review, and be able to read it tomorrow, while being unable to join a meeting today. Offering a narrow alternative is useful when you really can deliver it. A vague promise to look at it later only leaves the other person with another thing to chase. Sometimes the kindest answer is an early one that gives them time to make a different arrangement.
 
-There is also a way of saying no that puts the work back on the person least able to make it happen. Sending a junior colleague away with a list of four people to ask may be as unhelpful as taking on something you will never finish. One useful introduction, a note about what to ask, or a brief explanation of the decision the work depends on can be a much smaller commitment for you and a real way forward for them. Make the offer concrete enough that you could actually keep it.
+There is also a way of saying no that puts the work back on the person least able to make it happen. Sending a junior colleague away with a list of four people to ask may be as unhelpful as taking on something you will never finish. One useful introduction, a note about what to ask, or a brief explanation of the decision the work depends on can be a much smaller commitment for you and a real way forward for them. Make the offer concrete enough that you could keep it.
 
 The hardest part can be leaving the answer where you put it. If you keep qualifying a clear no until it sounds like a yes, people will reasonably plan around the yes. Care still matters. A request may represent a problem someone has spent a week trying to solve. Acknowledge that and answer while the choices are still open. Try the next request on a small scale. State the commitment already made, say which part of the proposed work you can realistically help with, and leave enough room for the other person to decide what they want to do next. If the priority does change, confirm what moved. That is how two people end up with the same plan.

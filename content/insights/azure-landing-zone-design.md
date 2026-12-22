@@ -6,7 +6,7 @@ tags: ["Cloud Architecture", "Governance", "DevSecOps"]
 format: article
 ---
 
-Microsoft's Cloud Adoption Framework (CAF) landing zone guidance is genuinely good. It gives you a well-reasoned pattern for organising Azure subscriptions, management groups, and governance policies. The organizations A possible failure pattern is that follow it are in substantially better shape than those that don't.
+Microsoft's Cloud Adoption Framework (CAF) landing zone guidance is genuinely good. It gives you a well-reasoned pattern for organizing Azure subscriptions, management groups, and governance policies. Organizations that follow it usually start with clearer ownership and fewer networking and policy changes to undo later.
 
 What the documentation doesn't cover is the organizational friction, the implementation sequencing, and the decisions the framework deliberately leaves open that you need to close before you can ship.
 
@@ -16,17 +16,17 @@ The CAF landing zone uses a management group hierarchy to separate governance co
 
 - **Platform** management group — connectivity, identity, management subscriptions
 - **Landing zones** management group — workload subscriptions, split by environment or business unit
-- **Sandboxes** — isolated subscriptions for experimentation, disconnected from the corporate network
+- **Sandboxes**: isolated subscriptions for experimentation, disconnected from the corporate network
 
 This separation matters because Azure Policy assignments and RBAC roles scope to management groups. Policies applying to all production workloads (encryption requirements, allowed regions, mandatory tags) live at the landing zones level. Connectivity and identity governance lives at the platform level. Nothing from sandboxes can contaminate production.
 
-The hierarchy forces an organizational question most teams haven't answered: who owns the platform subscriptions? In practice this is the platform engineering team, the cloud centre of excellence, or a dedicated cloud operations function. If the answer is "nobody, we'll figure it out," the landing zone will degrade into an ungoverned sprawl within 18 months.
+The hierarchy forces an organizational question most teams haven't answered: who owns the platform subscriptions? In practice this is the platform engineering team, the cloud center of excellence, or a dedicated cloud operations function. If the answer is "nobody, we'll figure it out," the landing zone will degrade into an ungoverned sprawl within 18 months.
 
 ## The Hub-and-Spoke Networking Decision
 
 The most consequential early decision in an Azure landing zone isn't governance — it's networking. The two patterns:
 
-**Hub-and-spoke**: a centralised hub VNet (in the connectivity subscription) hosting shared services (Azure Firewall, VPN/ExpressRoute gateway, DNS), with workload VNets peered to it. All internet egress routes through the hub firewall.
+**Hub-and-spoke**: a centralized hub VNet (in the connectivity subscription) hosting shared services (Azure Firewall, VPN/ExpressRoute gateway, DNS), with workload VNets peered to it. All internet egress routes through the hub firewall.
 
 **Azure Virtual WAN**: Microsoft-managed backbone routing, with branches and VNets connecting to a virtual WAN hub. Simpler to operate at scale, less flexibility for custom routing.
 
@@ -42,7 +42,7 @@ The failure mode I see repeatedly: a central team deploys Azure Policy in Deny m
 
 The right approach: deploy policies in Audit mode first, run for 60–90 days, review the findings, tune before switching to Deny. This gives engineering teams visibility into what's coming and time to remediate before it blocks them.
 
-The policies worth putting in Deny mode early — before the audit period — are the ones with no legitimate exceptions: no resources outside approved regions, no storage accounts with public blob access enabled, no VMs without disk encryption. These are safe to enforce immediately.
+The policies worth putting in Deny mode early (before the audit period) are the ones with no legitimate exceptions: no resources outside approved regions, no storage accounts with public blob access enabled, no VMs without disk encryption. These are safe to enforce immediately.
 
 ## Identity and Access: Don't Underestimate This
 
@@ -50,7 +50,7 @@ Landing zone designs sometimes treat identity and access as a checkbox. It isn't
 
 The decisions that need to be explicit:
 
-**Break-glass accounts**: at least two emergency access accounts not dependent on the usual Azure AD/Entra ID conditional access policies. Audited, rotated, and tested regularly. Not a nice-to-have; a requirement.
+**Break-glass accounts**: at least two emergency access accounts not dependent on the usual Entra ID conditional access policies. Audited, rotated, and tested regularly. Not a nice-to-have; a requirement.
 
 **Privileged Identity Management (PIM)**: just-in-time elevation for subscription owner, contributor, and user access administrator roles. Permanent standing access at these levels is a risk that most compliance frameworks flag.
 

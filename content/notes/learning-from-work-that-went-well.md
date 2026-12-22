@@ -26,7 +26,7 @@ Credit belongs in the account, but it should not crowd out explanation. Saying t
 
 A successful outcome can conceal an untested assumption. Perhaps the busiest customer did not use the system during the transition. Perhaps an unavailable reviewer happened to know the author well enough to approve quickly. Perhaps a dependency remained healthy despite a weak fallback. These possibilities do not invalidate the success. They limit what can be inferred from it.
 
-Use counterfactual questions carefully. What if the change had taken longer? What if the usual contact had been absent? What if the input had been larger or less familiar? The aim is not to invent an endless collection of disasters. Choose variations that are plausible enough to matter to the next similar task. They help identify which conditions the result actually depended on.
+Use counterfactual questions carefully. What if the change had taken longer? What if the usual contact had been absent? What if the input had been larger or less familiar? The aim is not to invent an endless collection of disasters. Choose variations that are plausible enough to matter to the next similar task. They help identify which conditions the result depended on.
 
 Avoid turning one good project into a mandatory process for every project. A practice can fit a particular scope, team, or risk without fitting all of them. Write the conditions under which it appeared useful. The next team can then adapt it rather than copying the visible ceremony while missing its purpose.
 
@@ -38,7 +38,7 @@ Choose a completed task that met its purpose without a major incident. Invite th
 
 Then select one lesson to preserve. It might become a clearer checklist question, an example in a guide, a reusable artifact, or a decision to leave a team more room to work. Name where the lesson belongs and who will make it available. A long list of insights with no destination is easy to admire and difficult to use.
 
-For a personal exercise, write a paragraph about something you completed well. Avoid describing yourself with broad traits such as disciplined or talented. Describe what you actually did, what support you received, and what conditions helped. Then identify one part you could deliberately repeat and one part you should not assume will recur. This produces a more useful account than either self-congratulation or dismissing the result as luck.
+For a personal exercise, write a paragraph about something you completed well. Avoid describing yourself with broad traits such as disciplined or talented. Describe what you did, what support you received, and what conditions helped. Then identify one part you could deliberately repeat and one part you should not assume will recur. This produces a more useful account than either self-congratulation or dismissing the result as luck.
 
 Look for the people and systems that made your contribution possible. Access that worked, clear instructions, timely review, and a realistic schedule can all disappear into the background when the result is good. Noticing them may reveal something that deserves maintenance or appreciation. It can also keep a successful outcome from becoming a misleading story of individual effort alone.
 

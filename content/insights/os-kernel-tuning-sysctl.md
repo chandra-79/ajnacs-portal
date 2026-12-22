@@ -1,6 +1,6 @@
 ---
 title: "Kernel Tuning with sysctl: Memory, Networking, and I/O"
-description: "The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimisation, file descriptor limits, and the settings that separate a well-tuned server from a default install."
+description: "The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimization, file descriptor limits, and the settings that separate a well-tuned server from a default install."
 date: 2026-09-30
 tags: ["Programming", "Fundamentals"]
 series: "Linux: A Complete Practical Course"
@@ -216,7 +216,7 @@ netstat -s | grep "TCP sockets finished time wait"
 
 ## NUMA Awareness
 
-On multi-socket servers (two physical CPUs), NUMA (Non-Uniform Memory Access) matters significantly. Memory accesses to the remote NUMA node are 2–3x slower.
+On multi-socket servers (two physical CPUs), NUMA (Non-Uniform Memory Access) matters significantly. Memory on the remote node takes longer to reach. The penalty depends on the processor and the load, so measure it on your hardware. The distance table from `numactl --hardware` gives a relative guide, not a latency.
 
 ```bash
 ## Check NUMA topology
@@ -271,4 +271,4 @@ Keep a record of the expected symptom, the diagnostic boundary, the smallest set
 
 ## Check huge-page policy on the running system
 
-Transparent huge-page defaults and available sizes depend on the kernel and distribution. The top-level policy and the settings for individual sizes can both matter on kernels that offer multiple sizes. Inspect the effective configuration and count how often the workload actually uses huge pages before changing compaction policy. Change the candidate service and observe repeated allocation, warm-up, and steady-state runs. A service may trade lower translation overhead for deploy-time or periodic latency. Record both results along with the working set and memory-pressure observations. The [kernel’s transparent huge-page guide](https://docs.kernel.org/admin-guide/mm/transhuge.html) explains the settings and their scope.
+Transparent huge-page defaults and available sizes depend on the kernel and distribution. The top-level policy and the settings for individual sizes can both matter on kernels that offer multiple sizes. Inspect the effective configuration and count how often the workload uses huge pages before changing compaction policy. Change the candidate service and observe repeated allocation, warm-up, and steady-state runs. A service may trade lower translation overhead for deploy-time or periodic latency. Record both results along with the working set and memory-pressure observations. The [kernel’s transparent huge-page guide](https://docs.kernel.org/admin-guide/mm/transhuge.html) explains the settings and their scope.

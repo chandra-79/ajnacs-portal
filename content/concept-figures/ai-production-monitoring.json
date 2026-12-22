@@ -5,7 +5,7 @@
   "unit": "predictions",
   "points": [
     {
-      "label": "Older: labelled",
+      "label": "Older: labeled",
       "value": 900
     },
     {
@@ -13,7 +13,7 @@
       "value": 810
     },
     {
-      "label": "Newer: labelled",
+      "label": "Newer: labeled",
       "value": 300
     },
     {
@@ -22,7 +22,7 @@
     }
   ],
   "method": "Synthetic 1,000 predictions per cohort. Label coverage 90% versus 30%; observed accuracy 810/900 = 90% versus 276/300 = 92%. Labels may arrive nonrandomly, so this does not establish improved quality. Counts overlap.",
-  "alt": "Matured labels and observed correct predictions. Older: labelled: 900 predictions, Older: correct: 810 predictions, Newer: labelled: 300 predictions, Newer: correct: 276 predictions. Illustrative data.",
+  "alt": "Matured labels and observed correct predictions. Older: labeled: 900 predictions, Older: correct: 810 predictions, Newer: labeled: 300 predictions, Newer: correct: 276 predictions. Illustrative data.",
   "dataOrigin": "synthetic",
   "steps": [],
   "studyPaths": [

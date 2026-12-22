@@ -6,7 +6,7 @@ tags: ["Quantum Computing", "Emerging Technology"]
 format: article
 ---
 
-Quantum-computing results need to be read at the level of the demonstrated experiment. A new device, an improved measurement, a logical memory, and a useful application calculation are different achievements. Combining them into a league table of company announcements makes it harder to understand what has actually changed.
+Quantum-computing results need to be read at the level of the demonstrated experiment. A new device, an improved measurement, a logical memory, and a useful application calculation are different achievements. Combining them into a league table of company announcements makes it harder to understand what has changed.
 
 This guide uses published experiments as examples of how to read a claim. It does not predict a date for broad commercial quantum advantage or assume that a particular hardware platform will win. The practical enterprise questions are narrower: what problem is being evaluated, what evidence would justify the next investment, and which cryptographic dependencies need a migration plan regardless of the computing-vendor decision?
 

@@ -190,7 +190,7 @@ eBPF is used by several Linux networking, observability, and security tools. Ado
 The progression from this course into eBPF production work is:
 1. Start with bpftrace one-liners for performance diagnosis (immediate value)
 2. Choose BCC, strace, or perf according to the diagnostic question and overhead
-3. Evaluate Cilium if you run Kubernetes after measuring the relevant datapath and operational tradeoffs
+3. If you run Kubernetes, evaluate Cilium by measuring the relevant datapath and operational tradeoffs
 4. Evaluate Falco rules and event coverage for specific runtime-detection requirements
 5. Write custom eBPF programs with libbpf and CO-RE when standard tools do not cover your observability requirements
 
@@ -224,7 +224,7 @@ Privileges differ by kernel, configuration, and operation. Do not assume that a 
 
 Tracepoints expose named events and fields intended for tracing, while kprobes attach to implementation details that can change across kernel builds. Uprobes depend on the target binary, symbols, optimization, and runtime behavior. A function that is inlined or absent may not be attachable under the name used in an example. List available probes and inspect their arguments on the actual host before collecting data.
 
-CO-RE improves portability by allowing supported accesses to adapt to target type information. It does not add a helper or hook that the target kernel lacks. A field may have changed meaning, a feature may be disabled, or a vendor kernel may behave differently. A compatibility test matrix should include the kernel families and configurations actually operated, not merely one development laptop.
+CO-RE improves portability by allowing supported accesses to adapt to target type information. It does not add a helper or hook that the target kernel lacks. A field may have changed meaning, a feature may be disabled, or a vendor kernel may behave differently. A compatibility test matrix should include the kernel families and configurations operated, not merely one development laptop.
 
 Prefer maintained tools for complicated subsystem measurements. A block-I/O latency probe needs correct pairing of start and completion events, handling of reused identifiers, and cleanup of state. A short one-liner can look convincing while silently missing a path. Inspect the tool's event definition and known limitations before using its histogram as evidence of storage latency.
 

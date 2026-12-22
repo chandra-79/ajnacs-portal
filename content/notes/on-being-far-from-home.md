@@ -1,15 +1,15 @@
 ---
 title: "On Being Far From Home"
-description: "There is a particular moment that happens to people who have lived far from where they grew up for a long time."
+description: "On living for a long time far from where you grew up, and the moment when home becomes a harder question to answer."
 date: 2026-06-26
 tags: ["Personal", "Migration", "Identity"]
 format: article
-derived: true
+derived: false
 ---
 
-There is a particular moment that happens to people who have lived far from where they grew up for a long time. You are at a dinner table, or on the phone with your parents, and you reach for a word or a reference and you realize the other person does not have the same frame of reference for it. Not because they are uninformed — because the shared context that you once assumed now has gaps in it.
+There is a particular moment that happens to people who have lived far from where they grew up for a long time. You are at a dinner table, or on the phone with your parents, and you reach for a word or a reference and you realize the other person does not have the same frame of reference for it. Not because they are uninformed, because the shared context that you once assumed now has gaps in it.
 
-This is something quieter than loneliness. It is something quieter. A recognition that two versions of you have been accumulating experiences separately, and the gap between them grows wider with time.
+This is something quieter than loneliness. It is a recognition that two versions of you have been accumulating experiences separately, and the gap between them grows wider with time.
 
 I have lived outside India for most of my adult life. The career opportunities, the professional networks, the daily routines — all of it is here. The version of me that navigates this world is fluent in it. The version of me that is from somewhere else watches all of it with a slight double consciousness, noticing the places where the cultural assumptions differ.
 
@@ -19,7 +19,7 @@ What I have noticed, after enough years, is that the grief of distance becomes l
 
 There is no resolution to this. You make choices; the choices have costs; you learn to carry the costs.
 
-What helps, I think, is not trying to resolve the double consciousness but to be honest about it. The immigrant experience — or the long-term expat experience, or whatever you call it when home has become a complicated concept — is not a problem to be solved. It is a condition to be understood.
+What helps, I think, is not trying to resolve the double consciousness but to be honest about it. The immigrant experience (or the long-term expat experience, or whatever you call it when home has become a complicated concept) is not a problem to be solved. It is a condition to be understood.
 
 I am more comfortable now with the idea that I am from multiple places, that both of them are real, and that the gap between them is part of my experience rather than a failure to integrate or a failure to stay connected.
 
@@ -29,9 +29,9 @@ The complete answer would take considerably longer, and most conversations do no
 
 ## Make a little room for ordinary news
 
-A call can start to feel like a report when there has been a long gap. People tell you what happened, what is coming next, and how everyone is doing. It is useful and can be affectionate. The part that is harder to recover is the ordinary talk that would have happened if you had been in the room while the kettle was boiling. You might have heard how a neighbour reacted to something small or what someone was trying to remember about an old photograph. Those details are an account of a day rather than a summary of a month.
+A call can start to feel like a report when there has been a long gap. People tell you what happened, what is coming next, and how everyone is doing. It is useful and can be affectionate. The part that is harder to recover is the ordinary talk that would have happened if you had been in the room while the kettle was boiling. You might have heard how a neighbor reacted to something small or what someone was trying to remember about an old photograph. Those details are an account of a day rather than a summary of a month.
 
-There is no need to force that kind of conversation. You can make it easier to happen. An easy, unhurried time to call may leave more room than a long call someone has to arrange around the rest of their day. An ordinary picture or a voice note can offer a small detail without requiring both people to be available. It helps to find out which of these actually feels welcome. An arrangement that works with one person may be a burden to another. The point is to have some ordinary exchanges while everyone still has the option to make them ordinary.
+There is no need to force that kind of conversation. You can make it easier to happen. An easy, unhurried time to call may leave more room than a long call someone has to arrange around the rest of their day. An ordinary picture or a voice note can offer a small detail without requiring both people to be available. It helps to find out which of these feels welcome. An arrangement that works with one person may be a burden to another. The point is to have some ordinary exchanges while everyone still has the option to make them ordinary.
 
 ## Let the explanation depend on who is asking
 

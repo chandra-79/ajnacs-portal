@@ -19,7 +19,7 @@ The chart partitions records by outcome. This exercise tests one dataset and a d
 
 List the provider-specific behavior, export format, field mapping, identity dependencies, expected downtime and business acceptance checks. Use a representative synthetic dataset with unusual values and relationships, not only easy rows. Compare the restored records against the original using explicit invariants, and record manual transformations.
 
-Then estimate the work a proposed portability layer actually removes. A common SDK interface may simplify client replacement while leaving data conversion and operating changes untouched. A contractual exit clause can help secure access to data or assistance, but it does not prove that the technical migration meets a required deadline. Keep a planned exit and an urgent exit as separate scenarios, and review the decision when the capability, contract or workload changes.
+Then estimate the work a proposed portability layer removes. A common SDK interface may simplify client replacement while leaving data conversion and operating changes untouched. A contractual exit clause can help secure access to data or assistance, but it does not prove that the technical migration meets a required deadline. Keep a planned exit and an urgent exit as separate scenarios, and review the decision when the capability, contract or workload changes.
 
 | Observation | Value (records) |
 | --- | ---: |

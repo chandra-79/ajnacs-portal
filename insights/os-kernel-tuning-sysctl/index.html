@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kernel Tuning with sysctl: Memory, Networking, and I/O | Ajna CS</title>
-<meta name="description" content="The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimisation, file descriptor limits, and the settings that separat…">
+<meta name="description" content="The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimization, file descriptor limits, and the settings that separat…">
 <meta name="author" content="Chandra Lanka">
 <link rel="canonical" href="https://ajnacs.com/insights/os-kernel-tuning-sysctl/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -12,19 +12,19 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ajna Consulting Services">
 <meta property="og:title" content="Kernel Tuning with sysctl: Memory, Networking, and I/O">
-<meta property="og:description" content="The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimisation, file descriptor limits, and the settings that separat…">
+<meta property="og:description" content="The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimization, file descriptor limits, and the settings that separat…">
 <meta property="og:url" content="https://ajnacs.com/insights/os-kernel-tuning-sysctl/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/os-kernel-tuning-sysctl.png?v=4616789036d6">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/os-kernel-tuning-sysctl.png?v=a25b5cb273db">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A sysctl change is recorded and tested at runtime against a repeatable baseline before it is persisted or reverted.">
 <meta property="article:published_time" content="2026-09-30">
-<meta property="article:modified_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kernel Tuning with sysctl: Memory, Networking, and I/O">
-<meta name="twitter:description" content="The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimisation, file descriptor limits, and the settings that separat…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/os-kernel-tuning-sysctl.png?v=4616789036d6">
+<meta name="twitter:description" content="The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimization, file descriptor limits, and the settings that separat…">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/os-kernel-tuning-sysctl.png?v=a25b5cb273db">
 <meta name="twitter:image:alt" content="A sysctl change is recorded and tested at runtime against a repeatable baseline before it is persisted or reverted.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kernel Tuning with sysctl: Memory, Networking, and I/O","description":"The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimisation, file descriptor limits, and the settings that separate a well-tuned server from a default install.","datePublished":"2026-09-30","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/os-kernel-tuning-sysctl/","image":"https://ajnacs.com/assets/og/articles/os-kernel-tuning-sysctl.png?v=4616789036d6","keywords":"Programming, Fundamentals","articleSection":"Software Engineering","wordCount":2076}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kernel Tuning with sysctl: Memory, Networking, and I/O","description":"The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimization, file descriptor limits, and the settings that separate a well-tuned server from a default install.","datePublished":"2026-09-30","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/os-kernel-tuning-sysctl/","image":"https://ajnacs.com/assets/og/articles/os-kernel-tuning-sysctl.png?v=a25b5cb273db","keywords":"Programming, Fundamentals","articleSection":"Software Engineering","wordCount":2076}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Software Engineering","item":"https://ajnacs.com/learn/software-engineering/"},{"@type":"ListItem","position":4,"name":"Kernel Tuning with sysctl: Memory, Networking, and I/O"}]}</script>
 </head>
 <body class="article-frame" data-topic="Programming">
@@ -91,11 +91,11 @@ d.setAttribute('data-theme',t);
     <header class="article-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/software-engineering/">Software Engineering</a></nav>
       <h1 class="h1">Kernel Tuning with sysctl: Memory, Networking, and I/O</h1>
-      <p class="lede" style="margin-top:1rem">The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimisation, file descriptor limits, and the settings that separate a well-tuned server from a default install.</p>
+      <p class="lede" style="margin-top:1rem">The sysctl parameters that actually matter in production — VM reclaim tuning, TCP stack optimization, file descriptor limits, and the settings that separate a well-tuned server from a default install.</p>
       <div class="article-meta">
         <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
         <span class="dot" aria-hidden="true"></span><time datetime="2026-09-30">30 Sept 2026</time>
-        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
         <span class="dot"></span><span>9 min read</span>
         <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Programming"><img data-article-art="os-kernel-tuning-sysctl" src="/assets/covers/os-kernel-tuning-sysctl.svg?v=6b8389da7fc3" width="1280" height="720" alt="A sysctl change is recorded and tested at runtime against a repeatable baseline before it is persisted or reverted." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Programming"><img data-article-art="os-kernel-tuning-sysctl" src="/assets/covers/os-kernel-tuning-sysctl.svg?v=7f7aee6c2018" width="1280" height="720" alt="A sysctl change is recorded and tested at runtime against a repeatable baseline before it is persisted or reverted." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#sysctl-basics">sysctl Basics</a></li><li><a href="#virtual-memory-tuning">Virtual Memory Tuning</a></li><li><a href="#transparent-huge-pages">Transparent Huge Pages</a></li><li><a href="#file-descriptor-and-process-limits">File Descriptor and Process Limits</a></li><li><a href="#network-stack-tuning">Network Stack Tuning</a></li><li><a href="#kernel-profiling-for-tuning-validation">Kernel Profiling for Tuning Validation</a></li><li><a href="#numa-awareness">NUMA Awareness</a></li><li><a href="#capture-both-the-active-value-and-its-source">Capture both the active value and its source</a></li><li><a href="#separate-reclaim-stalls-from-writeback-bursts">Separate reclaim stalls from writeback bursts</a></li><li><a href="#identify-the-tcp-queue-where-the-symptom-occurs">Identify the TCP queue where the symptom occurs</a></li><li><a href="#locate-limits-before-granting-more-headroom">Locate limits before granting more headroom</a></li><li><a href="#check-huge-page-policy-on-the-running-system">Check huge-page policy on the running system</a></li></ol>
@@ -301,7 +301,7 @@ netstat -s | grep &quot;TCP sockets finished time wait&quot;
 ## Rising rapidly = ip_local_port_range too narrow or tcp_tw_reuse needed
 </code></pre>
 <h2 id="numa-awareness"><a class="h-anchor" href="#numa-awareness" aria-hidden="true" tabindex="-1">#</a>NUMA Awareness</h2>
-<p>On multi-socket servers (two physical CPUs), NUMA (Non-Uniform Memory Access) matters significantly. Memory accesses to the remote NUMA node are 2–3x slower.</p>
+<p>On multi-socket servers (two physical CPUs), NUMA (Non-Uniform Memory Access) matters significantly. Memory on the remote node takes longer to reach. The penalty depends on the processor and the load, so measure it on your hardware. The distance table from <code>numactl --hardware</code> gives a relative guide, not a latency.</p>
 <pre><code class="language-bash">## Check NUMA topology
 numactl --hardware
 numastat   # per-node memory statistics
@@ -336,7 +336,7 @@ numactl --cpunodebind=0 --membind=0 myapp
 <p>For excessive task counts, inspect the service manager’s limit and cgroup task counters alongside process-level limits. A process can run within a service or parent slice that rejects new tasks despite a generous system-wide PID ceiling. Test a controlled service start at intended concurrency after modifying one limit. Record the effective values and whether the owning process was recreated under them. Also note that a parent setting may still constrain the service. Kernel-wide changes can shift resource consumption to other workloads sharing the same host.</p>
 <p>Keep a record of the expected symptom, the diagnostic boundary, the smallest setting change tested, and the times of the control and candidate runs. Include the uncertainty remaining in the comparison. If the kernel version or deployment layout changes, rerun the original workload before carrying the old override forward. That gives the next team evidence to decide whether the setting still addresses a live constraint.</p>
 <h2 id="check-huge-page-policy-on-the-running-system"><a class="h-anchor" href="#check-huge-page-policy-on-the-running-system" aria-hidden="true" tabindex="-1">#</a>Check huge-page policy on the running system</h2>
-<p>Transparent huge-page defaults and available sizes depend on the kernel and distribution. The top-level policy and the settings for individual sizes can both matter on kernels that offer multiple sizes. Inspect the effective configuration and count how often the workload actually uses huge pages before changing compaction policy. Change the candidate service and observe repeated allocation, warm-up, and steady-state runs. A service may trade lower translation overhead for deploy-time or periodic latency. Record both results along with the working set and memory-pressure observations. The <a href="https://docs.kernel.org/admin-guide/mm/transhuge.html" rel="noopener" target="_blank">kernel’s transparent huge-page guide</a> explains the settings and their scope.</p>
+<p>Transparent huge-page defaults and available sizes depend on the kernel and distribution. The top-level policy and the settings for individual sizes can both matter on kernels that offer multiple sizes. Inspect the effective configuration and count how often the workload uses huge pages before changing compaction policy. Change the candidate service and observe repeated allocation, warm-up, and steady-state runs. A service may trade lower translation overhead for deploy-time or periodic latency. Record both results along with the working set and memory-pressure observations. The <a href="https://docs.kernel.org/admin-guide/mm/transhuge.html" rel="noopener" target="_blank">kernel’s transparent huge-page guide</a> explains the settings and their scope.</p>
 
       </div>
 <section class="field-worksheet worked-example" aria-labelledby="worked-example">
@@ -375,7 +375,7 @@ numactl --cpunodebind=0 --membind=0 myapp
     <li><a href="https://docs.kernel.org/admin-guide/sysctl/vm.html" rel="noopener" target="_blank">Linux kernel · VM sysctls</a><span>Defaults, scopes and swappiness semantics.</span></li>
     <li><a href="https://kubernetes.io/docs/" rel="noopener" target="_blank">Kubernetes documentation</a><span>Primary reference for the concepts used here.</span></li>
     <li><a href="https://prometheus.io/docs/" rel="noopener" target="_blank">Prometheus</a><span>Query language and operational guidance.</span></li>
-    <li><a href="https://www.postgresql.org/docs/current/" rel="noopener" target="_blank">PostgreSQL documentation</a><span>Configuration and planner behaviour.</span></li>
+    <li><a href="https://www.postgresql.org/docs/current/" rel="noopener" target="_blank">PostgreSQL documentation</a><span>Configuration and planner behavior.</span></li>
   </ul>
 </aside>
 <nav class="series-box" aria-label="Study paths">
@@ -385,7 +385,7 @@ numactl --cpunodebind=0 --membind=0 myapp
 
 
 
-      <section class="lane-reading" data-lane-continuation="software-engineering" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#50764b"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/os-namespaces-cgroups/"><strong>Linux Namespaces and cgroups: The Foundation of Containers</strong><span class="lane-reading-reason">Continue with the next published chapter in this series.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/tech-debt-triage/"><strong>Technical Debt Triage: A Framework for Prioritising What to Actually Fix</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li><li><a data-lane-related href="/insights/children-of-the-jvm/"><strong>Children of the JVM: How New Languages Burst Out of Java</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/software-engineering/">All Software Engineering articles</a></section>
+      <section class="lane-reading" data-lane-continuation="software-engineering" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#50764b"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/os-namespaces-cgroups/"><strong>Linux Namespaces and cgroups: The Foundation of Containers</strong><span class="lane-reading-reason">Continue with the next published chapter in this series.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/tech-debt-triage/"><strong>Technical Debt Triage: A Framework for Prioritizing What to Actually Fix</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li><li><a data-lane-related href="/insights/children-of-the-jvm/"><strong>Children of the JVM: How New Languages Burst Out of Java</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/software-engineering/">All Software Engineering articles</a></section>
       <footer class="article-foot">
         <div class="row" style="gap:.4rem">
           <a class="chip" href="/topics/programming/">Programming</a><a class="chip" href="/topics/fundamentals/">Fundamentals</a>
@@ -479,7 +479,7 @@ numactl --cpunodebind=0 --membind=0 myapp
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

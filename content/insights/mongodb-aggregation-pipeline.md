@@ -6,7 +6,7 @@ tags: ["Data Engineering", "MongoDB"]
 format: article
 ---
 
-Most teams use MongoDB's aggregation pipeline for simple count-and-group operations and reach for application-level code for anything more complex. The pipeline supports more than this — windowed aggregations, multi-collection joins, complex transformations, and conditional logic — and doing this in the database rather than application code is often faster and simpler.
+Most teams use MongoDB's aggregation pipeline for simple count-and-group operations and reach for application-level code for anything more complex. The pipeline supports more than this (windowed aggregations, multi-collection joins, complex transformations, and conditional logic), and doing this in the database rather than application code is often faster and simpler.
 
 Here's a practical walk through the stages and patterns that solve real problems.
 
@@ -207,7 +207,7 @@ Look for `IXSCAN` (index scan) rather than `COLLSCAN` (collection scan) in the q
 
 For repeated expensive queries, compare materialized collections against on-demand aggregation, including freshness and maintenance costs.
 
-*Optimising a slow aggregation pipeline or designing a new data processing workflow in MongoDB? [Happy to look at the specifics.](/contact/)*
+*Optimizing a slow aggregation pipeline or designing a new data processing workflow in MongoDB? [Happy to look at the specifics.](/contact/)*
 
 ## Trace cardinality through the pipeline
 
@@ -247,7 +247,7 @@ If materializing results, define the refresh interval, source position, idempote
 
 ### Figure methodology
 
-Synthetic fixture has 1,000 orders,100 qualifying orders, exactly 4 line items per qualifying order, and 20 distinct product identifiers. Stage counts are 1,000→100→400→20. This illustrates cardinality, not latency or resource consumption.
+Synthetic fixture has 1,000 orders,100 qualifying orders, exactly 4 line items per qualifying order, and 20 distinct product identifiers. Stage counts are 1,000 → 100 → 400 → 20. This illustrates cardinality, not latency or resource consumption.
 
 | Worked observation | documents |
 | --- | ---: |

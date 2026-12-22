@@ -6,7 +6,7 @@ tags: ["Architecture", "Engineering Leadership"]
 format: article
 ---
 
-Architectural decisions are often made by evaluating the problem. The team looks at the requirements — scale, latency, consistency, data model — and designs a system that meets them elegantly.
+Architectural decisions are often made by evaluating the problem. The team looks at the requirements (scale, latency, consistency, data model), and designs a system that meets them elegantly.
 
 Then the system goes to production and the real evaluator shows up: the team that has to operate it at 2am when it breaks.
 
@@ -20,7 +20,7 @@ The system that gets built by a team of three in six months, that the team fully
 
 ## The operational question
 
-Before committing to a design, ask: when this system breaks in production at 3am — and it will — what does the on-call engineer need to know and do to restore service?
+Before committing to a design, ask: when this system breaks in production at 3am, and it will, what does the on-call engineer need to know and do to restore service?
 
 Walk through the failure scenarios:
 
@@ -29,7 +29,7 @@ Walk through the failure scenarios:
 - Are the failure modes documented?
 - Is there anyone on the team who genuinely cannot debug a problem in this system, and is that acceptable?
 
-If the honest answers to these questions reveal a system that only two people can actually operate, the architecture needs to be simpler regardless of its theoretical properties.
+If the honest answers to these questions reveal a system that only two people can operate, the architecture needs to be simpler regardless of its theoretical properties.
 
 ## Complexity has a carrying cost
 
@@ -49,9 +49,9 @@ The gap can be closed in several ways. Improve the runbook, simplify the deploym
 
 ## Include resource and data obligations
 
-Suppose the application must preserve an acknowledged order after any single worker failure. Choosing a simple synchronous implementation does not satisfy that requirement by itself. The design still needs a durable state transition and a recovery route. The team should be able to point to the exact acknowledgement boundary and demonstrate the outcome after killing the worker on either side of it.
+Suppose the application must preserve an acknowledged order after any single worker failure. Choosing a simple synchronous implementation does not satisfy that requirement by itself. The design still needs a durable state transition and a recovery route. The team should be able to point to the exact acknowledgment boundary and demonstrate the outcome after killing the worker on either side of it.
 
-Similarly, an architecture described as easy to debug may still violate tenant isolation if a shared query lacks an appropriate authorisation check. Ease of operation and technical correctness must be evaluated together. Neither becomes irrelevant because the team is small.
+Similarly, an architecture described as easy to debug may still violate tenant isolation if a shared query lacks an appropriate authorization check. Ease of operation and technical correctness must be evaluated together. Neither becomes irrelevant because the team is small.
 
 ## Make learning part of the rollout
 

@@ -6,13 +6,13 @@ tags: ["Java", "JVM", "Performance", "Observability", "Debugging"]
 format: article
 ---
 
-Java was supposed to end memory leaks. What it actually did was change their shape: instead of forgetting to free memory, we now *accidentally keep references* to memory we'll never use again — and the garbage collector, doing exactly its job, dutifully preserves it all until the heap fills and the pager fires.
+Java was supposed to end memory leaks. What it did was change their shape: instead of forgetting to free memory, we now *accidentally keep references* to memory we'll never use again, and the garbage collector, doing exactly its job, dutifully preserves it all until the heap fills and the pager fires.
 
 Memory leak diagnosis has a reputation for being an art. It isn't. It's a method, and the method fits in one post.
 
 ## First: confirm it's actually a leak
 
-Plenty of "memory leaks" are services legitimately using more memory than someone guessed they would. Before diagnosing, establish the signature. Chart heap occupancy *after* GC (the post-collection floor) over hours or days. A leak shows a **rising floor**: each collection reclaims less, the sawtooth's valleys climb. Stable valleys with big oscillation is normal allocation behavior, and the fix — if any — is heap sizing, not leak hunting.
+Plenty of "memory leaks" are services legitimately using more memory than someone guessed they would. Before diagnosing, establish the signature. Chart heap occupancy *after* GC (the post-collection floor) over hours or days. A leak shows a **rising floor**: each collection reclaims less, the sawtooth's valleys climb. Stable valleys with big oscillation is normal allocation behavior, and the fix (if any) is heap sizing, not leak hunting.
 
 Two impostors to rule out in the same step. **Load growth:** more traffic or bigger cache limits raise the floor legitimately; correlate the memory chart with request rate before blaming code. **Native memory:** if the *container* is OOM-killed but the Java heap chart looks healthy, stop — investigate process and cgroup accounting, native allocations and sizing as well as heap retention; heap objects can still own native resources. That branch of the method: enable Native Memory Tracking (`-XX:NativeMemoryTracking=summary`, overhead dependent on the runtime and workload), compare `jcmd <pid> VM.native_memory baseline`/`summary.diff` across the growth window, and a growing category narrows the investigation — class, thread and other categories need correlation with relevant runtime metrics; category names alone do not establish a leak or library cause.
 
@@ -20,7 +20,7 @@ Two impostors to rule out in the same step. **Load growth:** more traffic or big
 
 For genuine heap leaks, one technique does most of the work: **two heap dumps, separated by growth, diffed.**
 
-Capture the first dump once the service is warm (`jcmd <pid> GC.heap_dump /dumps/before.hprof`, with the collection and impact behaviour of the installed JDK understood). Let the leak accumulate — an hour, a day, whatever the growth curve says makes the delta obvious. Capture the second dump. A heap dump can pause the JVM and generate substantial I/O; the duration depends on heap size, storage, JDK and collection behaviour, so take it on one instance pulled from the load balancer, not the whole fleet; and if you run with `-XX:+HeapDumpOnOutOfMemoryError` (you should), a Java-level allocation failure may produce a dump if configured and resources permit; external OOM kills may not.
+Capture the first dump once the service is warm (`jcmd <pid> GC.heap_dump /dumps/before.hprof`, with the collection and impact behavior of the installed JDK understood). Let the leak accumulate — an hour, a day, whatever the growth curve says makes the delta obvious. Capture the second dump. A heap dump can pause the JVM and generate substantial I/O; the duration depends on heap size, storage, JDK and collection behavior, so take it on one instance pulled from the load balancer, not the whole fleet; and if you run with `-XX:+HeapDumpOnOutOfMemoryError` (you should), a Java-level allocation failure may produce a dump if configured and resources permit; external OOM kills may not.
 
 Open both in **Eclipse MAT** (or IntelliJ's profiler, or VisualVM for smaller heaps) and look at the **dominator tree** — the view that answers "what is *keeping* memory alive" rather than "what exists." Sort by retained size, compare against the first dump, and a useful clue may be a collection, cache, or map whose retained size grows substantially between comparable snapshots. MAT's "Leak Suspects" report suggests candidates that still require investigation against intended object lifetimes.
 
@@ -38,7 +38,7 @@ Years of incident reviews compress into a short list of patterns; check them in 
 
 **ThreadLocals on pooled threads.** A value left in a pooled thread's ThreadLocal state can remain reachable beyond the request and leak context into later work. Retention depends on references, replacement, cleanup and thread lifetime; explicit removal at the intended scope boundary is safer than relying on incidental cleanup. The reference chain in MAT runs through `Thread.threadLocals`, which is the tell. `try/finally` with `remove()`, always.
 
-**The classloader leak** — the enterprise classic. After hot redeploys, old application classloaders can't unload because one object they loaded is still referenced from outside: a JDBC driver registered in the JVM-global `DriverManager`, a shutdown hook, a scheduled task still ticking, a ThreadLocal on a shared thread. Symptom: metaspace climbs per redeploy until the app server dies. Process replacement can avoid retaining old application classloaders across in-process redeploys, but cleanup and ownership still matter for long-running processes, plugin systems and other dynamic loading.
+**The classloader leak**: the enterprise classic. After hot redeploys, old application classloaders can't unload because one object they loaded is still referenced from outside: a JDBC driver registered in the JVM-global `DriverManager`, a shutdown hook, a scheduled task still ticking, a ThreadLocal on a shared thread. Symptom: metaspace climbs per redeploy until the app server dies. Process replacement can avoid retaining old application classloaders across in-process redeploys, but cleanup and ownership still matter for long-running processes, plugin systems and other dynamic loading.
 
 **Caches of caches:** an object cached at layer A holding a reference into layer B's context (a request, a session, an entity manager), retaining a whole object graph per entry. Retained-size and reference-path analysis can reveal the discrepancy; compare the result with the intended object lifetime rather than assuming every large retained object is a leak.
 
@@ -48,7 +48,7 @@ Years of incident reviews compress into a short list of patterns; check them in 
 
 The diagnosis method works, but the mature posture is making leaks *loud and cheap* instead of silent and catastrophic. Alert on the post-GC heap floor trending up over 24h windows — the useful warning interval depends on growth rate, workload and available headroom. Choose heap-dump-on-OOM, disk capacity and access controls deliberately for each environment. A Java allocation failure may produce a dump when configured and resources permit; an external kill or some native failures may not. Keep continuous JFR on in production. Require an explicit cache resource and lifecycle policy in review. Entry-count limits, weighted size, expiry and admission controls solve different problems; an expiry policy alone may still allow excessive growth under a high arrival rate. And load-test soak runs (hours at steady state, watching the floor) catch the unbounded-map class of leak before any customer meets it.
 
-The craft here isn't mystical. Confirm the rising floor, rule out native, diff two dumps, read the dominator tree, walk the path to the root, name the line. Every step is a standard tool doing a standard thing — which is exactly what you want from a 3 AM procedure.
+The craft here isn't mystical. Confirm the rising floor, rule out native, diff two dumps, read the dominator tree, walk the path to the root, name the line. Every step is a standard tool doing a standard thing, which is exactly what you want from a 3 AM procedure.
 
 ## Establish which limit ended the process
 
@@ -78,7 +78,7 @@ Avoid forcing collection casually on a stressed service. It can perturb latency 
 
 A dominator tree helps identify objects that retain other objects under the analysis model. A large retained size makes an object worth investigating, but it does not by itself establish a bug. A correctly sized cache or active batch can intentionally retain a large graph. Compare with the application's intended lifetime and configured bounds.
 
-Follow paths to roots and identify who is responsible for releasing or replacing the reference. For a listener collection, find registration and deregistration paths, including exceptions and cancellation. For a ThreadLocal, inspect cleanup under every request exit path. For a cache, inspect maximum size, value weight, key cardinality, expiry and whether expired entries are actually reclaimed under the implementation's policy.
+Follow paths to roots and identify who is responsible for releasing or replacing the reference. For a listener collection, find registration and deregistration paths, including exceptions and cancellation. For a ThreadLocal, inspect cleanup under every request exit path. For a cache, inspect maximum size, value weight, key cardinality, expiry and whether expired entries are reclaimed under the implementation's policy.
 
 A shallow-size comparison can miss a small wrapper retaining a large graph. Conversely, summing retained sizes across related objects can double-count ownership. Use the analysis tool's definitions and focus on the reference chain that explains why the unwanted objects remain reachable.
 
@@ -92,9 +92,9 @@ JFR can provide sampled allocation and old-object evidence with a chosen recordi
 
 ## A leak-reproduction and fix exercise
 
-Build a disposable service with a deliberately unbounded map keyed by unique synthetic request identifiers. Run a fixed number of requests per cycle, let work finish, and record retained object counts and memory. Then add an explicit cache policy or remove the unnecessary retention, depending on the intended behaviour.
+Build a disposable service with a deliberately unbounded map keyed by unique synthetic request identifiers. Run a fixed number of requests per cycle, let work finish, and record retained object counts and memory. Then add an explicit cache policy or remove the unnecessary retention, depending on the intended behavior.
 
-Repeat the same workload and verify both memory behaviour and functional correctness. An aggressive eviction rule may lower memory while causing repeated expensive loads or incorrect missing results. Measure cache misses, latency, and downstream demand alongside retained size. The right fix respects the application's contract and resource budget.
+Repeat the same workload and verify both memory behavior and functional correctness. An aggressive eviction rule may lower memory while causing repeated expensive loads or incorrect missing results. Measure cache misses, latency, and downstream demand alongside retained size. The right fix respects the application's contract and resource budget.
 
 Test exceptional paths as well as the normal one. Cancel requests, simulate listener failures, and restart relevant components. A cleanup fix that works only after successful completion leaves the original risk in place during incidents.
 

@@ -22,7 +22,7 @@ A named owner means:
 
 A team can own these responsibilities if it has a clear review rotation, a decision-maker and an escalation route. A named individual can coordinate that process, but ownership should survive their leave or departure; one person must not become the sole operational dependency.
 
-This is not a FinOps analyst who produces reports. This is a person in a position where cloud cost is part of their responsibility and accountability — a VP of Engineering, a CTO, a Cloud Platform lead — who reviews the numbers regularly and acts on what they see.
+This is not a FinOps analyst who produces reports. This is a person in a position where cloud cost is part of their responsibility and accountability (a VP of Engineering, a CTO, a Cloud Platform lead) who reviews the numbers regularly and acts on what they see.
 
 ## The responsibility chain
 
@@ -58,7 +58,7 @@ Publish the unresolved total at month end and reconcile it to the source export.
 
 ### Figure methodology
 
-Synthetic 40-item review measured after two working days.24/40=60% have a service explanation at that cutoff. Pending and owner-missing items are distinct, and none is automatically classified as waste.
+Synthetic 40-item review measured after two working days. 24/40 = 60% have a service explanation at that cutoff. Pending and owner-missing items are distinct, and none is automatically classified as waste.
 
 | Worked observation | changes |
 | --- | ---: |

@@ -8,7 +8,7 @@ format: article
 
 The promotion to engineering manager usually comes because you were an excellent engineer. The new job applies technical judgment through a different mix of responsibilities.
 
-This is not a warning. It's calibration. The transition is disorienting precisely because the feedback loops that told you how you were doing as an engineer — code reviews, shipped features, test results, system metrics — don't exist in the same form. You're doing a different kind of work, and the signals are different.
+This is not a warning. It's calibration. The transition is disorienting precisely because the feedback loops that told you how you were doing as an engineer (code reviews, shipped features, test results, system metrics) don't exist in the same form. You're doing a different kind of work, and the signals are different.
 
 ## What changes
 
@@ -26,11 +26,11 @@ This is not a warning. It's calibration. The transition is disorienting precisel
 
 **Credibility is earned the same way.** As an engineer, you built credibility by delivering. As a manager, you build credibility the same way — by doing what you said you'd do, by following through, by being the person people can rely on. The domain is different (delivering on organizational commitments rather than technical ones) but the mechanism is identical.
 
-**Writing matters more, not less.** Clear written communication — weekly updates, performance feedback, project post-mortems, architecture reviews — becomes more important than it was as an engineer. Your reach expands; your written output is read by more people and carries more weight.
+**Writing matters more, not less.** Clear written communication (weekly updates, performance feedback, project post-mortems, architecture reviews) becomes more important than it was as an engineer. Your reach expands; your written output is read by more people and carries more weight.
 
 ## The first 90 days
 
-The most common mistake in a new management role: trying to make changes before you understand what's actually happening.
+The most common mistake in a new management role: trying to make changes before you understand what's happening.
 
 The first month should emphasize learning the context while addressing urgent responsibilities. One-on-ones with everyone on the team. Conversations with stakeholders, peers, and your own manager. Sitting in on rituals (standups, planning, retros, incident reviews) without trying to change them. Building a picture of what works, what people are frustrated by, and what nobody is saying aloud.
 
@@ -46,7 +46,7 @@ Moving before you understand the context is how managers walk into a team that w
 
 ## The performance conversation most managers avoid
 
-Giving clear, specific, timely feedback — especially critical feedback — is the management skill that separates good managers from poor ones more than almost anything else.
+Giving clear, specific, timely feedback, especially critical feedback, is the management skill that separates good managers from poor ones more than almost anything else.
 
 Feedback can become vague when specificity feels uncomfortable. "You could improve your communication" instead of "In the last three design reviews, your proposals didn't account for the scaling constraints we've discussed — I need you to include that analysis before bringing proposals to the group."
 
@@ -104,7 +104,7 @@ Match support to the task and experience. A new owner may need pairing or a stag
 
 ## A first-quarter worksheet
 
-List the team's commitments, operational responsibilities, skills, and unresolved decisions. Compare what stakeholders believe the team owns with what engineers actually do. Select one mismatch that causes recurring friction and resolve it with the affected groups. Preserve practices that already work; a new manager does not need a visible reorganization to demonstrate value.
+List the team's commitments, operational responsibilities, skills, and unresolved decisions. Compare what stakeholders believe the team owns with what engineers do. Select one mismatch that causes recurring friction and resolve it with the affected groups. Preserve practices that already work; a new manager does not need a visible reorganization to demonstrate value.
 
 Choose one improvement with a measurable operational outcome, such as reducing a recurring approval wait or making onboarding access predictable. Define the baseline and ask the team what an acceptable improvement would look like. Review the result and its costs. If the intervention merely moves work to another group, include that group's feedback before declaring success.
 

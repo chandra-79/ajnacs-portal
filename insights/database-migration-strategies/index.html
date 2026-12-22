@@ -14,17 +14,17 @@
 <meta property="og:title" content="Database Migration Strategies: Moving Production Data Without Downtime">
 <meta property="og:description" content="Zero-downtime database migrations are possible but require discipline — dual-write patterns, schema compatibility phases, and a rollback plan that you&#39;ve a…">
 <meta property="og:url" content="https://ajnacs.com/insights/database-migration-strategies/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/database-migration-strategies.png?v=9c536e8fe36b">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/database-migration-strategies.png?v=de62fc64da26">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The target database is backfilled and caught up, checked against the source at the same logical cut, and made authoritative only after a reversible write switch is rehearsed.">
 <meta property="article:published_time" content="2025-07-01">
-<meta property="article:modified_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Database Migration Strategies: Moving Production Data Without Downtime">
 <meta name="twitter:description" content="Zero-downtime database migrations are possible but require discipline — dual-write patterns, schema compatibility phases, and a rollback plan that you&#39;ve a…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/database-migration-strategies.png?v=9c536e8fe36b">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/database-migration-strategies.png?v=de62fc64da26">
 <meta name="twitter:image:alt" content="The target database is backfilled and caught up, checked against the source at the same logical cut, and made authoritative only after a reversible write switch is rehearsed.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Database Migration Strategies: Moving Production Data Without Downtime","description":"Zero-downtime database migrations are possible but require discipline — dual-write patterns, schema compatibility phases, and a rollback plan that you've actually tested. Here's what works at production scale.","datePublished":"2025-07-01","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/database-migration-strategies/","image":"https://ajnacs.com/assets/og/articles/database-migration-strategies.png?v=9c536e8fe36b","keywords":"Data Engineering, Cloud Architecture, Engineering Leadership","articleSection":"Systems Architecture","wordCount":2202}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Database Migration Strategies: Moving Production Data Without Downtime","description":"Zero-downtime database migrations are possible but require discipline — dual-write patterns, schema compatibility phases, and a rollback plan that you've actually tested. Here's what works at production scale.","datePublished":"2025-07-01","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/database-migration-strategies/","image":"https://ajnacs.com/assets/og/articles/database-migration-strategies.png?v=de62fc64da26","keywords":"Data Engineering, Cloud Architecture, Engineering Leadership","articleSection":"Systems Architecture","wordCount":2202}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Systems Architecture","item":"https://ajnacs.com/learn/systems-architecture/"},{"@type":"ListItem","position":4,"name":"Database Migration Strategies: Moving Production Data Without Downtime"}]}</script>
 </head>
 <body class="article-frame" data-topic="Data Engineering">
@@ -95,7 +95,7 @@ d.setAttribute('data-theme',t);
       <div class="article-meta">
         <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
         <span class="dot" aria-hidden="true"></span><time datetime="2025-07-01">1 Jul 2025</time>
-        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
         <span class="dot"></span><span>10 min read</span>
         <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Data Engineering"><img data-article-art="database-migration-strategies" src="/assets/covers/database-migration-strategies.svg?v=4df3acd5e245" width="1280" height="720" alt="The target database is backfilled and caught up, checked against the source at the same logical cut, and made authoritative only after a reversible write switch is rehearsed." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Data Engineering"><img data-article-art="database-migration-strategies" src="/assets/covers/database-migration-strategies.svg?v=0a184429dc08" width="1280" height="720" alt="The target database is backfilled and caught up, checked against the source at the same logical cut, and made authoritative only after a reversible write switch is rehearsed." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-core-principle-schema-changes-must-be-backward-compatibl">The core principle: schema changes must be backward compatible</a></li><li><a href="#the-expandcontract-pattern">The expand/contract pattern</a></li><li><a href="#backfill-strategy-for-large-tables">Backfill strategy for large tables</a></li><li><a href="#online-schema-change-tools">Online schema change tools</a></li><li><a href="#cross-database-migrations">Cross-database migrations</a></li><li><a href="#testing-the-rollback">Testing the rollback</a></li><li><a href="#define-a-migration-unit-that-can-be-reconciled">Define a migration unit that can be reconciled</a></li><li><a href="#commit-each-batch-and-establish-a-stop-rule">Commit each batch and establish a stop rule</a></li><li><a href="#treat-the-write-switch-as-a-sequence-of-durable-milestones">Treat the write switch as a sequence of durable milestones</a></li><li><a href="#separate-reversing-traffic-from-reversing-storage-effects">Separate reversing traffic from reversing storage effects</a></li></ol>
@@ -208,10 +208,10 @@ FROM orders;
 <h2 id="commit-each-batch-and-establish-a-stop-rule"><a class="h-anchor" href="#commit-each-batch-and-establish-a-stop-rule" aria-hidden="true" tabindex="-1">#</a>Commit each batch and establish a stop rule</h2>
 <p>A loop inside one transaction still holds the transaction open even when it updates small ID ranges and sleeps between them. In PostgreSQL, the example loop above has no commit between ranges. It therefore does not provide committed batching. Run one transaction per batch from an orchestrator or design a routine with transaction control supported by the deployment context. Persist a progress checkpoint after successful commit, or in the same database transaction where appropriate. An interruption may cause the runner to repeat work, so the update should be safe on replay. Use keyset progress instead of assuming identifiers are densely packed.</p>
 <p>A null condition is safe as a replay guard only when null unambiguously means incomplete and a concurrent writer cannot make the derived value stale. Some transformations intentionally produce null. Those need a separate marker or derivation version. For rows concurrently changed or deleted, pick an explicit policy, such as a version-aware update or ongoing synchronization by the authoritative writer. Test repeated runs in staging with inserts, updates, and deletions between batches. Verify that rows whose material fields changed during the copy are updated exactly as the business requires. Test an interrupted transaction, an interruption after commit but before checkpoint persistence, and a replay of a batch that already committed.</p>
-<p>Use observed pressure to raise or lower batch size. In an illustrative trial, 10,000 rows complete every four seconds, implying 2,500 rows a second and 100 minutes to process 15 million rows if the rate holds. Suppose foreground traffic leaves 40 MB per second of spare replay capacity and the batch job emits 55 MB per second of transferable changes. The resulting backlog grows about 15 MB per second at constant rates. The nominal finish time then fails to include catch-up. Reduce the copy rate, pause the job during peaks, or provision verified spare capacity. Add a stop rule for query latency, blocked transactions, replica lag, and retention volume. Verify what the stop actually cancels and check for background work that continues after the runner exits.</p>
+<p>Use observed pressure to raise or lower batch size. In an illustrative trial, 10,000 rows complete every four seconds, implying 2,500 rows a second and 100 minutes to process 15 million rows if the rate holds. Suppose foreground traffic leaves 40 MB per second of spare replay capacity and the batch job emits 55 MB per second of transferable changes. The resulting backlog grows about 15 MB per second at constant rates. The nominal finish time then fails to include catch-up. Reduce the copy rate, pause the job during peaks, or provision verified spare capacity. Add a stop rule for query latency, blocked transactions, replica lag, and retention volume. Verify what the stop cancels and check for background work that continues after the runner exits.</p>
 <h2 id="treat-the-write-switch-as-a-sequence-of-durable-milestones"><a class="h-anchor" href="#treat-the-write-switch-as-a-sequence-of-durable-milestones" aria-hidden="true" tabindex="-1">#</a>Treat the write switch as a sequence of durable milestones</h2>
 <p>Make the decision conditions visible to operators. Stop or drain the old writers, persist their final durable position, wait until the target can prove it applied the required changes, run approved reconciliation, and transfer write authority. Verify a new transaction with a traceable test key through the real consumer path before opening the whole cohort. Confirm behavior of lingering connection pools, asynchronous jobs, and scheduled exporters. A connection string change does not revoke old permissions or terminate every existing session. Give one person control of the transition and make each stage report its actual result instead of returning unchecked success when a request to change state is accepted.</p>
-<p>Native PostgreSQL logical replication has version-specific restrictions. For PostgreSQL 18, schema changes and sequence state need separate handling. Record which schema definition and publication filters were used, and verify the affected sequence values before new inserts use them. In a cross-engine migration, test the exact comparison and sorting rules the application relies on, especially decimals, padded text, datetime precision, and collation. A successful sample import does not demonstrate equivalence for dates during a timezone transition or a historical identifier format. Keep examples of known differences and decide which transformations are acceptable before the cutover window opens.</p>
+<p>Native PostgreSQL logical replication has version-specific restrictions. In PostgreSQL 18 and earlier, schema changes and sequence values both need separate handling. <a href="https://www.postgresql.org/about/news/postgresql-19-released-3449/" rel="noopener" target="_blank">PostgreSQL 19</a> can also publish sequence values. Record which schema definition and publication filters were used, and verify the affected sequence values before new inserts use them. In a cross-engine migration, test the exact comparison and sorting rules the application relies on, especially decimals, padded text, datetime precision, and collation. A successful sample import does not demonstrate equivalence for dates during a timezone transition or a historical identifier format. Keep examples of known differences and decide which transformations are acceptable before the cutover window opens.</p>
 <p class="depth-reading"><a href="/deep-dives/migration/cutover-replay-window/">Level 2 · Calculate how much replay time a cutover needs</a></p>
 <h2 id="separate-reversing-traffic-from-reversing-storage-effects"><a class="h-anchor" href="#separate-reversing-traffic-from-reversing-storage-effects" aria-hidden="true" tabindex="-1">#</a>Separate reversing traffic from reversing storage effects</h2>
 <p>Before the target accepts new writes, returning consumers to the existing authoritative source can be straightforward. After the first target-only commit, rollback may require preserving or replaying new results. A design does not get that property from a route flag. Decide how those new records, downstream effects, and idempotency keys would be returned to the old system or otherwise retained. A repair process that handles new rows but omits deletes or notifications can produce inconsistent outcomes even if all keys exist in both systems. Exercise a controlled revert after creating a small authorized set of representative operations and prove what customers would observe.</p>
@@ -224,7 +224,7 @@ FROM orders;
     <h2 id="worked-example">Worked example</h2>
     <p class="case-notice">This scenario and its results are illustrative.</p>
     
-    <p>Load a baseline snapshot, replicate later changes, and test both update and delete behaviour. Rehearse switching the single writer after lag and integrity gates hold.</p>
+    <p>Load a baseline snapshot, replicate later changes, and test both update and delete behavior. Rehearse switching the single writer after lag and integrity gates hold.</p>
     <figure class="delivery-flow">
     <figcaption>Execution sequence</figcaption>
     <ol><li>Snapshot</li><li>Apply change stream</li><li>Confirm keys and totals</li><li>Switch writer</li></ol>
@@ -253,7 +253,7 @@ FROM orders;
   <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
   <ul>
     <li><a href="https://www.postgresql.org/docs/current/logical-replication-restrictions.html" rel="noopener" target="_blank">PostgreSQL · Logical replication restrictions</a><span>What a cutover still needs to do separately, including DDL and sequences.</span></li>
-    <li><a href="https://www.postgresql.org/docs/current/" rel="noopener" target="_blank">PostgreSQL documentation</a><span>Configuration and planner behaviour.</span></li>
+    <li><a href="https://www.postgresql.org/docs/current/" rel="noopener" target="_blank">PostgreSQL documentation</a><span>Configuration and planner behavior.</span></li>
   </ul>
 </aside>
 <nav class="series-box" aria-label="Study paths">
@@ -357,7 +357,7 @@ FROM orders;
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

@@ -61,7 +61,7 @@ Compare the full modeled cost with implementation and operation effort. Some rou
 
 ### Figure methodology
 
-Synthetic rate $0.04/GB. Original 12,000 GB costs $480;20% repeated bytes add 2,400 GB and $96. Total $576. Provider-specific tiers, processing charges and taxes are excluded.
+Synthetic rate $0.04/GB. Original 12,000 GB costs $480; 20% repeated bytes add 2,400 GB and $96. Total $576. Provider-specific tiers, processing charges and taxes are excluded.
 
 | Worked observation | USD |
 | --- | ---: |

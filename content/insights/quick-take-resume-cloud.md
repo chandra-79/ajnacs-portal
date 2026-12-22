@@ -16,7 +16,7 @@ These two categories overlap, but they are not the same.
 
 ## Why the gap exists
 
-Cloud providers have hundreds of services. Most engineers encounter them through documentation, certification prep, and conference content — which disproportionately covers the services that are new, interesting, and heavily promoted. The services that are boring, stable, and genuinely excellent — SQS, CloudWatch Logs, RDS, S3 — get less coverage because they do not generate blog posts.
+Cloud providers have hundreds of services. Most engineers encounter them through documentation, certification prep, and conference content, which disproportionately covers the services that are new, interesting, and heavily promoted. The services that are boring, stable, and genuinely excellent (SQS, CloudWatch Logs, RDS, S3) get less coverage because they do not generate blog posts.
 
 The services that generate blog posts and conference talks are the ones with interesting architectures, impressive benchmarks, and novel capabilities. Some of them also have significant operational rough edges that you discover after you have committed to them in production.
 

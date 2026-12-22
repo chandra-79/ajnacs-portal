@@ -1,6 +1,6 @@
 ---
 title: "Ethernet vs. InfiniBand for AI Training: Why the Network Fabric Matters More Than You Think"
-description: "Most AI infrastructure decisions focus on GPUs and storage. Network fabric is the variable that determines whether your training cluster runs at 90% efficiency or 40%."
+description: "Most AI infrastructure decisions focus on GPUs and storage. The network fabric also decides how much of that hardware does useful work."
 date: 2025-03-25
 tags: ["Systems", "Enterprise AI", "Infrastructure"]
 format: article
@@ -14,7 +14,7 @@ Measure the application's step time and a representative collective with the sam
 
 ## Why the traffic estimate matters
 
-A conventional ring AllReduce with N ranks and a gradient buffer of S bytes per rank sends about 2(N−1)S/N per rank, with comparable receives. One rank follows the ring's neighbour exchanges. This estimate assumes that each rank participates with the full buffer. Sharded state, hierarchical algorithms, gradient bucketing and multiple ranks per host change the bytes crossing each NIC.
+A conventional ring AllReduce with N ranks and a gradient buffer of S bytes per rank sends about 2(N−1)S/N per rank, with comparable receives. One rank follows the ring's neighbor exchanges. This estimate assumes that each rank participates with the full buffer. Sharded state, hierarchical algorithms, gradient bucketing and multiple ranks per host change the bytes crossing each NIC.
 
 At 128 ranks, a hypothetical 400 GB full buffer on each rank gives about 794 GB sent per rank per collective. Dividing the full buffer by 128 would describe a different assumption about data ownership. Specify the placement and the collective before estimating traffic on a host link.
 
@@ -34,7 +34,7 @@ Capture instance types, host count, accelerators per host, network interfaces, p
 
 For a purchasing decision, divide the total cost of the experiment by training steps that meet the same correctness checks, with a separately reported startup and recovery allowance. Repeat with expected contention and a documented failure rehearsal. Keep cost and time in separate rows so a faster but more expensive run does not read like an automatic saving. Publish the command configuration and raw timing summary beside the comparison so a later driver or collective release can be checked against the same workload.
 
-Record firmware and host driver versions along with switch configuration because a later software change can affect which path the benchmark actually uses.
+Record firmware and host driver versions along with switch configuration because a later software change can affect which path the benchmark uses.
 
 ## Sources
 

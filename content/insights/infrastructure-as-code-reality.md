@@ -13,7 +13,7 @@ The gap between IaC adoption and infrastructure control is typically filled by: 
 
 Resources created outside IaC workflows accumulate for understandable reasons. A team needs to debug a production issue quickly and creates a temporary resource through the console. The temporary resource becomes permanent because it is load-bearing before anyone notices. There is no IaC definition for it. The next Terraform plan cannot account for it. An audit finds infrastructure that exists in no code repository.
 
-Drift occurs when cloud APIs are called directly — through the console, through CLI commands, through other automation — after the IaC state was last applied. Terraform's `plan` command detects drift; it does not prevent it. Drift detection requires running plans on a schedule and alerting on differences, not only on the deployment path.
+Drift occurs when cloud APIs are called directly (through the console, through CLI commands, through other automation) after the IaC state was last applied. Terraform's `plan` command detects drift; it does not prevent it. Drift detection requires running plans on a schedule and alerting on differences, not only on the deployment path.
 
 The complete picture: IaC policy checks can reject changes through the enforced pipeline; cloud-side access controls and inventory remain necessary for changes through other paths. Drift detection on a daily schedule surfaces out-of-band changes. Console access restrictions require justification for break-glass scenarios. Import coverage brings historical clickops resources into managed state. These four together produce infrastructure control. IaC tooling alone produces infrastructure visibility, which is valuable but different.
 

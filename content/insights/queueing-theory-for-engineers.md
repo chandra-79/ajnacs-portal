@@ -1,5 +1,5 @@
 ---
-title: "Queueing Theory for Engineers: How Utilisation and Variability Shape Waits"
+title: "Queueing Theory for Engineers: How Utilization and Variability Shape Waits"
 description: "Little's Law, the utilization-latency curve, and variability's tax — the three results that explain most capacity mysteries, from connection pools to on-call load. No calculus required, just the intuitions that make systems behavior predictable."
 date: 2026-02-03
 tags: ["Performance", "Capacity Planning", "Reliability", "Distributed Systems", "Architecture"]
@@ -18,13 +18,13 @@ There's a small body of mathematics that explains a remarkable share of producti
 
 **Little’s Law is L = λW.** In a stable system with consistent boundaries, the long-run average number of items equals throughput times mean time in that system. If 200 requests each hold a connection for 50 ms on average, the mean number of held connections is ten. This says little about the peak or percentiles. When comparing a backlog and its drain rate, subtract new arrivals from service capacity and check whether the assumed rates are stable.
 
-## How utilisation changes waiting time
+## How utilization changes waiting time
 
-For an M/M/1 queue with Poisson arrivals, exponential service times, and one server, let λ be arrival rate, μ service rate, and ρ = λ/μ. Expected time in the system is 1/(μ−λ), while expected queue wait is ρ/(μ−λ). With service capacity fixed, increasing utilisation from 80% to 90% doubles the first time and multiplies queue wait by 2.25. Measure arrival bursts and service variability instead of using 80% as a universal operating threshold.
+For an M/M/1 queue with Poisson arrivals, exponential service times, and one server, let λ be arrival rate, μ service rate, and ρ = λ/μ. Expected time in the system is 1/(μ−λ), while expected queue wait is ρ/(μ−λ). With service capacity fixed, increasing utilization from 80% to 90% doubles the first time and multiplies queue wait by 2.25. Measure arrival bursts and service variability instead of using 80% as a universal operating threshold.
 
 ## Variability: the tax nobody budgets
 
-In an M/G/1 queue, the Pollaczek–Khinchine result relates mean wait to the second moment of service time under Poisson arrivals. Kingman’s approximation also accounts for variability in arrivals in a single-server model. This helps explain why separating short and long jobs or staggering bulk work can change tail behaviour, even when average traffic stays the same. Use [Bertsekas and Gallager, Data Networks, queueing chapter](https://web.mit.edu/dimitrib/www/Queueing_Data_Nets.pdf) for the models and their conditions.
+In an M/G/1 queue, the Pollaczek–Khinchine result relates mean wait to the second moment of service time under Poisson arrivals. Kingman’s approximation also accounts for variability in arrivals in a single-server model. This helps explain why separating short and long jobs or staggering bulk work can change tail behavior, even when average traffic stays the same. Use [Bertsekas and Gallager, Data Networks, queueing chapter](https://web.mit.edu/dimitrib/www/Queueing_Data_Nets.pdf) for the models and their conditions.
 
 ## The composite intuitions
 
@@ -54,4 +54,4 @@ A simple alternative reserves a second worker for exports and schedules previews
 
 Use a representative fixed arrival trace, including particular periods that created long waits. Measure what happened to every scheduled request. If your generator waits for the system to answer before scheduling another arrival, stalls reduce offered load and hide how much the queue would have accumulated. Contrast an arrival-driven run with a fixed-concurrency run when both reflect real clients. Record whichever model you used and include generator-side missed starts as a separate outcome. The [k6 documentation on open and closed models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/) describes the distinction.
 
-Hold arrival rate, work mix, and retry behaviour constant while comparing policies. Watch completion rate, age of the oldest eligible work, deadlines exceeded, and queue delay by class. Set the queue limit so an accepted item has a realistic chance of finishing before its deadline. A queue sized exclusively by available memory can hold orders of magnitude more work than the latency objective permits. For a first deployment, alert before the oldest item consumes its time budget and document who can pause producers or redirect an isolated class of work.
+Hold arrival rate, work mix, and retry behavior constant while comparing policies. Watch completion rate, age of the oldest eligible work, deadlines exceeded, and queue delay by class. Set the queue limit so an accepted item has a realistic chance of finishing before its deadline. A queue sized exclusively by available memory can hold orders of magnitude more work than the latency objective permits. For a first deployment, alert before the oldest item consumes its time budget and document who can pause producers or redirect an isolated class of work.

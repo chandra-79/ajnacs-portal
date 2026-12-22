@@ -6,7 +6,7 @@ tags: ["Engineering Leadership"]
 format: article
 ---
 
-Engineers are measured on what they build. The conversation that happens before the building — clarifying requirements, aligning on approach, surfacing assumptions, agreeing on what done looks like — produces no measurable output. It does not show up in velocity. It does not ship features.
+Engineers are measured on what they build. The conversation that happens before the building (clarifying requirements, aligning on approach, surfacing assumptions, agreeing on what done looks like) produces no measurable output. It does not show up in velocity. It does not ship features.
 
 It also determines whether the feature that gets built is the right one.
 

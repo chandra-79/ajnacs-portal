@@ -16,7 +16,7 @@ This is a practical form of judgment rather than a display of confidence. A pers
 
 Consider a hypothetical team deciding whether to change an onboarding process. It knows that several users asked for help at one stage. It assumes that the instructions are the main cause. It does not yet know whether the problem affects most users or a particular group. These statements should not be blended into a single claim that the process is broken because the documentation is poor.
 
-Write observations, interpretations, and open questions separately. An observation is what was actually seen or recorded. An interpretation explains what it might mean. An open question identifies information that could alter that explanation. The categories are not a philosophical exercise. They show where a small investigation might change the decision and where additional discussion would merely repeat what is already known.
+Write observations, interpretations, and open questions separately. An observation is what was seen or recorded. An interpretation explains what it might mean. An open question identifies information that could alter that explanation. The categories are not a philosophical exercise. They show where a small investigation might change the decision and where additional discussion would merely repeat what is already known.
 
 Some assumptions are more important than others. A minor estimate may have little effect on the choice. An assumption about whether a change is reversible may determine the whole plan. Focus attention on assumptions that could lead to a different action if they were false. This helps avoid spending time refining details while leaving the decisive uncertainty unexamined.
 
@@ -24,7 +24,7 @@ It can be useful to ask someone who was not involved to read the map. They may n
 
 ## Match the action to the cost of being wrong
 
-A reversible experiment allows a different posture from a commitment that changes many people's work or removes an important option. The distinction is not perfectly binary. Reversal may be technically possible but socially expensive, or it may restore the configuration without undoing its consequences. Describe what reversing would actually require rather than simply labeling the decision reversible.
+A reversible experiment allows a different posture from a commitment that changes many people's work or removes an important option. The distinction is not perfectly binary. Reversal may be technically possible but socially expensive, or it may restore the configuration without undoing its consequences. Describe what reversing would require rather than simply labeling the decision reversible.
 
 For the hypothetical onboarding problem, a small revision tested with a few willing readers may reveal useful information at modest cost. Replacing the entire process across all teams creates a broader commitment. The smaller action is not automatically superior; it may fail to test an important interaction. The point is to choose an action whose scale fits the evidence needed and the consequences involved.
 

@@ -18,13 +18,13 @@ The quality of retrieval is determined largely by how you chunk documents. The g
 
 **Fixed-size chunking** (512 tokens, 50-token overlap) is the simplest approach and works reasonably well for uniform prose. Overlap can reduce boundary losses but does not guarantee that every needed relationship is preserved.
 
-**Semantic chunking** splits on natural semantic boundaries — paragraphs, sections, sentences that end a complete thought — rather than at a fixed token count. Better for documents with clear structure (technical documentation, legal contracts, policy documents).
+**Semantic chunking** splits on natural semantic boundaries (paragraphs, sections, sentences that end a complete thought) rather than at a fixed token count. Better for documents with clear structure (technical documentation, legal contracts, policy documents).
 
 **Hierarchical chunking** maintains both small chunks (for precise retrieval) and larger parent chunks (for context in the answer). Retrieve small chunks; return the parent chunk to the LLM. This is sometimes called the "small-to-big" retrieval pattern.
 
 **Structured document handling**: PDFs are not uniformly text. Tables, figures, headers, and footnotes need explicit handling. A PDF chunker that preserves table structure (rather than rendering it as text and losing the relational structure) produces significantly better retrieval quality for documents with tabular data.
 
-For each chunk, store rich metadata: source document, page number, section heading, document type, last updated date. Metadata filtering — "retrieve only from documents updated in the last 6 months" — requires this metadata to be stored alongside the embedding.
+For each chunk, store rich metadata: source document, page number, section heading, document type, last updated date. Metadata filtering ("retrieve only from documents updated in the last 6 months") requires this metadata to be stored alongside the embedding.
 
 ## Embedding: model selection and fine-tuning
 
@@ -32,13 +32,13 @@ The embedding model converts text to a vector representation. The quality of the
 
 Choose an embedding model by evaluating the corpus language, terminology, access filters and deployment constraints. A published benchmark is a starting point, not proof of performance on internal questions.
 
-For domain-specific content (legal documents, medical records, financial filings), fine-tuning an embedding model can improve retrieval quality when representative labelled pairs support it. The fine-tuning dataset: pairs of (query, relevant document chunk) and (query, irrelevant chunk) — positive and negative pairs that teach the model what "semantically similar" means in your domain.
+For domain-specific content (legal documents, medical records, financial filings), fine-tuning an embedding model can improve retrieval quality when representative labeled pairs support it. The fine-tuning dataset: pairs of (query, relevant document chunk) and (query, irrelevant chunk) — positive and negative pairs that teach the model what "semantically similar" means in your domain.
 
 **Embedding dimensions**: dimension affects storage and computation; higher dimension does not by itself guarantee better task quality. Some embedding models are trained to support reduced-dimensional representations, including Matryoshka-style approaches. Verify support and compare retrieval quality, storage and latency at each chosen dimension; arbitrary truncation of an embedding is not the same technique.
 
 ## Vector database and retrieval
 
-**ANN (Approximate Nearest Neighbour) search** is what vector databases do: given a query vector, find the K most similar vectors. The approximate part is important — exact nearest neighbour search at scale is computationally expensive; ANN algorithms (HNSW, IVF-PQ) trade a small accuracy cost for large speed gains.
+**ANN (Approximate Nearest Neighbor) search** is what vector databases do: given a query vector, find the K most similar vectors. The approximate part is important — exact nearest neighbor search at scale is computationally expensive; ANN algorithms (HNSW, IVF-PQ) trade a small accuracy cost for large speed gains.
 
 Compare retrieval stores on filtering correctness, update visibility, recovery, latency and operational ownership.
 
@@ -46,14 +46,14 @@ Compare retrieval stores on filtering correctness, update visibility, recovery, 
 
 ## Reranking: the step that most demos skip
 
-The top-K results from vector search are retrieved by embedding similarity, which is a proxy for relevance — not a direct measure. A reranker scores the actual query-document pair using a more expensive cross-encoder model that can consider both the query and the document together.
+The top-K results from vector search are retrieved by embedding similarity, which is a proxy for relevance, not a direct measure. A reranker scores the actual query-document pair using a more expensive cross-encoder model that can consider both the query and the document together.
 
 The typical pattern:
 1. Vector search retrieves top 20 candidates (cheap, fast)
 2. Reranker scores each of the 20 candidates against the query (expensive, slower)
 3. Top 5 reranked results are passed to the LLM
 
-Reranking adds workload-dependent latency and may improve answer quality by filtering out chunks that are topically related to the query but don't actually answer it.
+Reranking adds workload-dependent latency and may improve answer quality by filtering out chunks that are topically related to the query but don't answer it.
 
 Cohere Rerank, `cross-encoder/ms-marco-MiniLM-L-6-v2` (open source), and Jina Reranker are common options.
 
@@ -93,7 +93,7 @@ Consider a synthetic benchmark of 200 queries. For each query, an exact-search b
 
 The chart displays reference-neighbor recovery counts of 170, 190 and 200. Their recall values are 85%, 95% and 100% against this exact-neighbor reference. Moving from the fast to thorough setting gains twenty recovered neighbors, or ten percentage points, for fifteen additional milliseconds in the invented median timing. The chart does not plot latency because mixing milliseconds and query counts on one scale would be misleading.
 
-This is not answer relevance. The nearest vector can still point to an unhelpful passage, and the exact-search reference itself is not a human relevance judgment. Evaluate semantic usefulness with independently labelled evidence after measuring approximate-index recall. Keeping these two evaluations separate prevents a system with perfect nearest-neighbor recovery from being mistaken for a perfect knowledge assistant.
+This is not answer relevance. The nearest vector can still point to an unhelpful passage, and the exact-search reference itself is not a human relevance judgment. Evaluate semantic usefulness with independently labeled evidence after measuring approximate-index recall. Keeping these two evaluations separate prevents a system with perfect nearest-neighbor recovery from being mistaken for a perfect knowledge assistant.
 
 The timings and counts are hypothetical. A reproducible real benchmark would publish corpus size, vector dimension, index parameters, filter selectivity, hardware, cache state and request concurrency. Report tail latency and failures as well as medians. A low median under an unloaded test says little about a busy service with restrictive tenant filters.
 
@@ -107,7 +107,7 @@ Reranking adds another dependency and an opportunity for failure. Define whether
 
 ## Calibrate abstention rather than trusting a similarity score
 
-Similarity scores depend on the embedding model, normalization and retrieval method. A fixed threshold copied from another system has no universal interpretation as confidence. Use labelled answerable and unanswerable questions to evaluate the relationship between score, evidence sufficiency and answer correctness. A high score can reflect topical similarity without the required fact.
+Similarity scores depend on the embedding model, normalization and retrieval method. A fixed threshold copied from another system has no universal interpretation as confidence. Use labeled answerable and unanswerable questions to evaluate the relationship between score, evidence sufficiency and answer correctness. A high score can reflect topical similarity without the required fact.
 
 Separate no evidence, conflicting evidence and inaccessible evidence. These states should produce different explanations or next steps where appropriate. Do not reveal restricted document details when explaining an access-limited result. A safe response can state that the available authorized sources are insufficient without confirming the existence of a hidden record.
 

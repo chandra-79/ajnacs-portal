@@ -68,7 +68,7 @@ For a fictional shipment event, define order_id as a nonempty string, amount_min
 A minimal local fixture can express the rule directly:
 
 ```python
-ALLOWED = {"pending", "confirmed", "shipped", "cancelled"}
+ALLOWED = {"pending", "confirmed", "shipped", "canceled"}
 
 def errors(row):
     found = []
@@ -117,7 +117,7 @@ Communicate how existing data is corrected. A producer fix affects future events
 
 ### Figure methodology
 
-Synthetic 2,000-event batch with disjoint failure sets.60 events are quarantined and 1,940 pass:97% pass rate for these checks. Real per-rule failures may overlap; count distinct rejected identities before summing.
+Synthetic 2,000-event batch with disjoint failure sets. 60 events are quarantined and 1,940 pass: 97% pass rate for these checks. Real per-rule failures may overlap; count distinct rejected identities before summing.
 
 | Worked observation | events |
 | --- | ---: |

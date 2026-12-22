@@ -137,7 +137,7 @@ cat /proc/net/dev   # per-interface packet/error counts
 
 ## Common Network Patterns in Cloud Environments
 
-**Timeouts that do not match expectations**: a client library may have separate connection, pool, read and total-operation limits. Kernel retransmission behaviour does not replace those limits. Verify which stage the configured timeout covers and test cancellation and cleanup.
+**Timeouts that do not match expectations**: a client library may have separate connection, pool, read and total-operation limits. Kernel retransmission behavior does not replace those limits. Verify which stage the configured timeout covers and test cancellation and cleanup.
 
 **High TIME_WAIT counts**: TIME_WAIT normally protects a closed connection from delayed segments and supports reliable termination. Which endpoint enters it depends on the close sequence. Investigate connection turnover and pool reuse; do not use `SO_REUSEPORT` as an outbound TIME_WAIT fix.
 
@@ -167,7 +167,7 @@ A deadline bounds how long the caller is willing to wait for an operation. TCP k
 
 Set connection, pool-acquisition, and read/write limits according to the library's semantics, then enforce the total operation budget. Propagate cancellation where supported and make cleanup release connections. A sequence of individually acceptable stages can still exceed an end-to-end deadline. Retrying also consumes that deadline and can amplify load during an outage.
 
-`SO_REUSEPORT` concerns binding multiple sockets to a local address and port under supported conditions. It is not a general solution to outbound connection churn or TIME_WAIT accumulation. Investigate connection reuse, pool limits, destination patterns, ephemeral-port usage, and proxy behaviour before altering kernel settings. A large TIME_WAIT count can be normal for the workload.
+`SO_REUSEPORT` concerns binding multiple sockets to a local address and port under supported conditions. It is not a general solution to outbound connection churn or TIME_WAIT accumulation. Investigate connection reuse, pool limits, destination patterns, ephemeral-port usage, and proxy behavior before altering kernel settings. A large TIME_WAIT count can be normal for the workload.
 
 ## A local diagnostic lab
 
@@ -175,7 +175,7 @@ Run a small test server on loopback or in an isolated network namespace. Use syn
 
 Inspect sockets during the delayed case and identify the owning process. Capture only the local test traffic if packet inspection is needed, with a narrow filter and short duration. Packet captures can contain credentials and personal data; use synthetic content and retain only the evidence necessary for the exercise. An encrypted capture can still reveal timing and connection metadata without exposing application plaintext.
 
-For DNS, compare the resolver actually used by the application with a direct diagnostic query. Search domains, local caches, split-horizon configuration, and library behaviour can differ. Sending an internal hostname to a public resolver may both fail to reproduce the issue and disclose an internal name. Use the approved resolver for the environment.
+For DNS, compare the resolver used by the application with a direct diagnostic query. Search domains, local caches, split-horizon configuration, and library behavior can differ. Sending an internal hostname to a public resolver may both fail to reproduce the issue and disclose an internal name. Use the approved resolver for the environment.
 
 Write the incident finding as a falsifiable statement: requests waited in the local connection pool, the peer accepted TCP but delayed the response, or resolution returned a cached negative result. Include timestamps, the affected address family, client configuration, and relevant limits. This is stronger evidence than describing the network as slow, and it gives application and network owners a shared starting point.
 

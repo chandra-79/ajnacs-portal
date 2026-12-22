@@ -6,7 +6,7 @@ tags: ["Java", "JVM", "Performance", "Cloud Architecture"]
 format: article
 ---
 
-JVM tuning has a reputation problem: it's either treated as dark magic requiring a specialist with a beard, or dismissed entirely because "the defaults are fine now." Both takes are wrong. The defaults *are* dramatically better than a decade ago — and a handful of deliberate decisions still separate services that hum from services that page you.
+JVM tuning has a reputation problem: it's either treated as dark magic requiring a specialist with a beard, or dismissed entirely because "the defaults are fine now." Both takes are wrong. The defaults *are* dramatically better than a decade ago, and a handful of deliberate decisions still separate services that hum from services that page you.
 
 Here's the 2026 version of what's worth knowing, for engineers running Java services on JDK 17/21+ in containers and clouds.
 
@@ -64,13 +64,13 @@ Three shifts worth internalizing if your mental model dates from JDK 8:
 
 **Virtual threads (JDK 21) change thread math, not heap math.** You'll stop tuning thread pool sizes for I/O-bound services, and thread-stack memory pressure eases. Allocation and GC behavior stay the same — a million virtual threads all allocating still feed the same collector.
 
-**Compact object headers (JDK 24+, `-XX:+UseCompactObjectHeaders`) shrink every object by 4–8 bytes.** For allocation-heavy services that's a real live-set reduction for one flag. Worth testing as it stabilizes in your JDK line.
+**Compact object headers cut the header from 12 bytes to 8 in the usual 64-bit configuration.** They were experimental in JDK 24, became a product option in JDK 25 ([JEP 519](https://openjdk.org/jeps/519), `-XX:+UseCompactObjectHeaders`) and are on by default in JDK 27. Alignment decides how much each object shrinks, so measure the live set on your own heap.
 
-**AOT/CDS advances (Project Leyden)** keep cutting startup and warmup — `-XX:CacheDataStore` style training runs matter for serverless and autoscaled fleets where cold JVMs meet traffic.
+**AOT/CDS advances (Project Leyden)** keep cutting startup and warmup — a training run with `-XX:AOTCacheOutput=app.aot`, then `-XX:AOTCache=app.aot` in production (JDK 25, [JEP 514](https://openjdk.org/jeps/514)), matters for serverless and autoscaled fleets where cold JVMs meet traffic.
 
 ## The discipline
 
-Every flag in production should have: a reason written down, a date, the JDK version it was tested on, and a benchmark result. Re-validate the whole set at every major JDK upgrade — collectors improve, and yesterday's workaround is tomorrow's regression. Tune one thing at a time against a load test that resembles production, and let the GC log — not the vibe — declare the winner.
+Every flag in production should have: a reason written down, a date, the JDK version it was tested on, and a benchmark result. Re-validate the whole set at every major JDK upgrade — collectors improve, and yesterday's workaround is tomorrow's regression. Tune one thing at a time against a load test that resembles production, and let the GC log, not the vibe, declare the winner.
 
 The JVM in 2026 is a superb piece of engineering that mostly tunes itself. Your job is to size it honestly, pick the collector that matches your latency contract, keep the observability flags on, and resist the urge to help it more than that.
 
@@ -84,7 +84,7 @@ Compare balanced initial and maximum heap settings against your deployment lifec
 
 ## Run a controlled comparison that reveals trade-offs
 
-Choose one dependent business metric and several explanatory signals. For a request service, the denominator might be accepted requests with valid outcomes, aligned to the same load window. Collect p50, p95, p99, errors and rate-limited requests, process CPU, scheduler delay, container throttling, collection activity, and memory high-water marks. Observe collection pause duration and the fraction of requests that actually intersect those events. Clock alignment matters. A graph with five-minute averages can hide a cluster of short pauses during a single high-load second.
+Choose one dependent business metric and several explanatory signals. For a request service, the denominator might be accepted requests with valid outcomes, aligned to the same load window. Collect p50, p95, p99, errors and rate-limited requests, process CPU, scheduler delay, container throttling, collection activity, and memory high-water marks. Observe collection pause duration and the fraction of requests that intersect those events. Clock alignment matters. A graph with five-minute averages can hide a cluster of short pauses during a single high-load second.
 
 Keep the data, runtime build, CPU budget, warm-up, workload generator, dependency state and deployment node class fixed. Run an A/B/A sequence where practical so you can tell a change from environmental drift. Save raw traces or representative histograms together with the tested flags and source revision. For important tail measurements, keep counts as well as quantiles so other reviewers can tell whether the p99 represents sufficient traffic. In a trial with only 200 requests, the top two observations can dominate that quantile.
 
@@ -106,4 +106,4 @@ Consider an illustrative collector change that reduces p99 from 180 to 140 milli
 
 Try production rollout first with a small comparable traffic cohort. Evaluate restart behavior and time until it handles normal load, particularly if images or runtime startup flags changed. Keep the previous container and its exact configuration available throughout the trial. Decide what triggers a reversal, who executes it, and how the service returns to the prior behavior. Mark the test invalid and repeat if infrastructure throttling or an upstream incident prevents a fair comparison. The next reader should be able to reconstruct the workload, reproduce the configuration, and explain why the chosen alternative fit the operational constraint.
 
-Where allocation rate is the suspect, follow the data path before attempting to tune it away. In a deliberately simplified request path, removing an 80 KiB temporary buffer at 500 requests per second avoids about 39 MiB of allocation per second if the same allocation occurs on every request. Verify that the object is actually allocated at run time by the deployed compiler and that the replacement does not create an equally large copy one layer later. Some optimizations lower allocation but retain a larger working set. Test both post-collection occupancy and request throughput before rolling out the change.
+Where allocation rate is the suspect, follow the data path before attempting to tune it away. In a deliberately simplified request path, removing an 80 KiB temporary buffer at 500 requests per second avoids about 39 MiB of allocation per second if the same allocation occurs on every request. Verify that the object is allocated at run time by the deployed compiler and that the replacement does not create an equally large copy one layer later. Some optimizations lower allocation but retain a larger working set. Test both post-collection occupancy and request throughput before rolling out the change.

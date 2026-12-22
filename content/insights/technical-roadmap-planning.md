@@ -51,7 +51,7 @@ The quarterly review is the most important. A roadmap that is updated annually a
 
 Roadmaps are also a communication tool. Engineering should be able to say: here is what we plan to work on, here is why each item is prioritized, here is what we are trading off by not doing other things, here is what we need from other teams to succeed.
 
-The failure mode is when engineering builds the roadmap in isolation and presents it as a fait accompli. Stakeholder input — from product, finance, operations, and executive leadership — should shape the roadmap before it is finalized, not after. Involving stakeholders early can expose constraints and improve shared understanding.
+The failure mode is when engineering builds the roadmap in isolation and presents it as a fait accompli. Stakeholder input (from product, finance, operations, and executive leadership) should shape the roadmap before it is finalized, not after. Involving stakeholders early can expose constraints and improve shared understanding.
 
 *Building or overhauling your technical roadmap planning process? The structure and cadence that works depends significantly on organization size and maturity. [Happy to compare approaches.](/contact)*
 
@@ -73,7 +73,7 @@ Do not fill every remaining day automatically. If operational demand is uncertai
 
 ## Dependencies need owners and acceptance criteria
 
-A dependency such as “waiting for the data platform” is too vague to coordinate. Specify the deliverable, interface, responsible owner, needed date, and acceptance evidence. For example, a migration may require a tested export format and a reconciliation report, not merely a new storage bucket. The receiving team should agree that the delivered capability actually enables its work.
+A dependency such as “waiting for the data platform” is too vague to coordinate. Specify the deliverable, interface, responsible owner, needed date, and acceptance evidence. For example, a migration may require a tested export format and a reconciliation report, not merely a new storage bucket. The receiving team should agree that the delivered capability enables its work.
 
 Differentiate a hard dependency from a preference. Some work can start against a mock interface or a provisional contract; other work cannot proceed safely without a confirmed control. This distinction can create useful parallelism without pretending all tasks are independent. Record the rework risk introduced by proceeding on an assumption.
 

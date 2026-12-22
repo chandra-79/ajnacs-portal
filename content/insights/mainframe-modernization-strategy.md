@@ -1,5 +1,5 @@
 ---
-title: "Mainframe Modernisation: Preserve Behaviour and Prove the Cutover"
+title: "Mainframe Modernization: Preserve Behavior and Prove the Cutover"
 description: "Compare retention, rehosting and incremental replacement with explicit data semantics, reconciliation and retirement criteria."
 date: 2027-09-22
 tags: ["Legacy Modernization", "Mainframe", "Architecture", "Cloud Migration", "Technical Debt"]
@@ -10,9 +10,9 @@ The mainframe conversation in most enterprises oscillates between two fantasies:
 
 ## The option space, honestly priced
 
-**Do nothing deliberately** is a legitimate portfolio position for stable, low-change systems — *if* it's chosen with eyes open: the run-rate is known, but the option decays (the talent clock and the vendor-pricing ratchet both run regardless), so "later" must come with a trigger and a date, per the build-vs-buy revisit discipline. **Re-host/re-platform** (emulation or recompilation on x86/cloud — the COBOL runs, the LPAR doesn't) buys data-center exit and sometimes cost relief without touching logic — the classic timebox-friendly move for the deadline-driven tier, with the honest caveat that you've relocated the museum, not modernized it: the code, the skills gap, and the change-friction all survive the move intact (the rehost-preserves-your-problems truth from cloud-migration practice, at maximum strength). **Automated conversion** (for example COBOL-to-Java transpilation) may preserve legacy structure and requires functional, operational and maintainability validation of the generated result — legitimate as a *platform* exit when paired with a funded refactoring program, and a trap when sold as the destination (unmaintainable Java is not more modern than maintainable COBOL; the language was never the primary problem). **Progressive replacement** — the strangler discipline, applied at its hardest difficulty setting — is where durable value lives: capability by capability, new services built alongside, traffic and data ownership migrating incrementally with the facade-and-reconciliation machinery, the legacy shrinking rather than exploding. And **replace-with-product** applies to the subdomains that were never differentiating (the core-vs-context filter: the bespoke payroll from 1987 is a product purchase wearing archaeology).
+**Do nothing deliberately** is a legitimate portfolio position for stable, low-change systems — *if* it's chosen with eyes open: the run-rate is known, but the option decays (the talent clock and the vendor-pricing ratchet both run regardless), so "later" must come with a trigger and a date, per the build-vs-buy revisit discipline. **Re-host/re-platform** (emulation or recompilation on x86/cloud — the COBOL runs, the LPAR doesn't) buys data-center exit and sometimes cost relief without touching logic — the classic timebox-friendly move for the deadline-driven tier, with the honest caveat that you've relocated the museum, not modernized it: the code, the skills gap, and the change-friction all survive the move intact (the rehost-preserves-your-problems truth from cloud-migration practice, at maximum strength). **Automated conversion** (for example COBOL-to-Java transpilation) may preserve legacy structure and requires functional, operational and maintainability validation of the generated result — legitimate as a *platform* exit when paired with a funded refactoring program, and a trap when sold as the destination (unmaintainable Java is not more modern than maintainable COBOL; the language was never the primary problem). **Progressive replacement** (the strangler discipline, applied at its hardest difficulty setting) is where durable value lives: capability by capability, new services built alongside, traffic and data ownership migrating incrementally with the facade-and-reconciliation machinery, the legacy shrinking rather than exploding. And **replace-with-product** applies to the subdomains that were never differentiating (the core-vs-context filter: the bespoke payroll from 1987 is a product purchase wearing archaeology).
 
-Real programs compose these per subdomain — rehost the stable bulk to stop the facility bleed, strangle the high-change core, buy the context — which is the same portfolio-sorting move as every migration discipline, applied to the estate's oldest layer.
+Real programs compose these per subdomain (rehost the stable bulk to stop the facility bleed, strangle the high-change core, buy the context) which is the same portfolio-sorting move as every migration discipline, applied to the estate's oldest layer.
 
 ## The two keys: data access and rule archaeology
 
@@ -22,15 +22,15 @@ Second, **the business rules are the asset and the risk**: decades of regulatory
 
 ## The program shape that survives
 
-The organizational findings, compressed: **fund it as a multi-year product program, not a project** (the strangler economics — visible burn-down of capabilities-remaining, retirement celebrated as the deliverable, the legacy-freeze governance with real teeth, because every new feature added to the mainframe during migration moves the finish line); **pair the generations deliberately** (the mainframe cohort's knowledge transfers through joint work on the migration itself — extraction, test-writing, parallel-run adjudication — not through documentation sprints; the apprenticeship framing from on-call practice, with a retirement deadline); **measure the honest metrics** (capacity consumption and actual cost against the relevant licensing model, capabilities and data ownership migrated, *and* the risk dials — bus-factor per subsystem, parallel-run agreement rates — because a program reporting only "services built" is measuring construction while the strangulation stalls); and **respect what the mainframe got right** — the batch-window disciplines, the transaction-integrity guarantees, the capacity predictability are properties the replacement must *match, prove, and monitor* (the parallel-run diff is also the new stack's audition, and it fails it more often than architecture decks admit). The estates that finish are the ones that treated fifty years of accumulated correctness as a specification to be extracted and verified — not as clutter to be swept away by the next diagram.
+The organizational findings, compressed: **fund it as a multi-year product program, not a project** (the strangler economics — visible burn-down of capabilities-remaining, retirement celebrated as the deliverable, the legacy-freeze governance with real teeth, because every new feature added to the mainframe during migration moves the finish line); **pair the generations deliberately** (the mainframe cohort's knowledge transfers through joint work on the migration itself — extraction, test-writing, parallel-run adjudication — not through documentation sprints; the apprenticeship framing from on-call practice, with a retirement deadline); **measure the honest metrics** (capacity consumption and actual cost against the relevant licensing model, capabilities and data ownership migrated, *and* the risk dials — bus-factor per subsystem, parallel-run agreement rates — because a program reporting only "services built" is measuring construction while the strangulation stalls); and **respect what the mainframe got right** — the batch-window disciplines, the transaction-integrity guarantees, the capacity predictability are properties the replacement must *match, prove, and monitor* (the parallel-run diff is also the new stack's audition, and it fails it more often than architecture decks admit). The estates that finish are the ones that treated fifty years of accumulated correctness as a specification to be extracted and verified, not as clutter to be swept away by the next diagram.
 
 ## Inventory the operational contract before the code
 
 For a fictional claims-processing system, the visible application is only part of the migration. Batch schedules, file arrivals, transaction interfaces, operator procedures, access controls, reconciliation reports, and downstream extracts all contribute to the outcome. A program that produces the same screen but misses a nightly settlement file is not equivalent.
 
-Build a capability inventory with owner, business calendar, input sources, outputs, data authority, recovery objective, and downstream consumers. Include infrequent paths such as month-end, year-end, backdated corrections, and exceptional reversals. A sample drawn only from an ordinary weekday can miss precisely the behaviours that make a replacement risky.
+Build a capability inventory with owner, business calendar, input sources, outputs, data authority, recovery objective, and downstream consumers. Include infrequent paths such as month-end, year-end, backdated corrections, and exceptional reversals. A sample drawn only from an ordinary weekday can miss precisely the behaviors that make a replacement risky.
 
-Treat retaining the current platform as an option to evaluate, not a failure to modernise. Improving interfaces, testing, observability, deployment, or staffing can produce value without changing the execution platform. Likewise, a rehost can be useful when its goal is explicit. Compare options against the actual constraint rather than assuming a language or hosting change is inherently better.
+Treat retaining the current platform as an option to evaluate, not a failure to modernize. Improving interfaces, testing, observability, deployment, or staffing can produce value without changing the execution platform. Likewise, a rehost can be useful when its goal is explicit. Compare options against the actual constraint rather than assuming a language or hosting change is inherently better.
 
 ## A hypothetical reconciliation result
 
@@ -38,7 +38,7 @@ Suppose a controlled parallel run processes 10,000 synthetic claims through old 
 
 The overall agreement rate is 99.4%, but that percentage does not establish readiness. One mismatch affecting a legally significant amount or an irreversible action may matter more than many harmless formatting differences. Classify discrepancies by consequence and resolve them against the intended business rule, not by choosing whichever output makes the agreement rate higher.
 
-These numbers are invented for the exercise. A real methodology should publish the sample construction, input period, transformation rules, excluded fields, comparison tolerance, and discrepancy adjudication. If production-derived data is necessary, apply the organisation's approved privacy and access controls; synthetic fixtures are preferable for public runnable examples.
+These numbers are invented for the exercise. A real methodology should publish the sample construction, input period, transformation rules, excluded fields, comparison tolerance, and discrepancy adjudication. If production-derived data is necessary, apply the organization's approved privacy and access controls; synthetic fixtures are preferable for public runnable examples.
 
 ## Preserve representation semantics
 
@@ -46,7 +46,7 @@ Legacy data can encode numbers and characters differently from the target system
 
 A decimal field with two implied fractional digits is not interchangeable with a binary floating-point value without considering rounding and range. Test negative values, zero, maximum values, invalid encodings, and overflow. Keep input and output examples at the byte and business-value levels where needed to verify the converter.
 
-Character conversion can change sort order, comparison behaviour, and identifiers. A target system using Unicode collation may order values differently from an EBCDIC-based process. If the business workflow depends on that order, preserve or deliberately redefine it with tests. A successful text decode is only the beginning of semantic compatibility.
+Character conversion can change sort order, comparison behavior, and identifiers. A target system using Unicode collation may order values differently from an EBCDIC-based process. If the business workflow depends on that order, preserve or deliberately redefine it with tests. A successful text decode is only the beginning of semantic compatibility.
 
 ## Separate replay from side effects
 
@@ -54,7 +54,7 @@ A parallel calculation should not send duplicate statements, payments, or extern
 
 Nondeterministic values need a policy. Timestamps, generated identifiers, and external reference lookups can differ even when the core calculation is correct. Freeze or capture the relevant inputs for the comparison, and define which fields are compared exactly. Do not broadly ignore differences merely to make a test green; every exclusion should have a reason.
 
-Historical behaviour can contain defects. Characterisation tests reveal what the old system does, but the migration still needs business owners to decide whether a surprising result is required compatibility or a bug to correct. Record that decision and, when behaviour changes intentionally, test the new rule separately from the equivalence check.
+Historical behavior can contain defects. Characterization tests reveal what the old system does, but the migration still needs business owners to decide whether a surprising result is required compatibility or a bug to correct. Record that decision and, when behavior changes intentionally, test the new rule separately from the equivalence check.
 
 ## Plan data ownership during coexistence
 
@@ -62,7 +62,7 @@ Change-data capture can support read-side projections, but it has source-specifi
 
 Avoid uncontrolled dual writing. If both systems can update the same business record, define conflict resolution and authority explicitly. A phased cutover may move one capability or customer cohort at a time, but each record still needs a clear writer. Read traffic can often move before write authority, provided projection freshness and reconciliation are acceptable.
 
-A rollback after new writes is harder than routing traffic back. The previous system may not understand the new state or may be missing accepted transactions. Define the rollback window, reverse synchronisation if required, and the point beyond which recovery becomes a forward repair. Rehearse those transitions before the live cutover.
+A rollback after new writes is harder than routing traffic back. The previous system may not understand the new state or may be missing accepted transactions. Define the rollback window, reverse synchronization if required, and the point beyond which recovery becomes a forward repair. Rehearse those transitions before the live cutover.
 
 ## A capability-cutover worksheet
 
@@ -70,10 +70,10 @@ Choose one bounded capability and record its acceptance fixtures, comparison rul
 
 Track progress as obligations retired: old callers removed, data authority transferred, batch jobs disabled, permissions revoked, and recovery procedures updated. New services built are useful intermediate outputs, but they do not prove the legacy dependency has gone away. Cost reduction may lag retirement because contracts and shared capacity do not always shrink one-for-one.
 
-Use automated analysis or AI assistance for draft inventories and explanations only with verification against source, runtime evidence, and expert review. Measure its contribution on a bounded task rather than assuming a universal acceleration factor. The migration succeeds when the replacement's behaviour and operations are supported by evidence and the remaining legacy responsibilities are explicit.
+Use automated analysis or AI assistance for draft inventories and explanations only with verification against source, runtime evidence, and expert review. Measure its contribution on a bounded task rather than assuming a universal acceleration factor. The migration succeeds when the replacement's behavior and operations are supported by evidence and the remaining legacy responsibilities are explicit.
 
 ## Further reading and source boundaries
 
-- [Martin Fowler: Strangler Fig modernisation](https://martinfowler.com/bliki/StranglerFigApplication.html)
+- [Martin Fowler: Strangler Fig modernization](https://martinfowler.com/bliki/StranglerFigApplication.html)
 - [IBM: COBOL numeric storage](https://www.ibm.com/docs/en/cobol-zos/6.4.0?topic=arithmetic-controlling-how-numeric-data-is-stored)
 - [IBM: EBCDIC character-set considerations](https://www.ibm.com/docs/en/zos-basic-skills?topic=mainframe-ebcdic-character-set)

@@ -2,7 +2,7 @@
 title: "From Showback to Chargeback: Building a Cloud Cost Ownership Model That Sticks"
 description: "Showback tells teams what they spend. Chargeback makes them accountable for it. The gap between the two is cultural as much as technical — here's how to bridge it without creating finance theater."
 date: 2026-10-23
-tags: ["FinOps", "Cost Optimisation", "Engineering Leadership"]
+tags: ["FinOps", "Cost Optimization", "Engineering Leadership"]
 series: "FinOps from Zero to Production"
 seriesOrder: 5
 format: article
@@ -24,7 +24,7 @@ Further reading: [FinOps Foundation, State of FinOps 2026](https://data.finops.o
 
 ## Why showback often fails to change behavior
 
-Showback gives teams information. It doesn't give them authority or accountability. The missing element: a connection between the cost data and something a team lead actually controls.
+Showback gives teams information. It doesn't give them authority or accountability. The missing element: a connection between the cost data and something a team lead controls.
 
 If engineering teams don't control their own infrastructure provisioning, seeing the bill doesn't help. If cloud costs are allocated to a central IT budget regardless of which team caused them, showing teams their "share" is performative.
 
@@ -93,7 +93,7 @@ Keep a versioned ownership table with a stable team ID, cost center, effective d
 
 Consider an illustrative logging service with $8,000 in directly assigned costs for team A, $4,000 for team B, and a $6,000 shared pool. The teams respectively send 300 GB and 100 GB of eligible log data. If ingestion volume is the chosen driver, team A receives $4,500 of the shared costs and team B receives $1,500. Their full amounts are $12,500 and $5,500, which reconcile to $18,000. A split based on direct spend instead places $4,000 and $2,000 in the two accounts. That shifts $500 without reducing the cloud bill.
 
-Use the difference to test what behavior the rule would encourage. Suppose team A reduces ingest by removing duplicate debug events. A volume-based price signal can make that work visible. If most of the underlying pool is a fixed platform fee that will not fall when ingest falls, the same signal can imply savings that have not been realized. In that case, separate the variable ingest charge from the fixed portion. Use a stable distribution rule for the fixed portion and tell teams what would have to happen before the company actually spends less.
+Use the difference to test what behavior the rule would encourage. Suppose team A reduces ingest by removing duplicate debug events. A volume-based price signal can make that work visible. If most of the underlying pool is a fixed platform fee that will not fall when ingest falls, the same signal can imply savings that have not been realized. In that case, separate the variable ingest charge from the fixed portion. Use a stable distribution rule for the fixed portion and tell teams what would have to happen before the company spends less.
 
 Read the [FinOps Foundation allocation guidance](https://www.finops.org/framework/capabilities/allocation/) before selecting a driver. Keep the internal allocation method distinct from what the provider bills. A provider may charge for one meter while an organization chooses a different, defensible operating view.
 

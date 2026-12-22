@@ -46,9 +46,9 @@ The questions should be specific enough that scores are actionable. "Are you sat
 
 ## Cognitive Load as a Leading Indicator
 
-Cognitive load — the mental effort required to do a task — is difficult to measure directly but has observable proxies.
+Cognitive load, the mental effort required to do a task, is difficult to measure directly but has observable proxies.
 
-**Ticket volume to the platform team**: if application developers are filing tickets asking "how do I configure X" or "how do I access Y," the platform is creating cognitive load it should be eliminating. Track ticket categories and use them to prioritise documentation and self-service improvements.
+**Ticket volume to the platform team**: if application developers are filing tickets asking "how do I configure X" or "how do I access Y," the platform is creating cognitive load it should be eliminating. Track ticket categories and use them to prioritize documentation and self-service improvements.
 
 **Escape hatch usage**: the rate at which teams provision infrastructure outside the platform. High escape hatch usage means the platform is not covering a real need — developers are finding workarounds. The nature of the workaround tells you what to build next.
 
@@ -71,7 +71,7 @@ The platform itself needs to be operated reliably. The metrics for platform heal
 
 ## What Not to Measure
 
-**Platform team velocity**: measuring the platform team's sprint velocity incentivises delivering features regardless of adoption or impact. A platform feature that is delivered but not adopted is not a success.
+**Platform team velocity**: measuring the platform team's sprint velocity incentivizes delivering features regardless of adoption or impact. A platform feature that is delivered but not adopted is not a success.
 
 **Number of capabilities delivered**: same problem. The value is in the adoption and impact, not the delivery.
 
@@ -103,7 +103,7 @@ Use a short specification with the unit of analysis, event source, eligibility r
 | Adoption among eligible teams | Eligible teams with independently verifiable use | Whether the platform reaches its intended audience |
 | Application delivery performance | Eligible service deployments and changes under the published definitions | Whether service delivery speed and stability changed |
 
-Ask a second person to reproduce one number from event records. Document how duplicates, retries, cancelled work, missing services and changed timestamps are handled. For delivery performance, group by service or an equivalent independently deployed workload and use the current DORA definitions for the dated report. Record outages unrelated to a deployment in the workload's reliability review. [DORA software delivery performance measures](https://dora.dev/guides/dora-metrics/)
+Ask a second person to reproduce one number from event records. Document how duplicates, retries, canceled work, missing services and changed timestamps are handled. For delivery performance, group by service or an equivalent independently deployed workload and use the current DORA definitions for the dated report. Record outages unrelated to a deployment in the workload's reliability review. [DORA software delivery performance measures](https://dora.dev/guides/dora-metrics/)
 
 ## Keep unsuccessful journeys in the comparison
 

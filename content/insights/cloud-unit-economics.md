@@ -2,7 +2,7 @@
 title: "Cloud Cost per Unit: Calculate What It Costs to Deliver an Order"
 description: "Reconcile effective cloud cost, allocate shared services, and compare spend per completed business unit using a repeatable worksheet."
 date: 2025-10-15
-tags: ["FinOps", "Cost Optimisation", "Engineering Leadership"]
+tags: ["FinOps", "Cost Optimization", "Engineering Leadership"]
 series: "FinOps from Zero to Production"
 seriesOrder: 3
 format: article
@@ -14,7 +14,7 @@ A cloud bill can rise while the cost of delivering each order falls. To tell whi
 
 For an order pipeline, use unique completed orders. Count a retry as part of the cost of delivering the order. Deduplicate by a stable order identifier and decide how to handle cancellations, refunds and late completions. For another service, choose a meaningful output that stays interpretable over time, such as settled transfers or successfully processed gigabytes. Document the exact event and cutoff.
 
-Add directly attributable effective cost to the allocated share of common services. Use the same currency and cost basis in both periods. Reconcile allocations, unallocated amounts and exclusions to the same scoped EffectiveCost total. Bridge invoice-level BilledCost separately. Commitment amortisation and invoice timing can cause the two totals to differ over a short period. Document treatments of credits, taxes, commitments and amortisation. Effective cost is a defined cost basis in FOCUS. The mapping still depends on the billing export and the cost scope you choose.
+Add directly attributable effective cost to the allocated share of common services. Use the same currency and cost basis in both periods. Reconcile allocations, unallocated amounts and exclusions to the same scoped EffectiveCost total. Bridge invoice-level BilledCost separately. Commitment amortization and invoice timing can cause the two totals to differ over a short period. Document treatments of credits, taxes, commitments and amortization. Effective cost is a defined cost basis in FOCUS. The mapping still depends on the billing export and the cost scope you choose.
 
 ## Build a traceable cost model
 
@@ -39,7 +39,7 @@ Freeze data at an agreed processing deadline. If late completions are common, pu
 
 ## Work the product-mix example
 
-Suppose a service fulfils two types of order. These inputs are illustrative. Standard orders cost $0.10 each to serve and expedited orders cost $0.40 each. In period A, 900 standard and 100 expedited orders produce $130 of cost. The combined average is $0.13. In period B, 700 standard and 300 expedited orders produce $190 of cost. The combined average rises to $0.19 even though the cost of each order type is unchanged.
+Suppose a service fulfills two types of order. These inputs are illustrative. Standard orders cost $0.10 each to serve and expedited orders cost $0.40 each. In period A, 900 standard and 100 expedited orders produce $130 of cost. The combined average is $0.13. In period B, 700 standard and 300 expedited orders produce $190 of cost. The combined average rises to $0.19 even though the cost of each order type is unchanged.
 
 Keep two views in the review. The overall rate is the actual outcome the business experienced. The per-type rates show whether the underlying service became more expensive. Reweight period B to period A's mix to see what would have happened under the original composition. Here the weighted result is still $0.13. Ask the product owner why the share of expedited work changed before asking infrastructure engineers to reduce capacity.
 

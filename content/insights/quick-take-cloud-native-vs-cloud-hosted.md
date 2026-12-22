@@ -8,7 +8,7 @@ format: article
 
 Two companies can both claim to run on AWS. One has moved its applications from physical servers to EC2 instances. The other has rebuilt its applications around managed services, serverless compute, and cloud-native data stores. They are in completely different positions, operationally and economically.
 
-Cloud hosted versus cloud native is not a marketing distinction. It describes a fundamental difference in what you are actually running.
+Cloud hosted versus cloud native is not a marketing distinction. It describes a fundamental difference in what you are running.
 
 ## Cloud hosted
 

@@ -1,6 +1,6 @@
 ---
 title: "Cloud Certifications vs. Cloud Skills: What Gets You In and What Gets You the Job"
-description: "Cloud certifications are a credible signal of foundational knowledge. Architecture judgment — knowing when not to use a service — is what separates certified engineers from hired ones."
+description: "Certifications are a credible signal of foundational knowledge. Judgment, such as knowing when not to use a service, takes practice to build and to show."
 date: 2028-01-03
 tags: ["Career", "Cloud Architecture", "Architecture"]
 format: article
@@ -8,7 +8,7 @@ format: article
 
 The AWS Solutions Architect Associate exam covers the domains described in its published exam guide. Passing it demonstrates that you can learn a large amount of material, understand cloud fundamentals, and perform under exam conditions. These are not nothing.
 
-But they are not what most senior cloud engineering roles are actually interviewing for.
+But they are not what most senior cloud engineering roles are interviewing for.
 
 ## What certifications actually demonstrate
 
@@ -20,7 +20,7 @@ That is a floor, not a ceiling. The interview process for a senior cloud archite
 
 The questions that differentiate candidates in senior cloud interviews:
 
-"Walk me through how you would design a multi-region active-active architecture for a financial services application." The certification tells you what the services are. Architecture judgment tells you whether the organization actually needs multi-region under its actual requirements, what the consistency trade-offs are, how much the operational complexity costs, and whether the requirement is driven by a real availability need or by a compliance checklist.
+"Walk me through how you would design a multi-region active-active architecture for a financial services application." The certification tells you what the services are. Architecture judgment tells you whether the organization needs multi-region under its actual requirements, what the consistency trade-offs are, how much the operational complexity costs, and whether the requirement is driven by a real availability need or by a compliance checklist.
 
 "A team is proposing to use Kinesis for an event stream that currently processes 50 events per day." The certification tells you what Kinesis does. Architecture judgment asks whether replay, ordering, retention and independent consumers justify a stream, or whether a queue and consumer meet the actual requirements.
 
@@ -56,7 +56,7 @@ Use a decision worksheet with four columns: requirement, candidate approach, evi
 
 Certification validates performance against the exam's published objectives under its assessment conditions. It can be a useful learning structure and hiring signal. It does not automatically prove production judgment, and it is not accurate to say that every hiring process uses it merely as a filter. Different roles, employers and markets place different weight on it.
 
-In an interview, distinguish work you performed, work you observed and a hypothetical design. Describe the decision you owned, the evidence you used and the result you can substantiate. If the example is a personal lab, label it as a lab. That transparency gives the interviewer a better basis for assessing your reasoning than presenting a demonstration as a customer engagement. Use the certification and the practical evidence together, with each making a claim it can actually support.
+In an interview, distinguish work you performed, work you observed and a hypothetical design. Describe the decision you owned, the evidence you used and the result you can substantiate. If the example is a personal lab, label it as a lab. That transparency gives the interviewer a better basis for assessing your reasoning than presenting a demonstration as a customer engagement. Use the certification and the practical evidence together, with each making a claim it can support.
 
 ## Sources and further reading
 

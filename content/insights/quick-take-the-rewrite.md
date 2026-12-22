@@ -1,6 +1,6 @@
 ---
 title: "The Big Rewrite: Estimate the Migration, Not Just the New Code"
-description: "Account for hidden behaviours, coexistence, data migration, and retirement before committing to a replacement."
+description: "Account for hidden behaviors, coexistence, data migration, and retirement before committing to a replacement."
 date: 2028-11-03
 tags: ["Software Engineering", "Engineering Leadership"]
 format: article
@@ -8,7 +8,7 @@ format: article
 
 The codebase is a mess. The team knows it. Every change takes too long because of the accumulated complexity. The proposal emerges: rewrite it. Start fresh. Do it right this time.
 
-The proposal is appealing. Its outcome depends on how much behaviour and migration work the team has identified.
+The proposal is appealing. Its outcome depends on how much behavior and migration work the team has identified.
 
 ## Why rewrite estimates can expand
 
@@ -22,9 +22,9 @@ A plan that budgets only visible features can underestimate the work of discover
 
 ## Why the opportunity cost matters
 
-While the rewrite team is rebuilding what already exists, the features that were supposed to come after the rewrite are not being built. The business need that motivated the rewrite — faster feature velocity — is not being served during the rewrite period.
+While the rewrite team is rebuilding what already exists, the features that were supposed to come after the rewrite are not being built. The business need that motivated the rewrite (faster feature velocity) is not being served during the rewrite period.
 
-The team also learns, by the time the rewrite completes, that the new system has its own technical debt. The constraints and trade-offs that produced the mess in the original system — time pressure, incomplete requirements, changing business needs — apply to the rewrite too. The new system is cleaner at inception. It will not stay clean indefinitely.
+The team also learns, by the time the rewrite completes, that the new system has its own technical debt. The constraints and trade-offs that produced the mess in the original system (time pressure, incomplete requirements, changing business needs) apply to the rewrite too. The new system is cleaner at inception. It will not stay clean indefinitely.
 
 ## The alternative
 
@@ -36,11 +36,11 @@ Compare a full replacement with incremental options using explicit discovery, co
 
 ## Replace the multiplier with a discovery model
 
-“Twice as long” is a warning about uncertainty, not an empirical law. A responsible estimate describes known migration work, uncertain behaviours, coexistence effort, and the evidence that could change the range. Multiplying every proposal by a fixed number is no substitute for understanding what the system actually does.
+“Twice as long” is a warning about uncertainty, not an empirical law. A responsible estimate describes known migration work, uncertain behaviors, coexistence effort, and the evidence that could change the range. Multiplying every proposal by a fixed number is no substitute for understanding what the system does.
 
-For a fictional invoice migration, an initial inventory contains 40 workflows. A review of support cases finds 12 exception paths and reconciliation reveals eight batch dependencies. There are now 60 identified behaviours, 50% more than the original 40. That does not automatically increase elapsed time by 50%: behaviours differ in complexity, some may be retired, and dependencies can affect sequencing. The chart records the inventory categories so the source of scope growth is visible.
+For a fictional invoice migration, an initial inventory contains 40 workflows. A review of support cases finds 12 exception paths and reconciliation reveals eight batch dependencies. There are now 60 identified behaviors, 50% more than the original 40. That does not automatically increase elapsed time by 50%: behaviors differ in complexity, some may be retired, and dependencies can affect sequencing. The chart records the inventory categories so the source of scope growth is visible.
 
-Classify each behaviour as retain, change deliberately, or retire. A replacement should not reproduce an obsolete workaround just because it exists, but retirement needs an accountable business decision. Record which downstream consumers or regulatory obligations constrain the choice. Technical elegance does not determine whether an old rounding rule can be removed.
+Classify each behavior as retain, change deliberately, or retire. A replacement should not reproduce an obsolete workaround just because it exists, but retirement needs an accountable business decision. Record which downstream consumers or regulatory obligations constrain the choice. Technical elegance does not determine whether an old rounding rule can be removed.
 
 ## Build one complete migration slice
 
@@ -52,7 +52,7 @@ Define the rollback boundary carefully. Reverting traffic is useful only if the 
 
 ## Fund removal as part of the project
 
-A migration is incomplete while the old path still carries unowned integrations, scheduled jobs, or credentials. Assign work for consumer cutover, data retention, archive access, and removal of unused infrastructure. Track the number of behaviours safely retired alongside the number implemented.
+A migration is incomplete while the old path still carries unowned integrations, scheduled jobs, or credentials. Assign work for consumer cutover, data retention, archive access, and removal of unused infrastructure. Track the number of behaviors safely retired alongside the number implemented.
 
 Use the first complete slice to revise the estimate for later slices. Identify which work was reusable and which was specific to that capability. If the pilot reveals no safe boundary, a larger replacement may be justified, but that conclusion now rests on tested constraints. The objective is a supported system that meets its obligations, not an impressive percentage of code rewritten.
 

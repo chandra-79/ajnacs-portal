@@ -6,7 +6,7 @@ tags: ["Architecture", "Engineering Leadership"]
 format: article
 ---
 
-The decision to create an abstraction is a prediction. It predicts that the underlying complexity being abstracted will change in ways the abstraction can accommodate, and that the interface the abstraction exposes will remain stable even as the implementation behind it evolves. When that prediction is correct, the abstraction reduces complexity for its consumers. When it is wrong, it creates a layer of indirection between the consumer and what they actually need.
+The decision to create an abstraction is a prediction. It predicts that the underlying complexity being abstracted will change in ways the abstraction can accommodate, and that the interface the abstraction exposes will remain stable even as the implementation behind it evolves. When that prediction is correct, the abstraction reduces complexity for its consumers. When it is wrong, it creates a layer of indirection between the consumer and what they need.
 
 The failure mode of the wrong abstraction: the system grows in a direction the abstraction did not anticipate. Consumers need to control something the abstraction hides. The correct response would be to change the abstraction interface, but the abstraction has multiple consumers and changing the interface requires changing all of them. The practical response is a workaround — an escape hatch, a backdoor to the underlying implementation, or a parallel code path that doesn't use the abstraction. The abstraction is now a tax: it adds indirection for the consumers who can use it as designed, and requires workarounds for the consumers who cannot.
 
@@ -22,7 +22,7 @@ Consider a fictional document export helper used by five workflows. Three need t
 
 Write a small worksheet for each caller: purpose, invariant, allowed inputs, side effects, and reason to change. Then introduce a hypothetical requirement, such as a different deletion deadline. Identify exactly which callers should change. If the abstraction forces unrelated callers to understand that rule, reconsider where its boundary sits.
 
-A safe refactor preserves existing observable behaviour while moving responsibility. Test the callers first, migrate one path, and remove unused flags only when no supported consumer needs them. Keep policy corrections separate from structural cleanup so reviewers can recognise a deliberate behaviour change. The aim is to make the next decision easier to express, not to win a contest for the fewest functions. Ask a reviewer to explain the new boundary using the business rule alone. If they still need to inspect hidden flags, the important distinction remains unclear.
+A safe refactor preserves existing observable behavior while moving responsibility. Test the callers first, migrate one path, and remove unused flags only when no supported consumer needs them. Keep policy corrections separate from structural cleanup so reviewers can recognize a deliberate behavior change. The aim is to make the next decision easier to express, not to win a contest for the fewest functions. Ask a reviewer to explain the new boundary using the business rule alone. If they still need to inspect hidden flags, the important distinction remains unclear.
 
 ## Further reading and source boundaries
 

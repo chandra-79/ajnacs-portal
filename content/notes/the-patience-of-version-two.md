@@ -28,7 +28,7 @@ A useful revision can separate structure, support, and language. In the structur
 
 The order matters in a practical sense. Spending an hour polishing a paragraph that later moves into a separate article may be enjoyable, but it may not serve the current task. Likewise, simplifying a sentence cannot repair an unsupported claim. Work on the largest uncertainty that affects the piece before refining details that depend on it.
 
-A revision should also inspect its examples. Are they representative of the point being made? Do they carry hidden assumptions? Does a hypothetical scenario look like a report of something that actually happened? Clear labels protect the reader from mistaking illustration for evidence. An example can explain a mechanism without claiming that its numbers describe the world.
+A revision should also inspect its examples. Are they representative of the point being made? Do they carry hidden assumptions? Does a hypothetical scenario look like a report of something that happened? Clear labels protect the reader from mistaking illustration for evidence. An example can explain a mechanism without claiming that its numbers describe the world.
 
 If someone else reviews the draft, give them the question for the current pass. Asking for any thoughts can produce comments at every level, from argument to punctuation. That may be useful sometimes, but it can also scatter attention. Asking whether the decision is understandable or whether a particular transition is supported makes the review easier to use.
 
@@ -36,7 +36,7 @@ If someone else reviews the draft, give them the question for the current pass. 
 
 A writer knows the missing connections because they were present while composing. A reader does not. One way to inspect this gap is to summarize each paragraph in a short phrase and read only the phrases. The outline may reveal a leap, a repeated point, or a long detour. Another is to read the draft as though you disagree with its recommendation and look for the question it fails to answer.
 
-Neither technique is a ritual that every piece requires. Choose the one that addresses the difficulty you actually see. A short note may need only a clearer opening. A consequential technical guide may require checking every example against its source. The effort should match the purpose and the cost of misunderstanding, not a fixed number of editing rounds.
+Neither technique is a ritual that every piece requires. Choose the one that addresses the difficulty you see. A short note may need only a clearer opening. A consequential technical guide may require checking every example against its source. The effort should match the purpose and the cost of misunderstanding, not a fixed number of editing rounds.
 
 For a small exercise, take a draft that feels almost finished. Before changing any sentence, write three lines: what the reader should understand, what they should be able to do, and what the piece does not establish. Then make one structural change that brings the draft closer to those lines. Only afterward choose a paragraph to polish.
 

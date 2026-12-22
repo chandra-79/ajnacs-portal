@@ -12,7 +12,7 @@ The evaluation practices that hold up separate pre-deployment evaluation (does t
 
 ## Pre-deployment evaluation
 
-**Build your own evaluation dataset.** Public benchmarks measure general capability across tasks. Your use case has specific characteristics — domain vocabulary, user intents, expected output format, edge cases — that general benchmarks do not capture. Choose a justified number of test cases from real or realistic examples in your domain. Include common cases, edge cases, and adversarial inputs.
+**Build your own evaluation dataset.** Public benchmarks measure general capability across tasks. Your use case has specific characteristics (domain vocabulary, user intents, expected output format, edge cases) that general benchmarks do not capture. Choose a justified number of test cases from real or realistic examples in your domain. Include common cases, edge cases, and adversarial inputs.
 
 **Define what "good" means before looking at model outputs.** The most common evaluation mistake: examining model outputs first and then deciding evaluation criteria. This is reverse-engineering criteria to justify the answer you liked, not evaluation. Define success criteria first: accuracy threshold, coverage of required response elements, format compliance, hallucination rate, refusal rate for appropriate/inappropriate requests.
 

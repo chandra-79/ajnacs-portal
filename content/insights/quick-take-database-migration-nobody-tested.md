@@ -24,7 +24,7 @@ A `DELETE` that removes 1,000 rows runs without incident. A `DELETE` that remove
 
 ## The failure modes
 
-**Lock contention.** Schema changes that acquire table locks on large tables block application reads and writes for the lock duration. In MySQL (MyISAM), this is essentially any DDL operation. In PostgreSQL and modern MySQL (InnoDB with `algorithm=inplace`), many operations are online — but not all.
+**Lock contention.** Schema changes that acquire table locks on large tables block application reads and writes for the lock duration. In MySQL (MyISAM), this is essentially any DDL operation. In PostgreSQL and modern MySQL (InnoDB with `algorithm=inplace`), many operations are online, but not all.
 
 **Transaction log overflow.** Large data modifications in a single transaction generate large transaction log entries. The transaction log has finite size. Exceeding it causes the migration to fail after hours of runtime with nothing committed.
 

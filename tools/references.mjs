@@ -20,11 +20,11 @@ export const SOURCES = [
   [/\bArgo ?CD\b/i, "Argo CD", "https://argo-cd.readthedocs.io/", "GitOps continuous delivery for Kubernetes."],
   [/\bOpenPolicyAgent\b|\bOPA\b|\bRego\b/i, "Open Policy Agent", "https://www.openpolicyagent.org/docs/", "Policy engine and the Rego language."],
   // data
-  [/\bPostgreSQL\b|\bPostgres\b/i, "PostgreSQL documentation", "https://www.postgresql.org/docs/current/", "Configuration and planner behaviour."],
+  [/\bPostgreSQL\b|\bPostgres\b/i, "PostgreSQL documentation", "https://www.postgresql.org/docs/current/", "Configuration and planner behavior."],
   [/\bApache Kafka\b|\bKafka\b/i, "Apache Kafka documentation", "https://kafka.apache.org/documentation/", "Partitioning, consumer groups and delivery semantics."],
   [/\bApache Spark\b|\bSpark\b/i, "Apache Spark", "https://spark.apache.org/docs/latest/", "Execution model and tuning."],
   [/\bRedis\b/i, "Redis documentation", "https://redis.io/docs/latest/", "Data types, persistence and eviction."],
-  [/\bVarnish\b/i, "Varnish Cache", "https://varnish-cache.org/docs/", "VCL reference and caching behaviour."],
+  [/\bVarnish\b/i, "Varnish Cache", "https://varnish-cache.org/docs/", "VCL reference and caching behavior."],
   [/\bClickHouse\b/i, "ClickHouse", "https://clickhouse.com/docs", "Columnar storage and query execution."],
   // security
   [/\bOWASP\b/i, "OWASP", "https://owasp.org/", "Application security guidance and the Top 10."],
