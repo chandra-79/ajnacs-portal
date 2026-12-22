@@ -90,7 +90,7 @@ Compare connector guarantees, state size, recovery behavior, team operations and
 
 ### Figure methodology
 
-Synthetic one-minute window has 100 eventual events: 90 before initial publication,8 within the correction interval,2 after the cutoff. Live counts become 90 then 98; offline full-fixture reconciliation yields 100. No observed completeness claim; cutoff policy controls treatment.
+Synthetic one-minute window has 100 eventual events: 90 before initial publication, 8 within the correction interval, 2 after the cutoff. Live counts become 90 then 98; offline full-fixture reconciliation yields 100. No observed completeness claim; cutoff policy controls treatment.
 
 | Worked observation | events |
 | --- | ---: |

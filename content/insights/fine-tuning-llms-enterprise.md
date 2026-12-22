@@ -1,6 +1,6 @@
 ---
 title: "Fine-Tuning LLMs for Enterprise Use: When It Helps and When RAG Is Enough"
-description: "Fine-tuning an LLM for your specific domain is compelling in theory. Retrieval, prompting and adaptation address different failures and should be compared on the actual task. Here's how to tell the difference."
+description: "Fine-tuning an LLM for your specific domain is compelling in theory. Retrieval, prompting and fine-tuning fix different failures. Here is how to tell which one you have."
 date: 2027-05-21
 tags: ["AI & MLOps", "Enterprise AI"]
 format: article
@@ -32,13 +32,13 @@ Fine-tuning is better when: you need a consistent output format or style that is
 
 ## The cases where RAG is usually sufficient
 
-**Answering questions about internal documentation**: if the goal is "answer employee questions about HR policies" or "help engineers find relevant architecture documentation," RAG retrieval over your document corpus handles this well. The base model has strong reading comprehension and synthesis capabilities; adaptation may help some behaviors but does not replace evidence retrieval.
+**Answering questions about internal documentation**: if the goal is "answer employee questions about HR policies" or "help engineers find relevant architecture documentation," RAG over your document corpus handles this well. The base model has strong reading comprehension and synthesis capabilities; adaptation may help some behaviors but does not replace evidence retrieval.
 
 **Domain-specific knowledge that is in documents**: your proprietary knowledge is almost always expressible as text that can be retrieved. If an expert would answer a question by looking something up, RAG is the right tool.
 
 **Frequently changing information**: fine-tuning captures knowledge at a point in time. If changing prices or policies are stored only in model weights, updating those weights requires an adaptation and evaluation cycle. Retrieval can refresh external evidence without retraining the generator, but ingestion, indexing, permissions, caches and answer quality still need validation.
 
-**Low-volume use cases**: fine-tuning requires representative training and evaluation data, with the necessary quantity determined by task complexity, model and observed learning curves, infrastructure for training runs, model hosting, and a process for retraining as requirements change. For low-volume internal tools, this overhead rarely justifies the improvement.
+**Low-volume use cases**: fine-tuning needs representative training and evaluation data, infrastructure for training runs, model hosting, and a process for retraining as requirements change. For low-volume internal tools, that overhead rarely justifies the improvement.
 
 ## The fine-tuning process, abbreviated
 
@@ -50,7 +50,7 @@ If fine-tuning is warranted:
 
 **Evaluation before deployment**: define success metrics before training. For classification, accuracy/F1 on a held-out test set. For generation, human evaluation on representative samples plus automated metrics. Evaluate on your actual use case, not benchmark datasets.
 
-**Serving infrastructure**: a fine-tuned model needs to be hosted. Options: managed fine-tuning endpoints (Azure OpenAI custom fine-tuning, AWS Bedrock, Google Vertex AI), self-hosted (vLLM, TGI on GPU instances), or via specialized fine-tuning services. Costs and latency vary significantly.
+**Serving infrastructure**: a fine-tuned model needs to be hosted. Options include managed customization services from the major clouds (Microsoft Foundry, Amazon Bedrock and Google's Gemini Enterprise Agent Platform, formerly Vertex AI), self-hosting with a server such as vLLM on GPU instances, or a specialized fine-tuning service. Costs and latency vary significantly.
 
 Start with a task-appropriate baseline and choose adaptation only when its measured benefit justifies the additional lifecycle.
 

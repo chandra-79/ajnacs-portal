@@ -23,7 +23,7 @@ Identify decisions that are difficult to reverse. Customer identity, ownership o
 
 ## Budget the work beyond feature coding
 
-In a fictional four-week planning window, reserve 80 hours for product implementation,24 for tests and release automation,16 for operational setup and 20 for customer discovery and design discussion. The total is 140 hours. If the plan allocates all 140 hours to feature coding, it leaves 60 hours of identified supporting work unplanned. The chart compares implementation with that supporting work; it is a planning example, not a claim about a normal engineer's working hours.
+In a fictional four-week planning window, reserve 80 hours for product implementation, 24 for tests and release automation, 16 for operational setup and 20 for customer discovery and design discussion. The total is 140 hours. If the plan allocates all 140 hours to feature coding, it leaves 60 hours of identified supporting work unplanned. The chart compares implementation with that supporting work; it is a planning example, not a claim about a normal engineer's working hours.
 
 Include the founder's responsibilities too. The engineer cannot independently resolve an undefined business requirement, approve a contract or decide which customer problem matters most. A role that quietly includes every technical and product responsibility may be impossible regardless of the candidate's capability. State which decisions the founder retains and how quickly they will respond when the work is blocked.
 

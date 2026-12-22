@@ -113,8 +113,6 @@ When a consumer reports a wrong result, trace representative records to the firs
 
 Communicate how existing data is corrected. A producer fix affects future events but may leave historical reports wrong. A replay can repair those reports only if the transformation and sink handle duplicate processing correctly. Close the incident after the consumer can identify the corrected version and reconcile the affected population. This is how contracts become operating agreements rather than documents that only describe the happy path.
 
-*Introducing data contracts in a platform with many existing pipelines? The organizational change is usually harder than the technical implementation. [Happy to compare approaches.](/contact/)*
-
 ### Figure methodology
 
 Synthetic 2,000-event batch with disjoint failure sets. 60 events are quarantined and 1,940 pass: 97% pass rate for these checks. Real per-rule failures may overlap; count distinct rejected identities before summing.
@@ -124,6 +122,8 @@ Synthetic 2,000-event batch with disjoint failure sets. 60 events are quarantine
 | Identifier failure | 30 |
 | Amount failure | 20 |
 | Unknown status | 10 |
+
+*Introducing data contracts in a platform with many existing pipelines? The organizational change is usually harder than the technical implementation. [Happy to compare approaches.](/contact/)*
 
 ## Primary references and further study
 

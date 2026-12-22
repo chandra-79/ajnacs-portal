@@ -14,7 +14,7 @@ Every API that has external consumers (and most that have internal consumers) wi
 
 **Header versioning** (`Accept: application/vnd.myapi.v2+json`): the version lives in an HTTP header rather than the URL. URLs remain clean and stable. The cost: the version is invisible without inspecting headers, which makes debugging harder and caching more complex.
 
-**Query parameter versioning** (`/users?api-version=2`): version in a query parameter. Easy to add to existing APIs. The cost: easy to omit (and potentially hit the wrong default), it needs explicit validation and a documented default, just like other selectors.
+**Query parameter versioning** (`/users?api-version=2`): version in a query parameter. Easy to add to existing APIs. The cost: it is easy to omit and land on the wrong default, so it needs explicit validation and a documented default, just like other selectors.
 
 **Compatibility-led evolution**: add fields and capabilities under the published compatibility policy, deprecate with an explicit migration path, and reserve breaking changes for a declared boundary. Semantic versioning can describe a versioned API contract, but it does not prescribe URL structure or a promise that deprecated fields remain forever. Test real consumers because apparently additive changes can still expose strict parsers or changed assumptions.
 
@@ -46,7 +46,7 @@ The consumer's contract: consumers must ignore fields they do not understand. If
 
 Publishing a new API version is the easy part. Deprecating and retiring old versions is harder.
 
-**Deprecation notice**: inform consumers before deprecating. Changelog, email if you have consumer contact information, the standard `Deprecation` and `Sunset` response headers with correctly formatted dates.
+**Deprecation notice**: inform consumers before deprecating. Use the changelog, email where you have consumer contacts, and the standard `Deprecation` and `Sunset` response headers with correctly formatted dates.
 
 **Migration window**: the time between announcing deprecation and removing the old version. Choose the window from contractual obligations, consumer upgrade cycles, and the actual migration effort; no single duration fits all APIs.
 
@@ -86,7 +86,7 @@ Ask migrated clients to stop using the old path in an isolated or controlled tes
 
 Deprecation announces that a resource or contract should no longer be adopted for new work. Sunset communicates an expected time after which it may become unavailable. They are different events. RFC 9745 defines the `Deprecation` response header using a structured date value, while RFC 8594 defines `Sunset` using an HTTP-date. Do not invent a `Deprecated: true` header and describe it as the standard field.
 
-For an actual implementation, generate the dates from one reviewed configuration and test their syntax. Ensure that the sunset does not precede the deprecation date. Link to the migration guidance and describe the scope: one resource, a group of resources, or the entire version. Headers supplement release notes and direct communication with known consumers; they do not ensure that a human will notice a notice in an automated client's response.
+For an actual implementation, generate the dates from one reviewed configuration and test their syntax. Ensure that the sunset does not precede the deprecation date. Link to the migration guidance and describe the scope: one resource, a group of resources, or the entire version. Headers supplement release notes and direct communication with known consumers; they do not ensure that a human will see a notice in an automated client's response.
 
 The support window should follow the product's agreements, consumer deployment constraints, and risk. There is no universally correct number of months for all external or internal APIs. A mobile application with infrequent upgrades differs from a centrally managed internal service. Estimate the migration work before choosing a date that the provider cannot realistically honor.
 

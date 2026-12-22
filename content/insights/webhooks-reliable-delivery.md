@@ -48,7 +48,7 @@ Document which status codes trigger retries and for how long. Provider behavior 
 
 ## Worked example: transport attempts and distinct events
 
-Consider one thousand hypothetical distinct events. Nine hundred succeed on the first attempt. Of the remaining one hundred, eighty succeed on the second, fifteen on the third, and five remain undelivered after the configured budget. The chart shows 900,80,15, and 5 events by outcome category. Delivered distinct events total 995, giving 99.5% delivery within this synthetic budget.
+Consider one thousand hypothetical distinct events. Nine hundred succeed on the first attempt. Of the remaining one hundred, eighty succeed on the second, fifteen on the third, and five remain undelivered after the configured budget. The chart shows 900, 80, 15, and 5 events by outcome category. Delivered distinct events total 995, giving 99.5% delivery within this synthetic budget.
 
 The first three attempts generate 1,000 + 100 + 20 = 1,120 HTTP attempts if every failed event reaches each successive attempt. That count includes the five still failing on the third attempt. It is different from the 995 delivered events and different again from the number of business effects applied by the consumer. A lost acknowledgment can cause an event already accepted by the consumer to appear unsuccessful to the provider.
 

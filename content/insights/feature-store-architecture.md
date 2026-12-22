@@ -6,9 +6,9 @@ tags: ["Enterprise AI", "AI & MLOps", "Data Engineering", "Cloud Architecture"]
 format: article
 ---
 
-Feature stores have been the subject of significant architectural enthusiasm over the last few years. Tecton, Feast, Hopsworks, and the native offerings from AWS (SageMaker Feature Store), Azure (Azure ML feature store), and GCP (Vertex AI Feature Store) have made the category mainstream.
+Feature stores have been the subject of significant architectural enthusiasm over the last few years. Feast, Hopsworks, Tecton (acquired by Databricks in 2025), and the native offerings from AWS, Azure and Google Cloud have made the category mainstream.
 
-The pattern they solve is real. The question worth asking before you invest in one: do you have the specific pain points that feature stores address? Because if you don't, a feature store adds infrastructure complexity without proportional benefit.
+The pattern they solve is real. The question worth asking before you invest in one: do you have the specific pain points that feature stores address? If you don't, a feature store adds infrastructure complexity without proportional benefit.
 
 ## What problem feature stores actually solve
 
@@ -33,7 +33,7 @@ The signal that you're ready for a feature store:
 
 ## When you don't need a feature store (yet)
 
-- **One or two models**: multiple teams sharing features can make coordination benefits more apparent, but a single model may also need historical correctness or demanding online serving. Decide from the concrete requirement and operating cost rather than a model-count rule. For a small number of models, a well-maintained feature engineering library with versioned outputs is sufficient and significantly simpler.
+- **One or two models with modest needs**: a well-maintained feature engineering library with versioned outputs is often sufficient and much simpler. The exception is a single model with strict historical-correctness or online-serving requirements, so decide from the requirement rather than the model count.
 - **Batch-only inference**: if your models are scoring batches overnight, not serving real-time requests, you don't need a low-latency online store. The offline store component alone is less differentiated from a well-managed data lakehouse.
 - **No cross-team feature sharing**: if ML features are developed and used within a single team, the discoverability and reuse benefits don't apply.
 
@@ -49,7 +49,7 @@ For organizations that do invest in a feature store, the implementation challeng
 
 **Change management**: introducing a feature store requires engineering teams to adopt a new workflow for feature development and registration. The organizational buy-in for this is non-trivial, particularly for teams with established feature engineering practices.
 
-**Cost at scale**: managed feature stores (SageMaker, Vertex, Azure ML) have usage-based pricing that can become significant at high feature volumes and read rates. Model the cost before committing to a managed service at production scale.
+**Cost at scale**: managed feature stores have usage-based pricing that can become significant at high feature volumes and read rates. Model the cost before committing to a managed service at production scale.
 
 The teams that get the most value from feature stores are the ones who introduced them in response to a concrete pain point, not the ones who built them as part of a "mature ML platform" initiative before the pain arrived.
 

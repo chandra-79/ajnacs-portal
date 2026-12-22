@@ -55,7 +55,7 @@ Choosing a database that is unfamiliar to the team adds operational risk that is
 
 The claim that document databases allow you to avoid upfront schema design is frequently inverted in practice. Without a schema, validation moves from the database to the application. Data quality diverges as different application versions write different structures. Queries that need to handle multiple possible shapes become complex and slow.
 
-In practice, document databases benefit from schema validation (MongoDB's JSON Schema validation, DynamoDB's single-table design discipline). The flexibility is real and useful in specific cases; it is not a substitute for data modeling.
+In practice, document databases benefit from schema validation (MongoDB supports JSON Schema rules at the collection level, while DynamoDB enforces only the key attributes and leaves the rest to your application). The flexibility is real and useful in specific cases; it is not a substitute for data modeling.
 
 PostgreSQL's JSONB column type offers a middle path: store structured data with a defined schema for most columns, use JSONB for genuinely variable attributes, and query both with standard SQL.
 
@@ -95,8 +95,6 @@ Score the candidates against required invariants, query flexibility, skew handli
 
 Conclude with a written decision and a revisit trigger: a measured latency limit, a partition-pressure threshold, a new multi-region requirement or a sustained operational burden. Keep the data export format and ownership clear. The best initial database is the one whose capabilities fit the demonstrated requirements and whose limitations the team can operate deliberately.
 
-*Working through a database architecture decision or evaluating a migration from one database type to another? [Happy to think through the access pattern analysis.](/contact/)*
-
 ### Figure methodology
 
 Synthetic ten-tenant workload: nine tenants × 50 requests/second plus one × 550 = 1,000. Mean per tenant is 100; largest tenant is 55% of traffic and 5.5 × the mean. These are logical tenant loads, not database partition limits or benchmark results.
@@ -106,6 +104,8 @@ Synthetic ten-tenant workload: nine tenants × 50 requests/second plus one × 55
 | Balanced average | 100 |
 | Small tenant | 50 |
 | Largest tenant | 550 |
+
+*Working through a database architecture decision or evaluating a migration from one database type to another? [Happy to think through the access pattern analysis.](/contact/)*
 
 ## Primary references and further study
 

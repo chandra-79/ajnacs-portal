@@ -8,7 +8,7 @@ format: article
 
 Most organizations approach cloud compliance with a process designed for on-premises environments: periodic assessments, manual evidence collection, spreadsheets documenting controls. This works poorly for cloud infrastructure, which changes continuously and at a scale that makes manual sampling unreliable.
 
-The shift to automated compliance produces continuously collected evidence, real-time control visibility, and a demonstrably reduced audit preparation burden. It also requires an upfront investment in tooling and process that many organizations defer.
+The shift to automated compliance produces regularly collected evidence, near-real-time control visibility, and less repetitive audit preparation. It also requires an upfront investment in tooling and process that many organizations defer.
 
 ## The problem with periodic manual assessments
 
@@ -22,10 +22,10 @@ Auditors are increasingly sophisticated about this. Evidence of a configuration 
 
 **Cloud Security Posture Management (CSPM)**: tools that continuously assess cloud resource configurations against security benchmarks (CIS Benchmarks, NIST 800-53, PCI DSS, HIPAA) and generate findings for non-compliant resources.
 
-- **AWS Security Hub** with CIS AWS Foundations Benchmark, PCI DSS, and custom controls
+- **AWS Security Hub CSPM** with the CIS AWS Foundations Benchmark, PCI DSS, and custom controls
 - **Microsoft Defender for Cloud** with regulatory compliance assessments
-- **GCP Security Command Center** with CIS GCP Benchmark
-- **Commercial**: Prisma Cloud, Lacework, Wiz — cover multi-cloud and provide more extensive policy libraries
+- **Google Security Command Center** with the CIS Google Cloud benchmark
+- **Commercial**: Cortex Cloud (formerly Prisma Cloud), FortiCNAPP (formerly Lacework) and Wiz cover several clouds and add their own policy libraries
 
 These tools assess supported and configured resource types within their permissions and scope. Track unsupported resources and collection gaps separately from evaluated findings.
 
@@ -39,18 +39,18 @@ When correctly integrated, a policy gate can reject changes through that pipelin
 
 AWS Config records supported resource types under the configured recorder and regional coverage. Available history depends on scope, recording behavior and retention. Protect retained evidence and verify gaps; it is not a universal exact record of every resource at every instant.
 
-Azure Resource Graph, GCP Asset Inventory, and cloud-native equivalents provide similar capability.
+Azure Resource Graph and Google Cloud Asset Inventory cover similar ground, each with its own history and query limits.
 
 ## The audit preparation shift
 
-With automated compliance tooling in place, audit preparation changes from evidence collection (which takes weeks manually) to evidence presentation (which takes days with tooling in place).
+With automated compliance tooling in place, audit preparation shifts from collecting evidence to presenting it.
 
 The audit workflow becomes:
 1. Auditor requests evidence for a specific control and time period
 2. Compliance team queries the tool for the relevant evidence (configuration history, access logs, control assessment results)
 3. Evidence is exported in a format the auditor can review
 
-Measure preparation effort before and after using the actual scope and review requirements. Tooling can reduce repetitive collection, but a universal reduction in weeks is not established here.
+Measure preparation effort before and after with your own scope and review requirements. Tooling can remove repetitive collection, but the saving varies between organizations.
 
 ## Continuous compliance reporting
 

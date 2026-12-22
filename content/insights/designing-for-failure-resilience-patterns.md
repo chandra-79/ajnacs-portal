@@ -112,8 +112,6 @@ The resilience patterns above matter. But in practice, when I've seen MTTR impro
 
 The patterns are the architecture. The operational discipline (the runbooks, the drills, the regular review cycles) is what makes them work under pressure.
 
-*What's your current MTTR, and what's the biggest contributor to it? [I'd like to hear.](/contact/)*
-
 ## Allocate the end-to-end deadline before adding retries
 
 Begin with the deadline at the boundary customers experience. Then reserve time for local admission, connecting to a dependency, the dependency's work, a response, and any fallback. Bound each attempt using the remaining deadline. A connection timeout measures something different from time waiting for a pooled connection or reading the full response. Instrument those phases separately. If the caller abandons a request, use cancellation where the protocol and dependency support it, and check whether actual work stops. Closing a socket or future can still leave a remote write executing. Treat uncertain completion as a business state that the next request can resolve rather than assuming the work rolled back.
@@ -147,3 +145,5 @@ Complete the review with a prioritized list of observed failure behaviors. Recor
 [AWS guidance on timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and [Google SRE guidance on cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
 
 For a difficult design review, ask the upstream and downstream teams to describe the same deadline and attempt count from their respective logs. If one team reports original operations and the other reports individual attempts, put both numbers on the page before setting a policy. If the upstream measures only completed responses, include operations that ended before any reply. Compare cancellation evidence with the dependency's completed work. That exercise often explains why one service reports a reduction in timeouts while the database continues doing work for departed customers. Keep a list of boundary cases where it is not yet possible to prove an outcome, such as a write with an interrupted response and no status query. Fixing that interface may improve resilience more than an additional circuit rule, because responders can distinguish late success from work that genuinely needs another attempt.
+
+*What's your current MTTR, and what's the biggest contributor to it? [I'd like to hear.](/contact/)*

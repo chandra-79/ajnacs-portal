@@ -25,7 +25,7 @@ Choose one problem that participants can describe with an example. “Reviews ar
 
 ## Compare elapsed time without claiming causality
 
-Suppose five fictional review requests waited 2,4,6,8 and 10 hours for an initial substantive response. Their median is 6 hours. During a small trial, five comparable requests waited 1,2,3,4 and 9 hours, giving a median of 3 hours. The chart compares those medians. It also hides the 9-hour wait in the second group, which is why the individual observations should remain visible in the worksheet.
+Suppose five fictional review requests waited 2, 4, 6, 8 and 10 hours for an initial substantive response. Their median is 6 hours. During a small trial, five comparable requests waited 1, 2, 3, 4 and 9 hours, giving a median of 3 hours. The chart compares those medians. It also hides the 9-hour wait in the second group, which is why the individual observations should remain visible in the worksheet.
 
 The difference is not proof that the new ownership rule caused the improvement. The changes may have been smaller, the reviewers less busy or the time zones better aligned. Record those conditions and keep collecting observations. A useful first conclusion is that the trial deserves a closer look, rather than announcing a 50% productivity increase from ten observations.
 

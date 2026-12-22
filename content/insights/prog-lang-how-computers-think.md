@@ -8,7 +8,7 @@ seriesOrder: 1
 format: article
 ---
 
-Every programming language is a set of agreements between you and the machine — a translation layer that converts your instructions into the sequences of ones and zeros a processor can act on. The reason learning a second language is faster than learning the first is not that you are smarter the second time. It is that you already understand what every language is doing underneath, regardless of its syntax.
+Every programming language is a set of agreements between you and the machine — a translation layer that converts your instructions into the sequences of ones and zeros a processor can act on. Learning a second language is faster than learning the first because you already understand what every language is doing underneath, whatever its syntax.
 
 Before picking a language, it is worth spending an hour with the model that all languages share.
 
@@ -53,7 +53,7 @@ Neither is universally better. Static checking can catch useful classes of mista
 
 Knowing this model helps explain why Python-level loops can incur more runtime overhead than comparable compiled loops, while work delegated to native libraries may behave differently. It also explains why object representation affects memory use and why an invalid memory access in a C program may cause a segmentation fault. That context turns error messages from frustrating noise into diagnostic information.
 
-The next lesson covers how to choose the right first language given your goals, and which common first choices are worth avoiding.
+The next lesson covers how to choose the right first language given your goals, and which common first choices to avoid.
 
 ## Separate a language from its implementation
 

@@ -41,7 +41,7 @@ Choose a representative set of cases rather than the product's easiest demonstra
 
 ## A hypothetical incident-workflow decomposition
 
-A fictional recovery takes 60 minutes: ten minutes to establish coordination,35 to diagnose the failure and 15 to execute a mitigation. A tool reduces coordination to four minutes while the other stages remain unchanged. Total recovery becomes 54 minutes, a 10% reduction. The chart compares the ten- and four-minute coordination stages, but the method keeps the full 60-to 54-minute outcome visible.
+A fictional recovery takes 60 minutes: ten minutes to establish coordination, 35 to diagnose the failure and 15 to execute a mitigation. A tool reduces coordination to four minutes while the other stages remain unchanged. Total recovery becomes 54 minutes, a 10% reduction. The chart compares the ten- and four-minute coordination stages, but the method keeps the full 60-to 54-minute outcome visible.
 
 Calling this a 60% recovery improvement would confuse the changed component with the whole process. Calling it worthless because diagnosis remains dominant would also be premature. The tool may improve communication quality or reduce responder effort. Measure those benefits separately and decide whether they justify the recurring cost and operational dependency.
 

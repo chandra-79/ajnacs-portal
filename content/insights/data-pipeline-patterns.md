@@ -6,15 +6,13 @@ tags: ["Data Engineering", "Cloud Architecture"]
 format: article
 ---
 
-Data pipelines fail in patterns. Not random patterns — specific, recurring ones that show up across different organizations, stacks, and cloud providers. The root causes are usually architectural decisions made early that were reasonable at the time, and which compound into brittleness as the system grows.
+Data pipelines fail in specific, recurring ways that show up across organizations, stacks and cloud providers. The root causes are usually early architectural decisions that were reasonable at the time and turn brittle as the system grows.
 
 The following patterns make those failure modes easier to detect and recover from.
 
 ## Pattern 1: Treat data pipelines like production services
 
-A common design risk is pipelines treated as ETL scripts rather than production services.
-
-What production service treatment means in practice:
+Pipelines are often treated as ETL scripts rather than production services. Treating them as services means:
 - Code in version control with code review
 - Deployment through a tested CI/CD pipeline, not manual execution
 - Monitoring and alerting on pipeline execution — not just on downstream data quality, but on the pipeline itself
@@ -60,7 +58,7 @@ DLQ monitoring (alert when depth exceeds zero for more than a configurable perio
 
 Every data pipeline will eventually need to be backfilled: re-processing historical data because a transform changed, a bug was fixed, or a new consumer needs data not captured before.
 
-Pipelines designed for replay treat it as an explicit capability. The ability to process any arbitrary date range is part of the pipeline's contract. They parameterise by time window, handle idempotency at the partition level, and have tested backfill procedures.
+Pipelines designed for replay treat it as an explicit capability. The ability to process any arbitrary date range is part of the pipeline's contract. They parameterize by time window, handle idempotency at the partition level, and have tested backfill procedures.
 
 The pipelines that don't handle this well require one-off scripts written under pressure, by engineers who didn't build the original pipeline, against data structured differently than the current schema. This is expensive and error-prone.
 
@@ -82,7 +80,7 @@ Distinguish deterministic transformation from idempotent effects. The same input
 
 ### A hypothetical delivery reconciliation
 
-Suppose one source interval contains 10,000 distinct event identifiers. Delivery produces 10,200 messages because 200 are retried copies. A consumer recognizes the duplicate identifiers and finds 150 distinct events invalid under the current contract. It accepts 9,850 distinct events and quarantines 150. The reconciliation is 10,200 deliveries −200 duplicates =10,000 distinct events =9,850 accepted +150 quarantined.
+Suppose one source interval contains 10,000 distinct event identifiers. Delivery produces 10,200 messages because 200 are retried copies. A consumer recognizes the duplicate identifiers and finds 150 distinct events invalid under the current contract. It accepts 9,850 distinct events and quarantines 150. The reconciliation is 10,200 deliveries − 200 duplicates = 10,000 distinct events = 9,850 accepted + 150 quarantined.
 
 The figure shows those counts as different operational categories. They are synthetic, and the categories should not be summed indiscriminately: delivery attempts and distinct source events have different denominators. A dashboard that reports 10,200 processed messages as 10,200 business events overstates activity. Keep attempt-level throughput separate from unique accepted output and unresolved exceptions.
 
@@ -112,8 +110,6 @@ Alert on failed publication, increasing freshness lag, contract violations and r
 
 Review the operational burden after incidents: manual replay steps, ambiguous ownership and recurring data repairs are candidates for improvement. Preserve lineage and revision history so downstream teams can identify what changed. Reliable pipelines make failure visible, recovery reproducible and the meaning of their outputs stable enough to build on.
 
-*Building or scaling data pipelines in Azure or AWS? [Worth a conversation.](/contact/)*
-
 ### Figure methodology
 
 Synthetic interval has 10,000 unique source events plus 200 duplicate deliveries. Deduplication leaves 10,000; 150 fail validation and 9,850 are accepted. Delivery attempts and unique outcomes are different denominators, so chart bars are not additive.
@@ -124,6 +120,8 @@ Synthetic interval has 10,000 unique source events plus 200 duplicate deliveries
 | Unique source events | 10000 |
 | Accepted events | 9850 |
 | Quarantined events | 150 |
+
+*Building or scaling data pipelines in Azure or AWS? [Worth a conversation.](/contact/)*
 
 ## Primary references and further study
 

@@ -81,8 +81,6 @@ Select one service and three capabilities. For each, bring an actual recent deci
 
 Review the proposed work with people who consume the output. A more detailed report is not useful if it arrives after a budget decision or cannot be reconciled to the invoice. A sophisticated optimization engine is not useful if its recommendations lack a safe implementation path. The workshop should finish with a short investment decision and a measurement plan, not an average maturity score detached from outcomes.
 
-*Questions about building a FinOps practice that sticks? [Let's talk.](/contact/)*
-
 ### Figure methodology
 
 Synthetic planning estimates. Bars compare implementation effort only. Benefits differ in kind: attribution, manual effort and response speed. No cost saving or maturity ranking is inferred from these values.
@@ -92,6 +90,8 @@ Synthetic planning estimates. Bars compare implementation effort only. Benefits 
 | Resolve owner mapping | 20 |
 | Automate forecast report | 40 |
 | Faster anomaly pipeline | 100 |
+
+*Questions about building a FinOps practice that sticks? [Let's talk.](/contact/)*
 
 ## Primary references and further study
 

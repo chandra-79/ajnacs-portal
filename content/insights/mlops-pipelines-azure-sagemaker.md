@@ -82,8 +82,6 @@ Start with the platform your team already knows. If you're on Azure, use Azure M
 
 The framework matters less than the discipline: versioned data, tracked experiments, a model registry, deployment gates, and production monitoring. Get these five things working before worrying about anything else.
 
-*Building or reviewing an MLOps setup? [Happy to think through specific design questions.](/contact/)*
-
 ## Define a candidate that can be audited and rebuilt
 
 Begin with a run manifest. Record input snapshots, feature pipeline version, code commit, dependency and image digests, configuration, evaluation cutoff, and the immutable locations of outputs. Record the expected input shape and permissible ranges in the serving contract. Include the feature order and encodings where a model depends on them. Keep model artifacts and the components needed to serve them traceable from the same candidate record. For a deployment incident, the operator should be able to find which training run produced a prediction and which matching environment can load the previous candidate. Differences in libraries, accelerator kernels and distributed execution can affect repeatability. Define numerical tolerances and resource assumptions for a rebuild test.
@@ -117,3 +115,5 @@ Agree on the action for every alarm. If malformed features cause failures, quara
 ## Define what happens when retraining runs late
 
 Give the production release an owner, an expiry review date and documented criteria for staying on the last validated model. A delayed data source can produce an apparently successful training run on fewer periods than planned. Check expected row and interval coverage before device allocation or submit an explicitly marked validation-only run. Set a timeout and cost limit for expensive training retries. Evaluate the cost of the rebuild, the time to a tested candidate, and the capacity needed to keep an incumbent serving until approval. The operating result is a repeatable release path that handles stale inputs, delayed labels and interrupted deployments.
+
+*Building or reviewing an MLOps setup? [Happy to think through specific design questions.](/contact/)*

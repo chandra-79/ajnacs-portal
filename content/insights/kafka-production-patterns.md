@@ -99,8 +99,6 @@ For Kafka-to-Kafka processing, evaluate transactions and read-committed consumpt
 
 The handoff should name durability settings, key contract, schema policy, lag objectives, retention, replay procedure and ownership. Include alerts for failed production, replica health, disk pressure and sink failure. A useful operational dashboard explains whether the system is accepting durable records, keeping up and completing the intended effects.
 
-*Running Kafka at scale or designing an event streaming architecture? The early decisions around partitioning and schema management compound over time. [Happy to compare approaches.](/contact/)*
-
 ### Figure methodology
 
 Synthetic arrival 1,200 records/s minus processing 1,000/s gives 200/s backlog growth. At 60 s backlog = 12,000; at 300 s = 60,000. Recovery at 1,500/s leaves 300/s net drain and takes 200 s. Constant rates and no data loss assumed.
@@ -110,6 +108,8 @@ Synthetic arrival 1,200 records/s minus processing 1,000/s gives 200/s backlog g
 | Start | 0 |
 | After 1 minute | 12000 |
 | After 5 minutes | 60000 |
+
+*Running Kafka at scale or designing an event streaming architecture? The early decisions around partitioning and schema management compound over time. [Happy to compare approaches.](/contact/)*
 
 ## Primary references and further study
 

@@ -42,7 +42,7 @@ For a queue-based order service, explain why messages can be duplicated, how the
 
 ## Use an explicit learning budget
 
-Imagine a fictional 40-hour preparation block. Allocate12 hours to exam-domain review,16 hours to building and testing a bounded system, eight hours to debugging failure cases and four hours to writing the decision record. The chart compares exam review with the 28 hours of practical work. This is an example allocation, not a recommended universal split. Someone new to cloud fundamentals may need a different balance from an experienced operator changing vendors.
+Imagine a fictional 40-hour preparation block. Allocate12 hours to exam-domain review, 16 hours to building and testing a bounded system, eight hours to debugging failure cases and four hours to writing the decision record. The chart compares exam review with the 28 hours of practical work. This is an example allocation, not a recommended universal split. Someone new to cloud fundamentals may need a different balance from an experienced operator changing vendors.
 
 Track the questions the lab exposed. If deployment succeeds only because an administrator granted broad access, the identity model is unfinished. If a restore succeeds but loses recent writes, the recovery-point behavior needs to be measured. These observations are valuable because they turn a vague claim of experience into a precise account of what was tested and what remains unknown.
 

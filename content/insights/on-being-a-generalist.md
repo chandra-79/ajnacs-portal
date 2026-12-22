@@ -23,7 +23,7 @@ Ask each domain owner for its clock and unit. A database duration measured insid
 
 ## A fictional latency decomposition
 
-Suppose a traced request takes 500 milliseconds end to end. Instrumentation attributes 80 milliseconds to application work,120 to waiting for a connection and 300 to the database call. These are non-overlapping intervals for this simplified example. The chart focuses on the 120-millisecond wait and 300-millisecond call because they suggest different investigations. A faster query may help the call; a connection leak or inappropriate pool size may explain the wait.
+Suppose a traced request takes 500 milliseconds end to end. Instrumentation attributes 80 milliseconds to application work, 120 to waiting for a connection and 300 to the database call. These are non-overlapping intervals for this simplified example. The chart focuses on the 120-millisecond wait and 300-millisecond call because they suggest different investigations. A faster query may help the call; a connection leak or inappropriate pool size may explain the wait.
 
 Real traces can contain overlapping asynchronous spans, missing instrumentation and clock uncertainty. Do not add every span duration blindly. Identify the critical path and reconcile the measurement with the end-to-end observation. The fictional decomposition is a worksheet for reasoning, not a claim about the behavior of a particular database or network.
 

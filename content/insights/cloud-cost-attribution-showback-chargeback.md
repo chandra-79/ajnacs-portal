@@ -46,7 +46,7 @@ Mandatory tags at provisioning time:
 - `team`: owning squad
 - `env`: production / staging / dev / sandbox
 - `workload`: service or application name
-- `cost-centre`: for chargeback or showback rollup
+- `cost-center`: for chargeback or showback rollup
 
 Validate supported ownership metadata in provisioning and monitor resources whose creation paths do not support the same controls. Retroactive ownership reconstruction can be incomplete and should retain explicit uncertainty.
 
@@ -84,8 +84,6 @@ Choose two volunteer services and one shared platform. Reproduce a complete mont
 
 Before applying actual charges, rehearse a disputed bill, a late credit and a service changing owners midperiod. Check that finance and engineering agree on the outcome. Define a threshold for escalating material errors and a fallback when the data feed is incomplete. A chargeback process is ready when it handles exceptions predictably, not merely when the happy-path dashboard looks polished.
 
-*Building a cost ownership model for your engineering organization? [I'd like to hear where you're at.](/contact/)*
-
 ### Figure methodology
 
 Synthetic monthly bill is 10,000: direct A = 4,000, direct B = 3,000, shared = 2,000, unallocated = 1,000. Shared usage weights are 60/40, yielding A = 5,200 and B = 3,800. Sum remains 10,000. Allocation weights are illustrative policy inputs.
@@ -95,6 +93,8 @@ Synthetic monthly bill is 10,000: direct A = 4,000, direct B = 3,000, shared = 2
 | Product A | 5200 |
 | Product B | 3800 |
 | Unallocated | 1000 |
+
+*Building a cost ownership model for your engineering organization? [I'd like to hear where you're at.](/contact/)*
 
 ## Primary references and further study
 

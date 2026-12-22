@@ -10,7 +10,7 @@ format: article
 
 systemd is the init system and service manager on many widely used Linux distributions. It coordinates boot and configured units, can schedule periodic tasks, and integrates with journal logging. If you run Linux in production, you interact with systemd constantly — even if you do not realize it. This lesson covers systemd from first principles to advanced unit file authoring.
 
-## What systemd Does
+## What systemd does
 
 The kernel starts an initial user-space process that becomes PID 1; boot arrangements can include an initramfs before the final host manager runs. On systems using systemd as the host init system, it normally runs as PID 1. Containers and other distributions may use different init arrangements; processes are not all direct children of systemd.
 
@@ -76,7 +76,7 @@ Description=My Application Server
 Documentation=https://docs.myapp.internal
 After=network-online.target postgresql.service
 Requires=postgresql.service
-Wants=redis.service
+Wants=network-online.target redis.service
 StartLimitIntervalSec=60s
 StartLimitBurst=3
 
@@ -113,7 +113,7 @@ WantedBy=multi-user.target
 ```
 
 **[Unit] section key directives:**
-- `After=`: start after these units (dependency ordering, not requirement)
+- `After=`: start after these units (ordering only; pair it with `Wants=` or `Requires=` to pull the unit in, as `network-online.target` needs here)
 - `Requires=`: pulls in a dependency; activation failure propagation depends on ordering and unit state
 - `Wants=`: soft dependency — start this if possible, don't fail if it's absent
 - `BindsTo=`: like Requires but also stops this unit when the dependency stops
@@ -136,7 +136,7 @@ sudo systemctl edit nginx
 ```ini
 [Service]
 LimitNOFILE=100000
-Environment=NGINX_WORKER_PROCESSES=4
+Restart=on-failure
 ```
 
 ## systemd timers: The modern cron
@@ -147,7 +147,6 @@ Timers are systemd units (`.timer` files) that activate a corresponding `.servic
 # /etc/systemd/system/backup.timer
 [Unit]
 Description=Daily database backup
-After=network-online.target
 
 [Timer]
 # Calendar-based schedule
@@ -277,7 +276,7 @@ network-online.target also has limits. Its meaning depends on the distribution's
 
 ## Worked example: a restart policy is a bounded attempt budget
 
-Imagine a hypothetical application that exits immediately because a required configuration file is invalid. The unit allows three starts in a sixty-second interval and waits five seconds between restart attempts. Ignoring small scheduling overhead, attempts can occur at approximately 0,5, and 10 seconds. A further attempt around 15 seconds is rejected by the start-rate limit until the policy permits another start.
+Imagine a hypothetical application that exits immediately because a required configuration file is invalid. The unit allows three starts in a sixty-second interval and waits five seconds between restart attempts. Ignoring small scheduling overhead, attempts can occur at approximately 0, 5, and 10 seconds. A further attempt around 15 seconds is rejected by the start-rate limit until the policy permits another start.
 
 The chart shows the three permitted attempt times. It is a synthetic illustration, not an exact timing guarantee: process runtime, scheduler delay, and the configured start-limit behavior affect real timestamps. The key point is that Restart=on-failure does not promise unlimited recovery. A service can remain failed because repeated starts hit the rate limit.
 

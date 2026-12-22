@@ -142,8 +142,6 @@ Hybrid retrieval can improve exact-term queries, but fusion and reranking need t
 
 Publish the methodology and limitations with any performance chart. Distinguish synthetic fixtures from measured deployments and avoid turning a local benchmark into a universal product ranking. The durable selection criteria are correct eligible results, useful relevance, predictable operations and a recoverable data lifecycle.
 
-*Choosing or migrating a vector database for a production AI application? The right answer depends heavily on your existing stack and operational model. [Happy to think through the specific trade-offs.](/contact/)*
-
 ### Figure methodology
 
 Synthetic five-query set has ten exact eligible neighbors per query, 50 total reference positions. Configurations recover 35, 45 and 48, giving 70%, 90% and 96% micro-averaged recall@10. Same corpus, filters and distance are assumed; no latency or vendor ranking is claimed.
@@ -153,6 +151,8 @@ Synthetic five-query set has ten exact eligible neighbors per query, 50 total re
 | Configuration A | 70 |
 | Configuration B | 90 |
 | Configuration C | 96 |
+
+*Choosing or migrating a vector database for a production AI application? The right answer depends heavily on your existing stack and operational model. [Happy to think through the specific trade-offs.](/contact/)*
 
 ## Primary references and further study
 

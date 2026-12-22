@@ -41,9 +41,17 @@ The most effective distributed-locking technique is making the requirement disap
 
 ## The checklist
 
-When the requirement survives redesign scrutiny: choose coordination with documented consistency guarantees and enforce the business invariant at the destination; a Kubernetes Lease alone does not fence effects; fence at every resource that can check a token, and be honest that resources which can't are protected by idempotency or not at all; renew early, step down on renewal failure, alarm on flapping; size lease durations against your *actual* pause distribution (GC logs and live-migration behavior, not optimism); and test the ugly path deliberately — pause a leader mid-work (SIGSTOP is free chaos engineering) and verify the system converges without a double-write. Coordination code is exercised most under precisely the conditions that are rarest in development, which is why the untested lock always works until the incident that reveals it never did.
+When the requirement survives redesign scrutiny:
 
-The through-line, one more time, because it's the field's most repeated lesson in miniature: distributed systems don't offer certainty about remote state — they offer leases, versions, and idempotency, and correct designs are built from those honest materials. "Only one of us should do this" is achievable; it's just never achieved by a lock alone.
+- Choose coordination with documented consistency guarantees, and enforce the business invariant at the destination. A Kubernetes Lease alone does not fence effects.
+- Fence at every resource that can check a token. Resources that can't are protected by idempotency or not at all.
+- Renew early, step down on renewal failure, and alarm on flapping.
+- Size lease durations against your *actual* pause distribution, using GC logs and live-migration behavior.
+- Test the ugly path deliberately: pause a leader mid-work (`SIGSTOP` is enough) and verify the system converges without a double write.
+
+Coordination code is exercised most under precisely the conditions that are rarest in development, which is why the untested lock always works until the incident that reveals it never did.
+
+The through-line: distributed systems don't offer certainty about remote state — they offer leases, versions, and idempotency, and correct designs are built from those honest materials. "Only one of us should do this" is achievable; it's just never achieved by a lock alone.
 
 ## Worked failure: ownership expires while the worker is paused
 
