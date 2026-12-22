@@ -6,37 +6,61 @@ tags: ["Identity", "Security", "Architecture", "SaaS", "Compliance"]
 format: article
 ---
 
-Enterprise identity has a famous half and a forgotten half. The famous half is authentication (SSO, OIDC, the login box) well-understood and well-covered. The forgotten half is **lifecycle**: how accounts come to exist in each of a company's hundreds of applications, how their permissions track role changes, and, the half of the half that fails audits, how they *cease to exist* when someone leaves. Every access review that finds the contractor from 2023 still holding admin in the CRM, every offboarding checklist with forty manual steps, every "mover" who accumulated three roles' worth of permissions across a decade — that's the provisioning layer, absent or improvised. The joiner-mover-leaver problem is the most consequential boring problem in enterprise security, and SCIM is the standard that industrialized it.
+Authentication (SSO, OIDC, the login box) gets most of the attention in enterprise identity. **Lifecycle** gets much less: how accounts come to exist in each of a company's hundreds of applications, how permissions follow a change of role, and how accounts *cease to exist* when someone leaves.
 
-## The problem shape: JML and the accumulation disease
+The signs of a missing lifecycle are familiar. An access review finds a contractor from 2023 who still has admin rights in the CRM. The offboarding checklist has forty manual steps. Someone who has changed jobs three times holds the permissions of all three. SCIM is the standard that lets this work be automated.
 
-**Joiners** need accounts and baseline access on day one (the onboarding that takes three weeks of ticket-chasing is a provisioning failure wearing an IT-process costume).
+## The problem: joiners, movers and leavers
 
-**Movers** are the subtle case: role changes should *re-derive* access, but manual processes can emphasize additions while overlooking removal, allowing long-tenured employees to retain access from previous roles (the least-privilege erosion from IAM practice, at the human layer; review long-tenured users for access that no longer matches their role).
+**Joiners** need accounts and baseline access on day one. If onboarding takes three weeks of chasing tickets, provisioning has failed.
 
-**Leavers** are the audit case and the breach case: departure must revoke everything, promptly, across every system, and "every system" is the hard part, because the SaaS estate sprawls (application discovery and ownership records matter here too: you can't deprovision from the app you don't know about).
+**Movers** are the subtle case. A change of role should *recompute* access, but manual processes tend to add the new and forget to remove the old. Review long-serving employees for access that no longer matches their role.
 
-The architecture that solves it is **directory-as-source-of-truth with automated propagation**: HR events (hire, transfer, terminate) flow into the identity provider; group/role membership derives from attributes (department, title, cost center — *policy computes access*, per the role-catalog disciplines); and provisioning connectors push the consequences into every downstream application. The leaver flow is the one to engineer hardest: termination in HR should cascade to session revocation (the stateful-session architecture earning its keep — this is why revocable sessions at the edge matter), token invalidation, and account deactivation across the estate within an explicitly agreed and measured interval appropriate to the risk and application contract.
+**Leavers** are where audits fail and breaches start. Departure must revoke everything, promptly, in every system. The hard part is "every system": you cannot remove access from an application you do not know about, so application discovery and ownership records matter here too.
 
-## SCIM: the protocol, and its sharp edges
+The usual solution is a **directory as the source of truth, with automated propagation**:
 
-**SCIM 2.0** is the standard that makes propagation interoperable: a RESTful API (Users and Groups resources, standardized schemas with extension points) that identity providers call against applications (create user, update attributes, deactivate, manage group membership) replacing the per-app CSV imports and bespoke connectors of the dark ages. The mechanics matter to both sides: operations are the usual CRUD plus **PATCH** (whose SCIM dialect — path expressions, multi-valued attribute operations — is where most implementation bugs live), filtering (`userName eq "..."`) for reconciliation queries, and a documented mapping using the server-assigned **id** and, where supplied, the client's **externalId**, which can preserve linkage through renames (the stable-identifier discipline from API design: email is a display attribute, not a key — every SCIM integration that keyed on email meets the marriage-rename bug eventually).
+1. Hire, transfer and termination events flow from the HR system into the identity provider.
+2. Group and role membership is derived from attributes such as department, title and cost center.
+3. Provisioning connectors push the result to every downstream application.
 
-The operational truths practitioners learn:
+Engineer the leaver flow hardest. A termination in HR should lead to session revocation, token invalidation and account deactivation across the estate, within an agreed and measured interval that fits the risk and the application contract.
 
-- **Provisioning deployments often converge asynchronously and need failure detection** — connectors retry, but a failing integration quietly accumulates drift, so **reconciliation is mandatory** (periodic full-sync comparison between IdP truth and app state, alerting on deltas — the webhook-reconciliation pattern verbatim: push for speed, poll for truth).
-- **Deactivate versus delete is a policy decision per app** (deactivation preserves audit trails and re-hire continuity; deletion may support data-minimization when consistent with applicable retention requirements — the privacy-engineering retention rules deciding per data class).
-- **Groups are where the model strains** — SCIM moves group *membership* well, but mapping IdP groups to app-internal roles is per-app configuration that drifts (the entitlement-mapping table is governance surface, reviewed like the IAM role catalog it mirrors).
+## SCIM: the protocol and where it goes wrong
 
-## Building the app side: SCIM as a product requirement
+**SCIM 2.0** is the standard that makes propagation work across vendors. Identity providers call a REST API on each application to create users, update attributes, deactivate accounts and manage group membership. It replaces per-app CSV imports and custom connectors. Three parts deserve care on both sides:
 
-For anyone *building* B2B software, provisioning support graduated from enterprise-tier afterthought to deal requirement (many enterprise buyers assess it alongside SSO and other lifecycle controls). The implementation checklist beyond "expose the endpoints": **treat the SCIM API as tier-one** (it's an unattended write path into your authorization model — the API-security disciplines apply doubly: token-scoped per tenant, rate-limited, audit-logged per operation), **implement deactivation semantics correctly** (define what active=false does to new access, existing sessions, and tokens, and meet the documented customer requirement; SCIM alone does not specify a universal immediate-revocation mechanism), **support the reconciliation queries** honestly (filtered listing at scale — the pagination disciplines — because the IdP's full-sync is your API's load test), and **map roles explicitly** (documented group-to-role semantics, not heuristics — the customer's auditor will trace one user's access end-to-end, and "it depends on group name patterns" is not an answer that closes deals).
+- **PATCH.** SCIM has its own syntax for paths and multi-valued attributes, and many implementation bugs live there.
+- **Filtering**, such as `userName eq "..."`, which reconciliation depends on.
+- **Identifiers.** Map accounts by the server-assigned **id** and, where supplied, the client's **externalId**, so the link survives a rename. An integration keyed on email breaks the first time someone changes their name.
 
-## The program view: identity lifecycle as measured infrastructure
+Three things become clear once it is running:
 
-The maturity ladder mirrors every governance discipline in this series: from *manual tickets* (unmeasured, accumulating) → *SSO plus manual provisioning* (authentication solved, lifecycle not — the common resting state, and a false summit) → *automated JML from HR-driven directory truth with SCIM propagation* → *the closed loop*: deprovisioning SLAs on dashboards, quarterly access reviews computed from actual grants (not spreadsheets — the access-analyzer pattern applied to SaaS), mover re-derivation enforced ("access follows role" as a reconciliation rule, not an aspiration), and the app-inventory census wired to discovery (expense-system and SSO-log mining for the SaaS nobody registered). The metrics that make it real: time-to-productive-access for joiners, time-to-full-revocation for leavers, drift findings per reconciliation cycle, and orphaned-account count trending to zero.
+- **You must reconcile.** Connectors retry, but a failing integration quietly drifts. Compare the identity provider with the application's state on a schedule and alert on differences.
+- **Deactivate or delete is a policy decision for each app.** Deactivation keeps the audit trail and makes rehiring simpler. Deletion may support data minimization where retention requirements allow it.
+- **Group mapping drifts.** SCIM moves group *membership* well, but mapping those groups to roles inside an application is configured per app. Review that mapping table as you would the role catalog it mirrors.
 
-The strategic framing for the security review: authentication got the industry's attention because it's where users *feel* identity, but lifecycle is where identity *risk* actually lives, in the gap between "who should have access" and "who does," integrated over every departure, transfer, and forgotten app in the estate's history. SCIM and the JML machinery are how that gap gets an SLA, and the estates that treat provisioning as infrastructure rather than ticket queue are the ones whose access reviews are confirmations instead of discoveries.
+## If you build the application
+
+If you *build* B2B software, many enterprise buyers will assess provisioning support alongside SSO. Exposing the endpoints is the start. Beyond that:
+
+- **Protect the SCIM API as a critical interface.** It is an unattended way to write to your authorization model, so scope tokens to one tenant, limit the rate and log every operation for audit.
+- **Define what deactivation does.** State the effect of `active: false` on new logins, existing sessions and tokens, and meet the requirement you documented. SCIM does not specify one universal immediate-revocation mechanism.
+- **Support reconciliation at scale.** Filtered, paginated listing has to cope with a full sync from a large customer.
+- **Document how groups map to roles.** The customer's auditor will trace one user's access from end to end, and "it depends on the group name" is not an acceptable answer.
+
+## Measure the program
+
+Most organizations move through four stages:
+
+1. **Manual tickets.** Nothing is measured, and access accumulates.
+2. **SSO with manual provisioning.** Login is solved and lifecycle is not. Many organizations stop here and believe they are finished.
+3. **Automated joiner, mover and leaver flows**, driven by HR data and propagated through SCIM.
+4. **A closed loop.** Deprovisioning targets are on a dashboard, access reviews use actual grants instead of spreadsheets, role changes recompute access, and expense and SSO logs reveal applications nobody registered.
+
+Four measures show whether it works: time to useful access for joiners, time to full revocation for leavers, differences found per reconciliation, and the number of orphaned accounts. Report the slowest cases as well as the average, because one account that stayed open for a month matters more than a hundred closed within minutes.
+
+Users notice authentication because they see it every day. Much of the risk sits elsewhere, in the gap between who should have access and who does, and that gap widens with every departure, transfer and forgotten application. Automated lifecycle management lets you put a time limit on it.
 
 ## Separate a protocol update from effective access removal
 

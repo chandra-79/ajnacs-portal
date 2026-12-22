@@ -58,14 +58,14 @@ sudo apt install iptables-persistent
 sudo netfilter-persistent save
 ```
 
-### Writing iptables Rules
+### Writing iptables rules
 
 ```bash
 # Basic structure:
 # iptables -[A/I/D] CHAIN [-i/-o interface] [-p protocol]
 # [-s source] [-d destination] [--dport/--sport port]
 # -j TARGET
-# # Targets: ACCEPT, DROP, REJECT, LOG, DNAT, SNAT, MASQUERADE
+# Targets: ACCEPT, DROP, REJECT, LOG, DNAT, SNAT, MASQUERADE
 
 # --- Illustrative IPv4 rules, not a complete host policy ---
 
@@ -73,28 +73,35 @@ sudo netfilter-persistent save
 # Do not flush a managed host or container platform ruleset.
 # Load a reviewed complete policy with a tested recovery route.
 
-# 2. Default policies: drop everything, then allow explicitly
+# 1. Default policies: drop everything, then allow explicitly
 sudo iptables -P INPUT DROP
 sudo iptables -P FORWARD DROP
 sudo iptables -P OUTPUT ACCEPT           # outbound: allow all (can restrict later)
 
-# 3. Allow established connections (stateful firewall — the most important rule)
+# 2. Allow established connections (stateful firewall — the most important rule)
 sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
-# 4. Allow loopback
+# 3. Allow loopback
 sudo iptables -A INPUT -i lo -j ACCEPT
 
-# 5. Allow SSH
+# 4. Allow SSH, dropping a source that opens more than 3 connections in 60 seconds
+# The limit must come before the ACCEPT, because the first match wins
+sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW \
+    -m recent --set --name SSH
+sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW \
+    -m recent --update --seconds 60 --hitcount 4 --name SSH -j DROP
 sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 
-# 6. Allow HTTP and HTTPS
+# 5. Allow HTTP and HTTPS
 sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
 sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
 
-# 7. Allow ICMP (ping)
+# 6. Allow ICMP (ping)
 sudo iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
 
-# 8. Rate-limit diagnostic logging before the final drop
+# 7. Rate-limit diagnostic logging before the final drop
+# Rules appended to INPUT after this point never match
 sudo iptables -A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables-DROP: " --log-level 4
 sudo iptables -A INPUT -j DROP
 
@@ -106,14 +113,8 @@ sudo iptables -A FORWARD -p tcp -d 192.168.1.10 --dport 8080 -j ACCEPT
 # --- NAT masquerade (outbound NAT for a LAN) ---
 # Packets from 192.168.1.0/24 going out eth0 are NATted
 sudo iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth0 -j MASQUERADE
+sudo iptables -A FORWARD -s 192.168.1.0/24 -o eth0 -j ACCEPT
 sudo sysctl -w net.ipv4.ip_forward=1      # enable IP forwarding
-
-# --- Rate limiting SSH: place before a broad SSH ACCEPT rule ---
-sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW \
-    -m recent --set --name SSH
-sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW \
-    -m recent --update --seconds 60 --hitcount 4 --name SSH \
-    -j DROP    # drop if more than 3 new connections in 60 seconds
 ```
 
 ## nftables: The modern replacement
@@ -170,10 +171,17 @@ sudo nft add table ip nat
 sudo nft add chain ip nat prerouting { type nat hook prerouting priority -100\; }
 sudo nft add chain ip nat postrouting { type nat hook postrouting priority 100\; }
 sudo nft add rule ip nat prerouting tcp dport 80 dnat to 192.168.1.10:8080
-sudo nft add rule ip nat postrouting ip saddr 192.168.1.0/24 oif eth0 masquerade
+sudo nft add rule ip nat postrouting ip saddr 192.168.1.0/24 oifname eth0 masquerade
 
-# Save nftables rules
-sudo nft list ruleset | sudo tee /etc/nftables.conf >/dev/null
+# The forward chain above drops by default, so let the translated traffic through
+sudo nft add rule inet filter forward ct state established,related accept
+sudo nft add rule inet filter forward ip daddr 192.168.1.10 tcp dport 8080 accept
+sudo nft add rule inet filter forward ip saddr 192.168.1.0/24 oifname eth0 accept
+sudo sysctl -w net.ipv4.ip_forward=1
+
+# Save nftables rules; the leading flush stops a reload from adding duplicates
+# Debian and Ubuntu load /etc/nftables.conf; RHEL loads /etc/sysconfig/nftables.conf
+{ echo 'flush ruleset'; sudo nft list ruleset; } | sudo tee /etc/nftables.conf >/dev/null
 sudo systemctl enable nftables
 ```
 
@@ -214,7 +222,7 @@ sudo ufw delete allow 80/tcp
 sudo ufw delete 3                 # by rule number
 
 # Rate limiting
-sudo ufw limit ssh                # inspect the installed version’s rate-limit policy
+sudo ufw limit ssh                # denies an address after 6 connections in 30 seconds
 ```
 
 ## firewalld (RHEL/CentOS)
@@ -258,12 +266,12 @@ sudo iptables -L -v -n | grep -v "0     0"     # rules with non-zero counters
 # Isolated lab: log a bounded sample from the documentation test source
 # This shows packets reaching this rule, not proof that they are later dropped.
 sudo iptables -I INPUT 1 -s 192.0.2.10 -p tcp --dport 8080 -m limit --limit 2/second --limit-burst 4 -j LOG --log-prefix "DEBUG-INPUT: " --log-level 7
-journalctl -f | grep "DEBUG-INPUT"
+sudo journalctl -kf | grep "DEBUG-INPUT"
 # Remove this exact owned rule rather than assuming its line number is unchanged
 sudo iptables -D INPUT -s 192.0.2.10 -p tcp --dport 8080 -m limit --limit 2/second --limit-burst 4 -j LOG --log-prefix "DEBUG-INPUT: " --log-level 7
 
 # Watch iptables counters update in real time
-watch -n 1 'iptables -L INPUT -v -n'
+sudo watch -n 1 'iptables -L INPUT -v -n'
 
 # nftables tracing (more powerful)
 sudo nft insert rule inet filter input tcp dport 22 meta nftrace set 1 # remove by recorded handle

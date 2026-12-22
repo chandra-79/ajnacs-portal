@@ -6,46 +6,56 @@ tags: ["Cloud Architecture", "Systems", "Architecture", "Security", "FinOps"]
 format: article
 ---
 
-Cloud made most infrastructure decisions reversible (instances resize, services swap, regions multiply) with one stubborn exception: **the network layer calcifies.** CIDR blocks assigned in year one constrain what can peer in year eight; the flat network that was fine at ten services is unsegmentable at four hundred; and the IP-range collision with the acquired company's estate becomes a two-year NAT-riddled workaround. Network design rewards the rare discipline of planning for a scale you can't yet justify, because unlike compute, you can't autoscale your way out of an addressing mistake.
+Most cloud decisions can be reversed: instances resize, services are swapped, regions are added. **The network layer is the exception.** Address ranges assigned in year one limit what can connect in year eight. A flat network that was fine for ten services is very hard to segment at four hundred. If an acquired company used the same ranges, expect years of address-translation workarounds.
 
-## IP math: the decision that outlives everyone
+So plan the network for more scale than you can justify today. You cannot autoscale your way out of an addressing mistake.
 
-Address planning is boring exactly once, and then it's archaeology. The disciplines:
+## Plan the addresses first
 
-**Allocate from a coordinated master plan** — one organization-wide RFC1918 scheme, carved hierarchically (per region → per environment → per VPC), tracked in an IPAM system rather than a wiki (the drift between "the spreadsheet" and reality is where collisions breed), with the acquired-company scenario *assumed* (leave uncarved reserve space; the merger's network integration is painful in proportion to how completely you spent 10.0.0.0/8).
+Address planning is dull work that is very expensive to redo. Three rules:
 
-**Size VPCs generously and subnets deliberately** — VPC CIDRs are hard or impossible to shrink and painful to extend; the cost of over-allocating private space is zero, and the Kubernetes footnote is load-bearing: pod networking consumes IPs at rates that shock traditional planners (a modest cluster can burn thousands — secondary ranges and the overlay-vs-native routing choice are IP-plan decisions, not cluster afterthoughts).
+**Allocate from one coordinated plan.** Use a single organization-wide scheme for private (RFC 1918) addresses, divided by region, then environment, then VPC. Track it in an IP address management system rather than a wiki, because collisions start where the spreadsheet and reality differ. Leave some space unassigned. The more completely you have used 10.0.0.0/8, the more painful a merger will be.
 
-**Plan the non-overlap constraint globally** — peering, VPNs to partners, and hybrid links to on-prem all fail on overlapping ranges; every range you assign is a range you're asserting no future connection will collide with.
+**Size VPCs generously and subnets deliberately.** A VPC range is hard or impossible to shrink and awkward to extend. Pay attention to Kubernetes: pod networking can use thousands of addresses in a modest cluster, so the choice between overlay and native routing, and any secondary ranges, belongs in the address plan. Generous does not mean careless, since every range you take is one another network cannot use.
 
-## Topology: hub-and-spoke won, the details still matter
+**Rule out overlap everywhere you might connect.** Peering, partner VPNs and links to on-premises networks all run into trouble with overlapping ranges. Each range you assign is a bet that nothing you connect later will use it.
 
-The segmentation question (one big network or many small ones) was settled by the same blast-radius logic as the account-segmentation rules from IAM practice: **many VPCs (per team/environment/tier), connected deliberately**, because the network boundary is a security and failure boundary, and flat networks make every compromise a lateral-movement playground. The connectivity pattern that scales is **hub-and-spoke**: a central transit layer (Transit Gateway-class on AWS, and its equivalents elsewhere — the mesh of point-to-point peerings collapses combinatorially past a dozen VPCs) carrying inter-VPC, hybrid, and egress traffic through inspectable central points. The design decisions inside that pattern:
+A small example shows how the plan divides. Give one region 10.16.0.0/12, which covers 10.16.0.0 to 10.31.255.255. Assign production 10.16.0.0/14, staging 10.20.0.0/14 and development 10.24.0.0/14, and hold 10.28.0.0/14 in reserve. Each /14 holds four /16 blocks, so production can have four large VPCs, or many smaller ones, before touching the reserve. Route tables and firewall rules can then refer to "production in this region" as a single range instead of a long list.
 
-- **Route-table discipline as policy:** Which spokes can reach which — the segmentation is only as real as the routes; dev spokes that can route to prod databases have a diagram, not a boundary.
-- **Centralized egress:** Internet-bound traffic from spokes through inspected, NAT'd hub exit points — the egress-control chokepoint that the security architecture wants and the per-VPC-NAT bill argues for anyway.
-- **Shared-services placement:** DNS resolvers, directory services, artifact registries, the operational tooling from DR practice — in their own spoke, reachable by policy, so that "the thing everyone needs" isn't replicated per-VPC or, worse, embedded in one team's network.
+## Topology: hub and spoke
 
-**Hybrid connectivity** rides the same hub: VPN as the starting tier and the backup path, dedicated circuits (Direct Connect-class) when bandwidth, latency consistency, or egress economics demand them — with the routing design (BGP, route propagation, failover behavior) *rehearsed*, because the hybrid link is exactly the kind of dependency whose failure mode is discovered during the incident that needed it.
+Should you run one big network or many small ones? The reasoning is the same as for cloud accounts: **many VPCs, per team, environment or tier, connected deliberately**. The network is a security and failure boundary, and in a flat network a single compromise can spread sideways.
 
-## The private-connectivity toolkit: killing the public internet inside your architecture
+The connection pattern that scales is **hub and spoke**. A central transit layer, such as AWS Transit Gateway, carries traffic between VPCs, to on-premises networks and out to the internet through points you can inspect. Point-to-point peerings become unmanageable beyond a dozen or so VPCs. Three decisions matter within it:
 
-The modern posture is that **service-to-service exposure is deliberately designed**: private endpoints (PrivateLink-class) putting cloud provider services and third-party SaaS on your private network (the data-exfiltration control that makes "our database is only reachable privately" literal — and increasingly the partner-integration pattern: expose your API to a customer's VPC as an endpoint, no internet transit, no IP allowlists), VPC endpoints for the storage-and-API tier (with the routing-and-policy details that make them *enforced* — the S3 endpoint policy that pins which buckets, closing the "exfiltrate to attacker's bucket over the private path" hole), and DNS as the glue that makes it usable — split-horizon zones resolving service names to private addresses inside the estate (the DNS-architecture disciplines, doing their quiet load-bearing work; most "private endpoint doesn't work" tickets are DNS tickets in costume).
+- **Routes are policy.** Decide which spokes can reach which. If a development spoke can route to a production database, the boundary exists only on the diagram.
+- **Centralized egress.** Send internet-bound traffic from the spokes through inspected exit points in the hub. Security gets one place to control it, and you may need fewer NAT gateways. Compare the saving with the transit charges.
+- **Shared services in their own spoke.** Put DNS resolvers, directory services and artifact registries where policy can grant access to them, so they are neither copied into every VPC nor buried in one team's network.
 
-What this toolkit retires: the bastion-and-allowlist archaeology, the "temporarily public" database, and most of the classic perimeter — replaced by identity-plus-private-path (the zero-trust direction), with the network layer as the defense-in-depth substrate underneath the IAM controls rather than the primary boundary itself.
+**Hybrid connectivity** uses the same hub. Start with a VPN and keep it as the backup. Add a dedicated circuit, such as AWS Direct Connect, when bandwidth, steady latency or data-transfer cost calls for it. *Rehearse* the failover, including BGP and route propagation, before an incident does it for you.
 
-## The economics: traffic has a topology-shaped bill
+## Keep internal traffic private
 
-Cloud networking is priced in ways that make architecture decisions into invoices:
+Decide deliberately how services reach each other, and keep that traffic off the public internet where you can. Three tools do most of the work:
 
-- **Cross-AZ traffic is metered:** The chatty microservices spanning zones pay a coupling tax per request — topology-aware routing and zonal affinity for high-volume east-west paths are real money; the replication traffic of every data system is a standing line item.
-- **Cross-region is metered harder:** The multi-region designs from DR practice carry perpetual replication bills — priced into the tier choice, per the RTO/RPO framework.
-- **NAT gateways bill per GB processed:** The centralized-egress design is partly a cost consolidation; the workload pushing terabytes through NAT to reach S3 is the classic finding — a VPC endpoint deletes that bill.
-- **Egress to internet is the famous one:** The CDN tier and the compression disciplines are egress-bill engineering as much as performance work.
+- **Private endpoints** (AWS PrivateLink and its equivalents) place cloud and third-party services on your private network. You can also offer your own API to a customer's VPC this way, with no internet transit and no IP allowlists.
+- **Endpoints for storage and cloud APIs**, with a policy attached. An S3 endpoint policy that names the permitted buckets stops someone copying data to their own bucket over your private path.
+- **DNS that answers differently inside.** Split-horizon zones resolve service names to private addresses within the estate. When a private endpoint does not work, check DNS first.
 
-The FinOps habit: traffic-flow visibility (flow logs aggregated into "who talks to whom, how much, across which billing boundary") reviewed alongside the capacity numbers, because network spend is the bill that architecture changes move most directly, and it's invisible until someone draws the flows.
+Used well, these remove most reasons for a "temporarily public" database, a bastion host or a long IP allowlist. The network then supports your identity controls as an extra layer of defense rather than serving as the only boundary.
 
-The closing calibration: network design's payoff curve is the inverse of most cloud work — the effort is front-loaded (the IP plan, the hub topology, the endpoint-and-DNS plumbing) and the dividend is decades of *not thinking about it*: teams ship, VPCs stamp out from the IPAM plan, connections land without collisions, and the security and cost postures are properties of the topology rather than per-project negotiations. The estates that skipped the planning phase pay the inverse annuity — every integration a routing negotiation, every audit a flow-log archaeology, and someday, inevitably, the meeting about renumbering. Nobody enjoys that meeting.
+## What the topology costs
+
+Providers charge for traffic according to the path it takes, so the topology shows up on the bill:
+
+- **Traffic between availability zones** is often charged per gigabyte. Chatty services spread across zones pay for it on every call, and so does database replication. Topology-aware routing helps on high-volume paths. Check your provider's current terms.
+- **Traffic between regions** usually costs more. Multi-region designs pay for replication for as long as they run.
+- **NAT gateways** charge for each gigabyte processed. A workload that sends terabytes to S3 through NAT is a common finding, and a gateway endpoint for S3 avoids that charge.
+- **Traffic to the internet** is the best-known charge. A CDN and compression reduce it as well as improving speed.
+
+Review traffic flows alongside your capacity numbers. Aggregate flow logs into who talks to whom, how much, and across which billing boundary. Network spending responds to architecture changes, but only once someone can see the flows.
+
+Network design puts the effort at the start: the address plan, the hub, the endpoints and DNS. After that, new VPCs come from the plan, connections land without collisions, and teams inherit sensible security and cost defaults. Skip that work and every integration becomes a negotiation about routes, until someone calls the meeting about renumbering.
 
 ## Make the operating contract explicit
 
@@ -72,8 +82,6 @@ Before adding a new connected network, perform an overlap check against the comp
 Keep a small connectivity acceptance matrix with permitted and denied flows. The denied cases prove that the network boundary has not become broader than intended while fixing reachability.
 
 Give each network exception an owner and a reason. A temporary route or broad access rule introduced during troubleshooting should be reviewed after the incident, with its continued need established before it becomes an undocumented dependency for future deployments and recovery procedures.
-
-Record the reviewer, test date and remaining uncertainty alongside the decision.
 
 ## Work through an illustrative scenario
 

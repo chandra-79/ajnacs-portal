@@ -50,4 +50,4 @@ Published developer-productivity studies provide useful examples of measurement 
 
 - [Becker et al. — Early-2025 AI and experienced developer productivity](https://arxiv.org/abs/2507.09089)
 - [DORA — 2024 research report and methodology](https://dora.dev/research/2024/dora-report/)
-- [Model Context Protocol — Tool specification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+- [Model Context Protocol — Tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)

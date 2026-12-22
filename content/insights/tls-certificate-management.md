@@ -1,49 +1,69 @@
 ---
-title: "Certificate Management at Scale: Ending the Expiry-Outage Genre"
-description: "TLS certificates cause a uniquely preventable class of outage, and shortening browser-mandated lifetimes are forcing the issue. Automation with ACME, internal PKI design, the inventory problem, and mTLS certificate hygiene for service fleets."
+title: "Certificate Management at Scale: Ending Expiry Outages"
+description: "Expired TLS certificates cause preventable outages, and shorter mandatory lifetimes make manual renewal unworkable. Automation with ACME, internal PKI design, the inventory problem, and mTLS certificate hygiene for service fleets."
 date: 2027-07-07
 tags: ["Security", "TLS", "Platform Engineering", "Reliability", "Architecture"]
 format: article
 ---
 
-The expired-certificate outage is the industry's most embarrassing recurring incident: predictable in timing but still dependent on discovery, renewal, deployment, and trust distribution, and yet it keeps taking down major services, because certificate management at enterprise scale is an *inventory and automation* problem being solved with calendars and heroics. The era of tolerating that is ending on a schedule: browser-mandated maximum certificate lifetimes are contracting stepwise toward **47 days by 2029**, which converts "renew annually, carefully" into "renew constantly, automatically" — covered public TLS deployments face increasingly frequent renewal requirements. Here's the discipline that replaces them.
+An expired certificate is one of the most preventable causes of an outage. The date is known in advance, yet expiry keeps taking down major services, because discovery, renewal, deployment and trust distribution are still handled with calendars and heroics.
 
-## The model: certificates are short-lived credentials, not installed artifacts
+That is becoming unworkable. Maximum lifetimes for publicly trusted TLS certificates are shrinking in steps, to 100 days for certificates issued from 15 March 2027 and **47 days from 15 March 2029**. Renewing once a year by hand turns into renewing constantly, and that has to be automatic.
 
-The mental shift that everything else follows from: stop treating a certificate as a *thing you install* and start treating it as a *credential that rotates* — like the short-lived tokens of modern IAM practice, just at the transport layer. A certificate is a signed binding of a key to a name, valid briefly, renewed mechanically, deployed without human hands. Systems designed around that assumption (automated issuance, hot-reload of certs, no deploy required to rotate) reduce expiry risk but still require monitoring and recovery; systems where a renewal means a change ticket and a maintenance window are accumulating scheduled incidents.
+## Treat certificates as short-lived credentials
 
-**ACME is the protocol that industrialized this**: the Let's Encrypt-popularized issue/renew automation supported by many public and private certificate services. The architecture it enables: certificates requested and renewed by software (cert-manager in Kubernetes, ACME clients on hosts, the load balancer's or CDN's built-in managed certificates — the "certificate as a checkbox" tier that should carry as much of your public surface as possible), validated by DNS or HTTP challenges (DNS-01 via your IaC-managed zones for wildcards and non-web services), renewed on a schedule appropriate to the issued lifetime and recovery margin with alerting on *failure to renew* with enough margin for the documented recovery procedure.
+Stop treating a certificate as a *thing you install* and start treating it as a *credential that rotates*. A certificate is a signed binding of a key to a name. It should be valid briefly, renewed mechanically and deployed without human hands. Systems built that way, with automated issuance and hot reload, carry less expiry risk, though they still need monitoring and recovery. If a renewal needs a change ticket and a maintenance window, you are scheduling future incidents.
 
-## The inventory problem: you cannot rotate what you don't know exists
+**ACME is the protocol that made this practical.** Let's Encrypt popularized it, and many public and private certificate services now support it. A typical setup has four parts:
 
-A recurring failure is: "this certificate wasn't in the tracking system." The unglamorous core of the discipline is a **complete, continuously refreshed certificate inventory** — built not from what teams register (they won't) but from *discovery*: scanning your IP space and DNS zones for listening TLS endpoints, querying cloud APIs for provisioned certs (load balancers, CDNs, API gateways), and — the highest-leverage source most estates ignore — **Certificate Transparency logs**, which can reveal certificates logged under applicable public trust policies, including unexpected issuance. CT monitoring simultaneously feeds the inventory and functions as a security control (unexpected issuance warrants investigation and routing according to its assessed risk).
+- **Software requests and renews certificates:** cert-manager in Kubernetes, an ACME client on hosts, or the managed certificates built into your load balancer or CDN. Use the managed option for as much of your public surface as you can.
+- **DNS or HTTP challenges prove control of the name.** DNS-01 suits wildcards and services that are not on the web.
+- **Renewal runs on a schedule** that fits the issued lifetime.
+- **An alert fires when renewal fails,** early enough to follow the documented recovery procedure.
 
-The inventory's schema is the operational payload: what's the cert, where does it terminate, who owns it, how does it renew (which automation, or the dreaded "manually"), and when does it expire — with the "manual" rows constituting the burn-down backlog and expiry-within-30-days-without-automation constituting the standing alarm. The long tail is where the outages live: the appliance UI, the partner HTTPS endpoint, the SaaS integration that pinned your cert, the internal tool on a VM from 2019 — none glamorous, all capable of a sev-2.
+## Build the inventory
 
-## Internal PKI: run it like a product or buy it
+Many of these outages involve a certificate nobody was tracking. The core of the work is a **complete, continuously refreshed inventory** built from *discovery*, because teams will not reliably register what they have. Use several sources:
 
-Service-to-service TLS (and especially mTLS) needs an internal certificate authority, and internal PKI is where good intentions produce five-year root certs on a laptop. The design that works:
+- scans of your IP space and DNS zones for listening TLS endpoints
+- cloud APIs for certificates on load balancers, CDNs and API gateways
+- **Certificate Transparency logs**, which can reveal certificates logged under applicable public trust policies
 
-- **A root CA kept offline** (or in an HSM/KMS), signing intermediate CAs that do the daily work.
-- **Short-lived end-entity certificates** (days, not years — internal certs have no browser constraints, so run them *shorter* than public ones; rotation exercises your automation continuously and reduces some credential exposure windows without eliminating compromise risk).
-- **Issuance through a real platform** — cert-manager against a private CA (the cloud providers all sell one), HashiCorp Vault's PKI engine, or — for mesh estates — the **service mesh's identity machinery** (SPIFFE/SPIRE-class workload identity, Istio's built-in CA), which issues per-workload certificates bound to platform-verified identity and rotates them according to the platform policy while protecting private-key access.
+Watching the transparency logs is also a security control, since a certificate you did not expect deserves investigation.
 
-That last tier is the destination: mTLS everywhere, certificates as invisible plumbing, identity anchored in the platform rather than in files.
+Each entry should answer five questions: what is the certificate, where does it terminate, who owns it, how does it renew, and when does it expire? Rows that say "manually" are the backlog to work through. A certificate within 30 days of expiry with no automation should raise an alarm.
 
-The governance layer that must exist regardless: documented chain-of-trust (what signs what, and what would revoking each layer cost), tested **CA rotation runbooks** (intermediates *will* need replacing; estates that have never rotated an intermediate own a future incident with a countdown), constrained issuance (name constraints and policy on what each intermediate may sign — an unconstrained internal CA trusted by every workstation is a domain-wide compromise amplifier), and distribution discipline for trust stores (the *other* half of rotation: getting new roots *trusted* everywhere before old ones retire — the slow part, budgeted first).
+Outages tend to come from the forgotten places: an appliance's admin page, a partner's HTTPS endpoint, an integration that pinned your certificate, an internal tool on a VM from 2019.
 
-## The operational rim
+## Internal PKI: run it like a product, or buy it
 
-The remaining practices, compactly:
+Service-to-service TLS, and mutual TLS in particular, needs an internal certificate authority. Built casually, it ends up as a long-lived root key on somebody's laptop. A sound design has three parts:
 
-- **Hot-reload as a requirement** — prefer reload without interruption where supported; otherwise design a tested rolling replacement or appropriate termination layer.
-- **Monitoring that watches the endpoint, not the file** — external synthetic checks validating the *served* chain and its expiry from the client's viewpoint (a renewed certificate that is not served remains an outage risk).
-- **Key hygiene** as code review policy — keys generated where they'll live, never emailed, never in git (secret scanning can detect some exposures but does not replace key handling and access controls), algorithm compatibility and security policy tracked estate-wide via the inventory.
-- **The post-quantum horizon** wired into planning rather than panic — track supported key-exchange and signature transitions separately, with standards, client compatibility, and CA support verified before adoption, and the estates that will absorb that transition cheaply are precisely the ones this article describes: full inventory, automated issuance, short lifetimes, rotation as routine.
+- **A root CA kept offline**, or in a hardware security module or cloud key service. It signs the intermediate CAs that do the daily work.
+- **Short-lived end-entity certificates**, in days rather than years. Public browser limits do not apply to private certificates, so you can go *shorter*. Frequent rotation exercises your automation and narrows some exposure windows, though it does not remove the risk of compromise.
+- **Issuance through a real platform:** cert-manager with a private CA, HashiCorp Vault's PKI engine, or the identity system in a service mesh. SPIFFE/SPIRE and Istio's built-in CA issue certificates bound to a verified workload identity and rotate them according to platform policy.
 
-Crypto-agility, once again, is mostly the compounding interest on boring operational hygiene.
+The service-mesh approach goes furthest, because applications no longer handle certificate files at all.
 
-The end state to hold as the target: routine renewal does not depend on someone remembering a date, while owners can still inspect expiry and recovery status — issuance is platform machinery, rotation is continuous, the inventory refreshes itself, and alerts distinguish failed automation with recovery margin from active handshake failure. Shorter public TLS lifetimes increase the value of a tested rotation process, while private PKI requires its own policy and recovery design.
+**Plan client certificates separately.** Public CAs have been withdrawing certificates that can be used for client authentication, because browser root programs now want public TLS hierarchies dedicated to server authentication. If a mutual TLS integration presents a publicly trusted certificate as its client identity, move it to a private CA.
+
+Whichever you choose, four things need an owner:
+
+- **A documented chain of trust:** what signs what, and what revoking each layer would cost.
+- **A tested runbook for CA rotation.** Intermediates *will* need replacing, and the first time should not be during an incident.
+- **Limits on issuance.** Apply name constraints and policy to each intermediate. An unconstrained internal CA trusted by every workstation can be used to impersonate anything.
+- **Distribution of trust stores.** New roots must be trusted everywhere before old ones retire. This is the slow part, so plan it first.
+
+## Day-to-day practices
+
+Four more practices matter day to day:
+
+- **Hot reload.** Prefer reloading certificates without interruption where supported. Otherwise design a tested rolling replacement or terminate TLS in a layer that can reload.
+- **Monitoring that watches the endpoint, not the file.** Check the *served* chain and its expiry from outside. A renewed certificate that is not being served is still an outage risk.
+- **Key hygiene.** Generate keys where they will live, never email them and never commit them. Secret scanning can detect some exposures but does not replace access control. Track algorithms across the estate through the inventory.
+- **Planning for post-quantum cryptography.** Track key exchange and signatures as separate transitions, and verify standards, client compatibility and CA support before adopting either. A full inventory and routine rotation make that change much cheaper.
+
+The goal is that no renewal depends on someone remembering a date, while owners can still see expiry and recovery status. Alerts should distinguish failed automation that still has time to recover from handshakes that are failing now. Private PKI needs its own policy and recovery design on top of this.
 
 ## Distinguish policy scope from the rotation design
 

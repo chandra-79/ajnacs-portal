@@ -1,52 +1,77 @@
 ---
-title: "The Twelve-Factor App, Re-Read for the Platform Era: What Held, What Evolved, What's Missing"
+title: "The Twelve-Factor App, Reread for the Platform Era: What Held, What Evolved, What's Missing"
 description: "The 2011 manifesto that taught a generation to build cloud-ready services deserves a modern audit — which factors became platform defaults, which need reinterpretation for Kubernetes and serverless, and the factors a new edition would add."
 date: 2027-07-09
 tags: ["Cloud Architecture", "Architecture", "Platform Engineering", "Engineering Practice"]
 format: article
 ---
 
-The Twelve-Factor App is that rare artifact: an opinionated 2011 manifesto (born of Heroku's operational scar tissue) that aged into orthodoxy so completely that most engineers now follow most of it without having read it. That's a compliment and a problem — a compliment because its core insights (stateless processes, config from environment, disposability) became the assumptions Kubernetes and serverless are *built on*; a problem because unexamined orthodoxy calcifies, and several factors deserve reinterpretation — or honest retirement — in a platform world the authors couldn't see. Here's the re-read.
+The Twelve-Factor App was published in 2011, drawn from the experience of running apps on Heroku. Most engineers now follow most of it without having read it. Its core ideas (stateless processes, configuration kept outside the code, fast startup and shutdown) became assumptions that Kubernetes and serverless platforms are *built on*.
 
-## The factors that became physics
+That success makes it easy to follow without question. Several factors deserve a new reading, and a few gaps have opened, on platforms the authors could not have seen.
 
-A cluster of factors won so thoroughly they're now platform defaults rather than developer disciplines:
+## The factors platforms now handle
 
-- **Codebase:** One repo per app, many deploys — refined but not overturned by the monorepo-vs-polyrepo calculus, whose real principle the factor anticipated: one *source of truth* per deployable.
-- **Build/release/run separation:** The immutable-artifact pipeline — now enforced by container images and GitOps promotion; nobody argues.
-- **Processes: stateless and share-nothing:** The factor that made horizontal scaling, autoscaling, and per-request billing possible — state pushed to backing services, the assumption underneath every deployment strategy and every consolidation-churning autoscaler.
-- **Disposability:** Fast startup, graceful shutdown — now a survival requirement under Karpenter-class node churn and spot economics rather than a virtue; the SIGTERM-drain-exit discipline appears in every operational article for a reason.
-- **Dev/prod parity:** Containers collapsed the environment gap the factor complained about — the surviving gap is *data and scale* parity, which is where staging still lies to you, per the load-testing truths.
+Five factors won so thoroughly that the platform now supplies much of the work:
 
-These need no revision; they need only enforcement, and the platform mostly enforces them.
+- **Codebase:** one codebase per app, many deploys. Monorepos changed the layout but kept the principle: each deployable has one *source of truth*.
+- **Build, release, run:** container images and GitOps promotion now enforce the separation.
+- **Processes:** stateless and share-nothing. This is what makes horizontal scaling, autoscaling and per-request billing possible, with state kept in backing services.
+- **Disposability:** fast startup and graceful shutdown. Autoscalers and spot instances remove nodes routinely, so an app must handle SIGTERM, drain and exit.
+- **Dev/prod parity:** containers closed most of the environment gap. The gap that remains is in *data and scale*, and that is where staging can still mislead you.
+
+These need little revision. Check that your platform enforces them.
 
 ## The factors that need reinterpretation
 
-**Config in the environment**: the factor everyone quotes and the one most in need of an upgrade. Its core insight stands (config varies by deploy; code doesn't; never bake config into builds), but environment variables as the *mechanism* aged poorly: secrets in env vars leak through introspection, crash dumps, and child processes (the secrets-management disciplines exist precisely because of this), environment values can encode structured data, but a running process generally needs an explicit refresh or restart design to consume changed values, and the modern platform answer is layered — non-secret config via declarative platform objects (ConfigMaps, parameter stores) mounted or injected, secrets via dedicated managers with short-lived credentials (the workload-identity patterns), and dynamic config via the feature-flag tier with its own governance. The modern restatement: *config is externalized, versioned, and injected by the platform — with secrets on a separate, audited rail.*
+**Config.** The insight still holds: configuration varies by deploy and code does not, so never bake it into a build. Environment variables as the *mechanism* have aged less well. Secrets in them can leak through introspection, crash dumps and child processes, and a running process needs a restart or an explicit refresh to pick up a new value. Current practice uses three layers:
 
-**Logs as event streams**: directionally perfect (write to stdout, let the platform route), but the factor stopped one insight short: it standardized *transport* while today's discipline is about *content* — structured events, correlation context, and the cost engineering of the observability stack. The modern factor is **observability**, plural: logs, metrics, and traces as first-class outputs (OpenTelemetry as the de facto contract), which the original couldn't have named because the distributed-tracing problem barely existed at Heroku-app scale.
+- **Ordinary settings** come from platform objects such as ConfigMaps or a parameter store.
+- **Secrets** come from a dedicated manager, with short-lived credentials where possible.
+- **Settings that change at runtime** come from a feature-flag service with its own governance.
 
-**Port binding and concurrency**: the process-model factors read as quaint in a world where the platform owns process management, and *serverless inverts them entirely* (you export a handler; the platform binds, scales, and bills). The durable residue: apps should be self-contained and scale horizontally by process replication — true, platform-enforced, no longer interesting.
+In short, configuration is external, versioned and supplied by the platform, and secrets travel separately with an audit trail.
 
-**Admin processes** (one-off tasks in identical environments) — correct, and now concrete: migration Jobs, the idempotent-and-sequenced database-change disciplines, and runbook automation — the factor's spirit lives in "no snowflake shells in prod," which the GitOps-and-audit world enforces more strictly than the manifesto imagined.
+A quick test: could you publish the repository today without exposing a credential, and could you deploy the same image to a new environment by changing only its settings? If either answer is no, start there.
+
+**Logs.** Writing to stdout and letting the platform route the stream is still right. That covers how logs travel, while today's questions are about what they contain: structured events, correlation context and cost. The modern factor is **observability**, with logs, metrics and traces as first-class outputs and OpenTelemetry as the common standard.
+
+**Port binding and concurrency.** Platforms now manage processes, and serverless goes further: you export a handler, and the platform binds, scales and bills. What lasts is that an app should be self-contained and scale by running more copies of itself.
+
+**Admin processes.** One-off tasks should run in the same environment as the app. Today that means migration jobs, idempotent and ordered database changes, and automated runbooks rather than a shell on a production host.
 
 ## What a modern edition would add
 
-The gaps are where 2011's app-centric frame meets today's systems:
+The original looks at one app at a time. Five additions cover what it leaves out:
 
-- **API contracts as first-class artifacts:** The manifesto governs *one* app; modern failure lives *between* apps — schema governance, compatibility rules, and the API-evolution disciplines deserve factor status.
-- **Security and identity by default:** Workload identity, least privilege, supply-chain provenance — none appear in the original, all are now baseline; "backing services as attached resources" needs its modern corollary: *attached via short-lived, platform-issued identity, never via long-lived credentials in config*.
-- **Resilience as a designed property:** Timeouts, retries with jitter, idempotency, backpressure — the manifesto's stateless processes crash cleanly, but the *interaction* disciplines that keep fleets stable under partial failure are absent and non-optional.
-- **Cost/capacity awareness:** The FinOps dimension — resource requests as honest declarations, per the autoscaling truths — didn't exist as a discipline then; it's a factor now.
-- **Delivery telemetry:** The DORA-shaped feedback loop: an app isn't twelve-factor-done until its path to production is measured and boring.
-
-Various "beyond twelve factors" revisions have proposed exactly these directions — the convergence itself is the evidence.
+- **API contracts:** many failures now happen *between* apps, so schemas and compatibility rules need the same care as code.
+- **Security and identity:** workload identity, least privilege and supply-chain provenance are baseline today. Attach backing services through short-lived, platform-issued identity rather than long-lived credentials in config.
+- **Resilience:** timeouts, retries with jitter, idempotency and backpressure keep a fleet stable when part of it fails.
+- **Cost and capacity:** resource requests should state what the app really needs, because the autoscaler and the bill both act on them.
+- **Delivery telemetry:** measure the path to production, including lead time and failure rate.
 
 ## How to actually use it now
 
-Three postures worth taking. For **greenfield services**, the factors are free — the paved road implements them; deviation is what needs justification (the manifesto's true modern function is as the paved road's *rationale document*, the "why" behind the golden path's opinions). For **legacy assessment**, the factors remain the sharpest cheap audit available: run the twelve questions against the estate and the failures (config baked into builds, state in local disks and sticky sessions, logs written to files, admin tasks done by SSH) *are* the modernization backlog, prioritized by which factor-violations block containerization and platform adoption (the migration-sequencing logic, with the manifesto as the checklist). For **the AI-era codebase**, an under-remarked payoff: twelve-factor apps are *legible* apps (externalized config, explicit dependencies, stateless logic, clean boundaries) which is exactly the shape that both human newcomers and AI assistants modify safely; the disciplines that made apps platform-ready made them tooling-ready too.
+It depends on what you have in front of you:
 
-The re-read's verdict: the manifesto's specifics have been half-absorbed and half-superseded, but its method is the durable asset — *name the operational disciplines that make software boring to run, write them down as testable factors, and make the platform enforce them.* That method now produces new factors the original never listed — contracts, identity, resilience, cost, telemetry — and the teams that treat twelve as a floor rather than a scripture are the ones honoring the document: it was never a checklist to finish; it was a demonstration of how to keep asking what production has been trying to teach you.
+- **A new service.** Your paved road should implement the factors already. Use the document to explain *why* the road is built that way, and ask for a reason when a team departs from it.
+- **A legacy estate.** The twelve questions make a cheap audit. Configuration baked into builds, state on local disks, sticky sessions, logs written to files and admin work done over SSH are your modernization backlog. Start with whatever blocks containers or platform adoption.
+- **Code that people and AI assistants will change.** External configuration, explicit dependencies and clean boundaries make an app easier for either to modify safely.
+
+The details have been partly absorbed and partly replaced. The method has lasted: *name the practices that make software uneventful to run, write them down so they can be tested, and have the platform enforce them.* Use it to add your own factors.
+
+## Run the audit in an afternoon
+
+Pick one service and check it against evidence rather than opinion. These questions cover the factors that most often block a move to a modern platform:
+
+- **Build:** can you name the exact image running in production and the commit it came from?
+- **Dependencies:** does a clean machine build the app from the lockfile alone, with no package installed by hand?
+- **Config:** does any setting differ between environments because of a code branch such as `if production`?
+- **Processes:** what is lost if you delete a running instance? Look for uploads, sessions and scheduled work held in memory.
+- **Disposability:** how long does the app take to start serving, and what happens to a request in flight when it receives SIGTERM?
+- **Admin work:** who last ran a command against production by hand, and is there a record of it?
+
+Write the answers as pass, fail or unknown. An unknown usually means nobody has looked, so treat it as the next thing to test. Ask the people who carry the pager as well as the people who wrote the code, because they often know about the manual steps nobody documented. Then fix the failures in the order that they block deployment, starting with state held on local disk and configuration compiled into the build.
 
 ## Make the operating contract explicit
 
@@ -71,8 +96,6 @@ Administrative tasks need the same artifact and authority discipline as ordinary
 Finally, separate application health from process existence. A process that has started may still be loading data, unable to reach a required dependency or incapable of serving the promised operation. Define readiness and shutdown behavior around useful work. Liveness checks should avoid restarting a healthy process merely because a shared dependency is briefly unavailable; otherwise, the health system can amplify the original failure. Test these choices using deliberate startup and dependency delays.
 
 Include resource limits in the process contract. A worker that assumes unlimited memory can fail differently under the deployment platform than on a developer machine. Exercise the intended limits with representative work and distinguish graceful rejection from abrupt termination and partial side effects.
-
-Record the reviewer, test date and remaining uncertainty alongside the decision.
 
 ## Work through an illustrative scenario
 

@@ -6,43 +6,91 @@ tags: ["Security", "API Design", "Identity", "Architecture", "Programming"]
 format: article
 ---
 
-OAuth has a documentation problem that became an architecture problem: a decade of tutorials teaching deprecated flows, blog posts conflating authentication with authorization, and enterprise systems built on whichever grant type the first Stack Overflow answer mentioned. The result is that "we use OAuth" describes systems ranging from exemplary to quietly broken, and the difference is almost always conceptual, not implementational. Get the mental model right and the specs become obvious; get it wrong and no amount of library correctness saves you.
+OAuth has suffered from its own documentation. A decade of tutorials taught flows that are now deprecated, articles mixed up authentication with authorization, and many enterprise systems were built on whichever grant type the first search result mentioned. "We use OAuth" can describe an exemplary system or a quietly broken one.
+
+The difference is usually conceptual. With the right mental model the specifications make sense. Without it, a correct library will not save you.
 
 ## The mental model: delegation first, identity second
 
-**OAuth 2 provides an authorization framework for obtaining limited access to resources, including delegated user access and client access on its own behalf.** The cast: the *resource owner* (user), the *client* (the app wanting access), the *authorization server* (issues tokens), and the *resource server* (the API holding the goods). The output is an **access token** (a credential interpreted under the issuer/resource-server contract, using bearer or sender-constrained semantics), and critically, it says nothing reliable about *who is currently using the app*. OAuth is a valet key, not an ID card.
+**OAuth 2 provides an authorization framework for obtaining limited access to resources, including delegated user access and client access on its own behalf.** It has four roles:
 
-**OIDC (OpenID Connect) is the identity layer bolted on top:** same flows, same servers, plus an **ID token** — a signed JWT of claims *about the authentication event* (including the subject, issuer and intended client; an authentication-time claim is included when the applicable requirements call for it) — and a standard userinfo endpoint. The two-sentence disambiguation that untangles most confused designs: *the ID token tells the client who logged in; the access token tells the API what the bearer may do. An ID token intended for a client is not an access token for an arbitrary resource API; an access token must be interpreted under its issuer and resource-server contract.* Systems that send ID tokens to resource servers, or that "authenticate" users by possession of an access token, are running on category errors — often successfully, until they aren't.
+- the *resource owner*, usually the user
+- the *client*, the app that wants access
+- the *authorization server*, which issues tokens
+- the *resource server*, the API that holds the data
 
-## The flows that matter now (and the graveyard)
+The output is an **access token**. The resource server interprets it under its contract with the issuer, whether it is a bearer token or bound to a sender. It says nothing reliable about *who is using the app right now*. OAuth is a valet key, not an ID card.
 
-Current security guidance, including RFC 9700, has pruned the flow zoo to a short list.
+**OpenID Connect (OIDC) adds the identity layer.** It uses the same flows and servers, plus a standard userinfo endpoint and an **ID token**: a signed JWT of claims about the authentication event, including the subject, the issuer and the intended client. An authentication-time claim is included when the applicable requirements call for it.
 
-**Authorization Code + PKCE** is *the* flow for anything with a user present — web apps, SPAs, mobile, desktop. PKCE (a per-request dynamically generated proof, originally for mobile) is now recommended universally, mitigating authorization-code interception and related misuse when correctly implemented; confidential clients authenticate using a supported method, while public clients cannot rely on an embedded secret.
+Two sentences untangle most confused designs:
 
-**Client Credentials** is the flow for machine-to-machine — no user, the client acts as itself (the service account of the OAuth world).
+- *The ID token tells the client who logged in.*
+- *The access token tells the API what the bearer may do.*
 
-**Device Authorization** covers input-constrained devices (TVs, CLIs — "visit this URL, enter this code"). The graveyard, deprecated with cause: the **Implicit flow** (tokens in URL fragments — leaky by design; its SPA use case is fully served by Code+PKCE) and **Resource Owner Password Credentials** (the app collects the user's password — the anti-pattern OAuth exists to eliminate; its persistence in enterprise "API integration" guides is a standing security finding).
+Some systems send ID tokens to resource servers, or treat possession of an access token as proof of login. They can appear to work for years before the mistake is exploited.
+
+## The flows that matter now, and two to retire
+
+Current security guidance, including RFC 9700, leaves a short list.
+
+**Authorization Code with PKCE** is the flow for anything with a user present: web apps, single-page apps, mobile and desktop. PKCE is a proof generated for each request, first designed for mobile and now recommended for every client type. It mitigates authorization-code interception and related misuse when implemented correctly. Confidential clients also authenticate with a supported method. Public clients cannot rely on an embedded secret.
+
+**Client Credentials** is the flow for machine-to-machine access. There is no user, and the client acts as itself.
+
+**Device Authorization** covers devices with limited input, such as TVs and command-line tools: "visit this URL and enter this code."
+
+Two flows should no longer be used:
+
+- **The Implicit flow** returned tokens in URL fragments, where they leak easily. Code with PKCE covers its single-page-app use case.
+- **Resource Owner Password Credentials** has the app collect the user's password, which is what OAuth was designed to avoid. It still appears in enterprise integration guides; treat it as a security finding.
 
 For enterprise SSO, choose a protocol supported by the application portfolio and federation partners. OIDC authorization-code flow is a common choice; SAML remains relevant where integrations require it.
 
-## Token mechanics: where implementations earn or lose their security review
+## Token mechanics
 
-**Choose access-token lifetime from the threat and availability model.** A shorter bearer-token lifetime can limit exposure after theft, while increasing token-acquisition traffic and renewal dependencies. Longevity needs belong to **refresh tokens**, which get their own discipline: confidential storage server-side, and for public clients, **sender constraints or refresh-token rotation** as required by the security BCP. With rotation, reuse detection must follow the provider's documented token-family policy. The emerging upgrade worth tracking into your roadmap: **sender-constrained tokens** (DPoP), which bind tokens to a key and can limit replay when the proof and key protections are correctly implemented — moving from "bearer = cash" toward "token = signed check," and increasingly available in mainstream providers.
+**Choose the access-token lifetime from your threat and availability model.** A shorter bearer-token lifetime can limit exposure after theft, while adding token traffic and more dependence on renewal.
 
-**Validation is the resource server's job, done right or not at all:** JWTs validated for signature (against the IdP's published keys, with rotation handled), issuer, audience (*the* commonly-skipped check — a token minted for API A must not work at API B; audience scoping is what makes your token estate partitionable), expiry, and required scopes/claims. Opaque tokens trade local validation for introspection calls — fine at moderate scale, a latency/availability coupling to price consciously at high scale.
+**Refresh tokens carry the long-lived access.** Store them confidentially on the server. For public clients, use **sender constraints or refresh-token rotation**, as the security guidance requires. With rotation, reuse detection must follow the provider's documented token-family policy.
 
-**Scopes are coarse-grained *consent* language, not your authorization system.** `orders:read` belongs in a scope; "may this user see *this* order" is application authorization (policy engines, row-level checks) that often requires current application policy and resource context. Designs that try to encode fine-grained permissions into scopes produce token bloat, consent-screen absurdity, and staleness bugs (permissions changed, token says otherwise until expiry). Token claims carry *identity and coarse entitlement context*; the resource evaluates *policy* per request.
+**Sender-constrained tokens (DPoP) are worth planning for.** They bind a token to a key, which can limit replay when the proof and the key are properly protected.
 
-## Enterprise patterns: the three architectures that recur
+**Validation is the resource server's job.** For a JWT, check all of these:
 
-**The SPA/backend split**, one useful architecture is **Backend-for-Frontend (BFF)**: the browser does not receive the OAuth access and refresh tokens; a thin server-side component runs the code flow, keeps tokens server-side, and gives the SPA a plain session cookie (HttpOnly, SameSite). This reduces browser-side exposure of OAuth tokens (XSS exfiltration of localStorage tokens being the perennial pentest finding) at the cost of a small server component — a trade that looks better every year.
+- the signature, against the issuer's published keys and with key rotation handled
+- the issuer
+- the audience, which is often skipped: a token minted for API A must not work at API B
+- the expiry
+- the required scopes and claims
 
-**Service-to-service**: client credentials with per-service identities (never shared "integration user" credentials), scoped audiences per target API, and (inside mature platforms) increasingly delegated to workload identity/mTLS at the mesh layer, with OAuth reserved for crossing trust domains. The anti-pattern to hunt: services passing along *the user's* token to downstream calls it was never audienced for; one possible supported mechanism is **token exchange** (RFC 8693) — trading an inbound token for a properly-scoped downstream one, preserving the "on behalf of" chain auditably.
+Opaque tokens replace local validation with an introspection call. That is fine at moderate scale. At high scale, account for the added latency and the dependency on the authorization server.
 
-**The central IdP as product**: at enterprise scale, the authorization server (Entra, Okta, Keycloak, et al.) is a tier-zero platform deserving platform treatment: client registrations as reviewed configuration-as-code (every sloppy redirect URI wildcard is a token-theft vector), token lifetime and rotation policies set centrally, structured claims governance (teams *will* request custom claims until tokens are kilobytes — govern like the API surface it is), and logout/revocation flows actually tested, because "we'll just expire in an hour" is an incident-response answer nobody enjoys giving.
+**Scopes describe what the client was granted. They are not your authorization system.** `orders:read` belongs in a scope. "May this user see *this* order?" is application authorization, and it often needs current policy and resource context. Packing fine-grained permissions into scopes produces oversized tokens, confusing consent screens and stale access: the permission changed, but the token says otherwise until it expires. Let the token carry identity and broad entitlements, and let the API evaluate policy on each request.
 
-The compact summary for the design review: user present → code flow with PKCE; no user → client credentials; browser apps → BFF, tokens out of the browser; access tokens short and audience-scoped; refresh tokens rotated; scopes interpreted under the authorization contract, resource-level policy enforced by the API; ID tokens validated by the intended client. OAuth's reputation for complexity is mostly the residue of its deprecated past — the current core, understood as *delegation with an identity layer*, is small enough to hold in your head and strict enough to keep you out of the breach reports.
+## Three enterprise patterns
+
+**Browser apps.** One useful architecture is a **backend for frontend (BFF)**. A thin server-side component runs the code flow and keeps the access and refresh tokens. The browser gets only a session cookie marked HttpOnly and SameSite. This reduces the exposure of OAuth tokens in the browser, where cross-site scripting can steal anything kept in localStorage. The price is one small server component.
+
+**Service to service.** Use client credentials with one identity per service, never a shared "integration user", and scope the audience to each target API. Mature platforms increasingly hand this to workload identity or mutual TLS in the service mesh, and keep OAuth for crossing trust domains.
+
+Watch for services that pass *the user's* token to downstream calls it was never issued for. One supported mechanism is **token exchange** (RFC 8693), which trades an inbound token for one scoped to the downstream service and keeps the "on behalf of" chain auditable.
+
+**The central identity provider.** At enterprise scale the authorization server (Entra, Okta, Keycloak and others) is one of the most critical platforms you run. Manage it like one:
+
+- Keep client registrations as reviewed configuration. A wildcard in a redirect URI can lead to token theft.
+- Set token lifetime and rotation policies centrally.
+- Govern custom claims as you would an API, or teams will add them until tokens are kilobytes long.
+- Test logout and revocation. "It will expire in an hour" is a poor answer during an incident.
+
+For the design review:
+
+- User present: authorization code with PKCE.
+- No user: client credentials.
+- Browser apps: consider a BFF and keep tokens out of the browser.
+- Access tokens: short-lived and scoped to one audience.
+- Refresh tokens: rotated or sender-constrained for public clients.
+- Scopes: read under the authorization contract, with resource-level policy enforced by the API.
+- ID tokens: validated by the client they were issued to.
 
 ## Trace one login and one API call separately
 
