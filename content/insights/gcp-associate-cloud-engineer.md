@@ -124,7 +124,7 @@ Before booking, re-open the official guide and confirm changes since study began
 | Untested before | 10 |
 | Untested after | 4 |
 
-**Figure method.** Synthetic forty-task self-assessment: independent 16/40=40% then 28/40=70%; documentation-assisted counts 14 then 8; untested 10 then 4. Not an exam-score predictor.
+**Figure method.** Synthetic forty-task self-assessment: independent 16/40 = 40% then 28/40 = 70%; documentation-assisted counts 14 then 8; untested 10 then 4. Not an exam-score predictor.
 
 ## Further reading
 

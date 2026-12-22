@@ -1,15 +1,13 @@
 import { esc, icon, readingTime } from "./lib.mjs";
 import { lanePath } from "./lanes.mjs";
+import { crumbs } from "./shell.mjs";
 
 function articlePath(article) {
   return "/insights/" + esc(article.slug) + "/";
 }
 
 export function laneBreadcrumb(lane) {
-  return '<nav class="crumbs" aria-label="Breadcrumb">' +
-    '<a href="/">Home</a> <span aria-hidden="true">/</span> ' +
-    '<a href="/topics/">Topics</a> <span aria-hidden="true">/</span> ' +
-    '<a href="' + esc(lanePath(lane)) + '">' + esc(lane.title) + '</a></nav>';
+  return crumbs(["/topics/", "Topics"], [lanePath(lane), lane.title]);
 }
 
 export function laneChapterLinks({ previous, next }) {

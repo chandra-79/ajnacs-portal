@@ -35,7 +35,7 @@ Write down the failing operation, its correlation key, the evidence source and a
 | Added by traces | 2 |
 | Unresolved | 1 |
 
-**Figure method.** Synthetic ten-case fixture: 7+2=9 explained, one unresolved. Categories describe this exercise only and do not compare telemetry products universally.
+**Figure method.** Synthetic ten-case fixture: 7 + 2 = 9 explained, one unresolved. Categories describe this exercise only and do not compare telemetry products universally.
 
 ## Further reading
 

@@ -318,7 +318,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
 [data-topic="Cloud Architecture"]{--accent:var(--teal);--accent-ink:#0b7a70;--accent-soft:rgba(13,148,136,.11)}
 [data-topic="Enterprise AI"],[data-topic="AI & MLOps"]{--accent:var(--violet);--accent-ink:#5837e0;--accent-soft:rgba(109,74,255,.11)}
 [data-topic="Security"],[data-topic="DevSecOps"]{--accent:var(--red);--accent-ink:#c03a2e;--accent-soft:rgba(224,71,58,.10)}
-[data-topic="FinOps"]{--accent:var(--amber);--accent-ink:#a9760a;--accent-soft:rgba(232,163,23,.13)}
+[data-topic="FinOps"]{--accent:var(--amber);--accent-ink:#8a5f05;--accent-soft:rgba(232,163,23,.13)}
 [data-topic="Engineering Leadership"]{--accent:#0e7490;--accent-ink:#0b5f77;--accent-soft:rgba(14,116,144,.10)}
 [data-topic="Reliability"],[data-topic="Observability"]{--accent:var(--green);--accent-ink:#157a4c;--accent-soft:rgba(30,158,99,.11)}
 [data-theme="dark"] [data-topic]{--accent-ink:color-mix(in srgb,var(--accent) 62%,#ffffff)}
@@ -326,7 +326,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
    site from another — but pulls it toward the ground's warmth and darkens
    the ink, because the light-theme inks were picked against white. */
 [data-theme="sepia"] [data-topic]{
-  --accent-ink:color-mix(in srgb,var(--accent) 58%,#2f2718);
+  --accent-ink:color-mix(in srgb,var(--accent) 42%,#2f2718);
   --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent);
 }
 

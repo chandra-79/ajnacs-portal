@@ -60,7 +60,7 @@ Multi-cloud can also mean different workloads on different providers without app
 | Untested alternative | 3 |
 | No alternative | 1 |
 
-**Figure method.** Synthetic inventory of ten critical dependencies: 6+3+1=10. Counts describe evidence status, not availability; dependency correlation and impact differ.
+**Figure method.** Synthetic inventory of ten critical dependencies: 6 + 3 + 1 = 10. Counts describe evidence status, not availability; dependency correlation and impact differ.
 
 ## Further reading
 

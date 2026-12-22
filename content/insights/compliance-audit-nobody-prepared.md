@@ -39,7 +39,7 @@ Measure coverage and evidence freshness alongside the time spent preparing for a
 | Incomplete linkage | 4 |
 | Retention gap | 2 |
 
-**Figure method.** Synthetic ninety-deployment population: 84+4+2=90; verified traceability=84/90=93.3%. Missing records remain in scope. This check does not certify framework compliance.
+**Figure method.** Synthetic ninety-deployment population: 84 + 4 + 2 = 90; verified traceability = 84/90 = 93.3%. Missing records remain in scope. This check does not certify framework compliance.
 
 ## Primary references
 

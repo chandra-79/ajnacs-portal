@@ -35,7 +35,7 @@ A second useful exercise checks capacity in the recovery destination before prom
 | Recoverable | 9970 |
 | Needs reconciliation | 30 |
 
-**Figure method.** Synthetic forced-failover example: 10,000−9,970=30 orders, or 30/10,000=0.3%. A record gap does not by itself establish a time-based RPO.
+**Figure method.** Synthetic forced-failover example: 10,000 − 9,970 = 30 orders, or 30/10,000 = 0.3%. A record gap does not by itself establish a time-based RPO.
 
 ## Further reading
 

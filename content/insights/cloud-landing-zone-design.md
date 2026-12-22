@@ -96,7 +96,7 @@ Track failed onboarding, unresolved exception age and time to repair alongside s
 | Automated execution | 24 |
 | Initial automation | 48 |
 
-**Figure method.** Synthetic 24-account quarter: manual=24×6=144 hours; automated path=24×1+48=72. Difference=72 hours. Maintenance, exceptions and elapsed approval waits excluded.
+**Figure method.** Synthetic 24-account quarter: manual = 24 × 6 = 144 hours; automated path = 24 × 1 + 48 = 72. Difference = 72 hours. Maintenance, exceptions and elapsed approval waits excluded.
 
 ## Further reading
 

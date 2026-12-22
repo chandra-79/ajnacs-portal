@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { esc } from './lib.mjs';
+import { figureHook } from './explore.mjs';
 
 const folder = new URL('../content/concept-figures/', import.meta.url);
 let catalog;
@@ -106,7 +107,7 @@ export function conceptDetails(figure, { showFigure = false } = {}) {
   const values = flow ? `<ol>${figure.steps.map(step => `<li><strong>${esc(step.label)}.</strong> ${esc(step.detail)}</li>`).join('')}</ol>`
     : `<ul>${figure.points.map(point => `<li>${esc(point.label)}: <strong>${esc(String(point.value))} ${esc(figure.unit)}</strong></li>`).join('')}</ul>`;
   const drawing = showFigure ? `<figure style="aspect-ratio:16/9;margin:1rem 0">${conceptSvg(figure, "100%", "100%")}</figure>` : "";
-  return `<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">${flow ? 'How to use the diagram' : 'Chart methodology and values'}</h2><p class="case-notice">${flow ? 'Conceptual illustration. The sequence describes an approach, not measured customer results.' : 'Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.'}</p><p>${esc(figure.method)}</p>${drawing}<details><summary>${flow ? 'Read the steps' : 'Read the chart values'}</summary>${values}</details>${flow ? '' : `<p><a href="/field-guides/examples/${figure.slug}.csv" download>Download these example values (CSV)</a></p>`}</section>`;
+  return `<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">${flow ? 'How to use the diagram' : 'Chart methodology and values'}</h2><p class="case-notice">${flow ? 'Conceptual illustration. The sequence describes an approach, not measured customer results.' : 'Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.'}</p><p>${esc(figure.method)}</p>${drawing}${figureHook(figure)}<details><summary>${flow ? 'Read the steps' : 'Read the chart values'}</summary>${values}</details>${flow ? '' : `<p><a href="/field-guides/examples/${figure.slug}.csv" download>Download these example values (CSV)</a></p>`}</section>`;
 }
 
 export function conceptCsv(figure) {

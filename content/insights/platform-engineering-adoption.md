@@ -28,7 +28,7 @@ Change one repeated obstacle and observe another comparable attempt. Preserve ab
 | Deployment | 15 |
 | Revised access wait | 5 |
 
-**Figure method.** Synthetic sequential journey: 40+25+15=80 minutes; revised=40+5+15=60; reduction=20/80=25%. Hands-on work stays 55 minutes; waiting and effort are different measures.
+**Figure method.** Synthetic sequential journey: 40 + 25 + 15 = 80 minutes; revised = 40 + 5 + 15 = 60; reduction = 20/80 = 25%. Hands-on work stays 55 minutes; waiting and effort are different measures.
 
 ## Primary references
 

@@ -46,7 +46,7 @@ Expand to another journey when a meaningful question justifies the added cost. I
 | Branch B | 80 |
 | End-to-end | 150 |
 
-**Figure method.** Synthetic sequence: 30 ms local work then simultaneous required branches of 120 and 80 ms; elapsed=30+max(120,80)=150. Sum 230 would double-count overlap. Excludes extra overhead and clock error.
+**Figure method.** Synthetic sequence: 30 ms local work then simultaneous required branches of 120 and 80 ms; elapsed = 30 + max(120,80) = 150. Sum 230 would double-count overlap. Excludes extra overhead and clock error.
 
 ## Primary references
 

@@ -38,7 +38,7 @@ The lab worksheet should record backup creation time, last verified business rec
 | Validate | 10 |
 | Objective headroom | 15 |
 
-**Figure method.** Synthetic sequential drill=12+38+10=60 minutes; objective=75; headroom=15. Data size, prerequisites and application validation constrain generalization.
+**Figure method.** Synthetic sequential drill = 12 + 38 + 10 = 60 minutes; objective = 75; headroom = 15. Data size, prerequisites and application validation constrain generalization.
 
 ## Further reading
 

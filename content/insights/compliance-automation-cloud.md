@@ -104,7 +104,7 @@ Measure actual preparation effort before and after automation instead of publish
 | Unsupported | 20 |
 | Collection failed | 10 |
 
-**Figure method.** Synthetic 200-resource scope: assessed=170 (85% coverage); assessed pass rate=153/170=90%; verified passing across scope=153/200=76.5%. No certification claim.
+**Figure method.** Synthetic 200-resource scope: assessed = 170 (85% coverage); assessed pass rate = 153/170 = 90%; verified passing across scope = 153/200 = 76.5%. No certification claim.
 
 ## Further reading
 

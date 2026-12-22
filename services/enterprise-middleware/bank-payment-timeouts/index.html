@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -71,7 +72,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/" aria-current="location">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -85,10 +86,7 @@ d.setAttribute('data-theme',t);
 <main id="main" tabindex="-1">
 <article class="article service-detail service-scenario" data-service="enterprise-middleware" data-scenario="bank-payment-timeouts">
   <div class="reading-layout"><header class="article-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>
-    <a href="/services/">Services</a><span aria-hidden="true">/</span>
-    <a href="/services/enterprise-middleware/">Enterprise Middleware</a><span aria-hidden="true">/</span><span aria-current="page">Financial services</span>
-  </nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><a href="/services/enterprise-middleware/">Enterprise Middleware</a><span aria-hidden="true">/</span><span aria-current="page">Financial services</span></nav>
     <p class="eyebrow">Hypothetical · Financial services</p>
     <h1 class="h1">Diagnose ambiguous payment acknowledgements</h1><p class="lede field-intro">A hypothetical payments training lab separates timeout, retry, idempotency and reconciliation.</p>
     <p class="case-notice" data-scenario-disclosure="hypothetical">Hypothetical industry scenario. The organisation and engagement are invented. Any numbers are synthetic inputs, not customer results or industry benchmarks.</p>
@@ -118,7 +116,7 @@ d.setAttribute('data-theme',t);
 <p>The capstone combines a delayed acknowledgement with a worker restart. Acceptance requires no duplicate provider identity, a recoverable pending state, a bounded retry policy and a support explanation that distinguishes rejection from uncertainty. The team must demonstrate how a correction is recorded without silently rewriting the event history.</p>
 <p>Only synthetic credentials and a loopback or isolated test provider are used. Outbound access to real payment networks is denied. Cleanup removes test accounts, keys and stored fixtures while preserving the assessment record. Handover includes the ambiguity decision table, provider-contract checklist and replay tests. A delayed exercise uses a different remote operation, such as a refund simulation, to assess whether the same reasoning transfers to a new side effect.</p>
 </div>
-    <section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Invented 200 intents with 20 delayed acknowledgements and one retry each: 220 attempts. Twenty cases require reconciliation; no real payment or reliability measurement.</p><details><summary>Read the chart values</summary><ul><li>Payment intents: <strong>200 operations or attempts</strong></li><li>Request attempts: <strong>220 operations or attempts</strong></li><li>Ambiguous cases: <strong>20 operations or attempts</strong></li></ul></details><p><a href="/assets/services/enterprise-middleware/bank-payment-timeouts.csv" download>Download these example values (CSV)</a></p><figure class="depth-chart"><img src="/assets/services/enterprise-middleware/bank-payment-timeouts.svg?v=6a3126870367" alt="Hypothetical scenario. Synthetic payment intent and retry counts. Payment intents: 200 operations or attempts; Request attempts: 220 operations or attempts; Ambiguous cases: 20 operations or attempts. Synthetic example." width="1280" height="720" loading="lazy" decoding="async"></figure></section><section class="prose service-references" aria-labelledby="service-references-title">
+    <section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Invented 200 intents with 20 delayed acknowledgements and one retry each: 220 attempts. Twenty cases require reconciliation; no real payment or reliability measurement.</p><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;operations or attempts&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Payment intents&quot;,&quot;value&quot;:200},{&quot;label&quot;:&quot;Request attempts&quot;,&quot;value&quot;:220},{&quot;label&quot;:&quot;Ambiguous cases&quot;,&quot;value&quot;:20}]}" hidden></div><details><summary>Read the chart values</summary><ul><li>Payment intents: <strong>200 operations or attempts</strong></li><li>Request attempts: <strong>220 operations or attempts</strong></li><li>Ambiguous cases: <strong>20 operations or attempts</strong></li></ul></details><p><a href="/assets/services/enterprise-middleware/bank-payment-timeouts.csv" download>Download these example values (CSV)</a></p><figure class="depth-chart"><img src="/assets/services/enterprise-middleware/bank-payment-timeouts.svg?v=6a3126870367" alt="Hypothetical scenario. Synthetic payment intent and retry counts. Payment intents: 200 operations or attempts; Request attempts: 220 operations or attempts; Ambiguous cases: 20 operations or attempts. Synthetic example." width="1280" height="720" loading="lazy" decoding="async"></figure></section><section class="prose service-references" aria-labelledby="service-references-title">
     <h2 id="service-references-title">Primary references</h2>
     <p>These sources support the engineering methods. They do not substantiate the hypothetical engagements or their invented numbers.</p>
     <ul><li><a href="https://kafka.apache.org/41/design/design/" rel="noopener" target="_blank">Apache Kafka design</a></li><li><a href="https://www.rabbitmq.com/docs/confirms" rel="noopener" target="_blank">RabbitMQ acknowledgements and confirms</a></li><li><a href="https://docs.spring.io/spring-boot/reference/actuator/endpoints.html" rel="noopener" target="_blank">Spring Boot management endpoints</a></li><li><a href="https://www.postgresql.org/docs/16/transaction-iso.html" rel="noopener" target="_blank">PostgreSQL transaction isolation</a></li><li><a href="https://microservices.io/patterns/data/transactional-outbox.html" rel="noopener" target="_blank">Transactional outbox pattern</a></li></ul>
@@ -179,7 +177,8 @@ d.setAttribute('data-theme',t);
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 </article>
@@ -238,8 +237,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

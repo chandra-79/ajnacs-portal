@@ -1,10 +1,9 @@
 ---
 title: "The right architecture for your system is the right architecture for your team, not for the problem."
-description: "Architecture decisions are regularly made by examining the technical requirements of the system: expected throughput, latency targets, consistency requirements, failure tolerance…"
+description: "Throughput and latency are only half the design inputs. Check whether the team that owns the system can run it at 2am, and choose the smallest boundary that fits."
 date: 2028-12-04
 tags: ["Architecture", "Engineering Leadership"]
 format: article
-derived: true
 ---
 
 Architecture decisions are regularly made by examining the technical requirements of the system: expected throughput, latency targets, consistency requirements, failure tolerance, scaling dimensions. These are necessary inputs. They are not sufficient ones.

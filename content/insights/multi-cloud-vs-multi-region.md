@@ -35,7 +35,7 @@ Ask the owner of one application to describe a specific failure and the survivin
 | Multiple regions | 5 |
 | Multiple providers | 3 |
 
-**Figure method.** Synthetic mutually exclusive portfolio: 12+5+3=20 applications. Topology counts do not establish tested failover or availability.
+**Figure method.** Synthetic mutually exclusive portfolio: 12 + 5 + 3 = 20 applications. Topology counts do not establish tested failover or availability.
 
 ## Further reading
 

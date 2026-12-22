@@ -108,7 +108,7 @@ Retain threat modeling, runtime observation and incident-response capacity. Earl
 | New tests needed | 7 |
 | Design unclear | 5 |
 
-**Figure method.** Synthetic thirty-case inventory: 18+7+5=30. Unclear permissions must be resolved before tests can establish correctness; counts do not measure security effectiveness.
+**Figure method.** Synthetic thirty-case inventory: 18 + 7 + 5 = 30. Unclear permissions must be resolved before tests can establish correctness; counts do not measure security effectiveness.
 
 ## Further reading
 

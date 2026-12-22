@@ -41,7 +41,7 @@ The result should be a tested access boundary and a response for when that bound
 | Apparently unnecessary | 30 |
 | Unresolved | 15 |
 
-**Figure method.** Synthetic inventory totals 120 grants: 75+30+15=120; apparently unnecessary=30/120=25%. Grants differ in scope and risk; observation gaps do not prove revocation is safe.
+**Figure method.** Synthetic inventory totals 120 grants: 75 + 30 + 15 = 120; apparently unnecessary = 30/120 = 25%. Grants differ in scope and risk; observation gaps do not prove revocation is safe.
 
 ## Primary references
 

@@ -31,7 +31,7 @@ Ask a second responder to repeat the failed paths after corrections. Record whic
 | Permission gap | 1 |
 | Dashboard gap | 1 |
 
-**Figure method.** Synthetic eight-scenario rehearsal: 6/8=75% independent completion. Scenario criticality and representativeness limit interpretation of the aggregate.
+**Figure method.** Synthetic eight-scenario rehearsal: 6/8 = 75% independent completion. Scenario criticality and representativeness limit interpretation of the aggregate.
 
 ## Further reading
 

@@ -54,7 +54,7 @@ Finally, compare the inventory with the state and account for objects managed by
 | Service or controller | 8 |
 | Manual procedure | 6 |
 
-**Figure method.** Synthetic partition of 24 obligations: 10+8+6=24; directly declared share 10/24=41.7%. Classification does not measure reliability or ownership completeness.
+**Figure method.** Synthetic partition of 24 obligations: 10 + 8 + 6 = 24; directly declared share 10/24 = 41.7%. Classification does not measure reliability or ownership completeness.
 
 ## Further reading
 

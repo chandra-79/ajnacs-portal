@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -71,7 +72,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/" aria-current="page">Personal Notes</a>
+      <a href="/notes/" aria-current="page">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -86,472 +87,479 @@ d.setAttribute('data-theme',t);
 
 <section class="section mesh menu-intro">
   <div class="publication-wrap">
-    <p class="eyebrow">Learning, work and everyday judgment</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Personal notes</span></nav>
     <h1 class="h-display">Personal notes</h1>
     <p class="lede field-intro">Writing by Chandra Lanka on learning, craft, career and the questions that stay with us after the workday.</p>
     <p class="notes-follow"><a href="/notes/feed.xml">Follow personal notes via RSS</a> · <a href="/follow/">All publication feeds</a></p>
     <div class="notes-search row">
       <label class="notes-search-field">Search personal notes<input type="search" id="postSearch" aria-controls="postList" placeholder="Try learning, teaching or attention"></label>
-      <button class="btn btn-ghost btn-sm" id="postClear" type="button" hidden>Clear filters</button>
+      <div class="archive-tools">
+        <select id="postSort" class="topic-select" aria-label="Sort the list" aria-controls="postList" hidden>
+          <option value="">Newest first</option><option value="oldest">Oldest first</option><option value="short">Quickest reads</option><option value="long">Longest reads</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="postRandom" hidden>Surprise me</button>
+        <button class="btn btn-ghost btn-sm" id="postClear" type="button" hidden>Clear filters</button>
+      </div>
       <p id="postCount" aria-live="polite" class="muted"></p>
     </div>
   </div>
 </section>
 <section class="publication-wrap archive-layout">
   <div>
+  <div class="continue" data-continue="/notes/" hidden></div>
   <div class="notes-list" id="postList" data-kind="note">
-    <article data-card data-topics="|Personal Practice|Teaching|" data-search="make room for the beginner in the room the ordinary choices that let newcomers ask, try, and contribute without making ignorance a public performance. personal practice teaching"><a class="note-row" href="/notes/making-room-for-beginners/">
+    <article data-card data-topics="|Personal Practice|Teaching|" data-search="make room for the beginner in the room the ordinary choices that let newcomers ask, try, and contribute without making ignorance a public performance. personal practice teaching" data-date="2026-11-24" data-minutes="5"><a class="note-row" href="/notes/making-room-for-beginners/">
       <div class="content-thumbnail"><img data-article-art="making-room-for-beginners" src="/assets/covers/making-room-for-beginners.svg?v=9acf48d93b1a" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-11-24">24 Nov 2026</time>
+      <time datetime="2026-11-24">24 Nov 2026 · 5 min read</time>
       <h2>Make room for the beginner in the room</h2>
       <p>The ordinary choices that let newcomers ask, try, and contribute without making ignorance a public performance.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Engineering Practice|" data-search="notice what became normal a familiar workaround can be either sensible adaptation or a clue that the work has quietly accepted an avoidable burden. personal practice engineering practice"><a class="note-row" href="/notes/noticing-what-became-normal/">
+<article data-card data-topics="|Personal Practice|Engineering Practice|" data-search="notice what became normal a familiar workaround can be either sensible adaptation or a clue that the work has quietly accepted an avoidable burden. personal practice engineering practice" data-date="2026-11-22" data-minutes="4"><a class="note-row" href="/notes/noticing-what-became-normal/">
       <div class="content-thumbnail"><img data-article-art="noticing-what-became-normal" src="/assets/covers/noticing-what-became-normal.svg?v=f39fb6667cc0" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-11-22">22 Nov 2026</time>
+      <time datetime="2026-11-22">22 Nov 2026 · 4 min read</time>
       <h2>Notice what became normal</h2>
       <p>A familiar workaround can be either sensible adaptation or a clue that the work has quietly accepted an avoidable burden.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Attention|" data-search="decide what enough means before the day runs out a practical reflection on choosing a meaningful day without asking every unfinished task to become a personal failure. personal practice attention"><a class="note-row" href="/notes/defining-enough-for-today/">
+<article data-card data-topics="|Personal Practice|Attention|" data-search="decide what enough means before the day runs out a practical reflection on choosing a meaningful day without asking every unfinished task to become a personal failure. personal practice attention" data-date="2026-11-15" data-minutes="5"><a class="note-row" href="/notes/defining-enough-for-today/">
       <div class="content-thumbnail"><img data-article-art="defining-enough-for-today" src="/assets/covers/defining-enough-for-today.svg?v=a28af1fd45d8" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-11-15">15 Nov 2026</time>
+      <time datetime="2026-11-15">15 Nov 2026 · 5 min read</time>
       <h2>Decide what enough means before the day runs out</h2>
       <p>A practical reflection on choosing a meaningful day without asking every unfinished task to become a personal failure.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Writing|" data-search="write the note that future you will actually understand working notes are most useful when they preserve the missing context, not merely the words that were visible at the time. personal practice writing"><a class="note-row" href="/notes/writing-for-future-you/">
+<article data-card data-topics="|Personal Practice|Writing|" data-search="write the note that future you will actually understand working notes are most useful when they preserve the missing context, not merely the words that were visible at the time. personal practice writing" data-date="2026-11-08" data-minutes="4"><a class="note-row" href="/notes/writing-for-future-you/">
       <div class="content-thumbnail"><img data-article-art="writing-for-future-you" src="/assets/covers/writing-for-future-you.svg?v=2a5fece3f7af" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-11-08">8 Nov 2026</time>
+      <time datetime="2026-11-08">8 Nov 2026 · 4 min read</time>
       <h2>Write the note that future you will actually understand</h2>
       <p>Working notes are most useful when they preserve the missing context, not merely the words that were visible at the time.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Professional Judgment|Reflection|Learning|" data-search="you can have a question without having a position some conversations become more useful when uncertainty is allowed to remain specific and unfinished. professional judgment reflection learning"><a class="note-row" href="/notes/not-every-opinion-needs-a-position/">
+<article data-card data-topics="|Professional Judgment|Reflection|Learning|" data-search="you can have a question without having a position some conversations become more useful when uncertainty is allowed to remain specific and unfinished. professional judgment reflection learning" data-date="2026-10-29" data-minutes="4"><a class="note-row" href="/notes/not-every-opinion-needs-a-position/">
       <div class="content-thumbnail"><img data-article-art="not-every-opinion-needs-a-position" src="/assets/covers/not-every-opinion-needs-a-position.svg?v=79804f01f94e" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-10-29">29 Oct 2026</time>
+      <time datetime="2026-10-29">29 Oct 2026 · 4 min read</time>
       <h2>You can have a question without having a position</h2>
       <p>Some conversations become more useful when uncertainty is allowed to remain specific and unfinished.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Engineering Practice|" data-search="good work should not require a hero every friday the difference between appreciating an extraordinary effort and designing the ordinary work around one. personal practice engineering practice"><a class="note-row" href="/notes/doing-good-work-without-heroics/">
+<article data-card data-topics="|Personal Practice|Engineering Practice|" data-search="good work should not require a hero every friday the difference between appreciating an extraordinary effort and designing the ordinary work around one. personal practice engineering practice" data-date="2026-10-25" data-minutes="4"><a class="note-row" href="/notes/doing-good-work-without-heroics/">
       <div class="content-thumbnail"><img data-article-art="doing-good-work-without-heroics" src="/assets/covers/doing-good-work-without-heroics.svg?v=42c91be7ce9f" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-10-25">25 Oct 2026</time>
+      <time datetime="2026-10-25">25 Oct 2026 · 4 min read</time>
       <h2>Good work should not require a hero every Friday</h2>
       <p>The difference between appreciating an extraordinary effort and designing the ordinary work around one.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Judgment|" data-search="stopping is part of finishing a practical way to distinguish useful refinement from the work that postpones letting something be done. personal practice judgment"><a class="note-row" href="/notes/knowing-when-to-stop/">
+<article data-card data-topics="|Personal Practice|Judgment|" data-search="stopping is part of finishing a practical way to distinguish useful refinement from the work that postpones letting something be done. personal practice judgment" data-date="2026-10-17" data-minutes="4"><a class="note-row" href="/notes/knowing-when-to-stop/">
       <div class="content-thumbnail"><img data-article-art="knowing-when-to-stop" src="/assets/covers/knowing-when-to-stop.svg?v=d3117a9bcdbe" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-10-17">17 Oct 2026</time>
+      <time datetime="2026-10-17">17 Oct 2026 · 4 min read</time>
       <h2>Stopping is part of finishing</h2>
       <p>A practical way to distinguish useful refinement from the work that postpones letting something be done.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Engineering Practice|" data-search="the work that keeps yesterday useful maintenance deserves attention because the value of a thing depends on what happens after it is made. personal practice engineering practice"><a class="note-row" href="/notes/respecting-maintenance/">
+<article data-card data-topics="|Personal Practice|Engineering Practice|" data-search="the work that keeps yesterday useful maintenance deserves attention because the value of a thing depends on what happens after it is made. personal practice engineering practice" data-date="2026-10-11" data-minutes="4"><a class="note-row" href="/notes/respecting-maintenance/">
       <div class="content-thumbnail"><img data-article-art="respecting-maintenance" src="/assets/covers/respecting-maintenance.svg?v=5e3f4afbb853" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-10-11">11 Oct 2026</time>
+      <time datetime="2026-10-11">11 Oct 2026 · 4 min read</time>
       <h2>The work that keeps yesterday useful</h2>
       <p>Maintenance deserves attention because the value of a thing depends on what happens after it is made.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Curiosity|" data-search="curiosity needs a place that is not a deliverable how to explore an idea without requiring every interesting question to justify a project. personal practice curiosity"><a class="note-row" href="/notes/making-space-for-curiosity/">
+<article data-card data-topics="|Personal Practice|Curiosity|" data-search="curiosity needs a place that is not a deliverable how to explore an idea without requiring every interesting question to justify a project. personal practice curiosity" data-date="2026-10-04" data-minutes="4"><a class="note-row" href="/notes/making-space-for-curiosity/">
       <div class="content-thumbnail"><img data-article-art="making-space-for-curiosity" src="/assets/covers/making-space-for-curiosity.svg?v=d0dd77835441" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-10-04">4 Oct 2026</time>
+      <time datetime="2026-10-04">4 Oct 2026 · 4 min read</time>
       <h2>Curiosity needs a place that is not a deliverable</h2>
       <p>How to explore an idea without requiring every interesting question to justify a project.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Reflection|Collaboration|Leadership|" data-search="give credit while the details are still visible recognition becomes more useful when it names the work, preserves its context, and reaches the person who did it. reflection collaboration leadership"><a class="note-row" href="/notes/giving-credit-precisely/">
+<article data-card data-topics="|Reflection|Collaboration|Leadership|" data-search="give credit while the details are still visible recognition becomes more useful when it names the work, preserves its context, and reaches the person who did it. reflection collaboration leadership" data-date="2026-09-25" data-minutes="5"><a class="note-row" href="/notes/giving-credit-precisely/">
       <div class="content-thumbnail"><img data-article-art="giving-credit-precisely" src="/assets/covers/giving-credit-precisely.svg?v=fea3c7b8e329" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-09-25">25 Sept 2026</time>
+      <time datetime="2026-09-25">25 Sept 2026 · 5 min read</time>
       <h2>Give credit while the details are still visible</h2>
       <p>Recognition becomes more useful when it names the work, preserves its context, and reaches the person who did it.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Writing|Communication|Professional Judgment|" data-search="describe the problem so someone else can help a fair problem statement separates the observed difficulty from blame, preferred solutions, and assumptions about intent. writing communication professional judgment"><a class="note-row" href="/notes/writing-a-fair-problem-description/">
+<article data-card data-topics="|Writing|Communication|Professional Judgment|" data-search="describe the problem so someone else can help a fair problem statement separates the observed difficulty from blame, preferred solutions, and assumptions about intent. writing communication professional judgment" data-date="2026-09-14" data-minutes="4"><a class="note-row" href="/notes/writing-a-fair-problem-description/">
       <div class="content-thumbnail"><img data-article-art="writing-a-fair-problem-description" src="/assets/covers/writing-a-fair-problem-description.svg?v=24997e6ec016" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-09-14">14 Sept 2026</time>
+      <time datetime="2026-09-14">14 Sept 2026 · 4 min read</time>
       <h2>Describe the problem so someone else can help</h2>
       <p>A fair problem statement separates the observed difficulty from blame, preferred solutions, and assumptions about intent.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Reading|Curiosity|Learning|" data-search="read outside your specialty without turning it into a project unfamiliar subjects can widen the questions you ask without needing an immediate professional application. reading curiosity learning"><a class="note-row" href="/notes/reading-outside-your-specialty/">
+<article data-card data-topics="|Reading|Curiosity|Learning|" data-search="read outside your specialty without turning it into a project unfamiliar subjects can widen the questions you ask without needing an immediate professional application. reading curiosity learning" data-date="2026-09-11" data-minutes="4"><a class="note-row" href="/notes/reading-outside-your-specialty/">
       <div class="content-thumbnail"><img data-article-art="reading-outside-your-specialty" src="/assets/covers/reading-outside-your-specialty.svg?v=dde0f1b65183" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-09-11">11 Sept 2026</time>
+      <time datetime="2026-09-11">11 Sept 2026 · 4 min read</time>
       <h2>Read outside your specialty without turning it into a project</h2>
       <p>Unfamiliar subjects can widen the questions you ask without needing an immediate professional application.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Professional Judgment|Decisions|Reflection|" data-search="make the decision without pretending the map is complete good judgment can name uncertainty, choose a proportionate action, and preserve a way to learn what happens next. professional judgment decisions reflection"><a class="note-row" href="/notes/decisions-with-incomplete-maps/">
+<article data-card data-topics="|Professional Judgment|Decisions|Reflection|" data-search="make the decision without pretending the map is complete good judgment can name uncertainty, choose a proportionate action, and preserve a way to learn what happens next. professional judgment decisions reflection" data-date="2026-09-02" data-minutes="4"><a class="note-row" href="/notes/decisions-with-incomplete-maps/">
       <div class="content-thumbnail"><img data-article-art="decisions-with-incomplete-maps" src="/assets/covers/decisions-with-incomplete-maps.svg?v=81729f0b3c49" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-09-02">2 Sept 2026</time>
+      <time datetime="2026-09-02">2 Sept 2026 · 4 min read</time>
       <h2>Make the decision without pretending the map is complete</h2>
       <p>Good judgment can name uncertainty, choose a proportionate action, and preserve a way to learn what happens next.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Collaboration|Professional Judgment|Community|" data-search="be a good guest in another team entering an unfamiliar team calls for curiosity about local constraints before confidence about the solution. collaboration professional judgment community"><a class="note-row" href="/notes/being-a-guest-in-another-team/">
+<article data-card data-topics="|Collaboration|Professional Judgment|Community|" data-search="be a good guest in another team entering an unfamiliar team calls for curiosity about local constraints before confidence about the solution. collaboration professional judgment community" data-date="2026-08-26" data-minutes="4"><a class="note-row" href="/notes/being-a-guest-in-another-team/">
       <div class="content-thumbnail"><img data-article-art="being-a-guest-in-another-team" src="/assets/covers/being-a-guest-in-another-team.svg?v=e83edffff006" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-08-26">26 Aug 2026</time>
+      <time datetime="2026-08-26">26 Aug 2026 · 4 min read</time>
       <h2>Be a good guest in another team</h2>
       <p>Entering an unfamiliar team calls for curiosity about local constraints before confidence about the solution.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Moving|Life|Reflection|" data-search="on moving countries — and what you actually pack you spend weeks deciding what furniture to sell and what to ship. you agonise over boxes, cubic feet, insurance riders. moving life reflection"><a class="note-row" href="/notes/on-moving-countries/">
+<article data-card data-topics="|Moving|Life|Reflection|" data-search="on moving countries — and what you actually pack you spend weeks deciding what furniture to sell and what to ship. you agonise over boxes, cubic feet, insurance riders. moving life reflection" data-date="2026-08-19" data-minutes="3"><a class="note-row" href="/notes/on-moving-countries/">
       <div class="content-thumbnail"><img data-article-art="on-moving-countries" src="/assets/covers/on-moving-countries.svg?v=a7595757928c" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-08-19">19 Aug 2026</time>
+      <time datetime="2026-08-19">19 Aug 2026 · 3 min read</time>
       <h2>On moving countries — and what you actually pack</h2>
       <p>You spend weeks deciding what furniture to sell and what to ship. You agonise over boxes, cubic feet, insurance riders.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Learning|" data-search="ask for help before the problem becomes a private project a useful request gives another person a way to enter the problem without making you prove that you struggled enough. personal practice learning"><a class="note-row" href="/notes/asking-for-help-well/">
+<article data-card data-topics="|Personal Practice|Learning|" data-search="ask for help before the problem becomes a private project a useful request gives another person a way to enter the problem without making you prove that you struggled enough. personal practice learning" data-date="2026-08-13" data-minutes="4"><a class="note-row" href="/notes/asking-for-help-well/">
       <div class="content-thumbnail"><img data-article-art="asking-for-help-well" src="/assets/covers/asking-for-help-well.svg?v=4a87ffc1132f" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-08-13">13 Aug 2026</time>
+      <time datetime="2026-08-13">13 Aug 2026 · 4 min read</time>
       <h2>Ask for help before the problem becomes a private project</h2>
       <p>A useful request gives another person a way to enter the problem without making you prove that you struggled enough.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Teaching|" data-search="teaching without grabbing the keyboard how to help someone through a difficult task while leaving them enough of the task to learn from it. personal practice teaching"><a class="note-row" href="/notes/teaching-without-rescuing/">
+<article data-card data-topics="|Personal Practice|Teaching|" data-search="teaching without grabbing the keyboard how to help someone through a difficult task while leaving them enough of the task to learn from it. personal practice teaching" data-date="2026-08-09" data-minutes="5"><a class="note-row" href="/notes/teaching-without-rescuing/">
       <div class="content-thumbnail"><img data-article-art="teaching-without-rescuing" src="/assets/covers/teaching-without-rescuing.svg?v=e1043cc47273" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-08-09">9 Aug 2026</time>
+      <time datetime="2026-08-09">9 Aug 2026 · 5 min read</time>
       <h2>Teaching without grabbing the keyboard</h2>
       <p>How to help someone through a difficult task while leaving them enough of the task to learn from it.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Learning|Craft|Reflection|" data-search="practice something that does not need to be published private practice gives a skill room to be awkward before it has to become a useful result. learning craft reflection"><a class="note-row" href="/notes/practicing-without-an-audience/">
+<article data-card data-topics="|Learning|Craft|Reflection|" data-search="practice something that does not need to be published private practice gives a skill room to be awkward before it has to become a useful result. learning craft reflection" data-date="2026-08-04" data-minutes="4"><a class="note-row" href="/notes/practicing-without-an-audience/">
       <div class="content-thumbnail"><img data-article-art="practicing-without-an-audience" src="/assets/covers/practicing-without-an-audience.svg?v=a7ee5f18ead8" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-08-04">4 Aug 2026</time>
+      <time datetime="2026-08-04">4 Aug 2026 · 4 min read</time>
       <h2>Practice something that does not need to be published</h2>
       <p>Private practice gives a skill room to be awkward before it has to become a useful result.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Learning|Professional Judgment|Collaboration|" data-search="carry the conditions with the good idea a useful practice travels better when its original constraints remain attached to the recommendation. learning professional judgment collaboration"><a class="note-row" href="/notes/carrying-ideas-between-contexts/">
+<article data-card data-topics="|Learning|Professional Judgment|Collaboration|" data-search="carry the conditions with the good idea a useful practice travels better when its original constraints remain attached to the recommendation. learning professional judgment collaboration" data-date="2026-07-24" data-minutes="4"><a class="note-row" href="/notes/carrying-ideas-between-contexts/">
       <div class="content-thumbnail"><img data-article-art="carrying-ideas-between-contexts" src="/assets/covers/carrying-ideas-between-contexts.svg?v=900c1e15ff59" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-07-24">24 Jul 2026</time>
+      <time datetime="2026-07-24">24 Jul 2026 · 4 min read</time>
       <h2>Carry the conditions with the good idea</h2>
       <p>A useful practice travels better when its original constraints remain attached to the recommendation.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Community|Communication|Professional Practice|" data-search="an introduction should make the next conversation easier connecting two people is more useful when the purpose, consent, and expectations are clear. community communication professional practice"><a class="note-row" href="/notes/making-a-useful-introduction/">
+<article data-card data-topics="|Community|Communication|Professional Practice|" data-search="an introduction should make the next conversation easier connecting two people is more useful when the purpose, consent, and expectations are clear. community communication professional practice" data-date="2026-07-16" data-minutes="4"><a class="note-row" href="/notes/making-a-useful-introduction/">
       <div class="content-thumbnail"><img data-article-art="making-a-useful-introduction" src="/assets/covers/making-a-useful-introduction.svg?v=8e0f5e80d089" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-07-16">16 Jul 2026</time>
+      <time datetime="2026-07-16">16 Jul 2026 · 4 min read</time>
       <h2>An introduction should make the next conversation easier</h2>
       <p>Connecting two people is more useful when the purpose, consent, and expectations are clear.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Writing|" data-search="learn in public without turning guesses into advice sharing unfinished understanding can invite useful correction when the boundaries of the claim remain visible. personal practice writing"><a class="note-row" href="/notes/learning-in-public-carefully/">
+<article data-card data-topics="|Personal Practice|Writing|" data-search="learn in public without turning guesses into advice sharing unfinished understanding can invite useful correction when the boundaries of the claim remain visible. personal practice writing" data-date="2026-07-09" data-minutes="4"><a class="note-row" href="/notes/learning-in-public-carefully/">
       <div class="content-thumbnail"><img data-article-art="learning-in-public-carefully" src="/assets/covers/learning-in-public-carefully.svg?v=41259d39be3f" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-07-09">9 Jul 2026</time>
+      <time datetime="2026-07-09">9 Jul 2026 · 4 min read</time>
       <h2>Learn in public without turning guesses into advice</h2>
       <p>Sharing unfinished understanding can invite useful correction when the boundaries of the claim remain visible.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Attention|" data-search="attention has a budget, even when the calendar looks empty a fictional time-budget exercise for making room to understand, practise, and review rather than merely consume. personal practice attention"><a class="note-row" href="/notes/attention-has-a-budget/">
+<article data-card data-topics="|Personal Practice|Attention|" data-search="attention has a budget, even when the calendar looks empty a fictional time-budget exercise for making room to understand, practise, and review rather than merely consume. personal practice attention" data-date="2026-07-05" data-minutes="4"><a class="note-row" href="/notes/attention-has-a-budget/">
       <div class="content-thumbnail"><img data-article-art="attention-has-a-budget" src="/assets/covers/attention-has-a-budget.svg?v=4a6ce493a5b6" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-07-05">5 Jul 2026</time>
+      <time datetime="2026-07-05">5 Jul 2026 · 4 min read</time>
       <h2>Attention has a budget, even when the calendar looks empty</h2>
       <p>A fictional time-budget exercise for making room to understand, practise, and review rather than merely consume.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal|Migration|Identity|" data-search="on being far from home there is a particular moment that happens to people who have lived far from where they grew up for a long time. personal migration identity"><a class="note-row" href="/notes/on-being-far-from-home/">
+<article data-card data-topics="|Personal|Migration|Identity|" data-search="on being far from home there is a particular moment that happens to people who have lived far from where they grew up for a long time. personal migration identity" data-date="2026-06-26" data-minutes="4"><a class="note-row" href="/notes/on-being-far-from-home/">
       <div class="content-thumbnail"><img data-article-art="on-being-far-from-home" src="/assets/covers/on-being-far-from-home.svg?v=268c40906d68" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-06-26">26 Jun 2026</time>
+      <time datetime="2026-06-26">26 Jun 2026 · 4 min read</time>
       <h2>On Being Far From Home</h2>
       <p>There is a particular moment that happens to people who have lived far from where they grew up for a long time.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Collaboration|" data-search="the meeting after the meeting when the real decisions happen in smaller conversations, ask what the larger conversation failed to make possible. personal practice collaboration"><a class="note-row" href="/notes/the-meeting-after-the-meeting/">
+<article data-card data-topics="|Personal Practice|Collaboration|" data-search="the meeting after the meeting when the real decisions happen in smaller conversations, ask what the larger conversation failed to make possible. personal practice collaboration" data-date="2026-06-25" data-minutes="5"><a class="note-row" href="/notes/the-meeting-after-the-meeting/">
       <div class="content-thumbnail"><img data-article-art="the-meeting-after-the-meeting" src="/assets/covers/the-meeting-after-the-meeting.svg?v=937f173e3218" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-06-25">25 Jun 2026</time>
+      <time datetime="2026-06-25">25 Jun 2026 · 5 min read</time>
       <h2>The meeting after the meeting</h2>
       <p>When the real decisions happen in smaller conversations, ask what the larger conversation failed to make possible.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Judgment|" data-search="the value of an answer that takes a little longer knowing when to respond immediately, when to investigate, and how to keep others informed while you think. personal practice judgment"><a class="note-row" href="/notes/the-value-of-a-slow-answer/">
+<article data-card data-topics="|Personal Practice|Judgment|" data-search="the value of an answer that takes a little longer knowing when to respond immediately, when to investigate, and how to keep others informed while you think. personal practice judgment" data-date="2026-06-17" data-minutes="5"><a class="note-row" href="/notes/the-value-of-a-slow-answer/">
       <div class="content-thumbnail"><img data-article-art="the-value-of-a-slow-answer" src="/assets/covers/the-value-of-a-slow-answer.svg?v=5d5e7cf099ff" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-06-17">17 Jun 2026</time>
+      <time datetime="2026-06-17">17 Jun 2026 · 5 min read</time>
       <h2>The value of an answer that takes a little longer</h2>
       <p>Knowing when to respond immediately, when to investigate, and how to keep others informed while you think.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Feedback|Reflection|Professional Practice|" data-search="let feedback arrive before deciding what it means receiving a comment, evaluating it, and choosing a response are different tasks that need not happen in the same instant. feedback reflection professional practice"><a class="note-row" href="/notes/receiving-feedback-without-rushing/">
+<article data-card data-topics="|Feedback|Reflection|Professional Practice|" data-search="let feedback arrive before deciding what it means receiving a comment, evaluating it, and choosing a response are different tasks that need not happen in the same instant. feedback reflection professional practice" data-date="2026-06-06" data-minutes="5"><a class="note-row" href="/notes/receiving-feedback-without-rushing/">
       <div class="content-thumbnail"><img data-article-art="receiving-feedback-without-rushing" src="/assets/covers/receiving-feedback-without-rushing.svg?v=b3bb5a866c75" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-06-06">6 Jun 2026</time>
+      <time datetime="2026-06-06">6 Jun 2026 · 5 min read</time>
       <h2>Let feedback arrive before deciding what it means</h2>
       <p>Receiving a comment, evaluating it, and choosing a response are different tasks that need not happen in the same instant.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Reflection|Measurement|Professional Judgment|" data-search="choose the question before choosing the number a measurement becomes useful when its denominator, purpose, and limits remain visible beside the result. reflection measurement professional judgment"><a class="note-row" href="/notes/choosing-what-to-measure/">
+<article data-card data-topics="|Reflection|Measurement|Professional Judgment|" data-search="choose the question before choosing the number a measurement becomes useful when its denominator, purpose, and limits remain visible beside the result. reflection measurement professional judgment" data-date="2026-06-03" data-minutes="4"><a class="note-row" href="/notes/choosing-what-to-measure/">
       <div class="content-thumbnail"><img data-article-art="choosing-what-to-measure" src="/assets/covers/choosing-what-to-measure.svg?v=44db897600c9" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-06-03">3 Jun 2026</time>
+      <time datetime="2026-06-03">3 Jun 2026 · 4 min read</time>
       <h2>Choose the question before choosing the number</h2>
       <p>A measurement becomes useful when its denominator, purpose, and limits remain visible beside the result.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Critical Reading|" data-search="read the footnotes before repeating the headline a practical habit for separating a useful claim from the conditions that made it true. personal practice critical reading"><a class="note-row" href="/notes/read-the-footnotes/">
+<article data-card data-topics="|Personal Practice|Critical Reading|" data-search="read the footnotes before repeating the headline a practical habit for separating a useful claim from the conditions that made it true. personal practice critical reading" data-date="2026-05-26" data-minutes="5"><a class="note-row" href="/notes/read-the-footnotes/">
       <div class="content-thumbnail"><img data-article-art="read-the-footnotes" src="/assets/covers/read-the-footnotes.svg?v=c014fa0dc5b5" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-05-26">26 May 2026</time>
+      <time datetime="2026-05-26">26 May 2026 · 5 min read</time>
       <h2>Read the footnotes before repeating the headline</h2>
       <p>A practical habit for separating a useful claim from the conditions that made it true.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Writing|Craft|Learning|" data-search="give the second version a different job revision is more useful when it tests the purpose of a piece of work instead of merely polishing its surface. writing craft learning"><a class="note-row" href="/notes/the-patience-of-version-two/">
+<article data-card data-topics="|Writing|Craft|Learning|" data-search="give the second version a different job revision is more useful when it tests the purpose of a piece of work instead of merely polishing its surface. writing craft learning" data-date="2026-05-17" data-minutes="5"><a class="note-row" href="/notes/the-patience-of-version-two/">
       <div class="content-thumbnail"><img data-article-art="the-patience-of-version-two" src="/assets/covers/the-patience-of-version-two.svg?v=e5bd496d39cc" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-05-17">17 May 2026</time>
+      <time datetime="2026-05-17">17 May 2026 · 5 min read</time>
       <h2>Give the second version a different job</h2>
       <p>Revision is more useful when it tests the purpose of a piece of work instead of merely polishing its surface.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Reading|Learning|Technical Communication|" data-search="stay with the unfamiliar word for a little longer technical language becomes useful when a definition connects to an example, a boundary, and a question you can answer. reading learning technical communication"><a class="note-row" href="/notes/staying-with-an-unfamiliar-word/">
+<article data-card data-topics="|Reading|Learning|Technical Communication|" data-search="stay with the unfamiliar word for a little longer technical language becomes useful when a definition connects to an example, a boundary, and a question you can answer. reading learning technical communication" data-date="2026-05-10" data-minutes="4"><a class="note-row" href="/notes/staying-with-an-unfamiliar-word/">
       <div class="content-thumbnail"><img data-article-art="staying-with-an-unfamiliar-word" src="/assets/covers/staying-with-an-unfamiliar-word.svg?v=1e9b6fdd0549" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-05-10">10 May 2026</time>
+      <time datetime="2026-05-10">10 May 2026 · 4 min read</time>
       <h2>Stay with the unfamiliar word for a little longer</h2>
       <p>Technical language becomes useful when a definition connects to an example, a boundary, and a question you can answer.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Professional Judgment|Tools|Learning|" data-search="the questions a useful tool still leaves to you a tool can make an operation easier while leaving purpose, judgment, and responsibility unresolved. professional judgment tools learning"><a class="note-row" href="/notes/questions-a-tool-cannot-answer/">
+<article data-card data-topics="|Professional Judgment|Tools|Learning|" data-search="the questions a useful tool still leaves to you a tool can make an operation easier while leaving purpose, judgment, and responsibility unresolved. professional judgment tools learning" data-date="2026-05-05" data-minutes="4"><a class="note-row" href="/notes/questions-a-tool-cannot-answer/">
       <div class="content-thumbnail"><img data-article-art="questions-a-tool-cannot-answer" src="/assets/covers/questions-a-tool-cannot-answer.svg?v=1ab1c11b0e04" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-05-05">5 May 2026</time>
+      <time datetime="2026-05-05">5 May 2026 · 4 min read</time>
       <h2>The questions a useful tool still leaves to you</h2>
       <p>A tool can make an operation easier while leaving purpose, judgment, and responsibility unresolved.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Learning|Reflection|Books|" data-search="on reading — and what i had to stop doing to do it better i read a lot — always have. but for most of my career, i read in the same way i approached most things: with efficiency as the primary goal. learning reflection books"><a class="note-row" href="/notes/on-reading/">
+<article data-card data-topics="|Learning|Reflection|Books|" data-search="on reading — and what i had to stop doing to do it better i read a lot — always have. but for most of my career, i read in the same way i approached most things: with efficiency as the primary goal. learning reflection books" data-date="2026-05-04" data-minutes="4"><a class="note-row" href="/notes/on-reading/">
       <div class="content-thumbnail"><img data-article-art="on-reading" src="/assets/covers/on-reading.svg?v=bfbdfa1fe51f" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-05-04">4 May 2026</time>
+      <time datetime="2026-05-04">4 May 2026 · 4 min read</time>
       <h2>On reading — and what I had to stop doing to do it better</h2>
       <p>I read a lot — always have. But for most of my career, I read in the same way I approached most things: with efficiency as the primary goal.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Learning|" data-search="a smaller reading list and a real experiment an alternative to accumulating resources faster than they can become usable knowledge. personal practice learning"><a class="note-row" href="/notes/collecting-less-trying-more/">
+<article data-card data-topics="|Personal Practice|Learning|" data-search="a smaller reading list and a real experiment an alternative to accumulating resources faster than they can become usable knowledge. personal practice learning" data-date="2026-04-24" data-minutes="5"><a class="note-row" href="/notes/collecting-less-trying-more/">
       <div class="content-thumbnail"><img data-article-art="collecting-less-trying-more" src="/assets/covers/collecting-less-trying-more.svg?v=cd64cd77a2e0" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-04-24">24 Apr 2026</time>
+      <time datetime="2026-04-24">24 Apr 2026 · 5 min read</time>
       <h2>A smaller reading list and a real experiment</h2>
       <p>An alternative to accumulating resources faster than they can become usable knowledge.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Judgment|" data-search="changing your mind without rewriting the past how to revise a position clearly while preserving the reasoning that made the earlier choice understandable. personal practice judgment"><a class="note-row" href="/notes/changing-your-mind-in-public/">
+<article data-card data-topics="|Personal Practice|Judgment|" data-search="changing your mind without rewriting the past how to revise a position clearly while preserving the reasoning that made the earlier choice understandable. personal practice judgment" data-date="2026-04-18" data-minutes="5"><a class="note-row" href="/notes/changing-your-mind-in-public/">
       <div class="content-thumbnail"><img data-article-art="changing-your-mind-in-public" src="/assets/covers/changing-your-mind-in-public.svg?v=435546549c94" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-04-18">18 Apr 2026</time>
+      <time datetime="2026-04-18">18 Apr 2026 · 5 min read</time>
       <h2>Changing your mind without rewriting the past</h2>
       <p>How to revise a position clearly while preserving the reasoning that made the earlier choice understandable.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Work|Boundaries|Collaboration|" data-search="be reliable without becoming permanently available clear commitments and response expectations can make collaboration dependable without making every moment interruptible. work boundaries collaboration"><a class="note-row" href="/notes/reliable-without-always-available/">
+<article data-card data-topics="|Work|Boundaries|Collaboration|" data-search="be reliable without becoming permanently available clear commitments and response expectations can make collaboration dependable without making every moment interruptible. work boundaries collaboration" data-date="2026-04-07" data-minutes="4"><a class="note-row" href="/notes/reliable-without-always-available/">
       <div class="content-thumbnail"><img data-article-art="reliable-without-always-available" src="/assets/covers/reliable-without-always-available.svg?v=4dfa1cab7d63" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-04-07">7 Apr 2026</time>
+      <time datetime="2026-04-07">7 Apr 2026 · 4 min read</time>
       <h2>Be reliable without becoming permanently available</h2>
       <p>Clear commitments and response expectations can make collaboration dependable without making every moment interruptible.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Collaboration|" data-search="a handover is a conversation with someone asleep working across time zones means designing the exchange, not asking everyone to stretch the same day. personal practice collaboration"><a class="note-row" href="/notes/working-across-time-zones/">
+<article data-card data-topics="|Personal Practice|Collaboration|" data-search="a handover is a conversation with someone asleep working across time zones means designing the exchange, not asking everyone to stretch the same day. personal practice collaboration" data-date="2026-03-29" data-minutes="4"><a class="note-row" href="/notes/working-across-time-zones/">
       <div class="content-thumbnail"><img data-article-art="working-across-time-zones" src="/assets/covers/working-across-time-zones.svg?v=e8a3867dfa9c" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-03-29">29 Mar 2026</time>
+      <time datetime="2026-03-29">29 Mar 2026 · 4 min read</time>
       <h2>A handover is a conversation with someone asleep</h2>
       <p>Working across time zones means designing the exchange, not asking everyone to stretch the same day.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Communication|Collaboration|Reflection|" data-search="repair the misunderstanding before defending the sentence when a conversation goes wrong, returning to the difference in meaning can be more useful than proving what was intended. communication collaboration reflection"><a class="note-row" href="/notes/repairing-a-misunderstanding/">
+<article data-card data-topics="|Communication|Collaboration|Reflection|" data-search="repair the misunderstanding before defending the sentence when a conversation goes wrong, returning to the difference in meaning can be more useful than proving what was intended. communication collaboration reflection" data-date="2026-03-22" data-minutes="5"><a class="note-row" href="/notes/repairing-a-misunderstanding/">
       <div class="content-thumbnail"><img data-article-art="repairing-a-misunderstanding" src="/assets/covers/repairing-a-misunderstanding.svg?v=c946185ef6a5" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-03-22">22 Mar 2026</time>
+      <time datetime="2026-03-22">22 Mar 2026 · 5 min read</time>
       <h2>Repair the misunderstanding before defending the sentence</h2>
       <p>When a conversation goes wrong, returning to the difference in meaning can be more useful than proving what was intended.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Learning|" data-search="the question before the clever answer a useful question makes uncertainty smaller and leaves the other person room to answer honestly. personal practice learning"><a class="note-row" href="/notes/asking-better-questions/">
+<article data-card data-topics="|Personal Practice|Learning|" data-search="the question before the clever answer a useful question makes uncertainty smaller and leaves the other person room to answer honestly. personal practice learning" data-date="2026-03-15" data-minutes="4"><a class="note-row" href="/notes/asking-better-questions/">
       <div class="content-thumbnail"><img data-article-art="asking-better-questions" src="/assets/covers/asking-better-questions.svg?v=033b46a82d25" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-03-15">15 Mar 2026</time>
+      <time datetime="2026-03-15">15 Mar 2026 · 4 min read</time>
       <h2>The question before the clever answer</h2>
       <p>A useful question makes uncertainty smaller and leaves the other person room to answer honestly.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Career|Reflection|Tech|" data-search="the imposter thing doesn&#39;t go away. but it changes shape. i spent a lot of my early career waiting for someone to notice i didn&#39;t know what i was doing. career reflection tech"><a class="note-row" href="/notes/on-imposter-syndrome/">
+<article data-card data-topics="|Career|Reflection|Tech|" data-search="the imposter thing doesn&#39;t go away. but it changes shape. i spent a lot of my early career waiting for someone to notice i didn&#39;t know what i was doing. career reflection tech" data-date="2026-03-09" data-minutes="3"><a class="note-row" href="/notes/on-imposter-syndrome/">
       <div class="content-thumbnail"><img data-article-art="on-imposter-syndrome" src="/assets/covers/on-imposter-syndrome.svg?v=32e340fde8b5" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-03-09">9 Mar 2026</time>
+      <time datetime="2026-03-09">9 Mar 2026 · 3 min read</time>
       <h2>The imposter thing doesn&#39;t go away. But it changes shape.</h2>
       <p>I spent a lot of my early career waiting for someone to notice I didn&#39;t know what I was doing.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Craft|Leadership|Feedback|" data-search="hold the standard and explain the path to it careful work and respectful treatment belong in the same conversation about quality. craft leadership feedback"><a class="note-row" href="/notes/holding-a-standard-with-kindness/">
+<article data-card data-topics="|Craft|Leadership|Feedback|" data-search="hold the standard and explain the path to it careful work and respectful treatment belong in the same conversation about quality. craft leadership feedback" data-date="2026-03-07" data-minutes="5"><a class="note-row" href="/notes/holding-a-standard-with-kindness/">
       <div class="content-thumbnail"><img data-article-art="holding-a-standard-with-kindness" src="/assets/covers/holding-a-standard-with-kindness.svg?v=999efd01317e" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-03-07">7 Mar 2026</time>
+      <time datetime="2026-03-07">7 Mar 2026 · 5 min read</time>
       <h2>Hold the standard and explain the path to it</h2>
       <p>Careful work and respectful treatment belong in the same conversation about quality.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Collaboration|Curiosity|Writing|" data-search="share the question before it becomes a proposal an unresolved question can invite useful collaboration when its context and boundaries are clear. collaboration curiosity writing"><a class="note-row" href="/notes/sharing-the-unfinished-question/">
+<article data-card data-topics="|Collaboration|Curiosity|Writing|" data-search="share the question before it becomes a proposal an unresolved question can invite useful collaboration when its context and boundaries are clear. collaboration curiosity writing" data-date="2026-03-01" data-minutes="4"><a class="note-row" href="/notes/sharing-the-unfinished-question/">
       <div class="content-thumbnail"><img data-article-art="sharing-the-unfinished-question" src="/assets/covers/sharing-the-unfinished-question.svg?v=b4af335753a4" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-03-01">1 Mar 2026</time>
+      <time datetime="2026-03-01">1 Mar 2026 · 4 min read</time>
       <h2>Share the question before it becomes a proposal</h2>
       <p>An unresolved question can invite useful collaboration when its context and boundaries are clear.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Reflection|Learning|Teamwork|" data-search="ask why the ordinary work went well a successful piece of work can reveal useful conditions that are easy to miss when attention goes only to failure. reflection learning teamwork"><a class="note-row" href="/notes/learning-from-work-that-went-well/">
+<article data-card data-topics="|Reflection|Learning|Teamwork|" data-search="ask why the ordinary work went well a successful piece of work can reveal useful conditions that are easy to miss when attention goes only to failure. reflection learning teamwork" data-date="2026-02-22" data-minutes="4"><a class="note-row" href="/notes/learning-from-work-that-went-well/">
       <div class="content-thumbnail"><img data-article-art="learning-from-work-that-went-well" src="/assets/covers/learning-from-work-that-went-well.svg?v=7adca86a42d7" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-02-22">22 Feb 2026</time>
+      <time datetime="2026-02-22">22 Feb 2026 · 4 min read</time>
       <h2>Ask why the ordinary work went well</h2>
       <p>A successful piece of work can reveal useful conditions that are easy to miss when attention goes only to failure.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Collaboration|" data-search="disagree with the draft while it is still cheap to change why early, specific criticism can be kinder than late approval followed by a preventable failure. personal practice collaboration"><a class="note-row" href="/notes/disagree-with-a-draft/">
+<article data-card data-topics="|Personal Practice|Collaboration|" data-search="disagree with the draft while it is still cheap to change why early, specific criticism can be kinder than late approval followed by a preventable failure. personal practice collaboration" data-date="2026-02-13" data-minutes="5"><a class="note-row" href="/notes/disagree-with-a-draft/">
       <div class="content-thumbnail"><img data-article-art="disagree-with-a-draft" src="/assets/covers/disagree-with-a-draft.svg?v=52bde9eff579" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-02-13">13 Feb 2026</time>
+      <time datetime="2026-02-13">13 Feb 2026 · 5 min read</time>
       <h2>Disagree with the draft while it is still cheap to change</h2>
       <p>Why early, specific criticism can be kinder than late approval followed by a preventable failure.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Collaboration|" data-search="translation is part of technical leadership how to carry a concern across disciplines without flattening the meaning or making yourself a permanent interpreter. personal practice collaboration"><a class="note-row" href="/notes/translating-between-teams/">
+<article data-card data-topics="|Personal Practice|Collaboration|" data-search="translation is part of technical leadership how to carry a concern across disciplines without flattening the meaning or making yourself a permanent interpreter. personal practice collaboration" data-date="2026-02-10" data-minutes="4"><a class="note-row" href="/notes/translating-between-teams/">
       <div class="content-thumbnail"><img data-article-art="translating-between-teams" src="/assets/covers/translating-between-teams.svg?v=a58f0dccd6d4" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-02-10">10 Feb 2026</time>
+      <time datetime="2026-02-10">10 Feb 2026 · 4 min read</time>
       <h2>Translation is part of technical leadership</h2>
       <p>How to carry a concern across disciplines without flattening the meaning or making yourself a permanent interpreter.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Teaching|" data-search="pass on the judgment, not just the answer what an experienced person can make visible so that the next person learns how to choose, not only what was chosen. personal practice teaching"><a class="note-row" href="/notes/passing-on-judgment/">
+<article data-card data-topics="|Personal Practice|Teaching|" data-search="pass on the judgment, not just the answer what an experienced person can make visible so that the next person learns how to choose, not only what was chosen. personal practice teaching" data-date="2026-01-30" data-minutes="5"><a class="note-row" href="/notes/passing-on-judgment/">
       <div class="content-thumbnail"><img data-article-art="passing-on-judgment" src="/assets/covers/passing-on-judgment.svg?v=57fa36ed9bc0" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-01-30">30 Jan 2026</time>
+      <time datetime="2026-01-30">30 Jan 2026 · 5 min read</time>
       <h2>Pass on the judgment, not just the answer</h2>
       <p>What an experienced person can make visible so that the next person learns how to choose, not only what was chosen.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Work|Priorities|Communication|" data-search="ask what makes the work urgent a deadline becomes easier to handle when its consequence, source, and available choices are made explicit. work priorities communication"><a class="note-row" href="/notes/distinguishing-urgency-from-importance/">
+<article data-card data-topics="|Work|Priorities|Communication|" data-search="ask what makes the work urgent a deadline becomes easier to handle when its consequence, source, and available choices are made explicit. work priorities communication" data-date="2026-01-24" data-minutes="4"><a class="note-row" href="/notes/distinguishing-urgency-from-importance/">
       <div class="content-thumbnail"><img data-article-art="distinguishing-urgency-from-importance" src="/assets/covers/distinguishing-urgency-from-importance.svg?v=1f785b9037b5" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-01-24">24 Jan 2026</time>
+      <time datetime="2026-01-24">24 Jan 2026 · 4 min read</time>
       <h2>Ask what makes the work urgent</h2>
       <p>A deadline becomes easier to handle when its consequence, source, and available choices are made explicit.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Writing|" data-search="leave the work where someone can find it finishing a task includes making its result understandable, discoverable, and safe for the next person to use. personal practice writing"><a class="note-row" href="/notes/leave-work-findable/">
+<article data-card data-topics="|Personal Practice|Writing|" data-search="leave the work where someone can find it finishing a task includes making its result understandable, discoverable, and safe for the next person to use. personal practice writing" data-date="2026-01-18" data-minutes="5"><a class="note-row" href="/notes/leave-work-findable/">
       <div class="content-thumbnail"><img data-article-art="leave-work-findable" src="/assets/covers/leave-work-findable.svg?v=b769a77f134b" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-01-18">18 Jan 2026</time>
+      <time datetime="2026-01-18">18 Jan 2026 · 5 min read</time>
       <h2>Leave the work where someone can find it</h2>
       <p>Finishing a task includes making its result understandable, discoverable, and safe for the next person to use.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Music|Focus|Work|" data-search="what i listen to when i&#39;m actually trying to think people ask about productivity systems and i want to talk about music instead. music focus work"><a class="note-row" href="/notes/music-and-concentration/">
+<article data-card data-topics="|Music|Focus|Work|" data-search="what i listen to when i&#39;m actually trying to think people ask about productivity systems and i want to talk about music instead. music focus work" data-date="2026-01-13" data-minutes="3"><a class="note-row" href="/notes/music-and-concentration/">
       <div class="content-thumbnail"><img data-article-art="music-and-concentration" src="/assets/covers/music-and-concentration.svg?v=cb9727b632e0" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-01-13">13 Jan 2026</time>
+      <time datetime="2026-01-13">13 Jan 2026 · 3 min read</time>
       <h2>What I listen to when I&#39;m actually trying to think</h2>
       <p>People ask about productivity systems and I want to talk about music instead.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal Practice|Collaboration|" data-search="the small promises people build their work around reliability in everyday collaboration begins with clear commitments, early updates, and honest capacity. personal practice collaboration"><a class="note-row" href="/notes/keeping-small-promises/">
+<article data-card data-topics="|Personal Practice|Collaboration|" data-search="the small promises people build their work around reliability in everyday collaboration begins with clear commitments, early updates, and honest capacity. personal practice collaboration" data-date="2026-01-05" data-minutes="5"><a class="note-row" href="/notes/keeping-small-promises/">
       <div class="content-thumbnail"><img data-article-art="keeping-small-promises" src="/assets/covers/keeping-small-promises.svg?v=23d79583868e" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2026-01-05">5 Jan 2026</time>
+      <time datetime="2026-01-05">5 Jan 2026 · 5 min read</time>
       <h2>The small promises people build their work around</h2>
       <p>Reliability in everyday collaboration begins with clear commitments, early updates, and honest capacity.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Work|Life|Reflection|" data-search="work-life balance isn&#39;t a policy. it&#39;s a daily practice that most workplaces make harder than it needs to be. there&#39;s a version of the work-life balance conversation that stays on the surface — flexible hours, remote work, unlimited pto. work life reflection"><a class="note-row" href="/notes/on-work-life-balance/">
+<article data-card data-topics="|Work|Life|Reflection|" data-search="work-life balance isn&#39;t a policy. it&#39;s a daily practice that most workplaces make harder than it needs to be. there&#39;s a version of the work-life balance conversation that stays on the surface — flexible hours, remote work, unlimited pto. work life reflection" data-date="2025-11-20" data-minutes="4"><a class="note-row" href="/notes/on-work-life-balance/">
       <div class="content-thumbnail"><img data-article-art="on-work-life-balance" src="/assets/covers/on-work-life-balance.svg?v=6d68de087a76" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2025-11-20">20 Nov 2025</time>
+      <time datetime="2025-11-20">20 Nov 2025 · 4 min read</time>
       <h2>Work-life balance isn&#39;t a policy. It&#39;s a daily practice that most workplaces make harder than it needs to be.</h2>
       <p>There&#39;s a version of the work-life balance conversation that stays on the surface — flexible hours, remote work, unlimited PTO.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal|Productivity|Career|" data-search="on deep work in an open-plan world the kind of work i find most valuable — designing something genuinely difficult, thinking through an architectural problem, writing something that requires sustained attention — does not… personal productivity career"><a class="note-row" href="/notes/on-deep-work/">
+<article data-card data-topics="|Personal|Productivity|Career|" data-search="on deep work in an open-plan world the most valuable work happens in unbroken stretches. how i protect the first 90 minutes of the day, give each block a job and settle for doing it imperfectly. personal productivity career" data-date="2025-09-29" data-minutes="5"><a class="note-row" href="/notes/on-deep-work/">
       <div class="content-thumbnail"><img data-article-art="on-deep-work" src="/assets/covers/on-deep-work.svg?v=1566255c2679" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2025-09-29">29 Sept 2025</time>
+      <time datetime="2025-09-29">29 Sept 2025 · 5 min read</time>
       <h2>On Deep Work in an Open-Plan World</h2>
-      <p>The kind of work I find most valuable — designing something genuinely difficult, thinking through an architectural problem, writing something that requires sustained attention — does not…</p>
+      <p>The most valuable work happens in unbroken stretches. How I protect the first 90 minutes of the day, give each block a job and settle for doing it imperfectly.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Mentorship|Career|Reflection|" data-search="on mentorship — what i got wrong for years not malicious — inattentive. i gave advice generously, answered questions thoroughly, connected people to opportunities when i could. mentorship career reflection"><a class="note-row" href="/notes/on-mentorship/">
+<article data-card data-topics="|Mentorship|Career|Reflection|" data-search="on mentorship — what i got wrong for years not malicious — inattentive. i gave advice generously, answered questions thoroughly, connected people to opportunities when i could. mentorship career reflection" data-date="2025-08-04" data-minutes="3"><a class="note-row" href="/notes/on-mentorship/">
       <div class="content-thumbnail"><img data-article-art="on-mentorship" src="/assets/covers/on-mentorship.svg?v=41c0f155dd06" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2025-08-04">4 Aug 2025</time>
+      <time datetime="2025-08-04">4 Aug 2025 · 3 min read</time>
       <h2>On mentorship — what I got wrong for years</h2>
       <p>Not malicious — inattentive. I gave advice generously, answered questions thoroughly, connected people to opportunities when I could.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal|Career|Community|" data-search="on conferences: what&#39;s worth it and what isn&#39;t i have attended a lot of technology conferences. kubecon, aws re:invent, google cloud next, a number of smaller specialist events. personal career community"><a class="note-row" href="/notes/on-conferences/">
+<article data-card data-topics="|Personal|Career|Community|" data-search="on conferences: what&#39;s worth it and what isn&#39;t i have attended a lot of technology conferences. kubecon, aws re:invent, google cloud next, a number of smaller specialist events. personal career community" data-date="2025-06-10" data-minutes="5"><a class="note-row" href="/notes/on-conferences/">
       <div class="content-thumbnail"><img data-article-art="on-conferences" src="/assets/covers/on-conferences.svg?v=8cdbee71c326" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2025-06-10">10 Jun 2025</time>
+      <time datetime="2025-06-10">10 Jun 2025 · 5 min read</time>
       <h2>On Conferences: What&#39;s Worth It and What Isn&#39;t</h2>
       <p>I have attended a lot of technology conferences. KubeCon, AWS re:Invent, Google Cloud Next, a number of smaller specialist events.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal|Career|Engineering Leadership|" data-search="on giving and receiving feedback the feedback conversation is one of the most consistently handled poorly in professional settings. personal career engineering leadership"><a class="note-row" href="/notes/on-feedback/">
+<article data-card data-topics="|Personal|Career|Engineering Leadership|" data-search="on giving and receiving feedback the feedback conversation is one of the most consistently handled poorly in professional settings. personal career engineering leadership" data-date="2025-04-16" data-minutes="4"><a class="note-row" href="/notes/on-feedback/">
       <div class="content-thumbnail"><img data-article-art="on-feedback" src="/assets/covers/on-feedback.svg?v=1245e99358bc" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2025-04-16">16 Apr 2025</time>
+      <time datetime="2025-04-16">16 Apr 2025 · 4 min read</time>
       <h2>On Giving and Receiving Feedback</h2>
       <p>The feedback conversation is one of the most consistently handled poorly in professional settings.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal|Career|Reflection|" data-search="on saying no saying no is a skill that most people in professional settings are systematically trained against. personal career reflection"><a class="note-row" href="/notes/on-saying-no/">
+<article data-card data-topics="|Personal|Career|Reflection|" data-search="on saying no saying no is a skill that most people in professional settings are systematically trained against. personal career reflection" data-date="2025-02-21" data-minutes="4"><a class="note-row" href="/notes/on-saying-no/">
       <div class="content-thumbnail"><img data-article-art="on-saying-no" src="/assets/covers/on-saying-no.svg?v=c872a24e7fdc" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2025-02-21">21 Feb 2025</time>
+      <time datetime="2025-02-21">21 Feb 2025 · 4 min read</time>
       <h2>On Saying No</h2>
       <p>Saying no is a skill that most people in professional settings are systematically trained against.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Career|Reflection|Tech|" data-search="25 years in tech — the things nobody puts on a resume the resume version is clean. a line of titles, a cascade of technologies, a set of outcomes expressed as percentages. career reflection tech"><a class="note-row" href="/notes/twenty-five-years-in-tech/">
+<article data-card data-topics="|Career|Reflection|Tech|" data-search="25 years in tech — the things nobody puts on a resume the resume version is clean. a line of titles, a cascade of technologies, a set of outcomes expressed as percentages. career reflection tech" data-date="2024-12-30" data-minutes="3"><a class="note-row" href="/notes/twenty-five-years-in-tech/">
       <div class="content-thumbnail"><img data-article-art="twenty-five-years-in-tech" src="/assets/covers/twenty-five-years-in-tech.svg?v=764379b39b37" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2024-12-30">30 Dec 2024</time>
+      <time datetime="2024-12-30">30 Dec 2024 · 3 min read</time>
       <h2>25 years in tech — the things nobody puts on a resume</h2>
       <p>The resume version is clean. A line of titles, a cascade of technologies, a set of outcomes expressed as percentages.</p>
       </div>
     </a></article>
-<article data-card data-topics="|Personal|Career|Learning|" data-search="on accumulating knowledge at 25 years in at some point in a long career, your relationship with learning changes. personal career learning"><a class="note-row" href="/notes/on-accumulating-knowledge/">
+<article data-card data-topics="|Personal|Career|Learning|" data-search="on accumulating knowledge at 25 years in at some point in a long career, your relationship with learning changes. personal career learning" data-date="2024-11-04" data-minutes="4"><a class="note-row" href="/notes/on-accumulating-knowledge/">
       <div class="content-thumbnail"><img data-article-art="on-accumulating-knowledge" src="/assets/covers/on-accumulating-knowledge.svg?v=306f1036f1e6" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
       <div class="note-summary">
-      <time datetime="2024-11-04">4 Nov 2024</time>
+      <time datetime="2024-11-04">4 Nov 2024 · 4 min read</time>
       <h2>On Accumulating Knowledge at 25 Years In</h2>
       <p>At some point in a long career, your relationship with learning changes.</p>
       </div>
@@ -631,8 +639,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

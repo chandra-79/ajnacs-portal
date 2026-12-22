@@ -1,4 +1,5 @@
 import { esc } from "./lib.mjs";
+import { comparison, metricsHook, sequenceHook } from "./explore.mjs";
 
 export function metricValue(value) {
   const parts = value.split("/");
@@ -23,17 +24,18 @@ export function evidence(title, metrics, labels = ["Baseline", "Pilot"], origin 
       <ul class="chart-rows">${values.map((raw, index) => `<li><span>${esc(labels[index])}</span>
         <span class="chart-bar" aria-hidden="true"><i style="--bar-width:${100 * metricValue(raw) / max}%"></i></span>
         <strong>${format(metricValue(raw))}${unit === "%" ? "%" : ""}${raw.includes("/") ? ` <small>(${esc(raw)})</small>` : ""}</strong></li>`).join("")}</ul>
+      ${values.length === 2 ? `<p class="chart-difference">${esc(comparison(unit, labels, values))}</p>` : ""}
     </li>`;
   }).join("");
   return `<figure class="field-chart case-chart">
     <figcaption>${esc(title)} <span>${esc(origin)}</span></figcaption>
     <ul class="case-metrics">${series}</ul>
-  </figure>`;
+  </figure>${origin === "Simulated figures" ? metricsHook(metrics, labels) : ""}`;
 }
 
 export function deliveryFlow(stages, heading = "Technical workflow") {
   return `<figure class="delivery-flow">
     <figcaption>${esc(heading)}</figcaption>
     <ol>${stages.map(stage => `<li>${esc(stage)}</li>`).join("")}</ol>
-  </figure>`;
+  </figure>${sequenceHook(stages)}`;
 }

@@ -33,7 +33,7 @@ Use a worksheet with incident reference, resource, field, reason, temporary owne
 | Closed in three days | 3 |
 | Open after one week | 2 |
 
-**Figure method.** Synthetic twelve-change month: 7+3=10 closed, 10/12=83.3%; two remain open. Excluding open items biases elapsed-time summaries.
+**Figure method.** Synthetic twelve-change month: 7 + 3 = 10 closed, 10/12 = 83.3%; two remain open. Excluding open items biases elapsed-time summaries.
 
 ## Further reading
 

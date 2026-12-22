@@ -139,7 +139,7 @@ Record the first integration test's actual resource cleanup and backend permissi
 | Platform state | 80 |
 | Application state | 100 |
 
-**Figure method.** Synthetic estate: 60+80+100=240 resources. Routine application scope is 100/240=41.7% of resource count; no proportional plan-duration improvement is assumed.
+**Figure method.** Synthetic estate: 60 + 80 + 100 = 240 resources. Routine application scope is 100/240 = 41.7% of resource count; no proportional plan-duration improvement is assumed.
 
 ## Further reading
 

@@ -32,7 +32,7 @@ Run a sensitivity exercise at 300, 350 and 400 committed units and document the 
 | Installed denominator | 1600 |
 | Usable denominator | 2000 |
 
-**Figure method.** Synthetic annual cost 800,000; installed 500 units gives 1,600/unit; usable 500−100=400 gives 2,000/unit. Reserve is counted once; workload equivalence remains required.
+**Figure method.** Synthetic annual cost 800,000; installed 500 units gives 1,600/unit; usable 500 − 100 = 400 gives 2,000/unit. Reserve is counted once; workload equivalence remains required.
 
 ## Further reading
 

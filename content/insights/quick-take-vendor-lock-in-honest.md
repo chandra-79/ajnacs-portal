@@ -56,7 +56,7 @@ Review the decision when a material trigger changes, such as a new contractual r
 | Three-year wrapper | 33 |
 | Integration saved | 12 |
 
-**Figure method.** Synthetic exit effort=12+18+20+10=60; wrapper=15+3×6=33. If only 12 integration days are avoided, direct excess is 21 days; other benefits and residual exit work need separate treatment.
+**Figure method.** Synthetic exit effort = 12 + 18 + 20 + 10 = 60; wrapper = 15 + 3 × 6 = 33. If only 12 integration days are avoided, direct excess is 21 days; other benefits and residual exit work need separate treatment.
 
 ## Further reading
 

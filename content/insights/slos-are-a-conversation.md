@@ -35,7 +35,7 @@ Review the objective when user expectations, delivery schedules or workload mix 
 | Late | 20 |
 | Failed | 5 |
 
-**Figure method.** Synthetic 500-report window: good=475/500=95%. At 98% objective, bad allowance=(1−0.98)×500=10; actual bad=20+5=25, exceeding by 15. Deadline and content criteria are explicit.
+**Figure method.** Synthetic 500-report window: good = 475/500 = 95%. At 98% objective, bad allowance = (1 − 0.98) × 500 = 10; actual bad = 20 + 5 = 25, exceeding by 15. Deadline and content criteria are explicit.
 
 ## Primary references
 

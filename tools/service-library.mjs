@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import { SITE, esc, readingTime } from "./lib.mjs";
-import { page } from "./shell.mjs";
+import { page, crumbs } from "./shell.mjs";
 import { copyLinkControl, readerControls } from "./reader.mjs";
 import { headingAnchors, makeRenderer, tableOfContents } from "./render.mjs";
 import { conceptCsv, conceptDetails, conceptSvg, validateConcept } from "./concept-figures.mjs";
@@ -192,10 +192,9 @@ function scenarioCards(service) {
 }
 
 function breadcrumbs(service, item) {
-  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>
-    <a href="/services/">Services</a><span aria-hidden="true">/</span>
-    ${item ? `<a href="${servicePath(service.id)}">${esc(service.title)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(item.industry)}</span>` : `<span aria-current="page">${esc(service.title)}</span>`}
-  </nav>`;
+  return item
+    ? crumbs(["/services/", "Services"], [servicePath(service.id), service.title], [null, item.industry])
+    : crumbs(["/services/", "Services"], [null, service.title]);
 }
 
 function referenceList(service) {

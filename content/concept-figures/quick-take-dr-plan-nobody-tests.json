@@ -13,7 +13,7 @@
       "value": 55
     }
   ],
-  "method": "Synthetic tasks: identity 8, restore 35, validation 12 minutes. Parallel prerequisite path=max(8,35)+12=47; sequential path=8+35+12=55. Durations are illustrative and assume no additional dependencies.",
+  "method": "Synthetic tasks: identity 8, restore 35, validation 12 minutes. Parallel prerequisite path = max(8,35) + 12 = 47; sequential path = 8 + 35 + 12 = 55. Durations are illustrative and assume no additional dependencies.",
   "alt": "Dependency order changes recovery duration: Parallel prerequisites 47 minutes, Identity gates restore 55 minutes. Illustrative inputs.",
   "dataOrigin": "synthetic",
   "steps": [],

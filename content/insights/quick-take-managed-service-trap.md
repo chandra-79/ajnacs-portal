@@ -56,7 +56,7 @@ Record the operating tasks that remain: query behavior, schema changes, access g
 | Client discovery | 15 |
 | Application recovery | 20 |
 
-**Figure method.** Synthetic sequential drill: 45+15+20=80 seconds to verified transactions. Not a product guarantee; actual steps may overlap and depend on deployment configuration.
+**Figure method.** Synthetic sequential drill: 45 + 15 + 20 = 80 seconds to verified transactions. Not a product guarantee; actual steps may overlap and depend on deployment configuration.
 
 ## Further reading
 

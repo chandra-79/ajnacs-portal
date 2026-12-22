@@ -1,10 +1,10 @@
 /* Static entry points. Detailed service copy lives in content/services. */
 import { SITE, esc, icon, fmtDate } from "./lib.mjs";
-import { page } from "./shell.mjs";
+import { page, crumbs } from "./shell.mjs";
 import { artwork } from "./visuals.mjs";
 import { portalArt } from "./lane-art.mjs";
 import { lanes } from "./lanes.mjs";
-import { laneTiles } from "./lane-pages.mjs";
+import { laneTiles, startingPoints } from "./lane-pages.mjs";
 import { topicScroller } from "./topic-scroller.mjs";
 import { caseCoverArt } from "./case-covers.mjs";
 import { caseCategories } from "./case-library.mjs";
@@ -62,11 +62,11 @@ const contactForm = (id, compact = false) => `
     <div class="field">
       <label for="${id}-interest">Engagement area</label>
       <select id="${id}-interest" name="interest">
-        <option>Enterprise architecture</option>
+        <option data-area="architecture">Enterprise architecture</option>
         <option>Cloud modernisation</option>
-        <option>AI &amp; MLOps</option>
+        <option data-area="ai">AI &amp; MLOps</option>
         <option>FinOps &amp; cost governance</option>
-        <option>Corporate technical training</option>
+        <option data-area="training">Corporate technical training</option>
         <option>Something else</option>
       </select>
     </div>
@@ -117,8 +117,10 @@ ${topicScroller(tickerItems)}
   <div class="wrap">
     <div class="between portal-section-heading">
       <h2 class="h1" id="portal-lanes-title">Explore topics</h2>
-      <a class="link-arrow" href="/insights/">All articles</a>
+      <a class="link-arrow" href="/insights/">All articles ${icon.arrow}</a>
     </div>
+    <div class="continue" data-continue="/" hidden></div>
+    ${startingPoints(lanes, laneDirectory)}
     ${laneTiles(lanes, laneDirectory)}
   </div>
 </section>
@@ -126,9 +128,9 @@ ${topicScroller(tickerItems)}
 <section class="section portal-notes band band-warm" aria-labelledby="portal-notes-title">
   <div class="wrap portal-notes-layout">
     <div>
-      <h2 class="h1" id="portal-notes-title">Personal Notes</h2>
+      <h2 class="h1" id="portal-notes-title">Personal notes</h2>
       <p class="lede">Chandra Lanka on learning, work, and judgment.</p>
-      <a class="link-arrow" href="/notes/">Browse Personal Notes</a>
+      <a class="link-arrow" href="/notes/">Browse personal notes ${icon.arrow}</a>
     </div>
     <ul class="portal-note-list">
       ${notes.slice(0, 3).map(note => `<li><a href="/notes/${note.slug}/">${esc(note.title)}</a><time datetime="${note.date}">${fmtDate(note.date)}</time></li>`).join("")}
@@ -168,7 +170,7 @@ ${topicScroller(tickerItems)}
   </div>
 </section>
 
-<section class="section band band-deep">
+<section class="section surface hair">
   <div class="wrap">
     <div class="between">
       <div><h2 class="h1">See how the work runs</h2><p class="lede field-intro">Explore simulated engineering engagements with decisions, acceptance tests, and measured examples.</p></div>
@@ -214,7 +216,7 @@ ${topicScroller(tickerItems)}
     bodyClass: "services-frame",
     body: `
 <section class="section mesh menu-intro"><div class="publication-wrap service-intro">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
+  ${crumbs([null, "Services"])}
   <h1 class="h-display">From a clear scope to an operable outcome.</h1>
   <p class="lede field-intro">Explore how we plan, execute, measure and hand over engineering work. Each service includes a detailed methodology, five industry scenarios, explanatory charts and primary references.</p>
   <p class="case-notice">12 service methodologies · 60 hypothetical industry scenarios. Scenario organisations, delivery events and numbers are invented for explanation; they are not customer results.</p>
@@ -229,7 +231,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     <div class="grid g-2 capability-grid service-grid">
       ${services.filter(service => service.category === s.id).map(service => serviceCard(service)).join("\n      ")}
     </div>
-    <a class="btn" href="/contact/" style="margin-top:2rem">Discuss ${esc(s.eyebrow.toLowerCase())} ${icon.arrow}</a>
+    <a class="btn" href="/contact/?area=${s.id}" style="margin-top:2rem">Discuss ${esc({ architecture: "enterprise architecture", ai: "AI and MLOps", training: "technical training" }[s.id])} ${icon.arrow}</a>
   </div>
 </section>`).join("\n")}
 
@@ -253,6 +255,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     path: "/case-studies/",
     body: `
 <section class="section mesh menu-intro"><div class="publication-wrap">
+  ${crumbs([null, "Case studies"])}
   <h1 class="h-display">Engineering case studies</h1>
   <p class="lede field-intro">See how we would scope, execute, and hand over an engagement. Each scenario includes a delivery sequence, acceptance criteria, and measurements you can inspect.</p>
   <p class="case-notice">The public scenarios are hypothetical. Organisations, delivery events and results are simulated.</p>
@@ -283,16 +286,16 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     description: "Ziggle is an upcoming place to play brain teasers. Read about the project and its launch status.",
     path: "/projects/ziggle/",
     body: `<section class="section mesh"><div class="publication-wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+  ${crumbs([null, "Ziggle"])}
   <h1 class="h-display">Ziggle</h1>
   <p class="lede field-intro">An upcoming place to play brain teasers. Status: coming soon.</p>
 </div></section>
-<section class="wrap-narrow prose case-library">
+<section class="publication-wrap menu-content"><div class="prose menu-prose">
   <h2>What Ziggle is for</h2>
   <p>Ziggle is being developed for people who enjoy working through a puzzle. It will have its own destination when it is ready to play. This page will carry the launch link when it becomes available.</p>
   <h2>Ajna's other project</h2>
   <p><a href="https://www.techknowen.com/" rel="noopener">TechKnowen</a> publishes practical writing on software, architecture, and engineering.</p>
-</section>`,
+</div></section>`,
   });
 
   pages["follow"] = page({
@@ -300,7 +303,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     description: "Follow new Insights, updated field guides and personal notes in the feed reader you use.",
     path: "/follow/",
     body: `<section class="section mesh"><div class="publication-wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/insights/">Insights</a></nav>
+  ${crumbs(["/insights/", "Insights"], [null, "Follow"])}
   <h1 class="h-display">Follow Ajna writing</h1>
   <p class="lede field-intro">Choose engineering articles, guide revisions or personal notes. Add a feed to your reader to follow new writing.</p>
 </div></section>
@@ -319,11 +322,11 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     description: "How Ajna defines measures, publishes illustrative datasets and reports repeatable observations.",
     path: "/field-guides/methods/",
     body: `<section class="section mesh"><div class="publication-wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/field-guides/">Field guides</a></nav>
+  ${crumbs(["/insights/", "Insights"], ["/field-guides/", "Field guides"], [null, "Methods and data"])}
   <h1 class="h-display">Methods and data</h1>
   <p class="lede field-intro">Check the inputs, definitions and limits behind a chart before using its result.</p>
 </div></section>
-<section class="wrap-narrow prose case-library">
+<section class="publication-wrap menu-content"><div class="prose menu-prose">
   <h2>Three starting points</h2>
   <ul>
     <li><a href="/insights/sre-toil-reduction/#methodology">SRE toil method</a> counts active work and ongoing upkeep in equal windows.</li>
@@ -338,7 +341,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     <li><a href="https://radar.cloudflare.com/about">Cloudflare Radar data sources</a></li>
     <li><a href="https://doi.org/10.1007/s10664-008-9102-8">Runeson and Höst, guidelines for case study research in software engineering</a></li>
   </ul>
-</section>`,
+</div></section>`,
   });
 
   /* ---------------- about ---------------- */
@@ -348,8 +351,9 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     path: "/about/",
     body: `
 <section class="section mesh menu-intro"><div class="publication-wrap">
-  <p class="eyebrow">About</p>
+  ${crumbs([null, "About"])}
   <h1 class="h-display">A dedicated engineering partner.</h1>
+  <p class="lede field-intro">We design, secure and recover production systems alongside the teams that run them.</p>
 </div></section>
 <section class="publication-wrap menu-content"><div class="prose menu-prose">
   <p>Ajna Consulting Services operates as a dedicated engineering partner. Our technical leadership has extensive experience designing, securing and recovering mission-critical infrastructure for Tier-1 financial, telecommunications and aviation organisations.</p>
@@ -360,6 +364,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
   <p>Chandra Lanka leads the practice — twenty-five years across enterprise middleware, cloud platforms and, more recently, putting AI systems somewhere they can be operated rather than demonstrated. Reflections on learning, craft and career appear in <a href="/notes/">Personal notes</a>.</p>
   <h2>Contact</h2>
   <p>Email <a href="mailto:${SITE.email}">${SITE.email}</a>, or use the <a href="/contact/">enquiry form</a>. We reply to specifics faster than to introductions.</p>
+  <div class="row"><a class="btn" href="/contact/">Engage engineering ${icon.arrow}</a><a class="btn btn-ghost" href="/services/">See what we do</a></div>
 </div></section>`,
   });
 
@@ -370,7 +375,7 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     path: "/contact/",
     body: `
 <section class="section mesh menu-intro"><div class="publication-wrap">
-  <p class="eyebrow">Contact</p>
+  ${crumbs([null, "Contact"])}
   <h1 class="h-display">Start with the problem.</h1>
   <p class="lede field-intro">Tell us the system, the constraint and what needs to be true in six months. That is enough for a useful first conversation.</p>
 </div></section>
@@ -390,13 +395,17 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     description: "What Ajna Consulting Services collects through this website, why, and how to have it removed.",
     path: "/privacy/",
     body: `
-<section class="section"><div class="wrap-narrow prose">
-  <h1 class="h1">Privacy notice</h1>
-  <p class="muted">Last updated ${fmtDate("2026-11-23")}.</p>
-
+<section class="section mesh menu-intro"><div class="publication-wrap">
+  ${crumbs([null, "Privacy"])}
+  <h1 class="h-display">Privacy notice</h1>
+  <p class="lede">Last updated ${fmtDate("2026-12-22")}.</p>
+</div></section>
+<section class="publication-wrap menu-content"><div class="prose menu-prose">
   <h2>What this site collects</h2>
   <p>This website has no analytics, no advertising tags and no third-party trackers. It sets no cookies.</p>
   <p>Your browser stores your reading preferences locally, including theme, text size, column width and typeface. The site uses those settings on later visits. It does not send them to us. Archive search terms and filters appear in the page URL so you can return to or share the same results.</p>
+
+  <p>Your browser also keeps a list of up to 200 pages you have started or finished here, with the title, the time and how far you read. It lets the site mark finished articles and offer to resume one. The list stays in your browser and is never sent to us. Choose "Clear reading history" in the reading settings on any article to delete it, or clear this site's data in your browser.</p>
 
   <h2>When you contact us</h2>
   <p>The enquiry form collects your name, email address, optionally your organisation, the engagement area you select, and your message. Submissions are delivered to us through <a href="https://formspree.io/legal/privacy-policy/" rel="noopener">Formspree</a>, which processes the message in order to deliver it.</p>
@@ -422,10 +431,12 @@ ${SERVICES.map(s => `<section class="section ${s.id === "ai" ? "surface hair" : 
     description: "Terms governing use of the ajnacs.com website and the material published on it.",
     path: "/terms/",
     body: `
-<section class="section"><div class="wrap-narrow prose">
-  <h1 class="h1">Terms of use</h1>
-  <p class="muted">Last updated ${fmtDate(new Date().toISOString().slice(0, 10))}.</p>
-
+<section class="section mesh menu-intro"><div class="publication-wrap">
+  ${crumbs([null, "Terms"])}
+  <h1 class="h-display">Terms of use</h1>
+  <p class="lede">Last updated ${fmtDate("2026-09-22")}.</p>
+</div></section>
+<section class="publication-wrap menu-content"><div class="prose menu-prose">
   <h2>About these terms</h2>
   <p>These terms govern your use of ajnacs.com. Using the site means you accept them. They do not govern any consulting engagement — those are covered by a separate signed agreement.</p>
 

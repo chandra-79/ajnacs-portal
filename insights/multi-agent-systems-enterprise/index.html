@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -72,7 +73,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/" aria-current="location">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -88,7 +89,7 @@ d.setAttribute('data-theme',t);
 <article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/topics/">Topics</a> <span aria-hidden="true">/</span> <a href="/learn/ai-data/">AI &amp; Data Engineering</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/ai-data/">AI &amp; Data Engineering</a></nav>
       <h1 class="h1">Multi-Agent AI Systems: When They Add Value and When They Add Complexity</h1>
       <p class="lede" style="margin-top:1rem">Multi-agent architectures are generating significant interest. Before adopting one, it helps to be clear about what problem they solve, what they cost in complexity and reliability, and what simpler alternatives look like.</p>
       <div class="article-meta">
@@ -186,7 +187,7 @@ else:
     <figure class="delivery-flow">
     <figcaption>Execution sequence</figcaption>
     <ol><li>Define task and authority</li><li>Run both designs</li><li>Review decisions</li><li>Compare added cost</li></ol>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Define task and authority&quot;},{&quot;label&quot;:&quot;Run both designs&quot;},{&quot;label&quot;:&quot;Review decisions&quot;},{&quot;label&quot;:&quot;Compare added cost&quot;}]}" hidden></div>
     <figure class="field-chart case-chart">
     <figcaption>Example comparison <span>Simulated figures</span></figcaption>
     <ul class="case-metrics"><li class="case-metric">
@@ -196,8 +197,9 @@ else:
         <strong>74% <small>(74/100)</small></strong></li><li><span>Specialist routing workflow</span>
         <span class="chart-bar" aria-hidden="true"><i style="--bar-width:81%"></i></span>
         <strong>81% <small>(81/100)</small></strong></li></ul>
+      <p class="chart-difference">Specialist routing workflow is 7 percentage points higher than Single workflow.</p>
     </li></ul>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;metrics&quot;:[{&quot;label&quot;:&quot;Correctly routed and accepted cases&quot;,&quot;unit&quot;:&quot;%&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Single workflow&quot;,&quot;value&quot;:74},{&quot;label&quot;:&quot;Specialist routing workflow&quot;,&quot;value&quot;:81}]}]}" hidden></div>
     <h3>Method and limits</h3>
     <p>Use the same 100 synthetic cases with a fixed review rubric. Inspect where handoffs failed and weigh the gain against cost, latency and review effort.</p>
     <a href="/field-guides/worked-examples.csv" download>Download the worked figures (CSV)</a>
@@ -289,7 +291,8 @@ else:
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 
@@ -358,8 +361,9 @@ else:
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

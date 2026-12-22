@@ -123,7 +123,7 @@ One useful final check is the decommission boundary. A migration that leaves dup
 | Retire | 3 |
 | Retain | 3 |
 
-**Figure method.** Synthetic initial portfolio: 8+7+5+4+3+3=30. Separate first-wave effort=4×12+2×20+20 foundation+10 contingency=118 engineer-days. Neither mix nor effort is a benchmark.
+**Figure method.** Synthetic initial portfolio: 8 + 7 + 5 + 4 + 3 + 3 = 30. Separate first-wave effort = 4 × 12 + 2 × 20 + 20 foundation + 10 contingency = 118 engineer-days. Neither mix nor effort is a benchmark.
 
 ## Further reading
 

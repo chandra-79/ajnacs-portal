@@ -4,7 +4,7 @@
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { SITE, esc, fmtDate, readingTime, seriesSlug, primaryTopic, PRIMARY_TOPICS, icon, parseFront } from "./lib.mjs";
-import { page } from "./shell.mjs";
+import { page, crumbs } from "./shell.mjs";
 import { copyLinkControl, readerControls } from "./reader.mjs";
 import { conceptFor, conceptDetails, conceptCsv } from "./concept-figures.mjs";
 import { artwork, colorFor } from "./visuals.mjs";
@@ -24,7 +24,7 @@ import { coverDescription, coverFor, hasLocalCover, photoFor } from "./covers.mj
 import { fieldGuides, worksheet, worksheetCsv } from "./field-guides.mjs";
 import { relatedArticles, robotsPolicy, topicPath, featuredCollections } from "./discovery.mjs";
 import { lanes, lanePath, buildLaneDirectory } from "./lanes.mjs";
-import { laneHub, topicDirectory, compactArticleIndex } from "./lane-pages.mjs";
+import { laneHub, topicDirectory, compactArticleIndex, sortControl } from "./lane-pages.mjs";
 import { laneBreadcrumb, laneContinuation, laneChapterLinks } from "./lane-reader.mjs";
 import { scrollerItems } from "./topic-scroller.mjs";
 import "./icons.mjs";
@@ -199,11 +199,7 @@ ${longForm ? `<div class="chapter-bar" id="chapterBar">
 <article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      ${lane ? laneBreadcrumb(lane) : `<nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span aria-hidden="true">/</span>
-        <a href="/notes/">Personal notes</a> <span aria-hidden="true">/</span>
-        ${topicChip(topic)}
-      </nav>`}
+      ${lane ? laneBreadcrumb(lane) : crumbs(["/notes/", "Personal notes"], [articleTopicPath(topic), topic])}
       <h1 class="h1">${esc(m.title)}</h1>
       ${m.derived ? "" : `<p class="lede" style="margin-top:1rem">${esc(m.description)}</p>`}
       <div class="article-meta">
@@ -260,12 +256,17 @@ ${seriesItems.length > 1 && !chaptersHtml ? `<aside class="series-box" style="ma
 
   <section class="section">
     <div class="art-wrap"><div class="cta-panel">
-      <h2 class="h2">Working on this in production?</h2>
+      ${m.section === "notes" ? `<h2 class="h2">More to think about</h2>
+      <p class="lede" style="margin-top:.7rem">Personal notes cover learning, craft, career and everyday judgment.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/notes/">Browse personal notes ${icon.arrow}</a>
+        <a class="btn btn-ghost" href="/follow/">Follow new writing</a>
+      </div>` : `<h2 class="h2">Working on this in production?</h2>
       <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
       <div class="row" style="margin-top:1.4rem">
         <a class="btn" href="/contact/">Engage engineering ${icon.arrow}</a>
         <a class="btn btn-ghost" href="/services/">See what we do</a>
-      </div>
+      </div>`}
     </div></div>
   </section>
 </article>
@@ -317,7 +318,7 @@ await out("insights", page({
   body: `
 <section class="section mesh menu-intro">
   <div class="publication-wrap">
-    <p class="eyebrow">Insights</p>
+    ${crumbs([null, "Insights"])}
     <h1 class="h-display">Engineering, written down.</h1>
     <p class="lede field-intro">Architecture decisions, production failures and the trade-offs behind them. Written for the people who build and run production systems.</p>
     <div class="row insights-actions"><a class="btn" href="/field-guides/">Field guides and worksheets</a><a class="btn btn-ghost" href="/topics/">Browse topics</a><a class="btn btn-ghost" href="/deep-dives/">Deep dives</a><a class="btn btn-ghost" href="/follow/">Follow Ajna Insights</a></div>
@@ -326,6 +327,7 @@ await out("insights", page({
 
 <section class="publication-wrap archive-layout">
   <div class="archive-main">
+    <div class="continue" data-continue="/" hidden></div>
     ${compactArticleIndex(insights, { directory: laneDirectory, filters, title: "All articles", inputLabel: "Search articles", placeholder: "Try SRE toil, cloud cost, or Kubernetes" })}
   </div>
   ${housePromotions("insights-rail")}
@@ -348,24 +350,28 @@ await out("notes", page({
   body: `
 <section class="section mesh menu-intro">
   <div class="publication-wrap">
-    <p class="eyebrow">Learning, work and everyday judgment</p>
+    ${crumbs([null, "Personal notes"])}
     <h1 class="h-display">Personal notes</h1>
     <p class="lede field-intro">Writing by Chandra Lanka on learning, craft, career and the questions that stay with us after the workday.</p>
     <p class="notes-follow"><a href="/notes/feed.xml">Follow personal notes via RSS</a> · <a href="/follow/">All publication feeds</a></p>
     <div class="notes-search row">
       <label class="notes-search-field">Search personal notes<input type="search" id="postSearch" aria-controls="postList" placeholder="Try learning, teaching or attention"></label>
-      <button class="btn btn-ghost btn-sm" id="postClear" type="button" hidden>Clear filters</button>
+      <div class="archive-tools">
+        ${sortControl}
+        <button class="btn btn-ghost btn-sm" id="postClear" type="button" hidden>Clear filters</button>
+      </div>
       <p id="postCount" aria-live="polite" class="muted"></p>
     </div>
   </div>
 </section>
 <section class="publication-wrap archive-layout">
   <div>
+  <div class="continue" data-continue="/notes/" hidden></div>
   <div class="notes-list" id="postList" data-kind="note">
-    ${notes.map(m => `<article data-card data-topics="|${esc(m.tags.join("|"))}|" data-search="${esc([m.title,m.description,...m.tags].join(" ").toLowerCase())}"><a class="note-row" href="/notes/${m.slug}/">
+    ${notes.map(m => `<article data-card data-topics="|${esc(m.tags.join("|"))}|" data-search="${esc([m.title,m.description,...m.tags].join(" ").toLowerCase())}" data-date="${m.date}" data-minutes="${readingTime(m.words)}"><a class="note-row" href="/notes/${m.slug}/">
       <div class="content-thumbnail">${coverFor(m)}</div>
       <div class="note-summary">
-      <time datetime="${m.date}">${fmtDate(m.date)}</time>
+      <time datetime="${m.date}">${fmtDate(m.date)} · ${readingTime(m.words)} min read</time>
       <h2>${esc(m.title)}</h2>
       <p>${esc(m.description)}</p>
       </div>
@@ -395,8 +401,10 @@ for (const [name, items] of seriesMap) {
     body: `
 <section class="section mesh">
   <div class="publication-wrap">
-    <p class="eyebrow">Series · ${items.length} parts</p>
+    ${crumbs(["/insights/", "Insights"], ["/series/", "Series"], [null, name])}
     <h1 class="h-display series-title">${esc(name)}</h1>
+    <p class="lede field-intro">${items.length} parts, about ${items.reduce((sum, item) => sum + readingTime(item.words), 0)} minutes in total. Start with part one.</p>
+    <div class="row insights-actions"><a class="btn" href="/insights/${items[0].slug}/">Start part one</a></div>
   </div>
 </section>
 <section class="publication-wrap archive-layout">
@@ -414,7 +422,7 @@ await out("series", page({
   body: `
 <section class="section mesh menu-intro">
   <div class="publication-wrap">
-    <p class="eyebrow">Series</p>
+    ${crumbs(["/insights/", "Insights"], [null, "Series"])}
     <h1 class="h-display">Read it in order.</h1>
     <p class="lede field-intro">Longer arcs, written to be read start to finish rather than dipped into.</p>
   </div>
@@ -465,8 +473,8 @@ await out("topics/tags", page({
   description: "Browse specific technical subjects, tools, and themes across AjnaCS writing.",
   path: "/topics/tags/",
   body: `
-<section class="section mesh"><div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a></nav>
+<section class="section mesh"><div class="publication-wrap">
+  ${crumbs(["/topics/", "Topics"], [null, "Article tags"])}
   <h1 class="h-display" style="margin-top:.8rem;max-width:16ch">Article tags</h1>
 </div></section>
 <section class="publication-wrap" style="padding-bottom:var(--section-y)">
@@ -493,7 +501,7 @@ for (const topic of hubTopics) {
     title: `${topic} articles and guides`,
     description: `Browse ${topic} articles from Ajna Consulting Services, with production trade-offs, worked measurements and implementation guides.`,
     path: url, topic,
-    body: `<section class="section mesh"><div class="publication-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/insights/">Insights</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a></nav><h1 class="h-display">${esc(topic)}</h1><p class="lede field-intro">${esc(leadBody)}</p><div class="row insights-actions"><a class="btn" href="/${lead.section}/${lead.slug}/">Start with ${esc(lead.title)}</a></div></div></section>
+    body: `<section class="section mesh"><div class="publication-wrap">${crumbs(["/topics/", "Topics"], ["/topics/tags/", "Article tags"], [null, topic])}<h1 class="h-display">${esc(topic)}</h1><p class="lede field-intro">${esc(leadBody)}</p><div class="row insights-actions"><a class="btn" href="/${lead.section}/${lead.slug}/">Start with ${esc(lead.title)}</a></div></div></section>
 <section class="publication-wrap archive-layout" aria-label="Articles about ${esc(topic)}">
   <div class="archive-main"><h2 class="h3 topic-archive-title">${articles.length} ${articles.length === 1 ? "article" : "articles"}</h2><div class="grid archive-cards">${articles.map(m => cardFor(m, `/${m.section}`)).join('')}</div></div>
   ${housePromotions("topic-rail")}
@@ -510,7 +518,7 @@ await out("field-guides", page({
   body: `
 <section class="section mesh">
   <div class="publication-wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">Insights</a></nav>
+    ${crumbs(["/insights/", "Insights"], [null, "Field guides"])}
     <h1 class="h-display">Engineering field guides</h1>
     <p class="lede field-intro">Measure recurring production work, first deployment, and the cost of delivering an order. Each guide pairs a practical decision with a worked example and its method.</p>
     <div class="row insights-actions"><a class="btn btn-ghost" href="/follow/">Follow new guides and revisions</a><a class="btn btn-ghost" href="/field-guides/methods/">Read the methods</a><a class="btn btn-ghost" href="/deep-dives/">Levels 2–4</a></div>

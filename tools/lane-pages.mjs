@@ -1,7 +1,8 @@
-import { esc, fmtDate, readingTime } from "./lib.mjs";
+import { esc, fmtDate, icon, readingTime } from "./lib.mjs";
 import { lanes as portalLanes, lanePath } from "./lanes.mjs";
 import { laneArt } from "./lane-art.mjs";
 import { coverFor } from "./covers.mjs";
+import { crumbs } from "./shell.mjs";
 
 const articlePath = article => "/" + article.section + "/" + article.slug + "/";
 
@@ -44,18 +45,52 @@ const laneResources = {
 };
 
 
+/* The reader's problem in their words, mapped to a topic's existing first guide,
+   exercise and case study. Radio buttons and CSS do the work, so it also runs
+   without JavaScript. */
+const problems = {
+  reliability: "On-call is exhausting",
+  "platform-delivery": "Shipping takes too long",
+  "cloud-finops": "The cloud bill keeps growing",
+  "systems-architecture": "A legacy system is in the way",
+  "ai-data": "Our AI is stuck at the demo",
+  "security-identity": "Access is hard to audit",
+  "software-engineering": "Changes keep breaking things",
+};
+
+export function startingPoints(lanes, directory) {
+  const options = lanes.map(lane => ({ lane, first: directory.pathsByLane.get(lane.id)[0] })).filter(option => option.first);
+  return `<section class="finder" aria-label="Find a starting point">
+    <style>${options.map(({ lane }) => `.finder:has(#problem-${lane.id}:checked) #start-${lane.id}`).join(",")}{display:block}</style>
+    <fieldset><legend>What are you dealing with?</legend>
+      <div class="finder-options">${options.map(({ lane }, index) => `<label><input type="radio" name="problem" id="problem-${lane.id}"${index ? "" : " checked"}><span>${esc(problems[lane.id])}</span></label>`).join("")}</div>
+    </fieldset>
+    ${options.map(({ lane, first }) => {
+      const practice = laneResources[lane.id].find(item => item.kind !== "Case study");
+      const study = laneResources[lane.id].find(item => item.kind === "Case study");
+      return `<div class="finder-result" id="start-${lane.id}">
+      <ol>
+        <li><span>Read first · ${readingTime(first.article.words)} min</span><a href="${articlePath(first.article)}">${esc(first.article.title)}</a><p>${esc(first.reason || first.article.description)}</p></li>
+        ${[practice, study].map(item => `<li><span>${esc(item.kind)}</span><a href="${esc(item.url)}">${esc(item.title)}</a><p>${esc(item.description)}</p></li>`).join("")}
+      </ol>
+      <a class="link-arrow finder-more" href="${lanePath(lane)}">Everything on ${esc(lane.title)} ${icon.arrow}</a>
+    </div>`;
+    }).join("\n    ")}
+  </section>`;
+}
+
 function countLabel(count) {
   return `${count} ${count === 1 ? "article" : "articles"}`;
 }
 
-export function laneTiles(lanes, directory) {
+export function laneTiles(lanes, directory, heading = "h3") {
   return `<div class="field-lane-tiles">
     ${lanes.map(lane => {
       const count = directory.liveByLane.get(lane.id).length;
       return `<a class="field-lane-tile" href="${lanePath(lane)}" style="--field-lane-accent:${esc(lane.accent)}">
       ${laneArt(lane.id)}
       <div class="field-lane-tile-copy">
-        <h3 class="h3">${esc(lane.title)}</h3>
+        <${heading} class="h3">${esc(lane.title)}</${heading}>
         <p>${esc(lane.description)}</p>
         <span class="field-lane-count">${countLabel(count)}</span>
       </div>
@@ -66,7 +101,7 @@ export function laneTiles(lanes, directory) {
 
 export function topicDirectory(lanes, directory) {
   return `<section class="section publication-wrap field-topic-directory">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Topics</span></nav>
+    ${crumbs([null, "Topics"])}
     <header class="field-lane-heading">
       <div><h1 class="h-display">Engineering topics</h1><p class="lede">Start with a guide, follow a reading path, or find a worked example for your next production decision.</p></div>
       <div class="field-lane-actions">
@@ -74,7 +109,8 @@ export function topicDirectory(lanes, directory) {
         <a class="btn btn-ghost" href="/topics/tags/">Browse all tags</a>
       </div>
     </header>
-    ${laneTiles(lanes, directory)}
+    ${startingPoints(lanes, directory)}
+    ${laneTiles(lanes, directory, "h2")}
   </section>`;
 }
 
@@ -83,7 +119,7 @@ function laneRows(articles, directory, showLanes) {
     const lane = showLanes && directory?.laneBySlug.get(article.slug);
     const tags = lane ? ["lane:" + lane.id, ...article.tags] : article.tags;
     const search = [article.title, article.description, article.series, lane?.title, ...tags].filter(Boolean).join(" ").toLowerCase();
-    return `<li class="field-index-row" data-card data-topics="|${esc(tags.join("|"))}|" data-search="${esc(search)}">
+    return `<li class="field-index-row" data-card data-topics="|${esc(tags.join("|"))}|" data-search="${esc(search)}" data-date="${esc(article.date)}" data-minutes="${readingTime(article.words)}">
       <div class="field-index-main">
         <div class="field-index-thumb">${coverFor(article, {sizes: "(min-width: 768px) 112px, 80px"})}</div>
         <div class="field-index-title">
@@ -107,6 +143,11 @@ function countTags(articles) {
   }
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
+
+export const sortControl = `<select id="postSort" class="topic-select" aria-label="Sort the list" aria-controls="postList" hidden>
+          <option value="">Newest first</option><option value="oldest">Oldest first</option><option value="short">Quickest reads</option><option value="long">Longest reads</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="postRandom" hidden>Surprise me</button>`;
 
 export function compactArticleIndex(articles, {
   title = "All articles",
@@ -134,7 +175,10 @@ export function compactArticleIndex(articles, {
           ${tagOpts ? `<optgroup label="Tags">${tagOpts}</optgroup>` : ""}
         </select>
       </div>` : ""}
-      <button type="button" class="btn btn-ghost btn-sm" id="postClear" hidden>Clear filters</button>
+      <div class="archive-tools">
+        ${sortControl}
+        <button type="button" class="btn btn-ghost btn-sm" id="postClear" hidden>Clear filters</button>
+      </div>
     </div>
     <p class="small muted field-index-count" id="postCount" role="status" aria-live="polite">${countLabel(articles.length)}</p>
     <ul class="field-index-list" id="postList">
@@ -182,7 +226,7 @@ export function laneHub(lane, directory) {
   const articles = directory.liveByLane.get(lane.id);
   const path = directory.pathsByLane.get(lane.id);
   return `<div class="publication-wrap field-lane-hub" style="--field-lane-accent:${esc(lane.accent)}">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><span aria-current="page">${esc(lane.title)}</span></nav>
+    ${crumbs(["/topics/", "Topics"], [null, lane.title])}
     <section class="field-lane-hero" aria-labelledby="field-lane-title">
       <div class="field-lane-hero-copy">
         <h1 class="h-display" id="field-lane-title">${esc(lane.title)}</h1>

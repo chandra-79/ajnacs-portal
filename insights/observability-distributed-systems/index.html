@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -72,7 +73,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/" aria-current="location">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -88,7 +89,7 @@ d.setAttribute('data-theme',t);
 <article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/topics/">Topics</a> <span aria-hidden="true">/</span> <a href="/learn/reliability/">Reliability &amp; Observability</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/reliability/">Reliability &amp; Observability</a></nav>
       <h1 class="h1">Observability in Distributed Systems: Logs, Metrics, and Traces Are Not Interchangeable</h1>
       <p class="lede" style="margin-top:1rem">Logs, metrics, and traces each answer different questions about a distributed system. Understanding the distinction matters when something breaks at 2am and you need to find the cause quickly.</p>
       <div class="article-meta">
@@ -164,7 +165,7 @@ d.setAttribute('data-theme',t);
 <p>For each alert, provide the affected journey, recent changes, a relevant query and the first safe diagnostic step. Run a tabletop using a planted synthetic regression. Observe whether the responder can reach the relevant evidence and whether names, environments and versions line up across tools. One unified product is not mandatory if the correlation contract works; three products do not guarantee it.</p>
 <p>OpenTelemetry can reduce instrumentation coupling, but changing backends may still require changes to queries, dashboards, alerts and unsupported attributes or features. Test the signals and workflows that matter before switching. The success criterion is a reproducible explanation of a service behavior with known limits, not maximum ingestion or a checklist that all telemetry types are present.</p>
 <div class="table-wrap"><table><thead><tr><th>Observation</th><th>Value (ms)</th></tr></thead><tbody><tr><td>Queue waiting</td><td>700</td></tr><tr><td>Worker execution</td><td>200</td></tr><tr><td>Result publication</td><td>100</td></tr></tbody></table></div>
-<p><strong>Figure method.</strong> Synthetic nonoverlapping timeline: 700+200+100=1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way.</p>
+<p><strong>Figure method.</strong> Synthetic nonoverlapping timeline: 700 + 200 + 100 = 1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way.</p>
 <h2 id="further-reading"><a class="h-anchor" href="#further-reading" aria-hidden="true" tabindex="-1">#</a>Further reading</h2>
 <ul>
 <li><a href="https://opentelemetry.io/docs/concepts/signals/traces/" rel="noopener" target="_blank">OpenTelemetry traces</a></li>
@@ -175,7 +176,7 @@ d.setAttribute('data-theme',t);
 
       </div>
 
-<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Synthetic nonoverlapping timeline: 700+200+100=1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="observability-distributed-systems" role="img" aria-label="Queue time can dominate completion latency: Queue waiting 700 ms, Worker execution 200 ms, Result publication 100 ms. Illustrative inputs."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">Queue time can dominate completion latency</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Illustrative inputs · ms</tspan></text><path d="M390 193V594" stroke="#dce4ed"/><text x="390" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="390" dy="0">0</tspan></text><path d="M553.75 193V594" stroke="#dce4ed"/><text x="553.75" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="553.75" dy="0">175</tspan></text><path d="M717.5 193V594" stroke="#dce4ed"/><text x="717.5" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="717.5" dy="0">350</tspan></text><path d="M881.25 193V594" stroke="#dce4ed"/><text x="881.25" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="881.25" dy="0">525</tspan></text><path d="M1045 193V594" stroke="#dce4ed"/><text x="1045" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="1045" dy="0">700</tspan></text><text x="352" y="280.6666666666667" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Queue waiting</tspan></text><rect x="390" y="250.66666666666669" width="655" height="44" rx="7" fill="#206c68"/><text x="1058" y="280.6666666666667" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="1058" dy="0">700</tspan></text><text x="352" y="404" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Worker execution</tspan></text><rect x="390" y="374" width="187.14285714285714" height="44" rx="7" fill="#306cb3"/><text x="590.1428571428571" y="404" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="590.1428571428571" dy="0">200</tspan></text><text x="352" y="527.3333333333333" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Result publication</tspan></text><rect x="390" y="497.33333333333326" width="93.57142857142857" height="44" rx="7" fill="#986527"/><text x="496.57142857142856" y="527.3333333333333" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="496.57142857142856" dy="0">100</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">AJNA / Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><details><summary>Read the chart values</summary><ul><li>Queue waiting: <strong>700 ms</strong></li><li>Worker execution: <strong>200 ms</strong></li><li>Result publication: <strong>100 ms</strong></li></ul></details><p><a href="/field-guides/examples/observability-distributed-systems.csv" download>Download these example values (CSV)</a></p></section>
+<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Synthetic nonoverlapping timeline: 700 + 200 + 100 = 1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="observability-distributed-systems" role="img" aria-label="Queue time can dominate completion latency: Queue waiting 700 ms, Worker execution 200 ms, Result publication 100 ms. Illustrative inputs."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">Queue time can dominate completion latency</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Illustrative inputs · ms</tspan></text><path d="M390 193V594" stroke="#dce4ed"/><text x="390" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="390" dy="0">0</tspan></text><path d="M553.75 193V594" stroke="#dce4ed"/><text x="553.75" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="553.75" dy="0">175</tspan></text><path d="M717.5 193V594" stroke="#dce4ed"/><text x="717.5" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="717.5" dy="0">350</tspan></text><path d="M881.25 193V594" stroke="#dce4ed"/><text x="881.25" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="881.25" dy="0">525</tspan></text><path d="M1045 193V594" stroke="#dce4ed"/><text x="1045" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="1045" dy="0">700</tspan></text><text x="352" y="280.6666666666667" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Queue waiting</tspan></text><rect x="390" y="250.66666666666669" width="655" height="44" rx="7" fill="#206c68"/><text x="1058" y="280.6666666666667" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="1058" dy="0">700</tspan></text><text x="352" y="404" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Worker execution</tspan></text><rect x="390" y="374" width="187.14285714285714" height="44" rx="7" fill="#306cb3"/><text x="590.1428571428571" y="404" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="590.1428571428571" dy="0">200</tspan></text><text x="352" y="527.3333333333333" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Result publication</tspan></text><rect x="390" y="497.33333333333326" width="93.57142857142857" height="44" rx="7" fill="#986527"/><text x="496.57142857142856" y="527.3333333333333" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="496.57142857142856" dy="0">100</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">AJNA / Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;ms&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Queue waiting&quot;,&quot;value&quot;:700},{&quot;label&quot;:&quot;Worker execution&quot;,&quot;value&quot;:200},{&quot;label&quot;:&quot;Result publication&quot;,&quot;value&quot;:100}]}" hidden></div><details><summary>Read the chart values</summary><ul><li>Queue waiting: <strong>700 ms</strong></li><li>Worker execution: <strong>200 ms</strong></li><li>Result publication: <strong>100 ms</strong></li></ul></details><p><a href="/field-guides/examples/observability-distributed-systems.csv" download>Download these example values (CSV)</a></p></section>
 
 
 <aside class="refs" aria-labelledby="refs-h">
@@ -261,7 +262,8 @@ d.setAttribute('data-theme',t);
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 
@@ -330,8 +332,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

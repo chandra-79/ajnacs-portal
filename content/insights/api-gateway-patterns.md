@@ -128,7 +128,7 @@ Keep gateway policies versioned and independently reviewable.
 | Attempt two | 350 |
 | Remaining margin | 150 |
 
-**Figure method.** Synthetic 1,000 ms budget: 100+350+50+350+150=1,000. Backend allowance=900; attempt sequence=750. Queueing and connection setup must be assigned to explicit components.
+**Figure method.** Synthetic 1,000 ms budget: 100 + 350 + 50 + 350 + 150 = 1,000. Backend allowance = 900; attempt sequence = 750. Queueing and connection setup must be assigned to explicit components.
 
 ## Further reading
 

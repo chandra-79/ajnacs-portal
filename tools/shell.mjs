@@ -7,16 +7,24 @@ import { readFileSync } from "node:fs";
 
 /* Short content hash of the mark itself. */
 const MARK_V = createHash("sha256").update(markFile(512)).digest("hex").slice(0, 8);
-const PORTAL_STYLES = ["portal.css", "lanes-art.css", "lanes-pages.css", "lanes-reader.css", "topic-scroller.css"];
+const PORTAL_STYLES = ["portal.css", "lanes-art.css", "lanes-pages.css", "lanes-reader.css", "topic-scroller.css", "interact.css"];
 const SITE_FILES = ["../assets/css/site.css", ...PORTAL_STYLES.map(name => `../assets/css/${name}`),
-  "../assets/js/site.js", "../assets/js/brand-motion.mjs", "../assets/js/motion-spring.mjs", "../assets/js/topic-scroller.js"];
+  "../assets/js/site.js", "../assets/js/interact.js", "../assets/js/brand-motion.mjs", "../assets/js/motion-spring.mjs", "../assets/js/topic-scroller.js"];
 const SITE_V = createHash("sha256").update(SITE_FILES.map(path => readFileSync(new URL(path, import.meta.url), "utf8")).join("\n")).digest("hex").slice(0, 8);
+
+/* Every page except the homepage states where it sits, in one format. The last
+   entry has no address: it is the page being read. */
+export function crumbs(...trail) {
+  const steps = [["/", "Home"], ...trail].map(([href, label]) => href
+    ? `<a href="${esc(href)}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`);
+  return `<nav class="crumbs" aria-label="Breadcrumb">${steps.join('<span aria-hidden="true">/</span>')}</nav>`;
+}
 
 const NAV = [
   ["/topics/", "Topics"],
   ["/case-studies/", "Case studies"],
   ["/services/", "Services"],
-  ["/notes/", "Personal Notes"],
+  ["/notes/", "Personal notes"],
   ["/insights/#article-search", "Search"],
 ];
 
@@ -175,6 +183,7 @@ ${body}
   </div>
 </footer>
 <script src="/assets/js/site.js?v=${SITE_V}" defer></script>
+<script src="/assets/js/interact.js?v=${SITE_V}" defer></script>
 ${urlPath === "/" ? `<script src="/assets/js/topic-scroller.js?v=${SITE_V}" defer></script>` : ""}
 <script type="module" src="/assets/js/brand-motion.mjs?v=${SITE_V}"></script>
 </body>

@@ -118,7 +118,7 @@ Retain resolver configuration, effective routes and denied-path evidence with th
 | Route or policy | 3 |
 | Authorization | 1 |
 
-**Figure method.** Synthetic 20-path inventory: 12+4+3+1=20. Classification uses the first failing layer; retest after repair. This inventory does not estimate production availability.
+**Figure method.** Synthetic 20-path inventory: 12 + 4 + 3 + 1 = 20. Classification uses the first failing layer; retest after repair. This inventory does not estimate production availability.
 
 ## Further reading
 

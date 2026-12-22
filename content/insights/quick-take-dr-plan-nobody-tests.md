@@ -64,7 +64,7 @@ Repeat failed steps after correction and test again when material dependencies c
 | Parallel prerequisites | 47 |
 | Identity gates restore | 55 |
 
-**Figure method.** Synthetic tasks: identity 8, restore 35, validation 12 minutes. Parallel prerequisite path=max(8,35)+12=47; sequential path=8+35+12=55. Durations are illustrative and assume no additional dependencies.
+**Figure method.** Synthetic tasks: identity 8, restore 35, validation 12 minutes. Parallel prerequisite path = max(8,35) + 12 = 47; sequential path = 8 + 35 + 12 = 55. Durations are illustrative and assume no additional dependencies.
 
 ## Further reading
 

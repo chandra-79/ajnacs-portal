@@ -31,7 +31,7 @@ Use a worksheet with accepted, completed, pending, failed and duplicated counts,
 | Before restart | 460 |
 | After recovery | 40 |
 
-**Figure method.** Synthetic job ledger: 460 pre-restart completions+40 recovered completions=500 accepted. Requires separate duplicate and content checks; pending work uses an explicit deadline.
+**Figure method.** Synthetic job ledger: 460 pre-restart completions + 40 recovered completions = 500 accepted. Requires separate duplicate and content checks; pending work uses an explicit deadline.
 
 ## Further reading
 

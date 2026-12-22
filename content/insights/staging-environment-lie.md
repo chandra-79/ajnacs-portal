@@ -39,7 +39,7 @@ Retain canaries and customer-visible monitoring for interactions that cannot be 
 | Timeout fixtures | 3 |
 | Rate-limit contract | 1 |
 
-**Figure method.** Synthetic 24-scenario contract inventory: 20+3+1=24; sandbox represents 20/24=83.3%. Counts describe selected test placement and do not estimate defect-detection probability.
+**Figure method.** Synthetic 24-scenario contract inventory: 20 + 3 + 1 = 24; sandbox represents 20/24 = 83.3%. Counts describe selected test placement and do not estimate defect-detection probability.
 
 ## Primary references
 

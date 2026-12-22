@@ -58,7 +58,7 @@ The useful engineering output is a repeatable control with explainable scope and
 | Awaiting decision | 5 |
 | Removal required | 3 |
 
-**Figure method.** Synthetic 80-identity review: 72 closed, 5 awaiting decision, 3 awaiting removal. Closed share=72/80=90%; decisions made=75/80=93.75%. Disjoint workflow states do not certify compliance.
+**Figure method.** Synthetic 80-identity review: 72 closed, 5 awaiting decision, 3 awaiting removal. Closed share = 72/80 = 90%; decisions made = 75/80 = 93.75%. Disjoint workflow states do not certify compliance.
 
 ## Further reading
 

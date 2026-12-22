@@ -45,7 +45,8 @@ export function readerControls() {
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button">${icon.collapse} Exit focus</button>
 `;

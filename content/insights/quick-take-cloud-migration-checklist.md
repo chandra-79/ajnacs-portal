@@ -50,7 +50,7 @@ Finally, reconcile the target bill against the model using the same service boun
 | With help | 2 |
 | Not completed | 2 |
 
-**Figure method.** Synthetic twelve-task rehearsal: 8/12=66.7% independent completion. Tasks differ in criticality; a ratio cannot override a failed safety or recovery requirement.
+**Figure method.** Synthetic twelve-task rehearsal: 8/12 = 66.7% independent completion. Tasks differ in criticality; a ratio cannot override a failed safety or recovery requirement.
 
 ## Further reading
 

@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -72,7 +73,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -107,8 +108,64 @@ d.setAttribute('data-theme',t);
   <div class="wrap">
     <div class="between portal-section-heading">
       <h2 class="h1" id="portal-lanes-title">Explore topics</h2>
-      <a class="link-arrow" href="/insights/">All articles</a>
+      <a class="link-arrow" href="/insights/">All articles <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
+    <div class="continue" data-continue="/" hidden></div>
+    <section class="finder" aria-label="Find a starting point">
+    <style>.finder:has(#problem-reliability:checked) #start-reliability,.finder:has(#problem-platform-delivery:checked) #start-platform-delivery,.finder:has(#problem-cloud-finops:checked) #start-cloud-finops,.finder:has(#problem-systems-architecture:checked) #start-systems-architecture,.finder:has(#problem-ai-data:checked) #start-ai-data,.finder:has(#problem-security-identity:checked) #start-security-identity,.finder:has(#problem-software-engineering:checked) #start-software-engineering{display:block}</style>
+    <fieldset><legend>What are you dealing with?</legend>
+      <div class="finder-options"><label><input type="radio" name="problem" id="problem-reliability" checked><span>On-call is exhausting</span></label><label><input type="radio" name="problem" id="problem-platform-delivery"><span>Shipping takes too long</span></label><label><input type="radio" name="problem" id="problem-cloud-finops"><span>The cloud bill keeps growing</span></label><label><input type="radio" name="problem" id="problem-systems-architecture"><span>A legacy system is in the way</span></label><label><input type="radio" name="problem" id="problem-ai-data"><span>Our AI is stuck at the demo</span></label><label><input type="radio" name="problem" id="problem-security-identity"><span>Access is hard to audit</span></label><label><input type="radio" name="problem" id="problem-software-engineering"><span>Changes keep breaking things</span></label></div>
+    </fieldset>
+    <div class="finder-result" id="start-reliability">
+      <ol>
+        <li><span>Read first · 4 min</span><a href="/insights/sre-toil-reduction/">SRE Toil: How to Measure It and Decide What to Automate</a><p>Measure recurring operational work and decide what to automate.</p></li>
+        <li><span>Worksheet</span><a href="/insights/sre-toil-reduction/#measurement-worksheet">Build a toil baseline</a><p>Estimate the time lost to recurring work and the payback for automating it.</p></li><li><span>Case study</span><a href="/case-studies/architecture-audit/on-call-toil-baseline/">Measure on-call toil</a><p>See how repeat requests and interruptions were turned into a defensible baseline.</p></li>
+      </ol>
+      <a class="link-arrow finder-more" href="/learn/reliability/">Everything on Reliability &amp; Observability <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="finder-result" id="start-platform-delivery">
+      <ol>
+        <li><span>Read first · 4 min</span><a href="/insights/platform-engineering-idp-2026/">Platform Onboarding: Measure the Path to a First Deployment</a><p>Measure the onboarding path to a qualifying first deployment.</p></li>
+        <li><span>Worksheet</span><a href="/insights/platform-engineering-idp-2026/#measurement-worksheet">Measure platform onboarding</a><p>Track the wait states on the path to a qualifying first deployment.</p></li><li><span>Case study</span><a href="/case-studies/team-enablement/delivery-pipeline-lab/">Design a delivery pipeline lab</a><p>See how a team practiced pipeline execution and recovery before a release.</p></li>
+      </ol>
+      <a class="link-arrow finder-more" href="/learn/platform-delivery/">Everything on Platform &amp; Delivery <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="finder-result" id="start-cloud-finops">
+      <ol>
+        <li><span>Read first · 4 min</span><a href="/insights/cloud-unit-economics/">Cloud Cost per Unit: Calculate What It Costs to Deliver an Order</a><p>Give infrastructure spend a meaningful denominator.</p></li>
+        <li><span>Worksheet</span><a href="/insights/cloud-unit-economics/#measurement-worksheet">Calculate cloud cost per unit</a><p>Assign spend to the work it supports and choose a useful denominator.</p></li><li><span>Case study</span><a href="/case-studies/architecture-audit/order-unit-cost-audit/">Audit the cost of an order</a><p>Follow the decision to reconcile infrastructure spend with successful orders.</p></li>
+      </ol>
+      <a class="link-arrow finder-more" href="/learn/cloud-finops/">Everything on Cloud &amp; FinOps <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="finder-result" id="start-systems-architecture">
+      <ol>
+        <li><span>Read first · 10 min</span><a href="/insights/system-design-patterns-backend/">System Design Patterns Every Backend Engineer Should Know</a><p>Select the architecture shape that fits the workload.</p></li>
+        <li><span>Deep dive</span><a href="/deep-dives/migration/cutover-replay-window/">Model a cutover replay window</a><p>Evaluate how far a migration can fall behind and which replay window you can cover.</p></li><li><span>Case study</span><a href="/case-studies/legacy-modernisation/order-status-strangler/">Replace an order-status system in slices</a><p>See how a team used the strangler pattern to migrate a customer-facing workflow.</p></li>
+      </ol>
+      <a class="link-arrow finder-more" href="/learn/systems-architecture/">Everything on Systems Architecture <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="finder-result" id="start-ai-data">
+      <ol>
+        <li><span>Read first · 8 min</span><a href="/insights/aiml-production-ai/">Putting AI in Production: What Enterprise AI Deployment Actually Requires</a><p>Identify what production AI needs beyond a prototype.</p></li>
+        <li><span>Deep dive</span><a href="/deep-dives/ai-evaluation/claim-level-grounding/">Evaluate claim-level grounding</a><p>Score a sample of answers against their evidence and decide what is safe to release.</p></li><li><span>Case study</span><a href="/case-studies/ai-into-production/grounded-policy-assistant/">Build a grounded policy assistant</a><p>Follow the evidence and review checks for an internal retrieval workflow.</p></li>
+      </ol>
+      <a class="link-arrow finder-more" href="/learn/ai-data/">Everything on AI &amp; Data Engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="finder-result" id="start-security-identity">
+      <ol>
+        <li><span>Read first · 10 min</span><a href="/insights/kubernetes-security-hardening/">Kubernetes Security Hardening: The Controls That Actually Reduce Attack Surface</a><p>Establish the workload and cluster controls that matter most.</p></li>
+        <li><span>Deep dive</span><a href="/deep-dives/networks/network-policy-verification/">Verify network policy</a><p>Work through which traffic should pass and how to observe the policy result.</p></li><li><span>Case study</span><a href="/case-studies/architecture-audit/cloud-permission-audit/">Audit cloud permissions</a><p>Compare policy intent with the access a workload can actually use.</p></li>
+      </ol>
+      <a class="link-arrow finder-more" href="/learn/security-identity/">Everything on Security &amp; Identity <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="finder-result" id="start-software-engineering">
+      <ol>
+        <li><span>Read first · 9 min</span><a href="/insights/python-packaging-dependency-management/">Python Packaging and Dependency Management in 2026: From requirements.txt Chaos to Reproducible Builds</a><p>Start with a reproducible dependency environment.</p></li>
+        <li><span>Deep dive</span><a href="/deep-dives/learning/observable-feedback-rubric/">Practice feedback with a rubric</a><p>Design criteria that make a reviewer’s feedback observable and useful.</p></li><li><span>Case study</span><a href="/case-studies/team-enablement/trace-context-lab/">Practice tracing across service boundaries</a><p>See how a team used a guided lab to follow request context across components.</p></li>
+      </ol>
+      <a class="link-arrow finder-more" href="/learn/software-engineering/">Everything on Software Engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
     <div class="field-lane-tiles">
     <a class="field-lane-tile" href="/learn/reliability/" style="--field-lane-accent:#2f65aa">
       <div class="lane-art" data-lane-art="reliability" aria-hidden="true"><span class="lane-art__stage"><span class="lane-art__part lane-art__monitor" style="--x:9%;--y:11%;--w:82%;--h:74%"></span><span class="lane-art__part lane-art__baseline" style="--x:16%;--y:71%;--w:67%;--h:2%"></span><span class="lane-art__part lane-art__threshold" style="--x:16%;--y:32%;--w:67%;--h:1%"></span><span class="lane-art__part lane-art__bar" style="--x:20%;--y:57%;--w:7%;--h:14%"></span><span class="lane-art__part lane-art__bar" style="--x:30%;--y:51%;--w:7%;--h:20%"></span><span class="lane-art__part lane-art__bar" style="--x:40%;--y:55%;--w:7%;--h:16%"></span><span class="lane-art__part lane-art__bar-alert" style="--x:50%;--y:23%;--w:7%;--h:48%"></span><span class="lane-art__part lane-art__bar" style="--x:60%;--y:45%;--w:7%;--h:26%"></span><span class="lane-art__part lane-art__bar" style="--x:70%;--y:53%;--w:7%;--h:18%"></span><span class="lane-art__part lane-art__beacon" style="--x:51%;--y:14%;--w:5%;--h:5%"></span></span></div>
@@ -173,9 +230,9 @@ d.setAttribute('data-theme',t);
 <section class="section portal-notes band band-warm" aria-labelledby="portal-notes-title">
   <div class="wrap portal-notes-layout">
     <div>
-      <h2 class="h1" id="portal-notes-title">Personal Notes</h2>
+      <h2 class="h1" id="portal-notes-title">Personal notes</h2>
       <p class="lede">Chandra Lanka on learning, work, and judgment.</p>
-      <a class="link-arrow" href="/notes/">Browse Personal Notes</a>
+      <a class="link-arrow" href="/notes/">Browse personal notes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <ul class="portal-note-list">
       <li><a href="/notes/making-room-for-beginners/">Make room for the beginner in the room</a><time datetime="2026-11-24">24 Nov 2026</time></li><li><a href="/notes/noticing-what-became-normal/">Notice what became normal</a><time datetime="2026-11-22">22 Nov 2026</time></li><li><a href="/notes/defining-enough-for-today/">Decide what enough means before the day runs out</a><time datetime="2026-11-15">15 Nov 2026</time></li>
@@ -244,7 +301,7 @@ d.setAttribute('data-theme',t);
   </div>
 </section>
 
-<section class="section band band-deep">
+<section class="section surface hair">
   <div class="wrap">
     <div class="between">
       <div><h2 class="h1">See how the work runs</h2><p class="lede field-intro">Explore simulated engineering engagements with decisions, acceptance tests, and measured examples.</p></div>
@@ -369,8 +426,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
-<script src="/assets/js/topic-scroller.js?v=17b20280" defer></script>
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
+<script src="/assets/js/topic-scroller.js?v=39d9a935" defer></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

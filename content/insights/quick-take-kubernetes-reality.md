@@ -64,7 +64,7 @@ Inspect the busiest worker's resource requests and observe an intentional node d
 | Managed app trial | 32 |
 | Difference | 24 |
 
-**Figure method.** Synthetic four-week effort: Kubernetes 24+20+12=56 hours; managed platform 16+6+10=32; difference 24. Learning effects and future scale are excluded.
+**Figure method.** Synthetic four-week effort: Kubernetes 24 + 20 + 12 = 56 hours; managed platform 16 + 6 + 10 = 32; difference 24. Learning effects and future scale are excluded.
 
 ## Further reading
 

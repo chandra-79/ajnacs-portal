@@ -1,10 +1,9 @@
 ---
 title: "The gap between local development and cloud deployment is wider than Docker makes it appear"
-description: "Docker is an excellent tool for application-layer portability.…"
+description: "Containers share the host kernel, so some problems never appear in local Docker. Where a full Ubuntu virtual machine closes the gap, and where it does not."
 date: 2029-05-11
 tags: ["Developer Tools", "Infrastructure", "Cloud Architecture"]
 format: note
-derived: true
 ---
 
 Docker is an excellent tool for application-layer portability. It reliably closes the gap between "it runs locally" and "it runs in a container in the cloud." The gap it doesn't close is the gap between a container and a full Ubuntu virtual machine.

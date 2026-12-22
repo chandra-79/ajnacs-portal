@@ -31,7 +31,7 @@ Then test the capability that motivates Kubernetes. If the requirement is a cust
 | Cluster allocation | 60 |
 | Managed allocation | 24 |
 
-**Figure method.** Synthetic capacity: 5 people×120 hours=600; 60/600=10%; 24/600=4%; allocation difference=36 hours. Not a general staffing benchmark.
+**Figure method.** Synthetic capacity: 5 people × 120 hours = 600; 60/600 = 10%; 24/600 = 4%; allocation difference = 36 hours. Not a general staffing benchmark.
 
 ## Further reading
 

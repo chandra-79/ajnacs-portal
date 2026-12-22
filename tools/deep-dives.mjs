@@ -4,7 +4,8 @@ import { Marked } from "marked";
 import { renderEditorialPng } from "./raster-art.mjs";
 import { sectionCover } from "./section-art.mjs";
 import { SITE, esc, parseFront } from "./lib.mjs";
-import { page } from "./shell.mjs";
+import { page, crumbs } from "./shell.mjs";
+import { lessonHook } from "./explore.mjs";
 import { copyLinkControl, readerControls } from "./reader.mjs";
 import { headingAnchors, makeRenderer, tableOfContents } from "./render.mjs";
 import { csv, metricValue } from "./measurements.mjs";
@@ -125,7 +126,7 @@ export async function publishDeepDives(out, catalog, existing) {
     const ordered = track.lessons.map((lesson, i) => `<li><p>Level ${lesson.level} · ${levelNames[i]}</p>
       <h2 class="h3"><a href="${lesson.path}">${esc(lesson.title)}</a></h2><p>${esc(lesson.description)}</p></li>`).join("");
     await out(track.path.slice(1), page({ title: track.title, path: track.path, topic: track.topic, description: track.description, body:
-      `<section class="section mesh"><div class="publication-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">Deep dives</a></nav>
+      `<section class="section mesh"><div class="publication-wrap">${crumbs(["/insights/", "Insights"], [base, "Deep dives"], [null, track.title])}
       <h1 class="h-display">${esc(track.title)}</h1><p class="lede field-intro">${esc(track.description)}</p></div></section>
       <section class="publication-wrap case-library"><p><a href="/${track.start}/">Start with the overview · ${esc(first.title)}</a></p>
       <ol class="depth-list">${ordered}</ol></section>` }));
@@ -151,14 +152,14 @@ export async function publishDeepDives(out, catalog, existing) {
       await out(lesson.path.slice(1), page({ title: lesson.title, description: lesson.description, path: lesson.path,
         type: "article", topic: track.topic, ogImage: `/${stem}-social.png?v=${socialVersion}`, imageWidth: 1200, imageHeight: 630, imageAlt: cover.alt,
         body: `<article class="article"><div class="reading-layout"><header class="article-head">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">Deep dives</a><span aria-hidden="true">/</span><a href="${track.path}">${esc(track.title)}</a></nav>
+          ${crumbs(["/insights/", "Insights"], [base, "Deep dives"], [track.path, track.title])}
           <p class="eyebrow">Level ${lesson.level} · ${levelNames[index]}</p><h1 class="h1">${esc(lesson.title)}</h1><p class="lede field-intro">${esc(lesson.description)}</p>
           ${copyLinkControl()}</header><div class="article-hero"><img src="/${stem}-cover.svg?v=${cover.version}" width="1280" height="720" alt="${esc(cover.alt)}" fetchpriority="high" decoding="async"></div>
           <div class="reader-aside">${tableOfContents(headings)}</div>
           <div class="article-copy"><p class="case-notice">The chart uses illustrative inputs. It is a worked example.</p>
           <figure class="depth-chart"><img src="/${asset}?v=${plot.version}" width="${plot.width}" height="${plot.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></figure>
           <details class="depth-chart-data"><summary>Chart values and units</summary><ul>${lesson.points.map(point => `<li>${esc(point.label)} · ${number(point.number)} ${esc(lesson.unit)}</li>`).join("")}</ul>
-          <a href="${dataPath}" download>Download the chart data (CSV)</a></details>
+          <a href="${dataPath}" download>Download the chart data (CSV)</a></details>${lessonHook(lesson)}
           <div class="prose">${copy}<h2>Sources</h2><ul>${lesson.references.map(([name, url]) => `<li><a href="${esc(url)}">${esc(name)}</a></li>`).join("")}</ul></div>
           <nav class="series-box depth-nav" aria-label="Study path navigation"><ul class="series-list">
             <li><a href="${prior?.path || "/" + track.start + "/"}">${prior ? `Previous · Level ${prior.level} · ${esc(prior.title)}` : "Previous · " + esc(first.title)}</a></li>
@@ -170,7 +171,7 @@ export async function publishDeepDives(out, catalog, existing) {
     }
   }
   await out("deep-dives", page({ title: "Engineering deep dives", description: "Study paths with progressively deeper explanations, worked charts and source references.", path: base,
-    body: `<section class="section mesh"><div class="publication-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/insights/">Insights</a></nav>
+    body: `<section class="section mesh"><div class="publication-wrap">${crumbs(["/insights/", "Insights"], [null, "Deep dives"])}
     <h1 class="h-display">Engineering deep dives</h1><p class="lede field-intro">Start with an overview. Then work the numbers at level 2, build the model at level 3, and test an engineering decision at level 4.</p></div></section>
     <section class="publication-wrap case-library"><ul class="depth-list depth-grid">${links.join("")}</ul></section>` }));
   return urls;

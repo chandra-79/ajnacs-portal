@@ -1,10 +1,9 @@
 ---
 title: "Shift left on security means catching problems earlier, not eliminating the security function."
-description: "The shift-left security movement produced a generation of security tooling embedded in developer workflows — static analysis, dependency vulnerability scanning, secrets detection…"
+description: "Shift-left tools catch known patterns early. They do not replace the expertise needed to find flaws in architecture and business logic."
 date: 2029-01-26
 tags: ["DevSecOps", "Engineering Leadership"]
 format: article
-derived: true
 ---
 
 The shift-left security movement produced a generation of security tooling embedded in developer workflows — static analysis, dependency vulnerability scanning, secrets detection, infrastructure-as-code linting. The tooling is genuinely useful. It catches known vulnerability patterns before code reaches production. Earlier correction can avoid rework and exposure, but its cost advantage depends on the vulnerability and delivery context.
@@ -34,7 +33,7 @@ Use the worksheet to record the control objective, automated coverage, expert re
 | Authorization review | 10 |
 | Incident preparation | 8 |
 
-**Figure method.** Synthetic 40-hour cycle: 10+12+10+8=40. Four hours of triage reduction is potential capacity, not evidence that staffing can be reduced safely.
+**Figure method.** Synthetic 40-hour cycle: 10 + 12 + 10 + 8 = 40. Four hours of triage reduction is potential capacity, not evidence that staffing can be reduced safely.
 
 ## Further reading
 

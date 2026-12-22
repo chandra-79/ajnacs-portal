@@ -113,7 +113,7 @@ Conclude with a placement decision, the boundary it serves, the evidence support
 | Aggregated transfer | 4500 |
 | Volume avoided | 13500 |
 
-**Figure method.** Synthetic decimal GB: 600×30=18,000; 150×30=4,500; reduction=13,500/18,000=75%. Excludes retransmission and protocol overhead; no price or bill estimate.
+**Figure method.** Synthetic decimal GB: 600 × 30 = 18,000; 150 × 30 = 4,500; reduction = 13,500/18,000 = 75%. Excludes retransmission and protocol overhead; no price or bill estimate.
 
 ## Further reading
 

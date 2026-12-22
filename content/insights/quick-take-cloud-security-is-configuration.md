@@ -55,7 +55,7 @@ Retain audit evidence according to threat model, investigation needs and applica
 | Both conditions | 3 |
 | Either condition | 11 |
 
-**Figure method.** Synthetic 50-resource inventory. Intersection=3; union=8+6−3=11. Categories overlap and must not be summed as independent counts.
+**Figure method.** Synthetic 50-resource inventory. Intersection = 3; union = 8 + 6 − 3 = 11. Categories overlap and must not be summed as independent counts.
 
 ## Further reading
 

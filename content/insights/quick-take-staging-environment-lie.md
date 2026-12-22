@@ -56,7 +56,7 @@ Schedule comparison according to change rate and risk rather than assuming a fix
 | Deliberate difference | 10 |
 | Unexplained difference | 5 |
 
-**Figure method.** Synthetic 60-property comparison: unexplained=5/60=8.3%; all differences=15/60=25%. Counts do not estimate defect likelihood or prove environment equivalence.
+**Figure method.** Synthetic 60-property comparison: unexplained = 5/60 = 8.3%; all differences = 15/60 = 25%. Counts do not estimate defect likelihood or prove environment equivalence.
 
 ## Further reading
 

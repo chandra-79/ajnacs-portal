@@ -52,7 +52,7 @@ Chaos experiments need an explicit hypothesis, a known steady state, abort contr
 | Canary failures | 3 |
 | Baseline failures | 0.5 |
 
-**Figure method.** Synthetic window: canary 6/200=3%; baseline 49/9,800=0.5%. Difference=2.5 percentage points; ratio=6. Small samples and cohort imbalance limit inference.
+**Figure method.** Synthetic window: canary 6/200 = 3%; baseline 49/9,800 = 0.5%. Difference = 2.5 percentage points; ratio = 6. Small samples and cohort imbalance limit inference.
 
 ## Further reading
 

@@ -52,7 +52,7 @@ Ask a peer to reproduce the recovery from the notes without coaching. If they ne
 | After practice | 8 |
 | Possible total | 10 |
 
-**Figure method.** Synthetic five-dimension rubric, each 0–2: initial 2+1+0+1+0=4; later 2+2+2+1+1=8. Ordinal learning aid only; not a validated competence scale.
+**Figure method.** Synthetic five-dimension rubric, each 0–2: initial 2 + 1 + 0 + 1 + 0 = 4; later 2 + 2 + 2 + 1 + 1 = 8. Ordinal learning aid only; not a validated competence scale.
 
 ## Further reading
 
