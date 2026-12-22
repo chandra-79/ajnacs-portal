@@ -48,7 +48,7 @@ Landing zone configuration should be code:
 - Azure Landing Zone (the reference implementation from Microsoft) with Bicep or Terraform
 - GCP Cloud Foundation Fabric
 
-When a new account is created, it should automatically receive all baseline configuration — policies, networking, IAM, logging — through automated deployment. Manual steps are an exception, not the rule.
+When a new account is created, it should automatically receive all baseline configuration (policies, networking, IAM, logging) through automated deployment. Manual steps are an exception, not the rule.
 
 ## When to invest in landing zone design
 

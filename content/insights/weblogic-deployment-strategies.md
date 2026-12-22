@@ -20,7 +20,7 @@ The states worth knowing: `distribute` pushes bits without starting the app; `st
 
 Each server gets the application's files in one of three ways, and the wrong choice creates deployment mysteries:
 
-**Stage** (default for managed servers): the admin server copies files to each managed server's staging directory. Robust — each server has its own copy — at the cost of copy time and disk for large EARs.
+**Stage** (default for managed servers): the admin server copies files to each managed server's staging directory. Robust (each server has its own copy) at the cost of copy time and disk for large EARs.
 
 **Nostage** (default for the admin server): every server loads from a single shared path. Fast deploys, one copy, but the path must be identical and available on every machine, and hot-patching files in place invites servers to disagree about what version they're running.
 
@@ -30,11 +30,11 @@ For most estates: stage mode for applications, and resist the temptation to "jus
 
 ## Deployment plans: same EAR, every environment
 
-A **deployment plan** is an XML overlay that overrides descriptor values — context roots, resource references, work manager settings, cookie names, tuning parameters — without touching the archive.
+A **deployment plan** is an XML overlay that overrides descriptor values (context roots, resource references, work manager settings, cookie names, tuning parameters) without touching the archive.
 
 The discipline it enables is the one modern CI/CD assumes: **build one artifact, promote it unchanged through every environment**. The promoted EAR should be byte-identical to the tested artifact. Supported plan overrides carry selected environment differences; server configuration, secrets and external resources still need separate versioned control. Plans live in version control next to the application, environment by environment.
 
-Without plans, teams rebuild per environment with filtered descriptors — and every rebuild is a chance for production to run code that was never tested. If your pipeline builds a "prod EAR" and a "test EAR," assess whether supported deployment-plan overrides or external configuration can preserve one tested archive without changing application behavior unexpectedly.
+Without plans, teams rebuild per environment with filtered descriptors, and every rebuild is a chance for production to run code that was never tested. If your pipeline builds a "prod EAR" and a "test EAR," assess whether supported deployment-plan overrides or external configuration can preserve one tested archive without changing application behavior unexpectedly.
 
 ## Production redeployment: versioned transitions
 
@@ -45,7 +45,7 @@ Requirements, because this is the part everyone learns by failing:
 - The application must declare a version, via `Weblogic-Application-Version` in the manifest. Version it in the build pipeline — a build number or short commit hash works.
 - Only two versions can coexist. The old one must fully retire before you deploy a third.
 - Retirement completes when work completes. Sessions must time out or end; long-running sessions can pin the old version for hours. Configure a retirement timeout as a backstop.
-- Application code must tolerate two live versions sharing external resources: application caches, scheduled work, database state, and the documented lifecycle of messaging components. Singletons that assume "only one of me exists" — cluster-wide locks, custom cron logic — are the classic incompatibility. If the app can't tolerate that, production redeployment isn't your pattern.
+- Application code must tolerate two live versions sharing external resources: application caches, scheduled work, database state, and the documented lifecycle of messaging components. Singletons that assume "only one of me exists" (cluster-wide locks, custom cron logic) are the classic incompatibility. If the app can't tolerate that, production redeployment isn't your pattern.
 
 When the application qualifies, production redeployment can preserve supported client work during a version transition. Use complete commands appropriate to the installed release and observe both active and retiring versions.
 
@@ -63,7 +63,7 @@ The database is the real constraint in all of these. Zero-downtime application d
 
 Anything deployed through the admin console more than twice should be scripted. The options, in order of modernity:
 
-- **WLST** — the Jython scripting environment. Ancient, verbose, and still the most complete API. Every long-lived estate has a library of these scripts; treat them as production code with version control and review.
+- **WLST**: the Jython scripting environment. Ancient, verbose, and still the most complete API. Every long-lived estate has a library of these scripts; treat them as production code with version control and review.
 - **REST management API** (12.2.1+) — supported management operations over HTTP. Choose REST or WLST according to the installed version, required operations, credential handling, and operational support.
 - **Maven/Gradle plugins** wrap the same operations for build-time convenience.
 
@@ -73,11 +73,11 @@ The pipeline shape that works: build once with version in the manifest → publi
 
 Deployment failures have several possible causes, including target health, distribution, dependencies, and application initialization. Inspect task progress and server evidence before choosing an intervention. If a completed deployment appears to serve old code, investigate target selection, active and retiring versions, artifact distribution and caches before attributing the symptom to a staging mode. Rollbacks that were never rehearsed fail when rehearsal would have been free: keep version N-1's artifact and plan in the repository and script the rollback path with the same care as the forward path. And any deployment procedure containing the phrase "then quickly restart everything" is a rolling restart that hasn't been automated yet.
 
-Deployment maturity on WebLogic isn't about exotic features. It's one artifact per release, plans for environment differences, admin-mode smoke tests, a rehearsed rollback, and no human hands on consoles. The versioned zero-downtime machinery is there when the application can use it — and a boring scripted rolling restart when it can't.
+Deployment maturity on WebLogic isn't about exotic features. It's one artifact per release, plans for environment differences, admin-mode smoke tests, a rehearsed rollback, and no human hands on consoles. The versioned zero-downtime machinery is there when the application can use it, and a boring scripted rolling restart when it can't.
 
 ## Build an application compatibility assessment before selecting a strategy
 
-Production redeployment is a capability with application requirements, not a blanket promise that every enterprise archive can change without interruption. Inventory entry points, session behavior, shared libraries, scheduled work, database access, messaging, and external side effects. Check the restrictions for the WebLogic release actually installed. A document for a newer release is a reference for comparison, not evidence that an older domain supports every listed behavior.
+Production redeployment is a capability with application requirements, not a blanket promise that every enterprise archive can change without interruption. Inventory entry points, session behavior, shared libraries, scheduled work, database access, messaging, and external side effects. Check the restrictions for the WebLogic release installed. A document for a newer release is a reference for comparison, not evidence that an older domain supports every listed behavior.
 
 Identify which state is owned by an application version and which state is shared outside it. HTTP sessions, cached objects, queued messages, database rows, and scheduled jobs can outlive the deployment request. Two versions must interpret the shared contracts compatibly during the overlap. A version identifier cannot repair an incompatible serialization format or a destructive schema change.
 

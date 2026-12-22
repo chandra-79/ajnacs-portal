@@ -6,7 +6,7 @@ tags: ["Engineering Leadership", "Observability", "DevSecOps"]
 format: article
 ---
 
-Define MTTR for the population you actually intend to measure. This playbook uses elapsed time from incident declaration to verified restoration of the affected service. DORA’s five delivery metrics include failed deployment recovery time, scoped to deployments that require immediate intervention. Keep those measurements separate.
+Define MTTR for the population you intend to measure. This playbook uses elapsed time from incident declaration to verified restoration of the affected service. DORA’s five delivery metrics include failed deployment recovery time, scoped to deployments that require immediate intervention. Keep those measurements separate.
 
 Reducing MTTR is deceptively hard to target directly. You can't improve MTTR by trying harder during incidents — you improve it by investing in capabilities before incidents happen. This playbook focuses on those leading investments.
 
@@ -41,11 +41,11 @@ Detection time depends on your monitoring and alerting strategy. The investments
 
 ## Diagnosis: distributed tracing and correlated observability
 
-Distributed tracing is the most impactful single investment for diagnosis time in microservice architectures. A trace that shows the full request path across services — which service was slow, which query timed out, which dependency returned an error — compresses what would otherwise be hours of log correlation into minutes.
+Distributed tracing is the most impactful single investment for diagnosis time in microservice architectures. A trace that shows the full request path across services (which service was slow, which query timed out, which dependency returned an error) compresses what would otherwise be hours of log correlation into minutes.
 
 **The minimum observability stack**:
 - Metrics: Prometheus + Grafana (or cloud-native equivalents)
-- Logs: centralised logging with structured log format, correlated with request IDs
+- Logs: centralized logging with structured log format, correlated with request IDs
 - Traces: OpenTelemetry instrumentation + Jaeger, Tempo, or a managed service
 
 The correlation between these three is what reduces diagnosis time. When an alert fires, you should be able to go from the alerting metric to the relevant traces and logs in a few clicks.
@@ -67,7 +67,7 @@ What makes a runbook good: specific commands to run (not "check the logs" but `k
 
 Runbooks rot. Assign ownership, review every quarter, and update them when they're used — the person who resolved the incident should update the runbook before closing it.
 
-## Game days and chaos engineering: practising recovery
+## Game days and chaos engineering: practicing recovery
 
 The failure mode runbooks are designed to address is "engineer who has never seen this before is trying to diagnose in real time." Game days invert this — you schedule a controlled failure and have the team respond, using their tools and runbooks.
 
@@ -101,7 +101,7 @@ Set targets: what would "good" look like for each severity level, for each compo
 
 ## Keep customer exposure and declared incident time separately
 
-Write a record for each incident with the earliest credible customer impact, detection, acknowledgement, declaration, mitigation decision, mitigation effect, and verified recovery. Attach evidence and uncertainty to each time. In some cases the start is an interval, such as between the last good synthetic result and the first bad one. Keep that range rather than manufacturing a precise minute. The difference between declaration and verified recovery is useful for the response team. Total customer exposure adopts an earlier start and reflects detection performance. Neither should silently begin when a ticket was opened simply because the timestamp is available.
+Write a record for each incident with the earliest credible customer impact, detection, acknowledgment, declaration, mitigation decision, mitigation effect, and verified recovery. Attach evidence and uncertainty to each time. In some cases the start is an interval, such as between the last good synthetic result and the first bad one. Keep that range rather than manufacturing a precise minute. The difference between declaration and verified recovery is useful for the response team. Total customer exposure adopts an earlier start and reflects detection performance. Neither should silently begin when a ticket was opened simply because the timestamp is available.
 
 A mitigation may precede a definitive explanation. Rolling back a release can restore a journey before the team knows which change caused the failure. Put that action on the recovery clock and save the deeper root-cause work for the correct time frame. Conversely, finding an apparent cause does not prove recovery. Verify the representative customer path, the handling of queued or uncertain operations, and the return to safe throughput. An error graph that falls because a client or ingress stopped sending requests can show a false recovery. Keep the offered workload or an independent client measurement next to response outcomes.
 
@@ -125,7 +125,7 @@ Try the same failure scenario twice with different responders. On the first rehe
 
 Every common mitigation should have a precondition, an authorized owner, the exact boundary of the action, an abort condition, and a customer-facing verification. For a release revert, record whether the old code can read records created by the new release, whether queued jobs use the new shape, and whether any in-flight customer requests will be retried. Keep a tested procedure at the same revision as the deployment mechanism. If a flag disables a path, record whether it affects workers and downstream notifications as well as the visible user interface. An operator who can both remove capacity and turn off the diagnostic trail needs a safer sequence.
 
-Run a short verification ladder. Confirm that the change reached the intended environment and cohort. Run a safe known transaction end to end and verify the expected state at the authoritative store. Confirm that user-facing success, offered load, and critical downstream queues stabilize for a defined window. Finally verify any accumulated work, such as delayed deliveries or operations whose initial outcome became uncertain. Record where verification failed. A mitigation that responds faster but moves damage into an unbounded backlog should not end the recovery clock without an explicit decision about what service users can actually depend on.
+Run a short verification ladder. Confirm that the change reached the intended environment and cohort. Run a safe known transaction end to end and verify the expected state at the authoritative store. Confirm that user-facing success, offered load, and critical downstream queues stabilize for a defined window. Finally verify any accumulated work, such as delayed deliveries or operations whose initial outcome became uncertain. Record where verification failed. A mitigation that responds faster but moves damage into an unbounded backlog should not end the recovery clock without an explicit decision about what service users can depend on.
 
 Give follow-up work an acceptance date and an owner who can reproduce the failure. A good action updates the runbook, test, instrumentation, or deployment policy and proves a named behavior. A reminder to diagnose faster provides no observable change. Record the first future incident or exercise in the affected cohort and compare the new outcome with the earlier baseline. This closes the loop from a slow recovery to a verified capability rather than using the quarterly statistic as evidence for an investment it cannot isolate.
 

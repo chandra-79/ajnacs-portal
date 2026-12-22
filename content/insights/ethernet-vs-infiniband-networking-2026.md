@@ -14,7 +14,7 @@ Track application step time and a representative collective over the same nodes,
 
 ## Transport and topology
 
-Ethernet supports many workloads and network designs. RDMA deployments can use RoCE, whose observed congestion and loss behaviour depends on the transport, adapters and switch configuration. Provision, configure and observe the path that the workload actually uses. The existing office network is not a stand-in for a dedicated GPU fabric.
+Ethernet supports many workloads and network designs. RDMA deployments can use RoCE, whose observed congestion and loss behavior depends on the transport, adapters and switch configuration. Provision, configure and observe the path that the workload uses. The existing office network is not a stand-in for a dedicated GPU fabric.
 
 InfiniBand defines a fabric and native RDMA capabilities. Port speed depends on generation and lane count. For example, a four-lane NDR port is rated at 400 Gb/s, while four-lane XDR is rated at 800 Gb/s. Payload transfer, host injection and collective completion must be checked separately.
 
@@ -22,7 +22,7 @@ Accelerator interconnects and cluster fabrics are distinct. An NVIDIA DGX H100 u
 
 ## Decide on evidence
 
-Freeze the run configuration and record congestion, errors and buffer behaviour on the relevant network. Compare training-step distribution, fraction of step blocked on communication, cost for the completed job and recovery on a bad link. Repeat across a small and representative job size. Scale from the comparison without assuming a fixed GPU count at which one fabric becomes preferable.
+Freeze the run configuration and record congestion, errors and buffer behavior on the relevant network. Compare training-step distribution, fraction of step blocked on communication, cost for the completed job and recovery on a bad link. Repeat across a small and representative job size. Scale from the comparison without assuming a fixed GPU count at which one fabric becomes preferable.
 
 ## Price the useful workload rather than the advertised port
 

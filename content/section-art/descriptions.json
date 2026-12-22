@@ -1,6 +1,6 @@
 {
   "service-agentic-ai-workflows": "A bounded assistant reads scoped evidence and prepares an exact proposal. A separate authority check verifies approval or policy before the backend commits and records the effect.",
-  "service-agentic-ai-workflows-catalog-purchase-requests": "A versioned catalog feeds a purchase proposal with a fixed amount and cost centre. Approval is bound to the exact proposal, and the backend deduplicates repeat submissions.",
+  "service-agentic-ai-workflows-catalog-purchase-requests": "A versioned catalog feeds a purchase proposal with a fixed amount and cost center. Approval is bound to the exact proposal, and the backend deduplicates repeat submissions.",
   "service-agentic-ai-workflows-shipment-exception-triage": "Current shipment and contract evidence forms a versioned packet for dispatch. Late scans or conflicting carrier updates trigger a refresh before dispatch decides how to respond.",
   "service-agentic-ai-workflows-clinic-administration-drafts": "A scoped appointment request can produce a scheduling draft, subject to a slot recheck and staff approval. Clinical language is routed to the established staff pathway.",
   "service-agentic-ai-workflows-incident-evidence-assistant": "Read-only telemetry is collected within service, environment, time and result limits. The evidence packet preserves timestamps and queries for engineers to evaluate a diagnostic proposal.",

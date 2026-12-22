@@ -6,7 +6,7 @@ tags: ["Deployment", "Platform Engineering", "Engineering Practice", "Containers
 format: article
 ---
 
-Deployment strategy discussions have a way of floating free of their constraints. Teams debate blue-green versus canary as if choosing a philosophy, when the real determinants are unglamorous: how many instances you run, whether your traffic layer can split by percentage, what your observability can detect in five minutes, and — above all — whether your database schema can serve two application versions at once.
+Deployment strategy discussions have a way of floating free of their constraints. Teams debate blue-green versus canary as if choosing a philosophy, when the real determinants are unglamorous: how many instances you run, whether your traffic layer can split by percentage, what your observability can detect in five minutes, and (above all) whether your database schema can serve two application versions at once.
 
 Here's the strategy landscape with the constraints attached.
 
@@ -30,7 +30,7 @@ Rolling is the right answer when changes are low-risk, releases are frequent and
 
 Run two complete environments; deploy to the idle one, smoke-test it against production infrastructure, then flip traffic atomically at the router. The router can send new requests back to the previous environment after the configuration takes effect. Measure that transition and check in-flight requests and durable-state compatibility separately.
 
-What you're buying: **instant, rehearsed rollback** and the ability to validate the real artifact on real infrastructure before any user meets it. What you're paying: double capacity (transient in cloud/Kubernetes, where "environments" are just deployments and the cost is an hour of duplicate pods, not a second data center), and — the underrated one — **all-at-once exposure**: when you flip, 100% of users hit the new version simultaneously, so anything your smoke tests missed hits everyone at once. Blue-green trades blast-radius control for rollback speed.
+What you're buying: **instant, rehearsed rollback** and the ability to validate the real artifact on real infrastructure before any user meets it. What you're paying: double capacity (transient in cloud/Kubernetes, where "environments" are just deployments and the cost is an hour of duplicate pods, not a second data center), and, the underrated one, **all-at-once exposure**: when you flip, 100% of users hit the new version simultaneously, so anything your smoke tests missed hits everyone at once. Blue-green trades blast-radius control for rollback speed.
 
 Operational details that decide success: long-lived connections (websockets, streaming) need a drain story at flip time; background workers and schedulers must not double-run while both environments exist; and the idle environment's configuration must be *provably* identical — drift between blue and green converts your rollback plan into a second incident.
 
@@ -38,7 +38,7 @@ Blue-green fits when releases are infrequent and chunky, rollback speed is the d
 
 ## Canary: measured exposure
 
-Route a small slice of traffic — 1%, then 5%, 25%, 100% — to the new version, comparing its health against the stable fleet at each step, with automatic rollback on regression. This is the strategy hyperscalers converge on, because it converts deployment risk into a controlled experiment: worst case, 1% of users saw the bug for four minutes.
+Route a small slice of traffic (1%, then 5%, 25%, 100%) to the new version, comparing its health against the stable fleet at each step, with automatic rollback on regression. This is the strategy hyperscalers converge on, because it converts deployment risk into a controlled experiment: worst case, 1% of users saw the bug for four minutes.
 
 The honest cost is that **canary is an observability program wearing a deployment costume.** To progress safely you need per-version metrics (latency, errors, saturation, and ideally one business metric — orders completed, not just HTTP 200s), traffic splitting finer than instance granularity (a service mesh or L7 load balancer; ingress percentage routing), and *automated* analysis — humans watching dashboards do not reliably catch a 2% error-rate delta at step three of a 2 AM rollout. Tooling exists precisely for this (Argo Rollouts and Flagger drive the analysis loop against Prometheus/Datadog queries in Kubernetes-land); adopting the tool without defining the metrics is the common half-implementation.
 
@@ -48,7 +48,7 @@ A canary's quieter sibling deserves mention: **shadow traffic** — mirror produ
 
 ## The constraint underneath all of them: the database
 
-Every strategy above assumes two application versions can coexist against one database. That assumption — not the traffic mechanics — is where zero-downtime deployment is actually won or lost. The discipline is **expand/contract**: additive schema changes first (new columns nullable or defaulted, new tables, dual-write where needed), deploy code that works with both shapes, backfill, then contract (drop the old shape) releases later, after rollback windows close. A coupled change can remove the option to run both versions or reverse traffic safely. Rehearse a compatible migration or plan a coordinated maintenance window. Schema review — "can version N-1 run against this?" — belongs in the pipeline as a gate, not in the post-incident review as a finding.
+Every strategy above assumes two application versions can coexist against one database. That assumption, not the traffic mechanics, is where zero-downtime deployment is won or lost. The discipline is **expand/contract**: additive schema changes first (new columns nullable or defaulted, new tables, dual-write where needed), deploy code that works with both shapes, backfill, then contract (drop the old shape) releases later, after rollback windows close. A coupled change can remove the option to run both versions or reverse traffic safely. Rehearse a compatible migration or plan a coordinated maintenance window. Schema review — "can version N-1 run against this?" — belongs in the pipeline as a gate, not in the post-incident review as a finding.
 
 The same coexistence test applies to queues (old consumers meeting new message schemas), caches (serialization compatibility), and any singleton background jobs.
 
@@ -56,7 +56,7 @@ The same coexistence test applies to queues (old consumers meeting new message s
 
 The selection heuristic in one breath: **rolling** for routine low-risk changes with good pre-prod coverage; **blue-green** when rollback-in-seconds is the requirement and all-at-once exposure is acceptable after smoke tests; **canary** when user-facing risk must be bounded and you have (or will build) the observability to automate judgment; **shadow** before big rewrites. These compose — plenty of mature shops blue-green the infrastructure layer while canarying application releases through it.
 
-And note what all four strategies quietly assume: **decoupling deploy from release**. Feature flags let code ship dark and activate independently, which shrinks deployment risk to "does the binary run" while product risk is managed per-feature. Teams that internalize that separation stop needing deployment strategies to carry product risk at all — which is the actual end state worth aiming for: deploys so routine and reversible that the strategy discussion gets boring. Boring is the win condition.
+And note what all four strategies quietly assume: **decoupling deploy from release**. Feature flags let code ship dark and activate independently, which shrinks deployment risk to "does the binary run" while product risk is managed per-feature. Teams that internalize that separation stop needing deployment strategies to carry product risk at all, which is the actual end state worth aiming for: deploys so routine and reversible that the strategy discussion gets boring. Boring is the win condition.
 
 ## Turn the rollout into a decision record
 
@@ -72,7 +72,7 @@ Bound exposure in requests as well as time. If candidate traffic is five request
 
 ## Make the controller and the business gate agree
 
-For a rolling Kubernetes Deployment with 12 desired replicas, a 25% surge allows three extra replicas and 25% unavailable permits three unavailable during the rollout. Availability therefore could fall to nine of the desired replicas under the controller's update accounting. That accounting does not say that nine replicas can carry your load. Suppose each measured replica handled 30 requests per second within the objective in a matching load test. Nine would offer an indicative capacity of 270 requests per second under those same conditions. A burst to 310 requests per second exceeds it. In that situation set a smaller unavailable allowance, reserve capacity for the surge, or schedule the rollout in a lower demand interval. Check that nodes can actually place the additional Pods. A configured surge is of little help when quota, affinity, or available resources prevent scheduling.
+For a rolling Kubernetes Deployment with 12 desired replicas, a 25% surge allows three extra replicas and 25% unavailable permits three unavailable during the rollout. Availability therefore could fall to nine of the desired replicas under the controller's update accounting. That accounting does not say that nine replicas can carry your load. Suppose each measured replica handled 30 requests per second within the objective in a matching load test. Nine would offer an indicative capacity of 270 requests per second under those same conditions. A burst to 310 requests per second exceeds it. In that situation set a smaller unavailable allowance, reserve capacity for the surge, or schedule the rollout in a lower demand interval. Check that nodes can place the additional Pods. A configured surge is of little help when quota, affinity, or available resources prevent scheduling.
 
 Record where availability is measured. Readiness eligibility at the Pod does not prove every client can complete a new request, and a passed smoke test from a build runner does not cover the path through the public router. Build a gate that checks both. Set the duration to include warmup and a representative interval of steady demand. Kubernetes documents that a deployment can report `ProgressDeadlineExceeded` and continue processing. Treat that condition as a signal for your explicit mitigation policy. Test what happens when verification stalls instead of assuming the controller will revert on its own. See [the Kubernetes Deployment API](https://kubernetes.io/docs/reference/kubernetes-api/apps/deployment-v1/).
 

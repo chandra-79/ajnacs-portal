@@ -8,7 +8,7 @@ seriesOrder: 1
 format: article
 ---
 
-Machine learning is a method for building programs that improve with experience — specifically, programs that adjust their behaviour based on data rather than being explicitly programmed with rules. That definition is precise enough to be useful and broad enough to cover a wide range of techniques. Before diving into neural networks and large language models, understanding the broader landscape of ML prevents the category errors that lead to picking the wrong approach for a given problem.
+Machine learning is a method for building programs that improve with experience — specifically, programs that adjust their behavior based on data rather than being explicitly programmed with rules. That definition is precise enough to be useful and broad enough to cover a wide range of techniques. Before diving into neural networks and large language models, understanding the broader landscape of ML prevents the category errors that lead to picking the wrong approach for a given problem.
 
 ## What to measure
 
@@ -42,18 +42,18 @@ Examples:
 - House price prediction: input is house features, output is price
 - Image recognition: input is pixel values, output is class label
 
-Supervised learning is the most common type in production applications. You need labelled data — examples where the correct answer is known.
+Supervised learning is the most common type in production applications. You need labeled data — examples where the correct answer is known.
 
 **Unsupervised Learning**: the training data contains only inputs, no labels. The algorithm finds structure in the data.
 
 Examples:
-- Customer segmentation: group customers by purchasing behaviour without predefined groups
+- Customer segmentation: group customers by purchasing behavior without predefined groups
 - Anomaly detection: learn what normal looks like; flag deviations
-- Dimensionality reduction: compress high-dimensional data (e.g., 1000 features → 2 features) for visualisation
+- Dimensionality reduction: compress high-dimensional data (e.g., 1000 features → 2 features) for visualization
 
 Unsupervised learning is used for exploration — finding patterns when you do not know in advance what you are looking for.
 
-**Reinforcement learning** trains a policy using rewards associated with actions and outcomes. It can learn from interaction or from recorded experience. Reward feedback serves a different purpose from labelled answers in supervised prediction.
+**Reinforcement learning** trains a policy using rewards associated with actions and outcomes. It can learn from interaction or from recorded experience. Reward feedback serves a different purpose from labeled answers in supervised prediction.
 
 Examples:
 - Game-playing agents (AlphaGo, OpenAI Five)
@@ -62,24 +62,24 @@ Examples:
 
 ## Key Terminology
 
-**Training** adjusts model parameters to optimise a specified objective, such as reducing supervised prediction loss or increasing expected reward.
+**Training** adjusts model parameters to optimize a specified objective, such as reducing supervised prediction loss or increasing expected reward.
 
 **Inference**: using the trained model to make predictions on new data. In production, inference is what your application does on every request.
 
-**Overfitting**: the model has learned the training data too precisely, including its noise, and performs poorly on new data. The model has memorised rather than generalised.
+**Overfitting**: the model has learned the training data too precisely, including its noise, and performs poorly on new data. The model has memorized rather than generalized.
 
 **Underfitting**: the model is too simple to capture the underlying pattern. High error on both training and new data.
 
-**Generalisation**: the ability to perform well on data the model was not trained on. The actual goal.
+**Generalization**: the ability to perform well on data the model was not trained on. The actual goal.
 
-**Feature**: an input variable used by the model. For a house price model: square footage, number of bedrooms, location, age. Feature engineering — selecting and transforming raw data into meaningful features — is often the most impactful work in a supervised learning project.
+**Feature**: an input variable used by the model. For a house price model: square footage, number of bedrooms, location, age. Feature engineering (selecting and transforming raw data into meaningful features) is often the most impactful work in a supervised learning project.
 
 ## When Machine Learning Is and Is Not the Right Tool
 
 Machine learning is appropriate when:
 - The rules are too complex to write explicitly (image recognition, language understanding)
 - The rules change over time and the model should adapt to new data
-- There is sufficient labelled training data
+- There is sufficient labeled training data
 - The cost of incorrect predictions is acceptable and understood
 
 Machine learning is not appropriate when:
@@ -88,7 +88,7 @@ Machine learning is not appropriate when:
 - Explainability is required in a way that complex models cannot provide
 - The cost of a wrong prediction is catastrophic and cannot be bounded
 
-The most expensive ML projects I have seen failed not at the modelling stage but at the problem definition stage: the team built a sophisticated model for a problem that a simpler approach would have solved more reliably. The right tool choice starts with a clear problem definition and a realistic assessment of available data.
+The most expensive ML projects I have seen failed not at the modeling stage but at the problem definition stage: the team built a sophisticated model for a problem that a simpler approach would have solved more reliably. The right tool choice starts with a clear problem definition and a realistic assessment of available data.
 
 The next lesson covers neural networks — the architecture underlying modern deep learning, and the reason the last decade of AI progress has been so dramatic.
 

@@ -34,7 +34,7 @@ It helps to separate confidence in a method from confidence in a particular conc
 
 Public conversation often rewards a recognizable position. A question can seem less memorable than a slogan, and a qualified answer may travel less easily than a sweeping one. That does not make the question less valuable. In practical work, the ability to identify the next useful distinction is often exactly what allows a group to move forward without pretending the whole subject is settled.
 
-For a reflection exercise, choose a topic on which you feel expected to have an opinion. Write the broad question at the top of a page. Under it, write one thing you know, one inference you are making, one uncertainty that matters, and one decision that actually needs to be made. Notice whether the decision is smaller than the original debate.
+For a reflection exercise, choose a topic on which you feel expected to have an opinion. Write the broad question at the top of a page. Under it, write one thing you know, one inference you are making, one uncertainty that matters, and one decision that needs to be made. Notice whether the decision is smaller than the original debate.
 
 Now write two possible answers: a provisional judgment for that decision and an honest description of what remains open. Keep each concise. If there is no decision required, allow the question to remain a question. You do not need to manufacture a conclusion merely to give the page an ending. You can instead record where further inquiry would be useful.
 

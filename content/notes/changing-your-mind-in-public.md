@@ -34,13 +34,13 @@ A change of mind should include its confidence. You may have enough evidence to 
 
 ## Give the correction a destination
 
-A correction announced in a conversation may never reach the people acting on the earlier advice. The practical question is where that advice travelled. Was it copied into a proposal, a training guide, a backlog, or a purchasing request? Update the places that still carry authority.
+A correction announced in a conversation may never reach the people acting on the earlier advice. The practical question is where that advice traveled. Was it copied into a proposal, a training guide, a backlog, or a purchasing request? Update the places that still carry authority.
 
 This is the unglamorous part of intellectual humility. It is easy to say that new evidence changed your view. It takes more care to revise the instructions, notify the affected owner, and remove the outdated example from a document somebody will read next month.
 
 The update should be proportionate. A minor wording improvement does not need a company-wide announcement. A changed release condition needs to reach the people preparing the release. A published technical claim needs a visible correction or revision note where readers can encounter it.
 
-Do not make the person who raised the concern do all this work. Acknowledge their contribution, especially if it was initially dismissed, then carry your share of the follow-through. Otherwise the organisation learns that finding a mistake earns extra administration while confidently making one does not.
+Do not make the person who raised the concern do all this work. Acknowledge their contribution, especially if it was initially dismissed, then carry your share of the follow-through. Otherwise the organization learns that finding a mistake earns extra administration while confidently making one does not.
 
 ## Make disagreement survivable before you need it
 
@@ -48,7 +48,7 @@ It is difficult to invite correction after rewarding only agreement. If a team w
 
 A useful habit is to state one condition that would change a recommendation when first making it. For example: if a representative recovery test cannot meet the agreed objective, the design must return for review. This creates a place for evidence to enter without requiring an argument about character.
 
-[NASA's decision-analysis guidance](https://www.nasa.gov/reference/6-8-decision-analysis/) treats assumptions and uncertainty as part of comparing alternatives. A small team need not reproduce a large organisation's process. It can borrow the discipline of making the decision's conditions explicit.
+[NASA's decision-analysis guidance](https://www.nasa.gov/reference/6-8-decision-analysis/) treats assumptions and uncertainty as part of comparing alternatives. A small team need not reproduce a large organization's process. It can borrow the discipline of making the decision's conditions explicit.
 
 This does not mean every opinion needs a formal reversal threshold. Casual preferences can remain casual. Reserve the effort for judgments that commit other people's time, expose them to risk, or become instructions they are expected to follow.
 

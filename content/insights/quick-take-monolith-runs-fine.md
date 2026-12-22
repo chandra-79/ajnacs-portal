@@ -8,7 +8,7 @@ format: article
 
 The monolith has run in production for four years. It deploys once a day, handles the current load fine, and the team knows it well. The CTO has been reading about microservices and wants to know why they have not decomposed yet.
 
-The answer — "because there is no reason to" — is correct but not always accepted.
+The answer ("because there is no reason to") is correct but not always accepted.
 
 ## What the monolith is actually doing well
 

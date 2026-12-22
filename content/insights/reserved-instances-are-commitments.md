@@ -17,13 +17,13 @@ The analysis that produces better RI decisions:
 - **Instance flexibility**: do you have the flexibility to use Convertible RIs that allow instance family changes?
 - **Coverage target**: the goal is not 100% RI coverage — it's matching RI coverage to your stable baseline, leaving variable capacity on-demand or Spot.
 
-The organizations that mismanage RIs tend to buy them opportunistically — "these instances are running and there's a discount available" — rather than strategically, based on workload analysis. The result is good coverage numbers that don't reflect the actual utilisation of the commitments.
+The organizations that mismanage RIs tend to buy them opportunistically ("these instances are running and there's a discount available") rather than strategically, based on workload analysis. The result is good coverage numbers that don't reflect the actual utilization of the commitments.
 
-Treat RI purchasing as a financial planning exercise, not a purchasing optimisation.
+Treat RI purchasing as a financial planning exercise, not a purchasing optimization.
 
 ## Price the unused portion explicitly
 
-A commitment can lower the effective price of predictable usage, but the effective saving depends on whether eligible consumption actually uses it. Provider programs differ in scope, exchange rights, payment options and cancellation rules. Read the exact offer instead of assuming that every reservation behaves like every savings plan.
+A commitment can lower the effective price of predictable usage, but the effective saving depends on whether eligible consumption uses it. Provider programs differ in scope, exchange rights, payment options and cancellation rules. Read the exact offer instead of assuming that every reservation behaves like every savings plan.
 
 Use a fictional one-hour decision unit. On-demand usage costs $1 per hour, while a fixed eligible commitment costs $0.70 per hour whether it is used or not. At 100% utilization, the modeled reduction is $0.30 per committed hour. At 80% utilization, buying the used hours on demand would cost $0.80, so the saving is only $0.10. At 60%, on-demand cost would be $0.60 and the commitment costs $0.10 more. The break-even utilization is 0.70/1.00 = 70%, ignoring financing and all other fees.
 

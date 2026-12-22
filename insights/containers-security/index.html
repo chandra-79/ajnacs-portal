@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Four complementary controls limit the container’s reach by restricting identity, runtime capabilities, root filesystem writes, and access to the host control socket.">
 <meta property="article:published_time" content="2026-09-28">
-<meta property="article:modified_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Container Security: The Specific Misconfigurations That Open Production Systems to Attack">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Container Security: The Specific Misconfigurations That Open Production Systems to Attack","description":"Running containers as root, privileged mode, unrestricted capabilities, exposed Docker sockets — the container security mistakes that appear in breach reports and how to prevent them systematically.","datePublished":"2026-09-28","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/containers-security/","image":"https://ajnacs.com/assets/og/articles/containers-security.png?v=b6a669e68dfd","keywords":"DevSecOps, Fundamentals","articleSection":"Security & Identity","wordCount":1684}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Container Security: The Specific Misconfigurations That Open Production Systems to Attack","description":"Running containers as root, privileged mode, unrestricted capabilities, exposed Docker sockets — the container security mistakes that appear in breach reports and how to prevent them systematically.","datePublished":"2026-09-28","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/containers-security/","image":"https://ajnacs.com/assets/og/articles/containers-security.png?v=b6a669e68dfd","keywords":"DevSecOps, Fundamentals","articleSection":"Security & Identity","wordCount":1684}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Security & Identity","item":"https://ajnacs.com/learn/security-identity/"},{"@type":"ListItem","position":4,"name":"Container Security: The Specific Misconfigurations That Open Production Systems to Attack"}]}</script>
 </head>
 <body class="article-frame" data-topic="DevSecOps">
@@ -95,7 +95,7 @@ d.setAttribute('data-theme',t);
       <div class="article-meta">
         <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
         <span class="dot" aria-hidden="true"></span><time datetime="2026-09-28">28 Sept 2026</time>
-        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
         <span class="dot"></span><span>7 min read</span>
         <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -118,7 +118,7 @@ d.setAttribute('data-theme',t);
     </nav></div>
     <div class="article-copy">
       <div class="prose">
-<p class="article-opening">A hardened container should be tested against approved service behaviour and rejected capabilities in a controlled environment.</p>
+<p class="article-opening">A hardened container should be tested against approved service behavior and rejected capabilities in a controlled environment.</p>
 <p>Container security is not a single control — it is a set of decisions made at image build time, container runtime configuration, and orchestration platform level. Review configuration and runtime vulnerabilities as separate risks. Privilege, host integration and workload network access determine the consequences of a compromise. This lesson covers the specific misconfigurations and the systematic controls that prevent them.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Signed image coverage at deployment.</strong> If 180 of 200 newly admitted workloads use a verified image digest, coverage is 90%. Count audit-only and denied admissions separately. Check exemptions and scan age before presenting a policy-enabled cluster as fully covered.</p>
@@ -185,14 +185,14 @@ metadata:
       medium: Memory
 </code></pre>
 <h2 id="never-mount-the-docker-socket"><a class="h-anchor" href="#never-mount-the-docker-socket" aria-hidden="true" tabindex="-1">#</a>Never Mount the Docker Socket</h2>
-<p>Mounting <code>/var/run/docker.sock</code> into a container gives that container full control over the Docker daemon — which means full control over the host and all other containers. This is a container escape by design.</p>
+<p>Mounting <code>/var/run/docker.sock</code> into a container gives that container full control over the Docker daemon, which means full control over the host and all other containers. This is a container escape by design.</p>
 <pre><code class="language-yaml">## Do not do this:
 volumes:
 - hostPath:
     path: /var/run/docker.sock
   name: docker-socket
 </code></pre>
-<p>If a CI/CD system needs to build images inside a container, use rootless build tools (Buildah, kaniko) that do not require the Docker socket.</p>
+<p>If a CI/CD system needs to build images inside a container, use a build tool that does not need the Docker socket, such as rootless Buildah or rootless BuildKit. The original kaniko project is <a href="https://github.com/GoogleContainerTools/kaniko" rel="noopener" target="_blank">archived and no longer maintained</a>.</p>
 <h2 id="image-scanning-in-ci"><a class="h-anchor" href="#image-scanning-in-ci" aria-hidden="true" tabindex="-1">#</a>Image Scanning in CI</h2>
 <p>Every image pushed to a registry should be scanned for known CVEs before deployment:</p>
 <pre><code class="language-yaml">## GitHub Actions example
@@ -256,7 +256,7 @@ spec:
 </ul>
 <p>Container security is not a security team&#39;s responsibility after deployment. It is an engineering discipline from the Dockerfile outward.</p>
 <h2 id="separate-the-controls-you-can-verify"><a class="h-anchor" href="#separate-the-controls-you-can-verify" aria-hidden="true" tabindex="-1">#</a>Separate the controls you can verify</h2>
-<p>Ask which layer makes each promise and what evidence proves it for the running Pod. A developer&#39;s Dockerfile can set a non-root user. Admission can validate the settings the team asks Kubernetes to run, and workload status can show which image the Pod actually started. Preserve evidence for all three because an image can change under a mutable tag and a deployer can override a Dockerfile default through workload configuration. <a href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/" rel="noopener" target="_blank">Kubernetes security context</a></p>
+<p>Ask which layer makes each promise and what evidence proves it for the running Pod. A developer&#39;s Dockerfile can set a non-root user. Admission can validate the settings the team asks Kubernetes to run, and workload status can show which image the Pod started. Preserve evidence for all three because an image can change under a mutable tag and a deployer can override a Dockerfile default through workload configuration. <a href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/" rel="noopener" target="_blank">Kubernetes security context</a></p>
 <div class="table-wrap"><table><thead><tr><th>Question</th><th>Where to verify</th><th>Expected record</th></tr></thead><tbody><tr><td>Which artifact ran?</td><td>Workload status and release record</td><td>Runtime image identifier and digest resolved for the platform</td></tr><tr><td>Which operating-system rights were granted?</td><td>Admitted workload configuration and approved runtime checks</td><td>Expected UID, capability settings and write locations</td></tr><tr><td>What can the workload identity access?</td><td>Service account, API authorization and cloud identity</td><td>Approved policy, documented scope and positive and negative checks</td></tr><tr><td>Which network calls are intended?</td><td>Deployed network policy and test client in the intended context</td><td>Required endpoints work and selected disallowed paths fail</td></tr></tbody></table></div>
 <p>Keep the deployment evidence linked to a revision and timestamp. A controlled fixture can inspect its own effective runtime settings and attempt an ordinary safe write only where the app genuinely needs one. Inspect health under the same resource constraints used in the deployment. Send logs to their intended destination while writes to the application root stay unavailable. A read-only root filesystem protects that mount. Explicit writable volumes and network or API permissions remain separate surfaces.</p>
 <h2 id="rehearse-policy-changes-with-controlled-fixtures"><a class="h-anchor" href="#rehearse-policy-changes-with-controlled-fixtures" aria-hidden="true" tabindex="-1">#</a>Rehearse policy changes with controlled fixtures</h2>
@@ -306,7 +306,7 @@ spec:
   <ul>
     <li><a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/" rel="noopener" target="_blank">Kubernetes Pod Security Standards</a><span>Policy profiles, restricted capabilities and runtime expectations.</span></li>
     <li><a href="https://kubernetes.io/docs/" rel="noopener" target="_blank">Kubernetes documentation</a><span>Primary reference for the concepts used here.</span></li>
-    <li><a href="https://www.postgresql.org/docs/current/" rel="noopener" target="_blank">PostgreSQL documentation</a><span>Configuration and planner behaviour.</span></li>
+    <li><a href="https://www.postgresql.org/docs/current/" rel="noopener" target="_blank">PostgreSQL documentation</a><span>Configuration and planner behavior.</span></li>
   </ul>
 </aside>
 <nav class="series-box" aria-label="Study paths">
@@ -410,7 +410,7 @@ spec:
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

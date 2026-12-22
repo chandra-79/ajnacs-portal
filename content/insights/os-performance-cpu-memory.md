@@ -8,15 +8,15 @@ seriesOrder: 16
 format: article
 ---
 
-Performance analysis is not about running a tool and reading a number. It is about building a mental model of what the system is doing, then confirming or refuting that model with data. Linux exposes extensive host, process, and control-group instrumentation. The tools in this lesson expose complementary evidence — from CPU scheduling to kernel memory reclaim — with sampling and scope limits that the investigation must record.
+Performance analysis is not about running a tool and reading a number. It is about building a mental model of what the system is doing, then confirming or refuting that model with data. Linux exposes extensive host, process, and control-group instrumentation. The tools in this lesson expose complementary evidence (from CPU scheduling to kernel memory reclaim) with sampling and scope limits that the investigation must record.
 
 ## The USE Method
 
 Before opening any tool, know what you are measuring. Brendan Gregg's USE Method gives a framework:
 
-- **Utilisation** — how much of the resource is in use (0–100%)
-- **Saturation** — how much work is queued waiting for the resource
-- **Errors** — whether the resource is reporting faults
+- **Utilization**: how much of the resource is in use (0–100%)
+- **Saturation**: how much work is queued waiting for the resource
+- **Errors**: whether the resource is reporting faults
 
 Interpret utilization together with runnable work, effective CPU entitlement, per-core balance, and service symptoms. A host-wide average can hide a busy core or a throttled container.
 
@@ -48,12 +48,12 @@ MiB Swap:   2048.0 total,   1024.0 free,   1024.0 used.   6891.0 avail Mem
 **Load average** includes runnable tasks and tasks in uninterruptible sleep, averaged over 1, 5, and 15 minutes. It is not a CPU-utilization percentage or a direct wait-time multiplier. Compare it with CPU entitlement, task states, and latency; a rising trend shows increasing load, which may be healthy work or contention.
 
 **CPU breakdown**:
-- `us` — user space (your application code)
-- `sy` — kernel/system (syscalls, kernel threads)
-- `wa` — I/O-wait accounting during idle CPU time; interpretation is subtle on multicore systems and does not directly measure a disk queue
-- `hi` — hardware interrupt handlers
+- `us`: user space (your application code)
+- `sy`: kernel/system (syscalls, kernel threads)
+- `wa`: I/O-wait accounting during idle CPU time; interpretation is subtle on multicore systems and does not directly measure a disk queue
+- `hi`: hardware interrupt handlers
 - `si` — software interrupt processing; networking can contribute, but high `si` alone does not prove network saturation
-- `st` — stolen by a hypervisor (on VMs — time the hypervisor gave to another guest)
+- `st`: stolen by a hypervisor (on VMs — time the hypervisor gave to another guest)
 
 **Memory**: Linux uses otherwise available memory for caches, so a small `free` value alone does not establish pressure. `avail Mem` estimates memory available for new applications without swapping; it is not an allocation guarantee. Correlate low availability with reclaim, active swapping, pressure signals and service latency. Previously used swap can remain allocated after pressure has subsided.
 
@@ -107,7 +107,7 @@ htop adds: per-CPU bars, per-process memory details, tree view showing parent/ch
 ```bash
 apt install sysstat   # Debian/Ubuntu
 
-## CPU utilisation for today
+## CPU utilization for today
 sar -u 1 10         # current, 1-second intervals, 10 samples
 sar -u -f /var/log/sysstat/sa$(date +%d)   # today's historical data
 
@@ -289,7 +289,7 @@ A CPU-bound service may benefit from reducing per-request work, changing concurr
 
 ## A read-only investigation lab
 
-Use a disposable Linux environment running a workload you are authorised to inspect. Record the CPU count visible to the process, its cgroup membership, the configured quota where present, and the workload's completed-job counter. Capture two counter snapshots separated by a known interval. Record elapsed time using a monotonic clock in your measurement script so wall-clock corrections do not distort the denominator.
+Use a disposable Linux environment running a workload you are authorized to inspect. Record the CPU count visible to the process, its cgroup membership, the configured quota where present, and the workload's completed-job counter. Capture two counter snapshots separated by a known interval. Record elapsed time using a monotonic clock in your measurement script so wall-clock corrections do not distort the denominator.
 
 Run `vmstat 1 10` and distinguish the initial report, which can summarize activity since boot, from later interval reports. Capture per-CPU information and a process-level view during the same period. If PSI files exist, read them before and after the workload. The lab does not require changing governors, OOM scores, or kernel limits. Those changes would introduce additional variables before the original behavior is understood.
 

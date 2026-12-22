@@ -12,11 +12,11 @@ The following operating practices make those responsibilities explicit.
 
 ## The Observability Gap
 
-Traditional application observability — latency, error rate, throughput — is necessary but insufficient about an LLM-integrated system. You can have perfect p99 latency and a system that's producing harmful, incorrect, or off-brand outputs at a significant rate.
+Traditional application observability (latency, error rate, throughput) is necessary but insufficient for an LLM-integrated system. You can have perfect p99 latency and a system that's producing harmful, incorrect, or off-brand outputs at a significant rate.
 
 The observability layer for LLM production systems needs to track:
 
-**Input/output logging**: appropriate request and response metadata, with controlled content sampling, with model version, token counts, latency, and a unique request ID. This is the foundation for debugging, cost analysis, and safety review. It requires privacy review — you may not be able to log raw user inputs depending on data classification.
+**Input/output logging**: request and response metadata (model version, token counts, latency, and a unique request ID), with controlled sampling of the content itself. This is the foundation for debugging, cost analysis, and safety review. It requires privacy review — you may not be able to log raw user inputs depending on data classification.
 
 **Output quality signals**: automated evaluation of completions against quality rubrics. This can be another LLM acting as a judge, a classifier, or a set of rule-based checks (length, format compliance, prohibited content). Use continuous operational telemetry and quality sampling appropriate to volume and risk.
 
@@ -37,7 +37,7 @@ Prompts are code. They should be:
 
 Prompt changes that look minor can have significant effects on output quality. "Add a sentence to the system prompt" is a deployment event, not a configuration tweak.
 
-The teams doing this well maintain a prompt evaluation harness: a set of representative inputs with expected output characteristics, run automatically against every prompt change. The signal is relative — "this version produces better outputs on our test set than the previous version" — not absolute, because LLM output is probabilistic.
+The teams doing this well maintain a prompt evaluation harness: a set of representative inputs with expected output characteristics, run automatically against every prompt change. The signal is relative ("this version produces better outputs on our test set than the previous version") not absolute, because LLM output is probabilistic.
 
 ## Context Window Management
 
@@ -50,9 +50,9 @@ Effective context management for production systems:
 
 **Retrieval-augmented generation with controlled context**: retrieve the most relevant information for the specific query, not everything potentially relevant. The retrieval layer quality directly determines output quality — poor retrieval produces poor responses regardless of model capability.
 
-**Structured context templates**: define exactly what information goes into the context, in what format, and in what order. Structured contexts are more predictable, cheaper to debug, and easier to optimise.
+**Structured context templates**: define exactly what information goes into the context, in what format, and in what order. Structured contexts are more predictable, cheaper to debug, and easier to optimize.
 
-**Context compression**: for multi-turn conversations, previous turn summarisation rather than full history accumulation. The conversation history from turn 1 doesn't need to be in full detail by turn 20.
+**Context compression**: for multi-turn conversations, previous turn summarization rather than full history accumulation. The conversation history from turn 1 doesn't need to be in full detail by turn 20.
 
 ## Fallback and Degradation Design
 
@@ -73,7 +73,7 @@ LLM operating costs are different from traditional compute costs. A few things t
 
 **Price input, output and cached tokens separately using the selected provider's current contract.** Output-token prices can differ from input prices, but there is no universal multiplier or permanent provider-wide rule. Features that generate long outputs (summaries, reports, emails) have higher per-request costs than features that generate short outputs (classifications, entity extractions).
 
-**Latency and cost are correlated**: longer context and longer outputs take more time and cost more. Optimising for cost usually improves latency, and vice versa.
+**Latency and cost are correlated**: longer context and longer outputs take more time and cost more. Optimizing for cost usually improves latency, and vice versa.
 
 Build a unit economics model for your LLM features before production launch. Cost per request × expected request volume should be a number your engineering and product leads have seen and agreed to.
 

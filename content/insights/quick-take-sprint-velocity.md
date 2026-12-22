@@ -10,7 +10,7 @@ Sprint velocity is a familiar planning measure, but its meaning is limited by lo
 
 Velocity measures how many story points a team completes in a sprint. It is useful for one specific purpose: predicting how much work a team can complete in a future sprint, given similar scope and similar team composition. For that purpose, it is reasonably effective.
 
-For any other purpose — measuring productivity, comparing teams, setting targets, evaluating performance — it is actively harmful.
+For any other purpose (measuring productivity, comparing teams, setting targets, evaluating performance), it is actively harmful.
 
 ## Why velocity is misleading as a productivity metric
 

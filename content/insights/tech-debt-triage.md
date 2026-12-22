@@ -1,6 +1,6 @@
 ---
-title: "Technical Debt Triage: A Framework for Prioritising What to Actually Fix"
-description: "All technical debt is not equal. The debt that's slowing down delivery is different from the debt that's creating risk, which is different from the debt that's just aesthetically unpleasant. Here's how to categorise and prioritize it so that 'paying down tech debt' becomes a concrete engineering investment with visible returns."
+title: "Technical Debt Triage: A Framework for Prioritizing What to Actually Fix"
+description: "All technical debt is not equal. The debt that's slowing down delivery is different from the debt that's creating risk, which is different from the debt that's just aesthetically unpleasant. Here's how to categorize and prioritize it so that 'paying down tech debt' becomes a concrete engineering investment with visible returns."
 date: 2026-12-04
 tags: ["Engineering Leadership", "Architecture", "Programming"]
 format: article
@@ -14,21 +14,21 @@ These have different severity, different urgency, and different remediation appr
 
 **Delivery friction debt**: code and process that slows engineers down. Overly complex modules, poor test coverage that makes changes feel risky, flaky CI that requires multiple retries, manual steps in deployment, poor local development experience.
 
-This debt has a direct, measurable cost — engineer time. It's often the highest-priority category because it compounds: the slower engineers move, the more the backlog grows, the more corners get cut, and the more debt accumulates. The prioritisation signal: if engineers mention the same area repeatedly in retrospectives, that's delivery friction debt.
+This debt has a direct, measurable cost — engineer time. It's often the highest-priority category because it compounds: the slower engineers move, the more the backlog grows, the more corners get cut, and the more debt accumulates. The prioritization signal: if engineers mention the same area repeatedly in retrospectives, that's delivery friction debt.
 
 **Risk debt**: code and dependencies that create reliability, security, or compliance risk. Unsupported dependencies with known vulnerabilities. Services without adequate monitoring. Infrastructure without backup strategies. Poorly-tested critical paths.
 
-Risk-related weaknesses can affect assurance and operations before an incident, as well as create potential incident costs. The prioritisation signal: security audit findings, incident post-mortems that point to structural issues, and dependency vulnerability reports.
+Risk-related weaknesses can affect assurance and operations before an incident, as well as create potential incident costs. The prioritization signal: security audit findings, incident post-mortems that point to structural issues, and dependency vulnerability reports.
 
 **Scalability debt**: code and architecture that works now but has identifiable limits. A database query that's fast at current data volumes but will be slow at 10x. An in-process cache that won't work with more than one instance. An API design that doesn't support pagination for collections that will grow.
 
-Scalability debt is low urgency until it isn't. The prioritisation signal: growth projections and architectural review. The right time to address scalability debt is before it becomes a crisis — a planned refactoring during normal development is much cheaper than an emergency migration under load.
+Scalability debt is low urgency until it isn't. The prioritization signal: growth projections and architectural review. The right time to address scalability debt is before it becomes a crisis — a planned refactoring during normal development is much cheaper than an emergency migration under load.
 
 **Quality debt**: code that works but is poorly structured, poorly documented, or inconsistently implemented. Inconsistent error handling. Duplicated logic. Business rules implemented in multiple places with minor variations.
 
-Structural and documentation weaknesses can affect delivery, correctness, and operations; their actual consequence determines urgency. It's the category most often cited in "we should pay down tech debt" conversations and most often the least urgent. The prioritisation signal: it causes problems when you need to change it. Don't refactor it until you're in that area changing something anyway.
+Structural and documentation weaknesses can affect delivery, correctness, and operations; their actual consequence determines urgency. It's the category most often cited in "we should pay down tech debt" conversations and most often the least urgent. The prioritization signal: it causes problems when you need to change it. Don't refactor it until you're in that area changing something anyway.
 
-## The prioritisation framework
+## The prioritization framework
 
 A simple scoring model for each debt item:
 
@@ -58,7 +58,7 @@ Tech debt that isn't tracked doesn't get addressed. A simple tracking approach:
 - Review quarterly: what's gotten worse, what's been addressed incidentally, what needs an explicit investment
 - Assign ownership per component or domain — the team that owns a component owns its debt register
 
-The common failure: a debt register that grows but nothing gets closed. This usually means the prioritisation isn't working — high-effort items sit forever because there's never a "tech debt sprint", and low-effort items don't get done because they're not on anyone's radar.
+The common failure: a debt register that grows but nothing gets closed. This usually means the prioritization isn't working — high-effort items sit forever because there's never a "tech debt sprint", and low-effort items don't get done because they're not on anyone's radar.
 
 ## Allocating capacity for debt reduction
 
@@ -66,7 +66,7 @@ The "20% time for tech debt" guideline is a starting point, not a policy. The ri
 
 A more structured approach: examine your velocity data. Measure active effort and waiting in the affected workflow. Story-point shares do not establish time saved or a causal return from remediation. Make the business case in those terms, not in abstract quality terms.
 
-The things that don't require separate allocation: debt that you address incidentally while changing a component anyway. Sonar's "boy scout rule" — leave the code better than you found it — can improve maintainability but still requires review, testing, and scope control. Make it a code review norm: changes to an area should include minor debt cleanup in that area.
+The things that don't require separate allocation: debt that you address incidentally while changing a component anyway. Sonar's "boy scout rule" (leave the code better than you found it) can improve maintainability but still requires review, testing, and scope control. Make it a code review norm: changes to an area should include minor debt cleanup in that area.
 
 The things that require explicit allocation: large refactorings, dependency upgrades, architectural changes. These won't happen organically. They need to be on the roadmap with committed capacity.
 

@@ -6,9 +6,9 @@ tags: ["Programming", "Architecture", "Cloud Architecture"]
 format: article
 ---
 
-System design patterns are solutions to recurring problems in distributed systems. The trap is learning them as a catalogue and applying them because they exist rather than because they solve a specific problem. Some of the most over-engineered systems I've seen are over-engineered with legitimate patterns applied in contexts where simpler options would have worked.
+System design patterns are solutions to recurring problems in distributed systems. The trap is learning them as a catalog and applying them because they exist rather than because they solve a specific problem. Some of the most over-engineered systems I've seen are over-engineered with legitimate patterns applied in contexts where simpler options would have worked.
 
-The patterns worth knowing deeply are the ones that solve problems you will actually encounter — data consistency across services, handling high write loads, maintaining audit history, coordinating distributed transactions. Here's how I think about the ones that come up most often.
+The patterns worth knowing deeply are the ones that solve problems you will encounter — data consistency across services, handling high write loads, maintaining audit history, coordinating distributed transactions. Here's how I think about the ones that come up most often.
 
 ## What to measure
 
@@ -20,15 +20,15 @@ The patterns worth knowing deeply are the ones that solve problems you will actu
 
 Command Query Responsibility Segregation separates the data model used to modify state (commands) from the data model used to read state (queries).
 
-The problem it solves: in most applications, read patterns and write patterns have conflicting requirements. Writes need normalised data for integrity. Reads need denormalised data for performance — joining five tables on every page load is a performance problem waiting to happen at scale. CQRS acknowledges this and makes the separation explicit.
+The problem it solves: in most applications, read patterns and write patterns have conflicting requirements. Writes need normalized data for integrity. Reads need denormalized data for performance — joining five tables on every page load is a performance problem waiting to happen at scale. CQRS acknowledges this and makes the separation explicit.
 
-**Command side**: handles writes, enforces invariants, updates the write model (typically a normalised relational store).
+**Command side**: handles writes, enforces invariants, updates the write model (typically a normalized relational store).
 
-**Query side**: maintains read-optimized projections, potentially in a different store (Elasticsearch for search, a materialised view for dashboard queries, a Redis cache for frequently-accessed aggregates).
+**Query side**: maintains read-optimized projections, potentially in a different store (Elasticsearch for search, a materialized view for dashboard queries, a Redis cache for frequently-accessed aggregates).
 
 The trade-off: eventual consistency. The read model lags behind the write model, updated by events or replication. For most read operations this is acceptable — you don't need to see the change you just made immediately. For some operations (confirmation pages, payment status) it's not, and you need to query the write model directly.
 
-When NOT to use it: when your read patterns are simple and your data volume is low. CQRS adds operational complexity — two models to maintain, synchronisation to manage. A well-indexed PostgreSQL table with optimized queries is faster to build and easier to operate for most services.
+When NOT to use it: when your read patterns are simple and your data volume is low. CQRS adds operational complexity — two models to maintain, synchronization to manage. A well-indexed PostgreSQL table with optimized queries is faster to build and easier to operate for most services.
 
 ## Event sourcing: store events, derive state
 
@@ -44,7 +44,7 @@ When it's overkill: most CRUD applications. If your primary need is to know the 
 
 ## The saga pattern: distributed transactions without distributed locks
 
-Distributed transactions — operations that span multiple services and must either all succeed or all fail — are hard. Two-phase commit exists but is slow and creates coupling; a coordinator failure can leave transactions in an indeterminate state.
+Distributed transactions (operations that span multiple services and must either all succeed or all fail) are hard. Two-phase commit exists but is slow and creates coupling; a coordinator failure can leave transactions in an indeterminate state.
 
 The saga pattern decomposes a distributed transaction into a sequence of local transactions, each of which publishes an event or message triggering the next step. If any step fails, compensating transactions undo the completed steps.
 
@@ -75,7 +75,7 @@ COMMIT;
 -- relay reads outbox, publishes to Kafka, marks as sent
 ```
 
-The transaction commits both the business record and the outbox record. Delivery still depends on a functioning relay, broker availability, and retention. A relay can publish again after a crash between broker acknowledgement and marking the item sent. Use a stable event ID and idempotent consumer processing, and monitor undelivered records. See the [transactional outbox guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
+The transaction commits both the business record and the outbox record. Delivery still depends on a functioning relay, broker availability, and retention. A relay can publish again after a crash between broker acknowledgment and marking the item sent. Use a stable event ID and idempotent consumer processing, and monitor undelivered records. See the [transactional outbox guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).
 
 ## Cache-aside: reading from cache, falling back to the database
 
@@ -101,13 +101,13 @@ A pattern applied because it's architecturally interesting, not because it solve
 
 ## Start with the invariant the product depends on
 
-Take a hypothetical order workflow where a customer can authorise payment while a warehouse reserves stock. Write down the properties the system must preserve. The confirmed order must have a valid reservation. A customer should never be charged twice for the same order. The support team needs to know when a payment is awaiting reconciliation. Put the team that can enforce each rule next to it in the design. A local database can enforce the uniqueness of an order record. Confirmation across an external payment service needs a way to identify and verify the outcome before fulfilling.
+Take a hypothetical order workflow where a customer can authorize payment while a warehouse reserves stock. Write down the properties the system must preserve. The confirmed order must have a valid reservation. A customer should never be charged twice for the same order. The support team needs to know when a payment is awaiting reconciliation. Put the team that can enforce each rule next to it in the design. A local database can enforce the uniqueness of an order record. Confirmation across an external payment service needs a way to identify and verify the outcome before fulfilling.
 
-Draw the boundary around each durable write and mark any communication that follows it. A synchronous API response is observable by the caller but it remains possible for the client to lose it. An event confirms whatever its producer has actually committed, and its consumer may see duplicates or delays. Build a test matrix that crosses these boundaries. For each one, check what callers see before, during and after a failure. Count duplicates, unknowns and delayed confirmations separately.
+Draw the boundary around each durable write and mark any communication that follows it. A synchronous API response is observable by the caller but it remains possible for the client to lose it. An event confirms whatever its producer has committed, and its consumer may see duplicates or delays. Build a test matrix that crosses these boundaries. For each one, check what callers see before, during and after a failure. Count duplicates, unknowns and delayed confirmations separately.
 
 ## Keep CQRS proportionate to the difference between reads and writes
 
-You can apply command and query separation in one process and one database. For one overloaded summary query, try an appropriate index, a separate query model or a materialised view before adding a new store. Teams can move projections out later if they need an independently scaled or differently shaped read path. Once there is a separate projection, put its freshness in the contract and identify how readers handle updates that have not appeared yet. [Azure CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+You can apply command and query separation in one process and one database. For one overloaded summary query, try an appropriate index, a separate query model or a materialized view before adding a new store. Teams can move projections out later if they need an independently scaled or differently shaped read path. Once there is a separate projection, put its freshness in the contract and identify how readers handle updates that have not appeared yet. [Azure CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
 
 Suppose a dashboard projection receives 400 accepted changes per second for five minutes and applies 350 during that period. It accumulates 15,000 changes. When new traffic drops to 200 changes per second and it keeps applying 350, the backlog takes 100 seconds to clear under the illustrative rates. An ordered offset gives a position, while the age of the oldest relevant pending change describes a different consequence. Correlate both with publication time and verified data. Show a visible pending state that points to the authoritative order when the product needs a recent confirmation.
 
@@ -117,7 +117,7 @@ Include a rebuild strategy. Start from a named snapshot or a source position, re
 
 A compensation is a new business action. It may have a cost and may complete long after the request times out. Refunds can post on a different schedule from capture, and releasing an inventory hold should verify that it has not already been fulfilled. Identify the first action that cannot be reversed within the needed time, also called a pivot in some saga designs. Prefer validating reservations and permissions beforehand. After the pivot, recovery may mean progressing to a consistent final outcome, compensating where possible or sending the case to an operator. [AWS saga patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
 
-Represent the next legal actions explicitly in a workflow state. Give execution and compensation separate identifiers so a retried refund can be recognised without suppressing a legitimate second operation. On a timeout from an external service, reconcile before repeating an irreversible action. In a fixture, test a payment that completed but never returned, a reservation that expired before confirmation and a compensation that needs human review. Judge the result from the stored workflow and the external ledger, including whether support can explain the state accurately.
+Represent the next legal actions explicitly in a workflow state. Give execution and compensation separate identifiers so a retried refund can be recognized without suppressing a legitimate second operation. On a timeout from an external service, reconcile before repeating an irreversible action. In a fixture, test a payment that completed but never returned, a reservation that expired before confirmation and a compensation that needs human review. Judge the result from the stored workflow and the external ledger, including whether support can explain the state accurately.
 
 Record the backlog of workflows waiting for a transition, the age of the oldest one, the count of reversals and the number of cases needing intervention. For choreography, rebuild the history by following one stable workflow ID across its events. For orchestration, ensure the coordinator’s durable state can be recovered by another operator. The choice affects what is easy to observe and repair. Test a restart in both cases before adopting one broadly.
 
@@ -125,7 +125,7 @@ Record the backlog of workflows waiting for a transition, the age of the oldest 
 
 Define which events are business facts and give each type a version. Test a replay using older records, unknown optional fields and repeated events. A consumer may use upcasting or support several schema versions at once. A replay that reconstructs a read model must avoid repeating notifications, charges or other external side effects. Set a clear boundary between rebuilding derived state and requesting new work. Verify a replay against a stable set of expected totals before relying on it for recovery. [Azure Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
 
-Snapshots reduce work only if they can be understood by the restoring code and reconciled against later events. Document their format, position and checks, and run a restore from a prior snapshot on a schedule appropriate to the service. Handle retained sensitive fields deliberately. An event store needs access control, a data retention policy and a way to fulfil obligations to customers. An audit table or ledger may meet a narrower history requirement with fewer moving parts when replay of the entire workflow has no product value.
+Snapshots reduce work only if they can be understood by the restoring code and reconciled against later events. Document their format, position and checks, and run a restore from a prior snapshot on a schedule appropriate to the service. Handle retained sensitive fields deliberately. An event store needs access control, a data retention policy and a way to fulfill obligations to customers. An audit table or ledger may meet a narrower history requirement with fewer moving parts when replay of the entire workflow has no product value.
 
 ## Verify delivery at the point where the event matters
 
@@ -135,4 +135,4 @@ Scope ordering to the operation that depends on it. A projection may need one or
 
 At the design review, attach tests to the decisions about where each pattern is used. Include a plan to withdraw a candidate if its delivery lag, operational cost or failure modes exceed your tolerances. Publish the test inputs, result and limitations beside the architecture. An implementation choice should follow from the workflow’s needs and what the team has demonstrated it can operate.
 
-For the first release, pick one representative workflow and record its behaviour in an agreed test ledger. Give support a lookup by order identifier, provide finance with a reconciliation view and ask each service owner to verify the transitions it owns. Repeat with the operator who would respond after hours. Review how often provisional states or manual repairs occur before expanding the workflow to independent services.
+For the first release, pick one representative workflow and record its behavior in an agreed test ledger. Give support a lookup by order identifier, provide finance with a reconciliation view and ask each service owner to verify the transitions it owns. Repeat with the operator who would respond after hours. Review how often provisional states or manual repairs occur before expanding the workflow to independent services.

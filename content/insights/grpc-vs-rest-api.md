@@ -26,7 +26,7 @@ The question is not which is better — it is which fits the specific communicat
 
 **Streaming**: gRPC supports server streaming (server sends a stream of responses to one request), client streaming (client sends a stream of requests), and bidirectional streaming. These patterns are used for real-time data feeds, progress reporting on long-running operations, and high-frequency sensor data. REST's request-response model requires polling or WebSockets for equivalent patterns.
 
-**Deadline propagation**: gRPC has built-in deadline (timeout) propagation. Propagation support and defaults vary by language implementation; verify and configure the behaviour explicitly. REST doesn't have this natively — you implement it explicitly in each service.
+**Deadline propagation**: gRPC has built-in deadline (timeout) propagation. Propagation support and defaults vary by language implementation; verify and configure the behavior explicitly. REST doesn't have this natively — you implement it explicitly in each service.
 
 ## A practical split
 
@@ -65,11 +65,11 @@ To replace those assumptions, build equivalent request and response models, enco
 
 Browsers support HTTP/2, but their networking APIs do not expose every capability used by native gRPC. gRPC-Web provides a browser-oriented protocol and commonly uses a compatible proxy or gateway. The supported streaming modes depend on the chosen client and deployment path. Confirm them in the versioned documentation for the implementation being used.
 
-A JSON HTTP API may be easier for a broad set of external consumers to inspect and call, but that benefit depends on the quality of its documentation and examples. A generated gRPC client may be easier for a controlled set of internal clients to use consistently. Both still need authentication, authorisation, quotas, observability, and an upgrade process. Generated code does not validate every business rule or prove that a caller has permission to perform an operation.
+A JSON HTTP API may be easier for a broad set of external consumers to inspect and call, but that benefit depends on the quality of its documentation and examples. A generated gRPC client may be easier for a controlled set of internal clients to use consistently. Both still need authentication, authorization, quotas, observability, and an upgrade process. Generated code does not validate every business rule or prove that a caller has permission to perform an operation.
 
 ## Give deadlines and cancellation an explicit test
 
-Set a realistic deadline on the outer call and check how the language implementation propagates remaining time. Some implementations propagate automatically, while others need configuration or code. A cancelled call does not automatically undo a side effect or stop every task the handler started. Application code must observe cancellation where appropriate and avoid doing expensive work whose result nobody can use.
+Set a realistic deadline on the outer call and check how the language implementation propagates remaining time. Some implementations propagate automatically, while others need configuration or code. A canceled call does not automatically undo a side effect or stop every task the handler started. Application code must observe cancellation where appropriate and avoid doing expensive work whose result nobody can use.
 
 Use a disposable service chain with an artificial downstream delay. Test a response before the deadline, after the deadline, and a connection failure after the server may have committed a write. For each result, document whether the client can retry, whether the operation is idempotent, and how an unknown outcome is resolved. Apply the same business rules to the HTTP alternative so the comparison is fair.
 
@@ -77,7 +77,7 @@ Do not turn a transport status into a blanket retry rule. A transient connection
 
 ## Test schema evolution at every representation boundary
 
-Binary protobuf compatibility depends on field numbers and types. Keep removed field numbers reserved so later developers cannot reuse them accidentally. A field rename can preserve the binary wire identity while breaking generated source code, JSON mappings, or consumers that use the textual name. Review all deployed representations rather than labelling a rename universally safe.
+Binary protobuf compatibility depends on field numbers and types. Keep removed field numbers reserved so later developers cannot reuse them accidentally. A field rename can preserve the binary wire identity while breaking generated source code, JSON mappings, or consumers that use the textual name. Review all deployed representations rather than labeling a rename universally safe.
 
 Create old-client/new-server and new-client/old-server tests for the combinations the product supports. Include an unknown enum value, an absent field, and a stored message written by a previous release. Decide whether field presence matters; a numeric zero and a missing value may have different business meaning even if a particular schema configuration gives them the same default representation.
 

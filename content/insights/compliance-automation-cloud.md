@@ -35,7 +35,7 @@ A policy needs a defined input schema and tested cases. Use the OPA testing guid
 
 When correctly integrated, a policy gate can reject changes through that pipeline. Other deployment paths and deployed-state drift require additional controls. Combined with detective controls (CSPM findings), this addresses both prevention and detection.
 
-**Audit evidence collection**: tools that collect and store evidence continuously — configuration snapshots, access logs, change history — in formats that satisfy auditor requests.
+**Audit evidence collection**: tools that collect and store evidence continuously (configuration snapshots, access logs, change history) in formats that satisfy auditor requests.
 
 AWS Config records supported resource types under the configured recorder and regional coverage. Available history depends on scope, recording behavior and retention. Protect retained evidence and verify gaps; it is not a universal exact record of every resource at every instant.
 

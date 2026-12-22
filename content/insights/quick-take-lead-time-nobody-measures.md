@@ -8,7 +8,7 @@ format: article
 
 DORA metrics are useful. DORA delivery measures describe change throughput and instability using explicitly defined clocks and denominators. If your lead time is 30 minutes from commit to production, that is a fast pipeline.
 
-But if the commit takes six weeks to reach the point of being written — because feature discovery, design, stakeholder alignment, and prioritization took six weeks — then the 30-minute pipeline is delivering value with a six-week lag.
+But if the commit takes six weeks to reach the point of being written (because feature discovery, design, stakeholder alignment, and prioritization took six weeks) then the 30-minute pipeline is delivering value with a six-week lag.
 
 Lead time for changes measures the pipeline from code to production. Time to value measures the pipeline from idea to user impact. The latter describes a broader process and needs a locally defined outcome.
 
@@ -37,7 +37,7 @@ Most teams have good visibility into the last three steps. The dominant interval
 
 ## The insight it provides
 
-A high deployment frequency with long time to value suggests: the pipeline from code to production is healthy, but the pipeline from problem identification to development start is the bottleneck. The fix is in discovery, prioritization, or design processes — not in the CI/CD pipeline.
+A high deployment frequency with long time to value suggests: the pipeline from code to production is healthy, but the pipeline from problem identification to development start is the bottleneck. The fix is in discovery, prioritization, or design processes, not in the CI/CD pipeline.
 
 A short time to value requires being good at the whole pipeline, not just the part that engineering controls. That is a different organizational conversation than most DORA metric discussions produce.
 
@@ -55,7 +55,7 @@ The six-day exposure wait may be avoidable if cohort selection, support preparat
 
 ## Build an outcome timeline for one capability
 
-Choose a capability with a clear intended user behavior. Record acceptance, development start, deployment, first eligible exposure and the planned evaluation date. Link the implementation work to the outcome record even if several tickets or services are involved. Keep incomplete and cancelled outcomes visible, since reporting only completed successes biases the picture.
+Choose a capability with a clear intended user behavior. Record acceptance, development start, deployment, first eligible exposure and the planned evaluation date. Link the implementation work to the outcome record even if several tickets or services are involved. Keep incomplete and canceled outcomes visible, since reporting only completed successes biases the picture.
 
 At each transition, record the reason for waiting and the decision owner. Use existing timestamps where they reflect the real event, but do not assume a ticket's administrative closure equals user exposure. Ask the people responsible for rollout and support to verify the interpretation. This often reveals a handoff that engineering's deployment dashboard cannot see.
 

@@ -146,7 +146,7 @@ Publish the methodology and limitations with any performance chart. Distinguish 
 
 ### Figure methodology
 
-Synthetic five-query set has ten exact eligible neighbors per query,50 total reference positions. Configurations recover 35,45 and 48, giving 70%,90%,96% micro-averaged recall@10. Same corpus, filters and distance are assumed; no latency or vendor ranking is claimed.
+Synthetic five-query set has ten exact eligible neighbors per query,50 total reference positions. Configurations recover 35, 45 and 48, giving 70%,90%,96% micro-averaged recall@10. Same corpus, filters and distance are assumed; no latency or vendor ranking is claimed.
 
 | Worked observation | percent recall at 10 |
 | --- | ---: |

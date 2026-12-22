@@ -1,13 +1,13 @@
 ---
 title: "Your monolith running fine in production is not a problem that needs solving"
-description: "The migration to microservices is often proposed as modernisation rather than as a solution to a specific problem."
+description: "Moving to microservices is often proposed as modernization rather than as the answer to a specific problem. Name the problem first."
 date: 2029-03-23
 tags: ["Architecture", "Engineering Leadership"]
 format: note
-derived: true
+derived: false
 ---
 
-The migration to microservices is often proposed as modernisation rather than as a solution to a specific problem. These are different things, and the distinction matters when you are deciding whether to invest significant engineering effort in rearchitecting something that works.
+The migration to microservices is often proposed as modernization rather than as a solution to a specific problem. These are different things, and the distinction matters when you are deciding whether to invest significant engineering effort in rearchitecting something that works.
 
 Microservices solve specific problems well: teams that cannot deploy independently because they share a codebase, components that need to scale at different rates, and codebases that have grown so large that the cognitive load of understanding the whole system has become a serious productivity constraint.
 
@@ -19,7 +19,7 @@ The systems that cause organizations the most trouble are often not monoliths. T
 
 ## Price the constraint rather than the fashion
 
-A fictional fulfilment application has a 20-minute deployment procedure, including a ten-minute manual check. It releases ten times a week. The manual check therefore consumes 100 minutes of operator attention, while the full release elapsed time totals 200 minutes. Those quantities are different: making the process unattended can release attention without shortening the deployment itself.
+A fictional fulfillment application has a 20-minute deployment procedure, including a ten-minute manual check. It releases ten times a week. The manual check therefore consumes 100 minutes of operator attention, while the full release elapsed time totals 200 minutes. Those quantities are different: making the process unattended can release attention without shortening the deployment itself.
 
 Suppose a scripted smoke check reduces active intervention to two minutes per release. Operator attention becomes 20 minutes per week, an 80-minute reduction. That experiment addresses a concrete constraint without introducing service discovery, remote-call retries, or a second data owner. It says nothing about whether the application will eventually need extraction.
 

@@ -12,7 +12,7 @@ Microservices work when each service is owned by a team that can develop, deploy
 
 ## What this means in practice
 
-A startup with 4 engineers may find a monolith a suitable starting point. The entire team can review the codebase, change anything quickly, and deploy the full system several times a day. The coordination overhead of microservices — separate repositories, separate CI pipelines, separate deployment cadences, service mesh configuration — is pure cost with no benefit.
+A startup with 4 engineers may find a monolith a suitable starting point. The entire team can review the codebase, change anything quickly, and deploy the full system several times a day. The coordination overhead of microservices (separate repositories, separate CI pipelines, separate deployment cadences, service mesh configuration) is pure cost with no benefit.
 
 A company with 50 engineers across 8 teams should examine whether its shared application creates meaningful ownership or release bottlenecks. Eight teams making changes to a shared codebase spend significant time on merge conflicts, build coordination, and release management. The cost of coordination dominates.
 
@@ -48,7 +48,7 @@ Choose one proposed service boundary and attempt a backward-compatible change th
 
 If the exercise requires every team to release together, the services are operationally distributed but release-coupled. Document whether that is temporary migration work or an accepted characteristic. Do not sell independent deployment until the compatibility mechanism exists.
 
-Finally, include the human cost of operating the boundary. Name primary and backup support owners and rehearse a dependency failure. The right design meets its data, isolation, and delivery obligations with a support model the organisation can sustain. Engineer count alone cannot establish that conclusion. Include the support platform in the assessment: a managed deployment path can remove work that would otherwise be repeated for every service, while an unsupported runtime can add it back.
+Finally, include the human cost of operating the boundary. Name primary and backup support owners and rehearse a dependency failure. The right design meets its data, isolation, and delivery obligations with a support model the organization can sustain. Engineer count alone cannot establish that conclusion. Include the support platform in the assessment: a managed deployment path can remove work that would otherwise be repeated for every service, while an unsupported runtime can add it back.
 
 ## Further reading and source boundaries
 

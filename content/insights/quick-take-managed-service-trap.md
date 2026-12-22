@@ -20,9 +20,9 @@ This is genuinely valuable. The self-managed alternative requires several hours 
 
 **Query performance.** RDS does not write your queries. It does not create your indexes. It does not tell you that your application is running 10,000 N+1 queries per request. Performance Engineering Responsibility is entirely with the application team.
 
-**Connection pool management.** RDS has connection limits that vary by instance size. An application that opens a new database connection per request and never closes them (no connection pool) will exhaust the connection limit on any RDS instance. This is an application architecture problem that RDS cannot solve. RDS Proxy helps — but you have to configure it.
+**Connection pool management.** RDS has connection limits that vary by instance size. An application that opens a new database connection per request and never closes them (no connection pool) will exhaust the connection limit on any RDS instance. This is an application architecture problem that RDS cannot solve. RDS Proxy helps, but you have to configure it.
 
-**Failover recovery time.** RDS Multi-AZ failover is automatic. Its duration depends on the deployment, failure and service behavior. During the transition, connections can fail and application recovery may take longer than provider promotion. An application that does not handle connection failure gracefully — with retries, backoff, and graceful degradation — will have a full outage during a failover that RDS considers a successful HA event.
+**Failover recovery time.** RDS Multi-AZ failover is automatic. Its duration depends on the deployment, failure and service behavior. During the transition, connections can fail and application recovery may take longer than provider promotion. An application that does not handle connection failure gracefully (with retries, backoff, and graceful degradation) will have a full outage during a failover that RDS considers a successful HA event.
 
 **Configuration tuning.** RDS provides sane defaults. They are not necessarily the correct settings for your workload. Parameter groups allow configuration changes, but they require the same understanding of database tuning that self-managed PostgreSQL would require.
 

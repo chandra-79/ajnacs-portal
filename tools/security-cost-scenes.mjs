@@ -101,7 +101,7 @@ export function securityCostScene(direction, c1, c2) {
     case 'edge-transport':
       art=person(55,91)+t(55,153,'Device')+arrow(85,102,205,102)+t(142,85,'WireGuard',12)+box(210,62,155,82,'Cloudflare edge',true)+arrow(370,102,425,102)+box(430,70,115,65,'Internet')+
         t(280,174,detail==='sc-edge-policy'?'Identity + device policy':'Encrypted transport to the edge')+
-        t(280,207,detail==='sc-edge-policy'?'The edge is not the corporate data centre':'Zero Trust policies require configuration'); break;
+        t(280,207,detail==='sc-edge-policy'?'The edge is not the corporate data center':'Zero Trust policies require configuration'); break;
     case 'unix-permissions':
       art=t(280,20,'Process identity meets file permissions')+t(92,65,'User / group')+t(270,65,'Owner')+t(365,65,'Group')+t(460,65,'Other')+
         [0,1,2].map(i=>t(92,100+i*42,['Read','Write','Execute'][i])+[0,1,2].map(j=>rect(235+j*95,78+i*42,70,33,i===j)+(i===j?check(270+j*95,94+i*42):'')).join('')).join(''); break;

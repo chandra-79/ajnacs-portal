@@ -1,6 +1,6 @@
 ---
 title: "Why Cloud Migrations Fail: The Pattern Behind the Common Failures"
-description: "Cloud migrations that fail share recognisable patterns — lift-and-shift with no optimization, underestimated dependency complexity, inadequate cost modeling. Understanding these patterns before starting is preventable failure."
+description: "Failed cloud migrations share recognizable patterns: lift-and-shift with no optimization, underestimated dependencies and weak cost models. Spot them before you start."
 date: 2025-07-11
 tags: ["Cloud Architecture", "Engineering Leadership"]
 format: article
@@ -28,7 +28,7 @@ The migration plans that succeed treat lift-and-shift as a transitional phase wi
 
 ## Underestimating dependency complexity
 
-Application dependencies are almost always more complex than the dependency map suggests. An application that appears to depend on three services in the migration assessment may actually depend on twelve services, some of which are undocumented, some of which are dependencies of dependencies.
+Application dependencies are almost always more complex than the dependency map suggests. An application that appears to depend on three services in the migration assessment may depend on twelve services, some of which are undocumented, some of which are dependencies of dependencies.
 
 Undiscovered dependencies surface during migration in the form of broken connectivity: the application is in the cloud and the dependency is not, and the application fails silently until an engineer investigates.
 
@@ -51,7 +51,7 @@ On-premises environments have accumulated security controls over years: network 
 
 The failure mode: a migration that is technically successful (applications are running in cloud) but security controls are incomplete. The cloud environment has default security configurations rather than the controls required by compliance frameworks or security policy.
 
-Security and compliance requirements for the cloud environment should be defined before the first workload migrates, not after. The cloud landing zone — the account structure, network architecture, identity configuration, logging, and monitoring baseline — must be established first. Workloads migrate into a secure environment, not one built concurrently with migration.
+Security and compliance requirements for the cloud environment should be defined before the first workload migrates, not after. The cloud landing zone (the account structure, network architecture, identity configuration, logging, and monitoring baseline) must be established first. Workloads migrate into a secure environment, not one built concurrently with migration.
 
 ## Insufficient testing before cutover
 
@@ -65,7 +65,7 @@ A cutover without a tested rollback is not a deployment — it is a bet. Rollbac
 
 ## Classify dependencies by when they matter
 
-A service list is a starting point. For each confirmed dependency, add the direction of traffic, systems and service accounts involved, data classification, business consequence, and time pattern. A reporting job that runs at midnight and an authorization check in the purchase path should have separate entries even if they reach the same database. Capture their owners and observability signals. Record unknowns with a person and date for resolution. Service graphs gathered from one quiet period will miss dormant integrations. Compare flow evidence with firewall records, scheduled jobs, and an interview with the team that actually receives the results.
+A service list is a starting point. For each confirmed dependency, add the direction of traffic, systems and service accounts involved, data classification, business consequence, and time pattern. A reporting job that runs at midnight and an authorization check in the purchase path should have separate entries even if they reach the same database. Capture their owners and observability signals. Record unknowns with a person and date for resolution. Service graphs gathered from one quiet period will miss dormant integrations. Compare flow evidence with firewall records, scheduled jobs, and an interview with the team that receives the results.
 
 Use dependencies to choose the smallest meaningful wave. In a fictional migration, the primary API calls a search service on every request and sends statements through a monthly process. If the search path cannot tolerate added latency, either migrate it with the API or validate its temporary cross-environment route under peak load. If statement generation can stay behind for a wave, prove that it will still receive the run input and that the recipient can reconcile its results. A completed health check at the new API is not evidence that either dependency works. [AWS wave planning guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/wave-planning.html) covers grouping workloads and planning dependency-aware cutovers.
 

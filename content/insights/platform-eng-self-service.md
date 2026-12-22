@@ -42,7 +42,7 @@ platform db create \
 ## platform secret get billing-service/db-connection-string
 ```
 
-Behind that command: the platform applies a Terraform module that provisions the database with the organisation's standard configuration — encryption at rest, automated backups, the correct network policies, monitoring setup, and secrets stored in the approved secrets manager. The developer gets a working database; the platform team gets consistent, policy-compliant infrastructure.
+Behind that command: the platform applies a Terraform module that provisions the database with the organization's standard configuration — encryption at rest, automated backups, the correct network policies, monitoring setup, and secrets stored in the approved secrets manager. The developer gets a working database; the platform team gets consistent, policy-compliant infrastructure.
 
 ## Infrastructure Templates: The Technical Foundation
 

@@ -8,7 +8,7 @@ format: article
 
 Ask where an engineering organization's delivery speed goes to die, and people point at deployment tooling or test coverage. Just as often, the culprit is quieter: the branching model. Long-lived feature branches, release branches with cherry-picked fixes, a GitFlow diagram on a wiki that requires a legend — each branch a growing pile of unintegrated change, each merge a small negotiation, each release an archaeology project.
 
-DORA research provides evidence worth considering: the DORA/Accelerate findings consistently associate trunk-based development — short-lived branches, frequent integration to a single main line — with elite delivery performance. Not because git topology is magic, but because of what the practices that support the topology. Here's the model, what it genuinely requires, and how enterprises get there from GitFlow without a mutiny.
+DORA research provides evidence worth considering: the DORA/Accelerate findings consistently associate trunk-based development (short-lived branches, frequent integration to a single main line) with elite delivery performance. Not because git topology is magic, but because of the practices that support it. Here's the model, what it genuinely requires, and how enterprises get there from GitFlow without a mutiny.
 
 ## The core insight: merge pain is integration debt, and it compounds
 
@@ -26,7 +26,7 @@ The phrase "always releasable" is where the real commitments hide — trunk-base
 
 **3. Feature flags to decouple merge from release.** The classic objection — "my feature takes three weeks; I can't merge half of it" — has a standard answer: merge it dark. Incomplete work integrates continuously behind a flag, invisible to users, visible to every developer and every refactor. This converts the branching problem into a flag-lifecycle problem, which is real but tractable: flags need owners, expiry dates, and a cleanup cadence, or the codebase accretes a sediment of dead conditionals. (Keeper flags — ops kill-switches, entitlements — are a different species from release flags; name and manage them separately.) Branch-by-abstraction covers the big structural rewrites flags fit poorly.
 
-**4. Fix-forward reflexes and fast reverts.** When main breaks — it will — the culture question is what happens next: the team that swarms a red main within minutes keeps trunk-based development; the team that lets it stay red overnight loses it. Merge queues (now first-class in GitHub/GitLab) help at scale by testing each merge against the true head of main rather than a stale base.
+**4. Fix-forward reflexes and fast reverts.** When main breaks (it will) the culture question is what happens next: the team that swarms a red main within minutes keeps trunk-based development; the team that lets it stay red overnight loses it. Merge queues (now first-class in GitHub/GitLab) help at scale by testing each merge against the true head of main rather than a stale base.
 
 ## The enterprise objections, honestly handled
 
@@ -64,7 +64,7 @@ Define the first-commit timestamp carefully. Squashing, rebasing, or recreating 
 
 For an API rename, first support both old and new names, then update consumers, then remove the old name after evidence shows it is no longer used. For a database field, an expand-and-contract sequence may add the new representation, migrate reads and writes carefully, backfill existing data, verify consistency, and finally remove the old representation. The exact sequence depends on the database and application semantics.
 
-Every intermediate state needs a defined rollback or recovery approach. If dual writes can diverge, specify reconciliation. If a backfill is interrupted, make it resumable and measure progress. A flag that switches reads between representations should not conceal unresolved data differences. Test mixed-version combinations that can actually occur during deployment rather than only the final state in a clean environment.
+Every intermediate state needs a defined rollback or recovery approach. If dual writes can diverge, specify reconciliation. If a backfill is interrupted, make it resumable and measure progress. A flag that switches reads between representations should not conceal unresolved data differences. Test mixed-version combinations that can occur during deployment rather than only the final state in a clean environment.
 
 Branch by abstraction follows a related idea: introduce a stable seam, place the replacement behind it, and move usage gradually. The seam itself can become permanent complexity if nobody owns its cleanup. Record the condition under which the old implementation and temporary adapter can be removed. Treat removal as part of the migration scope, with verification that no supported consumer still depends on it.
 
@@ -78,7 +78,7 @@ When main is broken, define who coordinates recovery and how unrelated changes a
 
 ## Feature flags need an operating model
 
-Record each release flag's owner, purpose, default, intended lifetime, and removal condition. Test the states that the application can actually encounter, including failure to fetch remote configuration. Decide whether the safe behavior is enabled or disabled for that feature. A flag controlling an optional recommendation widget has different consequences from one controlling an authorization path.
+Record each release flag's owner, purpose, default, intended lifetime, and removal condition. Test the states that the application can encounter, including failure to fetch remote configuration. Decide whether the safe behavior is enabled or disabled for that feature. A flag controlling an optional recommendation widget has different consequences from one controlling an authorization path.
 
 Avoid an uncontrolled combination of flags. If several flags interact, the number of possible states grows quickly and may exceed practical testing coverage. Constrain supported combinations or group a coherent release behind a single well-defined decision. Operational kill switches and long-lived entitlements deserve a different lifecycle from temporary release flags, but they still need documentation and tests.
 

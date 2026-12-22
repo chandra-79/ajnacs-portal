@@ -7,7 +7,7 @@ format: article
 derived: true
 ---
 
-The post-mortem format exists to drive system improvement. A well-run post-mortem produces a clear understanding of what happened, why it happened, what made it worse, and — most importantly — what changes as a result. Shared understanding and verified improvements can both have lasting value.
+The post-mortem format exists to drive system improvement. A well-run post-mortem produces a clear understanding of what happened, why it happened, what made it worse, and (most importantly) what changes as a result. Shared understanding and verified improvements can both have lasting value.
 
 A recurring failure mode is a thorough RCA, honest identification of contributing factors, and action items that are either generic ("improve monitoring") or assigned to nobody ("the team should consider..."). Two months later, the same class of incident recurs.
 

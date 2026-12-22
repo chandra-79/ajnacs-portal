@@ -86,16 +86,16 @@ These terms are often used interchangeably. They describe different things.
 
 **Parallelism**: multiple tasks are running at the same instant, on multiple CPU cores or CPUs.
 
-A server with 1,000 requests in progress is concurrent. It is also executing work in parallel only when its runtime and worker configuration actually use multiple execution resources at once. A single event loop can overlap many waiting requests without running their application code on four cores.
+A server with 1,000 requests in progress is concurrent. It is also executing work in parallel only when its runtime and worker configuration use multiple execution resources at once. A single event loop can overlap many waiting requests without running their application code on four cores.
 
 ## Python's GIL: A Special Case
 
 A conventional GIL-enabled CPython build permits only one thread at a time to execute Python bytecode within the relevant interpreter. Free-threaded builds and other implementations require separate consideration. This is a design decision in CPython (the reference implementation) that simplifies memory management at the cost of true thread parallelism.
 
 Implications:
-- **CPU-bound Python code**: in a conventional GIL-enabled interpreter, threads generally do not execute Python bytecode in parallel. Native extensions that release the GIL are a qualification. Separate processes can use multiple cores, but measure serialisation, startup and coordination costs.
+- **CPU-bound Python code**: in a conventional GIL-enabled interpreter, threads generally do not execute Python bytecode in parallel. Native extensions that release the GIL are a qualification. Separate processes can use multiple cores, but measure serialization, startup and coordination costs.
 - **I/O-bound Python code**: many blocking I/O operations release the GIL, allowing other threads to progress; verify the libraries and their concurrency contracts. `asyncio` can support many waiting tasks with suitable nonblocking libraries; measure its cost for the workload.
-- **Java, Go, C#, Rust**: their common runtimes do not impose CPython's interpreter-wide bytecode lock. Suitable workers can execute in parallel when CPU resources and scheduling permit. Shared state still requires appropriate synchronisation.
+- **Java, Go, C#, Rust**: their common runtimes do not impose CPython's interpreter-wide bytecode lock. Suitable workers can execute in parallel when CPU resources and scheduling permit. Shared state still requires appropriate synchronization.
 
 ## Practical: Reading CPU and Thread State
 
@@ -124,7 +124,7 @@ An invariant is a property that must remain true across operations. For a fictio
 
 For a database-backed seat reservation, inspect the transaction and uniqueness or conditional-update rule. If the application checks availability and then performs an unrelated write, another request can change the seat between those steps. Adding more web workers makes the timing easier to encounter but does not create the underlying correctness problem. The issue is the unprotected read-modify-write contract.
 
-A race condition need not involve simultaneous physical execution. Two tasks on one core can interleave across waits and produce an invalid result. Conversely, two tasks executing on separate cores can be safe when they operate on independent state or use appropriate synchronisation. Concurrency describes overlapping progress; correctness depends on the allowed interleavings.
+A race condition need not involve simultaneous physical execution. Two tasks on one core can interleave across waits and produce an invalid result. Conversely, two tasks executing on separate cores can be safe when they operate on independent state or use appropriate synchronization. Concurrency describes overlapping progress; correctness depends on the allowed interleavings.
 
 ## Work through a capacity model
 
@@ -132,11 +132,11 @@ Assume a fictional worker requires 25 milliseconds of CPU time and 75 millisecon
 
 The chart compares the ten-job serial ceiling and the forty-job CPU ceiling. It does not predict actual throughput or guarantee that four threads achieve it. Queueing, variable service time, network limits, lock contention, and memory overhead are excluded. The model helps identify what to measure before increasing concurrency.
 
-At forty jobs per second, if the external service slows from 75 to 750 milliseconds, much more work remains in flight. A fixed worker limit may cause queue growth; an unlimited policy may consume memory and connections. Set an admission limit, a deadline, and an overload response. Concurrency is a resource budget, not a free optimisation.
+At forty jobs per second, if the external service slows from 75 to 750 milliseconds, much more work remains in flight. A fixed worker limit may cause queue growth; an unlimited policy may consume memory and connections. Set an admission limit, a deadline, and an overload response. Concurrency is a resource budget, not a free optimization.
 
 ## Build a deterministic race exercise
 
-Use synthetic state and two workers. Instead of hoping a loop reproduces a race, place a barrier after each worker reads the shared value and before either writes it. Both workers can then deliberately act on the same old value. Verify the incorrect final state, add the synchronisation or atomic operation, and verify the invariant again.
+Use synthetic state and two workers. Instead of hoping a loop reproduces a race, place a barrier after each worker reads the shared value and before either writes it. Both workers can then deliberately act on the same old value. Verify the incorrect final state, add the synchronization or atomic operation, and verify the invariant again.
 
 In Python, keep the example's scope correct: a function assigning a module-level counter needs `global count`, or the state should be stored in an explicit object. Do not assume a particular bytecode sequence or interpreter scheduling makes a high-level operation safe. Document the interpreter build, especially when comparing conventional GIL-enabled CPython with free-threaded builds or native extensions that release the GIL.
 
@@ -146,7 +146,7 @@ Next test cancellation. Stop a worker after it reserves a ticket but before it a
 
 Two hundred threads do not imply two hundred active CPU consumers. Some may sleep, wait on a condition variable, or block in a dependency. A sampled blocked state also does not identify its business cause by itself. Correlate thread stacks, lock ownership, application traces, and dependency measurements over the same interval.
 
-CPU percentages need a denominator. A process using one full core may appear as 100% in one tool and a fraction of total machine capacity in another. A container with a quota of one CPU can be constrained on a many-core host. Record effective quota and affinity alongside utilisation before concluding that the host has enough available capacity for the process.
+CPU percentages need a denominator. A process using one full core may appear as 100% in one tool and a fraction of total machine capacity in another. A container with a quota of one CPU can be constrained on a many-core host. Record effective quota and affinity alongside utilization before concluding that the host has enough available capacity for the process.
 
 Locks introduce their own failure modes: inconsistent acquisition order can deadlock, a long critical section can serialize unrelated work, and cancellation can leave resources unreleased if cleanup is wrong. Keep critical sections small enough to explain, avoid remote calls while holding a lock when possible, and test failure paths. The goal is not maximum parallelism. It is correct progress within a measured resource envelope.
 

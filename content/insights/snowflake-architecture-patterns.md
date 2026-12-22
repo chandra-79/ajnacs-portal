@@ -12,13 +12,13 @@ This changes the optimization questions. The questions are no longer "how big sh
 
 ## Virtual warehouse strategy
 
-Many analytical queries in Snowflake use a virtual warehouse; some operations and services use other compute paths — a cluster of compute nodes that processes the query and returns results. Key properties:
+Most analytical queries in Snowflake run on a virtual warehouse, a cluster of compute nodes that processes the query and returns results. Some operations and services use other compute paths. Key properties of a warehouse:
 
 - Separate warehouses isolate warehouse compute contention, while shared services and account-level dependencies still require attention.
 - Auto-suspend pauses a warehouse after a configured idle period; auto-resume starts it on the next query.
 - Scaling up (a larger warehouse) can reduce execution time when the query benefits from the added resources; the improvement is workload-dependent. Scaling out (multi-cluster) handles concurrency for many simultaneous queries.
 
-**Separate warehouses by workload type.** A single warehouse shared across ETL pipelines, ad-hoc analyst queries, and production dashboards creates contention and unpredictable performance. Three dedicated warehouses — one for each workload — provides isolation and independent sizing.
+**Separate warehouses by workload type.** A single warehouse shared across ETL pipelines, ad-hoc analyst queries, and production dashboards creates contention and unpredictable performance. Three dedicated warehouses (one for each workload) provide isolation and independent sizing.
 
 ```sql
 -- Create separate warehouses for different workload types
@@ -79,11 +79,11 @@ CREATE RESOURCE MONITOR analyst_monitor
 ALTER WAREHOUSE analyst_wh SET RESOURCE_MONITOR = analyst_monitor;
 ```
 
-**Data sharing vs. data copying**: Snowflake's data sharing allows direct, secure access to data across Snowflake accounts without duplicating data in supported sharing scenarios, while cross-region or cross-cloud arrangements may involve replication. If partner organizations also use Snowflake, compare supported sharing with export/import, including location, replication and consumer compute costs. Query the shared data directly from your account; the data owner's storage is accessed, not duplicated.
+**Data sharing vs. data copying**: Snowflake's data sharing allows direct, secure access to data across Snowflake accounts without duplicating data in supported sharing scenarios, while cross-region or cross-cloud arrangements may involve replication. If partner organizations also use Snowflake, compare supported sharing with export/import, including location, replication and consumer compute costs. You query the shared data from your own account, and it reads the owner's storage instead of a copy.
 
 ## The dbt integration
 
-dbt is one option for managing Snowflake transformations (data build tool) for transformation. dbt compiles SQL models, manages dependencies between models, and runs transformations in the correct order.
+dbt (data build tool) is one option for managing Snowflake transformations. It compiles SQL models, manages dependencies between models, and runs transformations in the correct order.
 
 The Snowflake + dbt pattern:
 - Raw data lands in a RAW schema (loaded by an ingestion tool — Fivetran, Airbyte, or custom pipelines)
@@ -101,7 +101,7 @@ my_project:
       schema: marts
 ```
 
-Separate dbt warehouse from analyst and dashboard warehouses so transformation runs don't compete with query workloads.
+Keep the dbt warehouse separate from the analyst and dashboard warehouses so transformation runs don't compete with query workloads.
 
 *Designing a Snowflake data platform architecture or optimizing an existing one for cost and performance? [Happy to compare approaches.](/contact/)*
 
@@ -153,7 +153,7 @@ Keep the chosen settings, edition assumptions, measured query IDs and rollback i
 
 ### Figure methodology
 
-Synthetic rates and runtimes:4 credits/hour×0.5 hours=2;8×0.3=2.4;4×0.2=0.8. Runs exceed minimum billing intervals; idle time, other services and caching are excluded. Not a vendor benchmark or currency quotation.
+Synthetic rates and runtimes: 4 credits/hour × 0.5 hours = 2; 8 × 0.3 = 2.4; 4 × 0.2 = 0.8. Runs exceed minimum billing intervals; idle time, other services and caching are excluded. Not a vendor benchmark or currency quotation.
 
 | Worked observation | credits |
 | --- | ---: |

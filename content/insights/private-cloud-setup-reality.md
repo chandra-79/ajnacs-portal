@@ -34,20 +34,20 @@ One possible mitigation is **a deliberately designed hybrid capacity path**: des
 
 **Treat it like a public cloud from the start.** The private clouds that work are the ones that enforce self-service provisioning, infrastructure-as-code, and API-first access from day one. The ones that fail are the ones where infrastructure teams still provision VMs by ticket, where there's no tagging policy, no cost visibility per team, and no decommission workflow. The technology can be OpenStack, Nutanix, VMware, or Harvester — the operational model is what determines success.
 
-**API compatibility matters more than feature completeness.** If your developers write code that assumes AWS S3 semantics, run MinIO or Ceph with an S3-compatible API. If automation depends on a provider API, test the required semantics against the proposed target. Superficial interface similarity does not establish compatibility or safe lifecycle behavior. Portability is a second-order resilience property: it means a stranded asset doesn't become a permanent lock-in.
+**API compatibility matters more than feature completeness.** If your developers write code that assumes AWS S3 semantics, run a maintained object store with an S3-compatible API, such as Ceph. Check the project's status first: the [open source MinIO repository](https://github.com/minio/minio) was archived in April 2026. If automation depends on a provider API, test the required semantics against the proposed target. Superficial interface similarity does not establish compatibility or safe lifecycle behavior. Portability is a second-order resilience property: it means a stranded asset doesn't become a permanent lock-in.
 
-**Observability is not optional at launch.** Private cloud without a proper monitoring stack — Prometheus, Grafana, alerting, log aggregation — becomes an opaque system within six months. The institutional knowledge of what's running where lives in two people's heads, and those people will leave. Build the observability layer before you put production workloads on the platform.
+**Observability is not optional at launch.** Private cloud without a proper monitoring stack (Prometheus, Grafana, alerting, log aggregation) becomes an opaque system within six months. The institutional knowledge of what's running where lives in two people's heads, and those people will leave. Build the observability layer before you put production workloads on the platform.
 
 ## The Broadcom Problem
 
-Any honest discussion of private cloud in 2026 has to address VMware. Broadcom's acquisition and subsequent licensing restructuring has changed the economics for organizations running vSphere at medium scale. Obtain current product and support terms for the actual estate. Licensing changes can materially alter a comparison, but no universal customer price multiplier is established here.
+Any honest discussion of private cloud has to address VMware. Broadcom's acquisition and subsequent licensing restructuring has changed the economics for organizations running vSphere at medium scale. Obtain current product and support terms for the actual estate. Licensing changes can materially alter a comparison, but no universal customer price multiplier is established here.
 
 Alternatives to assess against support, workload and operational requirements:
-- **Nutanix AHV** — mature hypervisor, strong HCI story, well-supported
+- **Nutanix AHV**: mature hypervisor, strong HCI story, well-supported
 - **Proxmox VE** with Ceph — open source, community-supported, serious operational investment required
-- **Red Hat OpenShift Virtualisation** — if you're already a Red Hat shop
+- **Red Hat OpenShift Virtualization**: if you're already a Red Hat shop
 - **Harvester** (Rancher/SUSE) — Kubernetes-native HCI, newer but promising
-- **OpenStack** — an open-source cloud platform whose service scope and operating requirements should be evaluated against the proposed estate
+- **OpenStack**: an open-source cloud platform whose service scope and operating requirements should be evaluated against the proposed estate
 
 The migration cost from VMware is real. Don't let vendor frustration drive you to underestimate it.
 
@@ -87,7 +87,7 @@ Create a decommission exercise with synthetic data. Remove the workload, revoke 
 
 ## Evaluate portability through behavior
 
-An S3-compatible API or a familiar infrastructure interface can reduce integration work, but compatibility has a scope. Test the operations, consistency, authentication and failure behavior the application actually uses. “Close enough” to a provider API is not sufficient evidence that existing automation will work safely.
+An S3-compatible API or a familiar infrastructure interface can reduce integration work, but compatibility has a scope. Test the operations, consistency, authentication and failure behavior the application uses. “Close enough” to a provider API is not sufficient evidence that existing automation will work safely.
 
 Run a fixed synthetic object-storage suite covering upload, overwrite, listing, deletion and access denial. Include interrupted requests and retries where the application depends on them. Record any unsupported feature and the effect on recovery or migration. The test does not establish every part of API equivalence; it establishes the selected application contract.
 

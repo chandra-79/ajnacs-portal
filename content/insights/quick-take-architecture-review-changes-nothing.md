@@ -28,9 +28,9 @@ This is not laziness. It is the rational response to the incentive structure.
 
 **Earlier involvement.** The useful moment for architectural input is before the design is formed, not after. When a team is deciding which approach to take among two or three options, external perspective is genuinely useful. When the design is complete and the team is presenting it, the window for inexpensive changes is narrower.
 
-**Design pairing, not design review.** Senior architects embedded with teams during the design phase — as collaborators rather than auditors — produce better outcomes than post-hoc review bodies. The trade-off is time investment; the benefit is that it actually works.
+**Design pairing, not design review.** Senior architects embedded with teams during the design phase (as collaborators rather than auditors) produce better outcomes than post-hoc review bodies. The trade-off is time investment; the benefit is that it works.
 
-**Written review with response.** A written architecture review that requires the team to address each concern in writing — and explain why they agreed, disagreed, or deferred — produces more accountability than a meeting. The team cannot nod and leave. They have to engage.
+**Written review with response.** A written architecture review that requires the team to address each concern in writing (and explain why they agreed, disagreed, or deferred) produces more accountability than a meeting. The team cannot nod and leave. They have to engage.
 
 **Lightweight checklists.** For most designs, the useful review is not a comprehensive evaluation but a checklist of the questions that teams most often overlook: how does this fail? how is it observed? who owns it in production? A well-designed checklist takes 30 minutes to complete honestly and surfaces the important gaps without requiring a full review board meeting.
 
@@ -38,7 +38,7 @@ The goal is not process. The goal is better systems. If your review process prod
 
 ## Make the review answer a specific question
 
-A late review can still find a serious fault and should not be dismissed as theatre. The problem is asking it to choose an architecture after contracts, integrations, and staffing have made alternatives expensive. Separate the options discussion from the release-readiness review. Each needs different evidence and different authority.
+A late review can still find a serious fault and should not be dismissed as theater. The problem is asking it to choose an architecture after contracts, integrations, and staffing have made alternatives expensive. Separate the options discussion from the release-readiness review. Each needs different evidence and different authority.
 
 For an early options discussion, bring a single user journey and two credible designs. Show where state changes, who can read it, and how an operation can fail halfway through. Ask reviewers to identify the assumption most likely to invalidate the preferred approach. A diagram is useful if it makes that assumption visible; a collection of boxes without a decision is preparation for a meeting, not an architecture review.
 
@@ -46,7 +46,7 @@ A hypothetical export service has ten design questions. Four concern reversible 
 
 ## Turn concerns into evidence
 
-Suppose a reviewer asks whether a cancelled export can leave an accessible object in storage. An answer like “the worker cleans up” is incomplete. The team should demonstrate cancellation before upload, during upload, and after object publication. It should identify the authorisation check used when a link is followed, and the cleanup process after a crash. These observations give the reviewers something falsifiable.
+Suppose a reviewer asks whether a canceled export can leave an accessible object in storage. An answer like “the worker cleans up” is incomplete. The team should demonstrate cancellation before upload, during upload, and after object publication. It should identify the authorization check used when a link is followed, and the cleanup process after a crash. These observations give the reviewers something falsifiable.
 
 Use a short response log with concern, accountable owner, disposition, evidence, and release implication. A concern can be resolved, accepted with a reason, or left open with an explicit decision about exposure. Do not allow “will monitor” to substitute for a metric, alert threshold, and person who can act. Equally, do not require every stylistic disagreement to block a release.
 

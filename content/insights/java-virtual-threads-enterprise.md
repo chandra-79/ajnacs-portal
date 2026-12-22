@@ -8,7 +8,7 @@ format: article
 
 Virtual threads are the biggest change to Java's concurrency model since the language shipped, and they arrived with an unusual property for a big-ticket feature: the migration story is mostly *deleting* things. Thread pools, reactive adapters, callback chains — the machinery we built to work around expensive threads becomes optional.
 
-But "mostly deleting things" is not "free." Two years into mainstream adoption, the patterns — and the failure modes — are clear. Here's the enterprise field guide.
+But "mostly deleting things" is not "free." Two years into mainstream adoption, the patterns, and the failure modes, are clear. Here's the enterprise field guide.
 
 ## What to measure
 
@@ -22,7 +22,7 @@ Java platform threads are typically mapped to OS threads. Virtual threads use a 
 
 ## What changes in practice
 
-**Thread-per-request stops being a scalability ceiling.** The classic sizing exercise — "200 Tomcat threads, so 200 concurrent requests, so at 500 ms per downstream call we saturate at 400 req/s" — evaporates. With virtual threads (one property in Spring Boot 3.2+: `spring.threads.virtual.enabled=true`; similar switches in Helidon, Quarkus, and modern Tomcat/Jetty), concurrent requests are bounded by memory and downstream capacity, not thread count.
+**Thread-per-request stops being a scalability ceiling.** The classic sizing exercise ("200 Tomcat threads, so 200 concurrent requests, so at 500 ms per downstream call we saturate at 400 req/s") evaporates. With virtual threads (one property in Spring Boot 3.2+: `spring.threads.virtual.enabled=true`; similar switches in Helidon, Quarkus, and modern Tomcat/Jetty), concurrent requests are bounded by memory and downstream capacity, not thread count.
 
 **Don't pool virtual threads.** Pooling exists to amortize thread creation cost; virtual threads have none. `Executors.newVirtualThreadPerTaskExecutor()` and create one per task. Pools of virtual threads are a category error — and where you previously used a pool *as a concurrency limiter*, replace it with an explicit `Semaphore`, which says what it means.
 
@@ -38,11 +38,11 @@ Java platform threads are typically mapped to OS threads. Virtual threads use a 
 
 ## The failure modes to design against
 
-**Pinning** holds a carrier while a virtual thread blocks. On JDK 21–23, blocking while holding a Java monitor can pin. [JEP 491](https://openjdk.org/jeps/491) changed monitor behaviour in JDK 24. Native and foreign call boundaries can still pin in relevant cases. Use JFR’s `jdk.VirtualThreadPinned` event and check the guidance for your JDK. The older `jdk.tracePinnedThreads` property has no effect with JDK 24’s change.
+**Pinning** holds a carrier while a virtual thread blocks. On JDK 21–23, blocking while holding a Java monitor can pin. [JEP 491](https://openjdk.org/jeps/491) changed monitor behavior in JDK 24. Native and foreign call boundaries can still pin in relevant cases. Use JFR’s `jdk.VirtualThreadPinned` event and check the guidance for your JDK. The older `jdk.tracePinnedThreads` property has no effect with JDK 24’s change.
 
-**ThreadLocal abuse.** ThreadLocals *work* on virtual threads, but patterns that assume few, long-lived threads — caching a 50 KB buffer per thread, say — turn into a memory bomb across a million short-lived ones. The replacement is **ScopedValues (final in JDK 25)** for request context, or just passing context explicitly. Audit anything stashing expensive state in ThreadLocals, including frameworks doing it on your behalf.
+**ThreadLocal abuse.** ThreadLocals *work* on virtual threads, but patterns that assume few, long-lived threads (caching a 50 KB buffer per thread, say) turn into a memory bomb across a million short-lived ones. The replacement is **ScopedValues (final in JDK 25)** for request context, or just passing context explicitly. Audit anything stashing expensive state in ThreadLocals, including frameworks doing it on your behalf.
 
-**Unbounded spawn.** `virtualThreadPerTaskExecutor` will happily create ten million threads if your queue feeds it that many. Every ingress point needs an explicit concurrency bound — semaphore, rate limiter, or bounded queue — because the thread pool is no longer accidentally providing one.
+**Unbounded spawn.** `virtualThreadPerTaskExecutor` will happily create ten million threads if your queue feeds it that many. Every ingress point needs an explicit concurrency bound (semaphore, rate limiter, or bounded queue), because the thread pool is no longer accidentally providing one.
 
 **Observability drift.** Dashboards that counted platform threads, thread-pool utilization alerts, APM agents that assumed thread identity equals request identity — all need revisiting. JFR has first-class virtual thread events; make sure your APM version does too.
 
@@ -70,7 +70,7 @@ In an illustrative service, a read query holds a connection for 30 milliseconds 
 
 Choose the number of logical operations allowed to wait and a time bound for joining them. Use an explicit response or deferral action when that wait expires. Derive downstream deadlines from the caller's remaining deadline rather than refreshing the whole allowance on every hop. Include time waiting for the local permit in that budget. A task that finally acquires a permit after the caller gave up may perform unnecessary work even though its individual dependency timeout has not expired. Apply this reasoning independently to useful writes that must continue under an explicitly defined durable workflow.
 
-Keep the resource lifetime nested rather than relying on a thread existing for the duration of a server process. Acquire the permit, start the operation, and release it in cleanup on every path that actually acquired it. Use an isolated test where a timeout happens both before and after the permit is acquired. The first case must leave the permit count unchanged. The second must release it once when resource handling completes. Validate the downstream client's interruption and timeout semantics because not every blocking method reacts the same way.
+Keep the resource lifetime nested rather than relying on a thread existing for the duration of a server process. Acquire the permit, start the operation, and release it in cleanup on every path that acquired it. Use an isolated test where a timeout happens both before and after the permit is acquired. The first case must leave the permit count unchanged. The second must release it once when resource handling completes. Validate the downstream client's interruption and timeout semantics because not every blocking method reacts the same way.
 
 ## Inspect retained work even when the thread count looks healthy
 
@@ -92,4 +92,4 @@ Run the old and new implementations using the same ingress workload and downstre
 
 Before rollout, set a testable admission limit, recovery objective and rollback trigger. Keep the old runtime and configuration available, and ensure both versions respect the downstream limit during a mixed deployment. Re-test synchronous logging, transactional boundaries and shutdown because framework behavior can depend on its runtime configuration. Publish which concurrency assumptions were intentionally kept fixed and which changed. A successful migration shows either an observed performance improvement or simpler code under equivalent constraints, along with a clear account of how overload is handled.
 
-When comparing thread diagnostics across releases, archive which JDK build produced a recording alongside the application revision. If the recording format lacks the event you expected, corroborate the hypothesis against elapsed time and dependency telemetry before attributing the difference to scheduler behaviour. Instrumentation support and runtime behaviour can change on separate schedules.
+When comparing thread diagnostics across releases, archive which JDK build produced a recording alongside the application revision. If the recording format lacks the event you expected, corroborate the hypothesis against elapsed time and dependency telemetry before attributing the difference to scheduler behavior. Instrumentation support and runtime behavior can change on separate schedules.

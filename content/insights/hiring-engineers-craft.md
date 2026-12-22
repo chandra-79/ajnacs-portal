@@ -8,7 +8,7 @@ format: article
 
 A hiring mismatch can create recruiting, onboarding, and delivery costs, but the amount depends on the role and circumstances. Despite this, most engineering hiring processes are designed around convenience and habit rather than validated signal.
 
-The question worth asking before evaluating any part of your hiring process: does this actually predict job performance?
+The question worth asking before evaluating any part of your hiring process: does this predict job performance?
 
 ## What predicts performance
 
@@ -36,7 +36,7 @@ For software engineers specifically, the signal that holds up:
 
 ## The take-home project debate
 
-Take-home projects — sending candidates a multi-hour problem to complete independently — generate debate. Arguments in favor: candidates can work in their natural environment without interview pressure, the output is closer to real work, and you see thinking process via commit history or explanation documents. Arguments against: they disproportionately disadvantage candidates with less discretionary time (parents of young children, people with second jobs, those managing demanding circumstances).
+Take-home projects (sending candidates a multi-hour problem to complete independently) generate debate. Arguments in favor: candidates can work in their natural environment without interview pressure, the output is closer to real work, and you see thinking process via commit history or explanation documents. Arguments against: they disproportionately disadvantage candidates with less discretionary time (parents of young children, people with second jobs, those managing demanding circumstances).
 
 One option to evaluate is a short, time-bounded work sample with an equitable compensation and accommodation policy, followed by a discussion where the candidate walks through their approach. This surfaces reasoning and judgment rather than just output quality, and the time investment is more equitable.
 
@@ -46,7 +46,7 @@ The most common failure in engineering hiring is undisciplined group debrief. On
 
 A structured debrief: each interviewer submits their independent assessment with specific examples before the group discussion. The hiring manager facilitates without advocating. Disagreements are discussed with reference to specific observations, not impressions.
 
-**Bar-raising**: someone in the process — a senior engineer or dedicated hire — has explicit authority to reject candidates who don't meet the bar, independent of team needs. Hiring under pressure (the role has been open for three months) is how standards slip. The bar-raiser role decouples the evaluation from the urgency.
+**Bar-raising**: someone in the process, a senior engineer or dedicated hire, has explicit authority to reject candidates who don't meet the bar, independent of team needs. Hiring under pressure (the role has been open for three months) is how standards slip. The bar-raiser role decouples the evaluation from the urgency.
 
 ## The candidate experience matters
 
@@ -56,7 +56,7 @@ Candidates evaluate your company during the process. An interview that is disres
 
 ## Start with a job analysis
 
-Define the work the person will actually perform before choosing interview exercises. An infrastructure role may require diagnosing an operational failure and reasoning about safe changes. A product role may emphasize translating an ambiguous requirement into maintainable behavior. A specialist algorithm role may legitimately require deeper algorithmic knowledge. The assessment should sample those responsibilities rather than imitate the interview style of an admired company.
+Define the work the person will perform before choosing interview exercises. An infrastructure role may require diagnosing an operational failure and reasoning about safe changes. A product role may emphasize translating an ambiguous requirement into maintainable behavior. A specialist algorithm role may legitimately require deeper algorithmic knowledge. The assessment should sample those responsibilities rather than imitate the interview style of an admired company.
 
 Identify the capabilities required on entry and those the organization can teach. A candidate unfamiliar with one framework may still demonstrate the underlying reasoning needed to learn it. Conversely, a role with immediate independent on-call responsibility may require evidence of operational judgment before hiring. State that requirement explicitly rather than allowing interviewers to invent different standards during debrief.
 

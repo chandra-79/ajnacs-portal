@@ -6,7 +6,7 @@ tags: ["Systems", "HPC", "AI & MLOps"]
 format: article
 ---
 
-Compare RDMA implementations against a working application, supported NICs, and the network behaviour your team can monitor. RDMA changes how applications move data and interact with the host networking stack. It cannot eliminate contention or buffer limits.
+Compare RDMA implementations against a working application, supported NICs, and the network behavior your team can monitor. RDMA changes how applications move data and interact with the host networking stack. It cannot eliminate contention or buffer limits.
 
 ## What to measure
 
@@ -36,13 +36,13 @@ An illustrative workload has 16 senders directed toward one 100 Gb/s receiver. I
 
 Record offered and delivered rates, completion p50 and p99, transfer failures, retry counters, host CPU and per-port queue observations. On a RoCE network, capture ECN markings and, if configured, pause duration by priority. A rise in pause time on another port can help explain collateral delay. On an iWARP network, check transport and NIC counters available to the actual offload implementation. Compare events on a shared time window and repeat the run after an unrelated flow changes.
 
-Include recovery under a planned link or path impairment on your own test fabric. Document what the application sees and whether its session or queue must be re-created. A completion-time win in a quiet isolated run is weak evidence for a shared service when the team cannot diagnose a stalled transfer. Use the [Cumulus RoCE guide](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/) for vendor-specific configuration and counter meanings, and [RFC 5040](https://www.rfc-editor.org/rfc/rfc5040) for the RDMAP protocol.
+Include recovery under a planned link or path impairment on your own test fabric. Document what the application sees and whether its session or queue must be re-created. A completion-time win in a quiet isolated run is weak evidence for a shared service when the team cannot diagnose a stalled transfer. Use the [Cumulus RoCE guide](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/) for vendor-specific configuration and counter meanings, and [RFC 5040](https://www.rfc-editor.org/rfc/rfc5040.html) for the RDMAP protocol.
 
-Collect measurements in both directions between representative hosts. A clean transmit path from one endpoint cannot explain poor completion times when the acknowledgement or return path crosses a different congested link.
+Collect measurements in both directions between representative hosts. A clean transmit path from one endpoint cannot explain poor completion times when the acknowledgment or return path crosses a different congested link.
 
 ## Sources
 
-- [IETF RFC 5040, RDMAP](https://www.rfc-editor.org/rfc/rfc5040)
+- [IETF RFC 5040, RDMAP](https://www.rfc-editor.org/rfc/rfc5040.html)
 - [Zhu et al., Congestion Control for Large-Scale RDMA Deployments, SIGCOMM](https://www.microsoft.com/en-us/research/publication/congestion-control-large-scale-rdma-deployments/)
 - [Mittal et al., Revisiting Network Support for RDMA, SIGCOMM](https://arxiv.org/abs/1806.08159)
 - [NVIDIA Cumulus Linux, RoCE modes](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/)

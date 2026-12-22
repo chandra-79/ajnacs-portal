@@ -11,7 +11,7 @@ derived: true
 
 A content site should deliver readable HTML, predictable navigation, accessible controls, and useful links before it asks the browser to run substantial application code. Astro's component and islands model is one way to achieve that. Next.js can also generate static routes, and a small dedicated generator can be appropriate when the content model is simple. The framework name alone does not determine performance.
 
-Astro generally renders components to HTML and lets a project opt selected framework components into client-side hydration. That boundary is useful for a page whose article is static but whose search or calculator is interactive. Ordinary script elements, integrations, and third-party code can still add JavaScript, so “zero JavaScript by default” is a starting behaviour rather than a guarantee about a finished site.
+Astro generally renders components to HTML and lets a project opt selected framework components into client-side hydration. That boundary is useful for a page whose article is static but whose search or calculator is interactive. Ordinary script elements, integrations, and third-party code can still add JavaScript, so “zero JavaScript by default” is a starting behavior rather than a guarantee about a finished site.
 
 This Ajna portal uses a dedicated static generator. The framework comparison here is a design exercise, not a claim that this portal was implemented in Astro or that it achieved a particular build-time benchmark.
 
@@ -27,7 +27,7 @@ Build one article page and one interactive feature in the shortlisted implementa
 
 Then inspect editorial maintenance. Can an author preview a draft without publishing it? Are dates, descriptions, and images validated? Does an internal link checker catch a renamed route? A framework with a convenient component model can still require substantial publishing tooling. Conversely, a lightweight generator may become expensive if the team must rebuild features it now needs.
 
-For frequently personalised application pages, evaluate server rendering, authentication, caching, and interactive state directly. Astro offers server-rendered options, and Next.js offers static export; neither should be rejected by a simplistic content-versus-application slogan. Select the supported path that matches the team's actual requirements and operating experience.
+For frequently personalized application pages, evaluate server rendering, authentication, caching, and interactive state directly. Astro offers server-rendered options, and Next.js offers static export; neither should be rejected by a simplistic content-versus-application slogan. Select the supported path that matches the team's actual requirements and operating experience.
 
 ## Keep the performance claim bounded
 

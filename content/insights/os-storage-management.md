@@ -8,7 +8,7 @@ seriesOrder: 12
 format: article
 ---
 
-Storage management is a core Linux administration skill that becomes critical when a filesystem fills up at 3am, when you need to expand a volume without downtime, or when you are provisioning a new server. Understanding the full stack — from block device to mounted filesystem — lets you make correct decisions quickly under pressure.
+Storage management is a core Linux administration skill that becomes critical when a filesystem fills up at 3am, when you need to expand a volume without downtime, or when you are provisioning a new server. Understanding the full stack (from block device to mounted filesystem) lets you make correct decisions quickly under pressure.
 
 ## What to measure
 
@@ -273,7 +273,7 @@ showmount -e server               # what a server is exporting
 nfsstat                           # NFS statistics
 ```
 
-Storage management decisions made under pressure — expanding a full volume, adding a new disk to a running system — go smoothly when you understand the stack from block device to mount point. LVM in particular is the tool that converts what would otherwise be a risky repartitioning operation into a straightforward online resize.
+Storage management decisions made under pressure (expanding a full volume, adding a new disk to a running system) go smoothly when you understand the stack from block device to mount point. LVM in particular is the tool that converts what would otherwise be a risky repartitioning operation into a straightforward online resize.
 
 ## Trace the application path back to its actual volume
 

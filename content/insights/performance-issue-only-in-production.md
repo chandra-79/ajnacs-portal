@@ -15,9 +15,9 @@ The patterns that produce this:
 
 **N+1 queries invisible in testing**: unit tests call a function once. Production calls it 200 times per request. The one extra query per object that was imperceptible in tests becomes 200 database round trips under real traffic.
 
-**Serialisation under concurrency**: an operation that completes in 50ms is fine in isolation. Under production concurrency, a lock or a serialised resource creates queuing. The p99 latency is 3 seconds and the median is still 60ms, so it doesn't show in averages.
+**Serialization under concurrency**: an operation that completes in 50ms is fine in isolation. Under production concurrency, a lock or a serialized resource creates queuing. The p99 latency is 3 seconds and the median is still 60ms, so it doesn't show in averages.
 
-The preventive discipline: performance test against production-scale data before first deployment, not just functionally correct test data. Include representative traffic patterns in performance scenarios — the distribution of request types and their temporal clustering — not just peak load. And monitor query execution plans in production, not just query response times.
+The preventive discipline: performance test against production-scale data before first deployment, not just functionally correct test data. Include representative traffic patterns in performance scenarios, the distribution of request types and their temporal clustering, not just peak load. And monitor query execution plans in production, not just query response times.
 
 An unverified scale assumption can be a design defect. Make the assumption explicit and test it under representative conditions.
 

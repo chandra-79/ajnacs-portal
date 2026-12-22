@@ -40,7 +40,7 @@ The [guide to SRE toil](/insights/sre-toil-reduction/) offers a way to examine t
 
 Do not turn the distinction into a status hierarchy between people who build and people who operate. The person handling the recurring failure may understand its conditions better than anyone writing the proposed fix. Their account is evidence the improvement needs.
 
-Automation also requires maintenance. A script can move work into exception handling, permissions, upgrades, and recovery when the script itself fails. A proposal that counts only the manual steps removed can overstate what has actually been saved.
+Automation also requires maintenance. A script can move work into exception handling, permissions, upgrades, and recovery when the script itself fails. A proposal that counts only the manual steps removed can overstate what has been saved.
 
 ## Make the quiet result visible
 
@@ -50,7 +50,7 @@ For example, a fictional restore rehearsal might show that the data could be rec
 
 Avoid measuring maintenance only by the number of tasks closed. A hundred tiny updates can coexist with one unresolved recovery gap. Count work when the count helps planning, but connect the report to the service or practice being preserved.
 
-Give recognition to the people who make future work easier: the person who retires a confusing option, clarifies an ownership boundary, or turns a fragile sequence into a repeatable procedure. These contributions may not have a dramatic before-and-after screenshot. They still change how reliably the organisation can act.
+Give recognition to the people who make future work easier: the person who retires a confusing option, clarifies an ownership boundary, or turns a fragile sequence into a repeatable procedure. These contributions may not have a dramatic before-and-after screenshot. They still change how reliably the organization can act.
 
 ## Choose one thing that has been coasting
 

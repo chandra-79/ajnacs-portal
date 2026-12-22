@@ -65,7 +65,7 @@ The reconciler is called on every relevant change, and is expected to be **idemp
 
 ## When an operator is overkill
 
-**You just need a ConfigMap with watch logic**: if the use case is "run a script when a ConfigMap changes", If the application needs one continuous watch, a supporting process with scoped permissions may be sufficient. Regular init containers must complete before the application starts.
+**You just need a ConfigMap with watch logic**: if the use case is "run a script when a ConfigMap changes", a small supporting process that watches it with scoped permissions may be sufficient. Regular init containers must complete before the application starts.
 
 **You want to wrap a Helm chart with some defaults**: Helm's values system and pre/post hooks cover most needs. An operator that creates Helm releases is usually unnecessary complexity.
 
@@ -83,7 +83,7 @@ The Helm operator mode is worth understanding: you define a CRD and point the op
 
 ## The CRD without an operator: validating admission webhooks
 
-Sometimes you want a custom resource type — for configuration management, for developer self-service APIs — without the full operator pattern. A CRD with a validating admission webhook (which validates resources on create/update) and a mutating webhook (which sets defaults) can serve this purpose.
+Sometimes you want a custom resource type (for configuration management, for developer self-service APIs) without the full operator pattern. A CRD with a validating admission webhook (which validates resources on create/update) and a mutating webhook (which sets defaults) can serve this purpose.
 
 This is appropriate when: the resource is primarily declarative (just stores configuration), lifecycle management is handled separately, and you want the Kubernetes API to be the interface (kubectl, GitOps workflows) but don't need continuous reconciliation.
 

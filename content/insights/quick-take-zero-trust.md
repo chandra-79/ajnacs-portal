@@ -37,7 +37,7 @@ Implementing zero trust requires changes to:
 
 A single product addresses one or two of these. Implementing zero trust requires architectural changes across all of them.
 
-The products that are useful: identity providers (Okta, Azure AD), network access control (BeyondCorp/Google IAP, Cloudflare Access), policy engines (OPA). Each plays a role. Together, with the right architecture, they approach zero trust. None of them do it alone.
+The products that are useful: identity providers (Okta, Microsoft Entra ID), network access control (BeyondCorp/Google IAP, Cloudflare Access), policy engines (OPA). Each plays a role. Together, with the right architecture, they approach zero trust. None of them do it alone.
 
 The vendor who tells you their product delivers zero trust is selling you a component, not the architecture. The architecture is the work.
 

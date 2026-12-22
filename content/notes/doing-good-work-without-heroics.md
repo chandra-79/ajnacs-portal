@@ -6,9 +6,9 @@ tags: ["Personal Practice", "Engineering Practice"]
 format: article
 ---
 
-An extraordinary effort can deserve gratitude. Someone stays to resolve a difficult incident, helps a colleague through an unexpected problem, or protects a delivery when a real emergency arrives. Recognising that contribution is reasonable.
+An extraordinary effort can deserve gratitude. Someone stays to resolve a difficult incident, helps a colleague through an unexpected problem, or protects a delivery when a real emergency arrives. Recognizing that contribution is reasonable.
 
-The difficulty begins when the organisation plans as if extraordinary effort were an ordinary input. The same person repeatedly rescues the release. The same team quietly absorbs the missing capacity. What looks like commitment from a distance may be a process depending on a fragile and unacknowledged condition.
+The difficulty begins when the organization plans as if extraordinary effort were an ordinary input. The same person repeatedly rescues the release. The same team quietly absorbs the missing capacity. What looks like commitment from a distance may be a process depending on a fragile and unacknowledged condition.
 
 Good work should be able to survive a normal week. That does not mean every week will be calm. It means the plan should not require someone to become exceptional on demand in order for routine obligations to be met.
 
@@ -36,7 +36,7 @@ Avoid assigning moral labels to working patterns. A person who leaves at an agre
 
 When one person knows the recovery path, the system's resilience includes that person's availability. Documentation can help, but a document nobody has followed is weak evidence that the capability has been shared.
 
-Use a safe rehearsal in which another authorised person follows the procedure. Observe where they need private knowledge, an undocumented permission, or an interpretation that only the original expert can provide. Improve those points and repeat the exercise at a proportionate interval.
+Use a safe rehearsal in which another authorized person follows the procedure. Observe where they need private knowledge, an undocumented permission, or an interpretation that only the original expert can provide. Improve those points and repeat the exercise at a proportionate interval.
 
 Do not expect a document to replace every form of expertise. Some situations require judgment and escalation. The procedure should identify that boundary and provide a reliable route to help. Shared capability includes knowing when to stop and who can take the next decision.
 
@@ -44,7 +44,7 @@ Do not expect a document to replace every form of expertise. Some situations req
 
 ## Give the plan an honest capacity
 
-A plan can contain more work than the team can perform without ever stating that fact. Estimates are compressed, dependencies are ignored, and every task is described as small. The deficit appears later as a series of urgent personal favours.
+A plan can contain more work than the team can perform without ever stating that fact. Estimates are compressed, dependencies are ignored, and every task is described as small. The deficit appears later as a series of urgent personal favors.
 
 Make the trade visible earlier. If the desired date and full scope cannot both fit, decide whether to reduce scope, move the date, add appropriate capacity, or change the approach. Adding people is not an instant solution when the work requires scarce context or coordination, so examine the actual constraint.
 
@@ -58,6 +58,6 @@ Choose a problem that has required extraordinary effort more than once. Write do
 
 Identify one change that would reduce the need for the same intervention. Assign an owner and a way to check whether the change worked. If the change requires capacity, put that capacity into the plan instead of assuming the rescuers will find another evening for it.
 
-Then recognise both the response and the repair. The accompanying diagram connects the emergency to the system condition and the next rehearsal. Its purpose is to move appreciation beyond the moment of rescue.
+Then recognize both the response and the repair. The accompanying diagram connects the emergency to the system condition and the next rehearsal. Its purpose is to move appreciation beyond the moment of rescue.
 
 There will still be difficult days. A dependable team does not eliminate every surprise. It makes fewer ordinary commitments depend on someone repeatedly exceeding ordinary limits, and it treats the ability to recover as shared work rather than a personal legend.

@@ -14,7 +14,7 @@
 <meta property="og:title" content="Reduce unused privilege without breaking service ownership">
 <meta property="og:description" content="Hypothetical engagement. Review workload grants and replace broad identity policies with tested service-specific access.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/architecture-audit/cloud-permission-audit/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-cloud-permission-audit.png?v=ff965883a5d1">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-cloud-permission-audit.png?v=794b46daf41a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The cloud permission audit maps services to owners, scopes actions to resources, tests expected grants and denials, and records exceptions with owners and expiry.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Reduce unused privilege without breaking service ownership">
 <meta name="twitter:description" content="Hypothetical engagement. Review workload grants and replace broad identity policies with tested service-specific access.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-cloud-permission-audit.png?v=ff965883a5d1">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-cloud-permission-audit.png?v=794b46daf41a">
 <meta name="twitter:image:alt" content="The cloud permission audit maps services to owners, scopes actions to resources, tests expected grants and denials, and records exceptions with owners and expiry.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reduce unused privilege without breaking service ownership","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Review workload grants and replace broad identity policies with tested service-specific access.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/cloud-permission-audit/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reduce unused privilege without breaking service ownership","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Review workload grants and replace broad identity policies with tested service-specific access.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/cloud-permission-audit/"}</script>
 </head>
 <body class="article-frame" data-topic="Architecture">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -90,7 +90,7 @@ d.setAttribute('data-theme',t);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/architecture-audit/">Architecture audit</a></nav>
       <h1 class="h1">Reduce unused privilege without breaking service ownership</h1>
       <p class="lede field-intro">Review workload grants and replace broad identity policies with tested service-specific access.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/cloud-permission-audit.png?v=326225bc5f73" alt="The cloud permission audit maps services to owners, scopes actions to resources, tests expected grants and denials, and records exceptions with owners and expiry." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/cloud-permission-audit.png?v=3abc25bfd629" alt="The cloud permission audit maps services to owners, scopes actions to resources, tests expected grants and denials, and records exceptions with owners and expiry." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#score-the-proposed-changes-with-an-authorization-matrix">Score the proposed changes with an authorization matrix</a></li><li><a href="#agree-on-how-far-the-evidence-extends">Agree on how far the evidence extends</a></li></ol>
@@ -113,11 +113,11 @@ d.setAttribute('data-theme',t);
       <div class="prose"><h2 id="situation-and-scope"><a class="h-anchor" href="#situation-and-scope" aria-hidden="true" tabindex="-1">#</a>Situation and scope</h2>
 <p>A platform migration left multiple workloads with a shared broad role. Review the identities of two non-interactive services. Acceptance requires every required workflow to pass with its new role and each exception to have a named owner, expiry and justification.</p>
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
-<p>Map identities to code owners and intended resource use. Use observed access as one input. Include recurring jobs, monthly reconciliation and recovery permissions that a short observation period might miss. For each candidate policy, test expected success and denial cases in a staging environment. Keep human recovery access separate from routine service access, with authorised operators and a documented review trail.</p>
+<p>Map identities to code owners and intended resource use. Use observed access as one input. Include recurring jobs, monthly reconciliation and recovery permissions that a short observation period might miss. For each candidate policy, test expected success and denial cases in a staging environment. Keep human recovery access separate from routine service access, with authorized operators and a documented review trail.</p>
 <h2 id="rollout-and-handover"><a class="h-anchor" href="#rollout-and-handover" aria-hidden="true" tabindex="-1">#</a>Rollout and handover</h2>
-<p>Switch one workload at a time, watch authorisation errors and compare task completion. Preserve a documented and time-bounded recovery option if critical operations fail. Have the owning team sign off on the test matrix and schedule a re-review after the next monthly job.</p>
+<p>Switch one workload at a time, watch authorization errors and compare task completion. Preserve a documented and time-bounded recovery option if critical operations fail. Have the owning team sign off on the test matrix and schedule a re-review after the next monthly job.</p>
 <h2 id="how-to-read-the-numbers"><a class="h-anchor" href="#how-to-read-the-numbers" aria-hidden="true" tabindex="-1">#</a>How to read the numbers</h2>
-<p>The grant count uses a consistent definition in both scenarios: one identity-action-resource entry after normalisation. The 48 checks cover only the listed workflows. A lower grant count is evidence of reduced scope in this simulation. Review effective inherited permissions and resource sensitivity separately.</p>
+<p>The grant count uses a consistent definition in both scenarios: one identity-action-resource entry after normalization. The 48 checks cover only the listed workflows. A lower grant count is evidence of reduced scope in this simulation. Review effective inherited permissions and resource sensitivity separately.</p>
 <h2 id="score-the-proposed-changes-with-an-authorization-matrix"><a class="h-anchor" href="#score-the-proposed-changes-with-an-authorization-matrix" aria-hidden="true" tabindex="-1">#</a>Score the proposed changes with an authorization matrix</h2>
 <p>Keep one row per workflow and include its principal, approved resource, expected action, and the context required for access. Mark scheduled or emergency operations explicitly. Use recent recorded activity to find candidate grants for review. Confirm applicability with the workload owner before removing permissions for an infrequently used process. AWS IAM Access Analyzer can generate a policy from supported CloudTrail activity, with limitations on how much action-level detail is available. Treat that output as one input to review. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html" rel="noopener" target="_blank">IAM Access Analyzer policy generation</a></p>
 <p>In authorized staging, test an approved action, removal of an obsolete action, a request scoped to an unrelated test resource, and expiry of approved emergency access. Verify both the expected decision and audit evidence. Review the resource policy, role trust and any applicable boundaries or organization-level restrictions for each tested principal. This helps prevent a policy edit from shifting trust in an unexpected way.</p>
@@ -215,7 +215,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

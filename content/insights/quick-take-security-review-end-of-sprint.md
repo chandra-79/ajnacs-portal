@@ -28,7 +28,7 @@ Security questions that belong at design time: What data does this feature acces
 
 When the end-of-sprint security review is finding significant issues, it is a signal of a security process gap earlier in the cycle. The review is finding design-stage problems at implementation time. The fix is not to speed up the review or make the reviewers more efficient. The fix is to move security input to where it is cheaper.
 
-The end-of-sprint review should be confirming what earlier controls already validated — not discovering problems for the first time.
+The end-of-sprint review should be confirming what earlier controls already validated, not discovering problems for the first time.
 
 ## Map security questions to the decision that can still change
 

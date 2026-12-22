@@ -8,7 +8,7 @@ seriesOrder: 20
 format: article
 ---
 
-Security hardening is not a one-time event. It is a posture — a set of decisions made deliberately, documented, and maintained. This lesson covers a baseline review to adapt to the distribution, workload, and threat model. More specialised controls (SELinux, AppArmor, audit framework) are covered in subsequent lessons.
+Security hardening is not a one-time event. It is a posture — a set of decisions made deliberately, documented, and maintained. This lesson covers a baseline review to adapt to the distribution, workload, and threat model. More specialized controls (SELinux, AppArmor, audit framework) are covered in subsequent lessons.
 
 ## Start with a Minimal Install
 
@@ -262,7 +262,7 @@ systemctl enable --now dnf-automatic-install.timer
 ## Lynis — comprehensive security audit tool
 apt install lynis
 sudo lynis audit system
-## Produces a score and prioritised list of findings
+## Produces a score and prioritized list of findings
 
 ## rkhunter — rootkit detection
 apt install rkhunter

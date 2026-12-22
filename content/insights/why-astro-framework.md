@@ -38,7 +38,7 @@ const blog = defineCollection({
 });
 ```
 
-The schema validation runs at build time. If I add a new post with a missing field or a wrong type, the build fails with a clear error message rather than silently producing a broken page. For a site with multiple content types — blog posts, thoughts, PhD notes, personal essays — this constraint is a feature, not a nuisance.
+The schema validation runs at build time. If I add a new post with a missing field or a wrong type, the build fails with a clear error message rather than silently producing a broken page. For a site with multiple content types (blog posts, thoughts, PhD notes, personal essays), this constraint is a feature, not a nuisance.
 
 The `getCollection` API is clean and composable:
 
@@ -67,7 +67,7 @@ This works for occasional interactive elements in an otherwise static post. An A
 
 ## State and Rendering Trade-offs
 
-The **component hydration model** is not what React developers expect. In React, state updates schedule rendering for affected components; reconciliation and memoisation determine which work is actually performed. In Astro, each island is isolated — islands do not automatically share framework state, and passing data between client-side components requires an explicit communication mechanism, such as a suitable shared store or browser events, or a redesign that removes unnecessary coupling.
+The **component hydration model** is not what React developers expect. In React, state updates schedule rendering for affected components; reconciliation and memoisation determine which work is performed. In Astro, each island is isolated — islands do not automatically share framework state, and passing data between client-side components requires an explicit communication mechanism, such as a suitable shared store or browser events, or a redesign that removes unnecessary coupling.
 
 For a simple editorial prototype, cross-component state may be limited. The dark mode toggle is a simple `localStorage` preference; the command palette is a self-contained widget; the copy-to-clipboard buttons are isolated. The island model fits cleanly. For dashboards, authenticated interfaces and complex form flows, prototype shared state, routing and authentication in the candidate frameworks. These requirements change the comparison; they do not automatically establish that one framework is the correct choice.
 
@@ -101,7 +101,7 @@ Astro can support a content-focused implementation, but a framework does not gua
 
 ## A hypothetical asset budget
 
-Consider two invented implementations of the same article. Both deliver 120 KiB of HTML and CSS, 180 KiB of optimised imagery, and 40 KiB of fonts. The first additionally sends 160 KiB of compressed JavaScript; the second sends 30 KiB for the required interactions. Total transferred assets in this simplified first-load model are 500 KiB and 370 KiB respectively. The chart compares those totals.
+Consider two invented implementations of the same article. Both deliver 120 KiB of HTML and CSS, 180 KiB of optimized imagery, and 40 KiB of fonts. The first additionally sends 160 KiB of compressed JavaScript; the second sends 30 KiB for the required interactions. Total transferred assets in this simplified first-load model are 500 KiB and 370 KiB respectively. The chart compares those totals.
 
 The difference is 130 KiB, or 26% of the first implementation's total. It is not an Astro-versus-Next.js benchmark and does not establish a corresponding load-time reduction. Cache state, compression, connection quality, execution cost, rendering work, and server response affect the user experience. The exercise illustrates why measuring the delivered page is more useful than attributing speed to a brand name.
 
@@ -111,7 +111,7 @@ Measure representative pages: a plain essay, a chart-heavy guide, a search resul
 
 A schema can require a title and a valid date, but it cannot decide whether a chart's numbers match the text or a source supports a claim. Add checks for duplicate slugs, missing image alternatives, broken internal destinations, unsupported publication states, and figures without methodology. Keep factual review as a distinct editorial responsibility.
 
-Scheduled publication introduces a clock and deployment policy. A page excluded at build time will not appear automatically merely because its date passes unless a rebuild or request-time mechanism runs. Define the timezone, trigger, retry behaviour, and monitoring. Confirm that drafts do not leak through search indexes, feeds, sitemap entries, or related-content cards.
+Scheduled publication introduces a clock and deployment policy. A page excluded at build time will not appear automatically merely because its date passes unless a rebuild or request-time mechanism runs. Define the timezone, trigger, retry behavior, and monitoring. Confirm that drafts do not leak through search indexes, feeds, sitemap entries, or related-content cards.
 
 Preview should render the same components and content rules as production, with an explicit way to view unpublished material. A preview that bypasses validation can hide defects until release. A preview that uses production credentials or indexes private drafts creates a different problem. Use isolated access and test the complete route from content edit to published URL.
 
@@ -119,7 +119,7 @@ Preview should render the same components and content rules as production, with 
 
 Make the article and ordinary links usable before client-side code runs. A copy-link control can enhance the page, but the canonical URL should remain available. Search can use a client index for a modest corpus, while larger or more dynamic collections may need a server-backed design. The choice should reflect index size, privacy, update frequency, and the expected query experience.
 
-For a chart, provide an accessible title, a text explanation, units, and a data table or equivalent values when exact comparison matters. An interactive tooltip alone is not sufficient for keyboard users or readers who cannot perceive the graphic. Client-side visualisation should add exploration, while the essential claim remains understandable without it.
+For a chart, provide an accessible title, a text explanation, units, and a data table or equivalent values when exact comparison matters. An interactive tooltip alone is not sufficient for keyboard users or readers who cannot perceive the graphic. Client-side visualization should add exploration, while the essential claim remains understandable without it.
 
 Shared state between islands is possible through deliberate mechanisms. The design question is whether those interactions belong in separate islands or in one coherent component. A theme preference, search dialog, and article chart may be independent. A multi-step authenticated workflow might benefit from a larger application boundary. Avoid forcing either architecture into a problem it does not simplify.
 

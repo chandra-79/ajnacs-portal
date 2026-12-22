@@ -56,7 +56,7 @@ A useful ownership record names the service owner, technical custodian, backup o
 
 ### Figure methodology
 
-Synthetic recovery exercise.15+35+20=70 minutes to usable service. Database restore time alone is 35 minutes. The example does not specify an RPO or establish a production recovery objective.
+Synthetic recovery exercise. 15+35+20 = 70 minutes to usable service. Database restore time alone is 35 minutes. The example does not specify an RPO or establish a production recovery objective.
 
 | Worked observation | minutes |
 | --- | ---: |

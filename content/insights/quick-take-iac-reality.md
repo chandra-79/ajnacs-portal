@@ -26,7 +26,7 @@ What it does not do:
 
 ## The operational gap
 
-Teams that adopt IaC and assume it handles infrastructure management are in for a surprise. They have reduced one category of operational pain (inconsistent provisioning), without automatically eliminating out-of-band drift and still have all of the other categories (configuration inside instances, monitoring, operational hygiene).
+Teams that adopt IaC and assume it handles infrastructure management are in for a surprise. They have reduced one category of operational pain (inconsistent provisioning), without eliminating out-of-band drift, and they still have all of the other categories (configuration inside instances, monitoring, operational hygiene).
 
 The more complete picture assigns desired state, execution and runtime verification to explicit owners. Immutable images, managed services and configuration-management tools can implement different parts of that design. The responsibilities remain necessary even when one product covers several of them or a particular tool category is unnecessary.
 

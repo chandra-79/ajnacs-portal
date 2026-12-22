@@ -14,7 +14,7 @@
 <meta property="og:title" content="RoCE vs iWARP: Choosing the Right RDMA Technology for Your Workload">
 <meta property="og:description" content="Both RoCE and iWARP provide RDMA over Ethernet, but they have different network requirements, loss behavior, and operational characteristics. Here&#39;s how to…">
 <meta property="og:url" content="https://ajnacs.com/insights/roce-vs-iwarp-networking/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/roce-vs-iwarp-networking.png?v=addd2134e7ad">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/roce-vs-iwarp-networking.png?v=8915a60cee5b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two RDMA paths have matched sender load. RoCEv2 illustrates ECN marking and receiver feedback, while iWARP illustrates a lost TCP packet and retransmission.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RoCE vs iWARP: Choosing the Right RDMA Technology for Your Workload">
 <meta name="twitter:description" content="Both RoCE and iWARP provide RDMA over Ethernet, but they have different network requirements, loss behavior, and operational characteristics. Here&#39;s how to…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/roce-vs-iwarp-networking.png?v=addd2134e7ad">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/roce-vs-iwarp-networking.png?v=8915a60cee5b">
 <meta name="twitter:image:alt" content="Two RDMA paths have matched sender load. RoCEv2 illustrates ECN marking and receiver feedback, while iWARP illustrates a lost TCP packet and retransmission.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RoCE vs iWARP: Choosing the Right RDMA Technology for Your Workload","description":"Both RoCE and iWARP provide RDMA over Ethernet, but they have different network requirements, loss behavior, and operational characteristics. Here's how to choose between them for AI training, HPC, and storage workloads.","datePublished":"2026-11-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/roce-vs-iwarp-networking/","image":"https://ajnacs.com/assets/og/articles/roce-vs-iwarp-networking.png?v=addd2134e7ad","keywords":"Systems, HPC, AI & MLOps","articleSection":"Systems Architecture","wordCount":661}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RoCE vs iWARP: Choosing the Right RDMA Technology for Your Workload","description":"Both RoCE and iWARP provide RDMA over Ethernet, but they have different network requirements, loss behavior, and operational characteristics. Here's how to choose between them for AI training, HPC, and storage workloads.","datePublished":"2026-11-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/roce-vs-iwarp-networking/","image":"https://ajnacs.com/assets/og/articles/roce-vs-iwarp-networking.png?v=8915a60cee5b","keywords":"Systems, HPC, AI & MLOps","articleSection":"Systems Architecture","wordCount":661}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Systems Architecture","item":"https://ajnacs.com/learn/systems-architecture/"},{"@type":"ListItem","position":4,"name":"RoCE vs iWARP: Choosing the Right RDMA Technology for Your Workload"}]}</script>
 </head>
 <body class="article-frame" data-topic="AI &amp; MLOps">
@@ -108,15 +108,15 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="roce-vs-iwarp-networking" src="/assets/covers/roce-vs-iwarp-networking.svg?v=f6d94872b25a" width="1280" height="720" alt="Two RDMA paths have matched sender load. RoCEv2 illustrates ECN marking and receiver feedback, while iWARP illustrates a lost TCP packet and retransmission." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="roce-vs-iwarp-networking" src="/assets/covers/roce-vs-iwarp-networking.svg?v=b3b9988b6c72" width="1280" height="720" alt="Two RDMA paths have matched sender load. RoCEv2 illustrates ECN marking and receiver feedback, while iWARP illustrates a lost TCP packet and retransmission." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#roce">RoCE</a></li><li><a href="#iwarp">iWARP</a></li><li><a href="#decision">Decision</a></li><li><a href="#make-congestion-the-subject-of-the-comparison">Make congestion the subject of the comparison</a></li><li><a href="#save-counters-that-explain-the-tail">Save counters that explain the tail</a></li><li><a href="#sources">Sources</a></li></ol>
 </nav></div>
     <div class="article-copy">
       <div class="prose">
-<p class="article-opening">Select an RDMA setup by validating application support and fabric behaviour under congestion.</p>
-<p>Compare RDMA implementations against a working application, supported NICs, and the network behaviour your team can monitor. RDMA changes how applications move data and interact with the host networking stack. It cannot eliminate contention or buffer limits.</p>
+<p class="article-opening">Select an RDMA setup by validating application support and fabric behavior under congestion.</p>
+<p>Compare RDMA implementations against a working application, supported NICs, and the network behavior your team can monitor. RDMA changes how applications move data and interact with the host networking stack. It cannot eliminate contention or buffer limits.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p>Replay comparable transfers with equal endpoints, payload distribution, queue depths and offered load. Measure p99 completion time under a controlled incast and report timeouts, retransmissions, CPU overhead and application impact. <strong>Illustrative measurement.</strong> The fictional profiles below produce 128 µs and 102 µs under one defined stress pattern.</p>
 <h2 id="roce"><a class="h-anchor" href="#roce" aria-hidden="true" tabindex="-1">#</a>RoCE</h2>
@@ -131,12 +131,12 @@ d.setAttribute('data-theme',t);
 <p>An illustrative workload has 16 senders directed toward one 100 Gb/s receiver. If each offers 10 Gb/s, the receiver link faces 160 Gb/s before headers and other traffic. The excess 60 Gb/s cannot be delivered at that rate. It must queue, be slowed upstream or be lost and recovered. The valuable test measures how quickly completion time stabilizes under sustained load and how much an unrelated transfer suffers during the burst.</p>
 <h2 id="save-counters-that-explain-the-tail"><a class="h-anchor" href="#save-counters-that-explain-the-tail" aria-hidden="true" tabindex="-1">#</a>Save counters that explain the tail</h2>
 <p>Record offered and delivered rates, completion p50 and p99, transfer failures, retry counters, host CPU and per-port queue observations. On a RoCE network, capture ECN markings and, if configured, pause duration by priority. A rise in pause time on another port can help explain collateral delay. On an iWARP network, check transport and NIC counters available to the actual offload implementation. Compare events on a shared time window and repeat the run after an unrelated flow changes.</p>
-<p>Include recovery under a planned link or path impairment on your own test fabric. Document what the application sees and whether its session or queue must be re-created. A completion-time win in a quiet isolated run is weak evidence for a shared service when the team cannot diagnose a stalled transfer. Use the <a href="https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/" rel="noopener" target="_blank">Cumulus RoCE guide</a> for vendor-specific configuration and counter meanings, and <a href="https://www.rfc-editor.org/rfc/rfc5040" rel="noopener" target="_blank">RFC 5040</a> for the RDMAP protocol.</p>
+<p>Include recovery under a planned link or path impairment on your own test fabric. Document what the application sees and whether its session or queue must be re-created. A completion-time win in a quiet isolated run is weak evidence for a shared service when the team cannot diagnose a stalled transfer. Use the <a href="https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/" rel="noopener" target="_blank">Cumulus RoCE guide</a> for vendor-specific configuration and counter meanings, and <a href="https://www.rfc-editor.org/rfc/rfc5040.html" rel="noopener" target="_blank">RFC 5040</a> for the RDMAP protocol.</p>
 <p class="depth-reading"><a href="/deep-dives/networks/allreduce-bandwidth-budget/">Level 4 · Compare collective communication with the right bandwidth metric</a></p>
-<p>Collect measurements in both directions between representative hosts. A clean transmit path from one endpoint cannot explain poor completion times when the acknowledgement or return path crosses a different congested link.</p>
+<p>Collect measurements in both directions between representative hosts. A clean transmit path from one endpoint cannot explain poor completion times when the acknowledgment or return path crosses a different congested link.</p>
 <h2 id="sources"><a class="h-anchor" href="#sources" aria-hidden="true" tabindex="-1">#</a>Sources</h2>
 <ul>
-<li><a href="https://www.rfc-editor.org/rfc/rfc5040" rel="noopener" target="_blank">IETF RFC 5040, RDMAP</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5040.html" rel="noopener" target="_blank">IETF RFC 5040, RDMAP</a></li>
 <li><a href="https://www.microsoft.com/en-us/research/publication/congestion-control-large-scale-rdma-deployments/" rel="noopener" target="_blank">Zhu et al., Congestion Control for Large-Scale RDMA Deployments, SIGCOMM</a></li>
 <li><a href="https://arxiv.org/abs/1806.08159" rel="noopener" target="_blank">Mittal et al., Revisiting Network Support for RDMA, SIGCOMM</a></li>
 <li><a href="https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/" rel="noopener" target="_blank">NVIDIA Cumulus Linux, RoCE modes</a></li>
@@ -176,7 +176,7 @@ d.setAttribute('data-theme',t);
   <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
   <ul>
     <li><a href="https://www.microsoft.com/en-us/research/publication/congestion-control-large-scale-rdma-deployments/" rel="noopener" target="_blank">Zhu et al. · Congestion Control for Large-Scale RDMA Deployments, SIGCOMM</a><span>ECN-driven congestion control and Ethernet data-centre measurements.</span></li>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc5040" rel="noopener" target="_blank">IETF RFC 5040 · Remote Direct Memory Access Protocol</a><span>iWARP remote memory operations.</span></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc5040.html" rel="noopener" target="_blank">IETF RFC 5040 · Remote Direct Memory Access Protocol</a><span>iWARP remote memory operations.</span></li>
   </ul>
 </aside>
 <nav class="series-box" aria-label="Study paths">
@@ -271,7 +271,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

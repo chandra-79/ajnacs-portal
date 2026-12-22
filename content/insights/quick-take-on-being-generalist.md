@@ -30,9 +30,9 @@ The generalist sees the whole request path.
 
 ## The honest assessment
 
-Generalists in the wrong environment — large organizations that have optimized for deep specialization — can feel undervalued because there is no clear home for them. The incentive structures are not built around breadth. This is a real career risk.
+Generalists in the wrong environment (large organizations that have optimized for deep specialization) can feel undervalued because there is no clear home for them. The incentive structures are not built around breadth. This is a real career risk.
 
-But the environments that value breadth — platform teams, architecture functions, technical leadership, startup engineering — can offer roles that make deliberate use of broad technical perspective.
+But the environments that value breadth (platform teams, architecture functions, technical leadership, startup engineering) can offer roles that make deliberate use of broad technical perspective.
 
 Both are valuable. Know which you are and find the context that values it.
 

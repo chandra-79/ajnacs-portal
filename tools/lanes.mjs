@@ -197,7 +197,7 @@ const tagWeights = {
     "Feature Flags": 6, Automation: 4, "Team Topologies": 4, "Service Mesh": 8
   },
   "cloud-finops": {
-    FinOps: 13, "Cost Optimisation": 12, "Cloud Architecture": 3, "Cloud Migration": 7, OCI: 8,
+    FinOps: 13, "Cost Optimization": 12, "Cloud Architecture": 3, "Cloud Migration": 7, OCI: 8,
     Certifications: 2, Sustainability: 6, Infrastructure: 2, Autoscaling: 2
   },
   "systems-architecture": {

@@ -1,29 +1,29 @@
 ---
 title: "On mentorship — what I got wrong for years"
-description: "Not malicious — inattentive. I gave advice generously, answered questions thoroughly, connected people to opportunities when I could."
+description: "I gave advice generously and thought that was mentoring. A better mentor showed me the difference by asking questions I couldn't answer."
 date: 2025-08-04
 tags: ["Mentorship", "Career", "Reflection"]
 format: article
-derived: true
+derived: false
 ---
 
 I was a bad mentor for a long time without knowing it.
 
-Not malicious — inattentive. I gave advice generously, answered questions thoroughly, connected people to opportunities when I could. By the visible metrics of mentorship, I was doing the right things. What I was actually doing was treating every conversation as a consulting engagement: identify the problem, provide the solution, move on.
+Not malicious — inattentive. I gave advice generously, answered questions thoroughly, connected people to opportunities when I could. By the visible metrics of mentorship, I was doing the right things. What I was doing was treating every conversation as a consulting engagement: identify the problem, provide the solution, move on.
 
 That's not mentorship. That's advice-giving from a position of experience.
 
 I understood the difference when I had a mentor who worked differently.
 
-What she did differently: she asked questions I didn't know the answers to. Not difficult technical questions — questions about what I actually wanted, what I was avoiding, what I was afraid of. She was less interested in helping me solve the problem I presented with than in helping me see the problem underneath it.
+What she did differently: she asked questions I didn't know the answers to. Not difficult technical questions — questions about what I wanted, what I was avoiding, what I was afraid of. She was less interested in helping me solve the problem I presented with than in helping me see the problem underneath it.
 
 The result was that the conversations changed me rather than just informing me. That's the distinction.
 
-The version of mentorship I was practising was efficient but shallow. I could generate useful advice at speed because I'd encountered similar situations before. The result was that people left conversations with better answers to the questions they'd asked. They rarely left with different questions.
+The version of mentorship I was practicing was efficient but shallow. I could generate useful advice at speed because I'd encountered similar situations before. The result was that people left conversations with better answers to the questions they'd asked. They rarely left with different questions.
 
 The other thing I got wrong: I mentored in my own image. When someone came to me with a career question, I implicitly evaluated their options against the path I'd taken and the things I valued. This is a hard bias to see from inside it. Someone who values security differently than I do, or who has family constraints I don't have, or who is optimizing for something I've never prioritized — they don't need my framework. They need their own framework, examined clearly.
 
-The version of mentorship I'm trying to practise now: fewer answers, more questions. Being genuinely curious about what the person wants, not what I would want in their position. Sitting with "I don't know" rather than filling the silence with analogies from my own experience.
+The version of mentorship I'm trying to practice now: fewer answers, more questions. Being genuinely curious about what the person wants, not what I would want in their position. Sitting with "I don't know" rather than filling the silence with analogies from my own experience.
 
 I'm still not good enough at it. But I know now what I'm trying to do.
 
@@ -31,7 +31,7 @@ I'm still not good enough at it. But I know now what I'm trying to do.
 
 Imagine someone asking whether to take on a lead role. The tempting response is to compare the salary, the title, and the learning opportunity. That comparison is useful after you know what the person is trying to decide. The same question could be about whether they still enjoy the work, whether they can manage another team's dependencies, or whether accepting would leave them with less time at home. None of those is settled by demonstrating that the job is a promotion. Asking what they would be sorry to give up may change the conversation more than describing the advantages of the role.
 
-A generous question gives the person a chance to surprise you. A question designed to lead them to the decision you already favour is advice with more steps. You can offer your perspective plainly if they want it. It helps to describe the conditions under which your own example made sense and let them decide whether those conditions apply. There is no requirement that they end up admiring the same things about the job that you do.
+A generous question gives the person a chance to surprise you. A question designed to lead them to the decision you already favor is advice with more steps. You can offer your perspective plainly if they want it. It helps to describe the conditions under which your own example made sense and let them decide whether those conditions apply. There is no requirement that they end up admiring the same things about the job that you do.
 
 ## Leave a decision in the right hands
 

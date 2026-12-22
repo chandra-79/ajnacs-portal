@@ -29,9 +29,9 @@ Some people learn best by seeing immediate visual results — a web page renders
 
 - Immediate visual feedback: JavaScript in the browser.
 - Data and logic feedback: Python in a Jupyter notebook.
-- System understanding: C or Rust, where the machine behaviour is closest to the surface.
+- System understanding: C or Rust, where the machine behavior is closest to the surface.
 
-**3. Where do the jobs you want actually use?**
+**3. Where do the jobs you want use?**
 
 Look at job postings for the roles you want, not for general software engineering. A cloud platform engineering role at a mid-size company will likely list Go, Python, and Terraform. A Java enterprise developer role will list Java, Spring Boot, and SQL. Align your first language to the ecosystem you want to enter.
 
@@ -67,19 +67,19 @@ Do not treat completion in that time as proof of mastery. A useful outcome is be
 
 ## A decision worksheet with evidence
 
-Record the target domain, required libraries, official beginner documentation, operating-system support, deployment destination, and someone who can answer questions. Give each entry an observation rather than a score invented from reputation. For example, “the organisation already deploys this runtime” is stronger evidence than “this language is enterprise-ready.” A nearby mentor can matter more than a small syntactic advantage.
+Record the target domain, required libraries, official beginner documentation, operating-system support, deployment destination, and someone who can answer questions. Give each entry an observation rather than a score invented from reputation. For example, “the organization already deploys this runtime” is stronger evidence than “this language is enterprise-ready.” A nearby mentor can matter more than a small syntactic advantage.
 
 Job-market claims need a place, role, and date. If employment is the goal, sample current descriptions for the actual location and level. Distinguish a required language from an optional skill, and count duplicate agency advertisements only once. Do not infer future employment from a global popularity ranking. The exercise should inform the ecosystem choice without promising a job.
 
 If your target is data work, Python is a strong option because many relevant tools expose Python interfaces. R, Julia, SQL, and other languages may be appropriate for particular analytical communities. If your target is browser applications, understanding JavaScript and browser APIs is useful even when a framework generates much of the code. WebAssembly and compiled-to-JavaScript languages exist, but they do not remove the need to understand the surrounding web platform.
 
-## Practise error handling early
+## Practice error handling early
 
 Once the success path works, change one input at a time. Remove the file, insert a blank field, supply a negative amount, and duplicate an identifier. Predict what the program should do before running it. This teaches a durable habit: a program's contract includes invalid and inconvenient inputs, not just the example in a tutorial.
 
 Keep a short error journal with the message, its cause, the smallest reproduction, and the verified fix. Do not copy private data or credentials into it. Repeated syntax errors often diminish with practice; repeated misunderstandings about mutation or types identify concepts to study. This is more useful feedback than comparing yourself with someone else's completed project.
 
-Use a source-control repository from the start, but keep the workflow small. Save a working change, describe the behaviour in the commit, and practise returning to the prior version. Learning how to preserve progress reduces the fear of experiments. It also makes it possible to compare the program before and after a change.
+Use a source-control repository from the start, but keep the workflow small. Save a working change, describe the behavior in the commit, and practice returning to the prior version. Learning how to preserve progress reduces the fear of experiments. It also makes it possible to compare the program before and after a change.
 
 ## Know when to stay and when to switch
 

@@ -8,7 +8,7 @@ format: article
 
 Observability has become a marketing term, which means it has also become a confused one. Vendors describe their log aggregation platform as an "observability solution." Teams install Prometheus and believe they have observability. Organizations ingest everything into a SIEM and think they have covered it.
 
-Logs, metrics, and traces are distinct data types that answer different questions. Using them interchangeably — or assuming that having all three in some form means the system is observable — leads to situations where an incident is happening, the three data sources all show data, and the team still cannot explain why.
+Logs, metrics, and traces are distinct data types that answer different questions. Using them interchangeably (or assuming that having all three in some form means the system is observable) leads to situations where an incident is happening, the three data sources all show data, and the team still cannot explain why.
 
 ## What each signal type answers
 
@@ -16,7 +16,7 @@ Logs, metrics, and traces are distinct data types that answer different question
 
 **Logs** answer *what happened*: structured records of discrete events — a request received, an exception thrown, a database query executed, a payment processed. Good logs have context (request ID, user ID, service name, environment) and tell you the sequence of events that led to an outcome. They are expensive to store at scale and slow to query across large volumes, but irreplaceable for root cause investigation.
 
-**Traces** answer *where time went* across a distributed request: how a single request moved through multiple services, how long each hop took, where errors originated. A trace connects a user request through frontend, API gateway, multiple microservices, and database calls into a single timeline. Without distributed tracing, a slow request in a microservices architecture is harder to diagnose from correlated timing evidence — you know latency increased, you can see logs from individual services, but you cannot see the full picture.
+**Traces** answer *where time went* across a distributed request: how a single request moved through multiple services, how long each hop took, where errors originated. A trace connects a user request through frontend, API gateway, multiple microservices, and database calls into a single timeline. Without distributed tracing, a slow request in a microservices architecture is hard to diagnose: you know latency increased, and you can see logs from individual services, but you cannot see the full picture.
 
 ## The common gaps
 
@@ -56,7 +56,7 @@ For each question, the system needs to have the right data, in a queryable form,
 
 OpenTelemetry has become the standard for instrumentation. The SDK covers traces, metrics, and logs with a vendor-neutral API. Instrumentation code is written once; the exporter configuration determines where the data goes (Jaeger, Honeycomb, Datadog, Azure Monitor, any OTLP-compatible backend).
 
-A vendor-neutral instrumentation path can reduce reinstrumentation work, while backend changes may still require query, dashboard, alert, attribute and feature migration. Validate the signals and workflows actually used.
+A vendor-neutral instrumentation path can reduce reinstrumentation work, while backend changes may still require query, dashboard, alert, attribute and feature migration. Validate the signals and workflows used.
 
 For new services, defaulting to OpenTelemetry instrumentation is a reasonable choice. For existing services with vendor-specific SDKs, the migration cost depends on how deeply embedded the vendor SDK is — evaluate incrementally rather than all at once.
 

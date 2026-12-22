@@ -204,7 +204,7 @@ tail -F /var/log/app.log | grep --color=always -E "ERROR|WARN|$"
 `xargs` constructs command arguments from input. Its default parsing is whitespace-oriented, not one arbitrary line per argument; use an appropriate delimiter for the data.
 
 ```bash
-## Inspect matching processes before choosing an authorised action
+## Inspect matching processes before choosing an authorized action
 pgrep -af "stale-worker"
 
 ## Inspect old files in a disposable exercise directory
@@ -217,7 +217,7 @@ cat servers.txt | xargs -I{} ssh {} "uptime"
 cat urls.txt | xargs -P 4 -I{} curl -s -o /dev/null -w "%{http_code} {}\n" {}
 ```
 
-These tools — grep, cut, sort, uniq, awk, sed, tr and xargs — provide useful building blocks for line-oriented data. Use a format-aware parser for structured records and check quoting, delimiters and failure behavior before trusting a pipeline. The examples assume reviewed local fixtures and authorized target lists, not arbitrary commands supplied by untrusted input.
+These tools (grep, cut, sort, uniq, awk, sed, tr and xargs) provide useful building blocks for line-oriented data. Use a format-aware parser for structured records and check quoting, delimiters and failure behavior before trusting a pipeline. The examples assume reviewed local fixtures and authorized target lists, not arbitrary commands supplied by untrusted input.
 
 ## Define the record format before building a pipeline
 

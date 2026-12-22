@@ -16,11 +16,11 @@ Finishing requires a judgment about sufficiency. That judgment should come from 
 
 A task becomes difficult to finish when its purpose keeps expanding. A short guide becomes a complete reference. A prototype becomes a product. A review becomes a redesign. Each expansion may sound useful, but together they can remove the original stopping point.
 
-Write what the intended reader or user should be able to do after receiving the work. Then identify the conditions that make that action safe and meaningful. A recovery guide should let an authorised operator recognise the relevant failure and follow a tested path. It does not need to teach the entire history of the platform.
+Write what the intended reader or user should be able to do after receiving the work. Then identify the conditions that make that action safe and meaningful. A recovery guide should let an authorized operator recognize the relevant failure and follow a tested path. It does not need to teach the entire history of the platform.
 
 A fictional training handout might need a working setup, one complete exercise, a troubleshooting section for expected problems, and a clear route for further study. Adding every advanced topic could make it less usable for the first session. More content is not automatically more help.
 
-Scope is not a defence against necessary work. If testing reveals that the guide omits a prerequisite, that gap belongs inside the task because the intended action depends on it. The useful distinction is between what enables the promised outcome and what extends the ambition beyond it.
+Scope is not a defense against necessary work. If testing reveals that the guide omits a prerequisite, that gap belongs inside the task because the intended action depends on it. The useful distinction is between what enables the promised outcome and what extends the ambition beyond it.
 
 ## Separate a defect from an enhancement
 

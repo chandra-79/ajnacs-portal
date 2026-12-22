@@ -18,7 +18,7 @@ The classic pyramid survives contact with Python services in modified form:
 
 **Service-level integration tests as the backbone.** For an API service whose main risks cross these boundaries, valuable tests can exercise a real route through real serialization, real validation, and a **real database** — because important failures can occur at the seams (ORM behavior, transaction boundaries, serializer edge cases), not in pure logic. Ephemeral Postgres or Redis can support representative integration tests when the environment permits them. SQLite is not behaviorally interchangeable with other databases; select the dependency according to the contract being tested. Choose the suite from the failure modes it must detect; test count and runtime alone do not establish effectiveness.
 
-**A thin end-to-end layer** — a handful of critical-journey smoke tests against a deployed environment, owned and run by the pipeline, not developers' laptops.
+**A thin end-to-end layer**: a handful of critical-journey smoke tests against a deployed environment, owned and run by the pipeline, not developers' laptops.
 
 The ratio to fight for is not a number but a property: *most tests should survive an internal refactor unchanged.* Tests coupled to implementation structure (asserting method call sequences on mocks) fail this property and generate the false-positive noise that erodes trust.
 
@@ -28,7 +28,7 @@ pytest fixtures are a dependency injection system, and like any DI system they r
 
 **Compose small fixtures; avoid mega-fixtures.** `db_session`, `user`, `authed_client` layered by dependency — not one `everything` fixture that sets up the world and makes every test pay for it.
 
-**Scope deliberately.** Expensive setup (containerized database, app instance) at `session` scope; *state* (transactions, created rows) at `function` scope with rollback or truncation between tests. The canonical pattern — session-scoped database container, function-scoped transaction rolled back after each test — can share expensive setup while isolating state, subject to transaction and concurrency constraints.
+**Scope deliberately.** Expensive setup (containerized database, app instance) at `session` scope; *state* (transactions, created rows) at `function` scope with rollback or truncation between tests. The canonical pattern (session-scoped database container, function-scoped transaction rolled back after each test) can share expensive setup while isolating state, subject to transaction and concurrency constraints.
 
 **conftest.py is a public API.** Fixtures defined there are invisible imports; document them, keep their scope understandable, and resist the drift where conftest becomes a 900-line attic. If a fixture is used by one module, it lives in that module.
 
@@ -38,19 +38,19 @@ pytest fixtures are a dependency injection system, and like any DI system they r
 
 Mocking is where Python suites go to die, because `unittest.mock` will happily let you patch anything and assert everything. The discipline that keeps tests honest:
 
-**Prefer replacing dependencies at explicit system boundaries** — the HTTP client wrapper, the payment gateway adapter, the clock, the queue producer. Avoid replacing so much behavior that the test only verifies its own setup; targeted doubles can still be useful when their limits are explicit.
+**Prefer replacing dependencies at explicit system boundaries**: the HTTP client wrapper, the payment gateway adapter, the clock, the queue producer. Avoid replacing so much behavior that the test only verifies its own setup; targeted doubles can still be useful when their limits are explicit.
 
 **Patch where it's *used*, not where it's defined** (`myapp.billing.stripe_client`, not `stripe.Client`) — the eternal `mock.patch` gotcha that produces tests that pass while mocking nothing.
 
 **Consider fakes for stateful behavior, with explicit fidelity limits:** an in-memory repository, a fake clock you can advance, `responses`/`respx` for HTTP. Fakes can support outcome assertions, while mocks can inspect interactions. Either can misrepresent the real dependency; test the contract and use interaction assertions only when the interaction is itself a requirement.
 
-**Give each mocked external contract an independent compatibility check** — a contract test against the sandbox API, an appropriately maintained provider contract check, with recorded responses used only for known behavior. Otherwise mocks quietly certify integrations that stopped being true in March.
+**Give each mocked external contract an independent compatibility check**: a contract test against the sandbox API, an appropriately maintained provider contract check, with recorded responses used only for known behavior. Otherwise mocks quietly certify integrations that stopped being true in March.
 
 ## The multipliers: parametrize, property-based, and typing
 
 `@pytest.mark.parametrize` is the cheapest coverage in Python — one test body, a table of cases, failure output that names the offending row. A parametrized table is useful when cases share the same behavior and assertions; keep different scenarios separate when that makes intent clearer.
 
-**Hypothesis** (property-based testing) is useful for the code where examples fail: parsers, serializers, anything with an invariant ("decode(encode(x)) == x", "total never negative", "output sorted"). Hypothesis generates adversarial inputs humans don't think of — empty strings, astral-plane Unicode, NaN, off-by-one boundaries — and *shrinks* failures to minimal reproductions. Property tests can find counterexamples within their generated domain; their effectiveness depends on the properties, strategies, and execution budget.
+**Hypothesis** (property-based testing) is useful for the code where examples fail: parsers, serializers, anything with an invariant ("decode(encode(x)) == x", "total never negative", "output sorted"). Hypothesis generates adversarial inputs humans don't think of (empty strings, astral-plane Unicode, NaN, off-by-one boundaries), and *shrinks* failures to minimal reproductions. Property tests can find counterexamples within their generated domain; their effectiveness depends on the properties, strategies, and execution budget.
 
 And the quiet one: **a strict type checker (mypy/pyright in CI) is part of the testing strategy.** A checker can catch some shape and nullability errors in checked code, but runtime inputs, Any, stubs, and logic still require appropriate tests. Use static checking and runtime tests as complementary evidence rather than treating either as a replacement for the other.
 

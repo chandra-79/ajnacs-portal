@@ -24,7 +24,7 @@ A prompt for a production system has components that should be designed delibera
 
 **Instruction**: the specific task for this invocation. What the model should do with the input.
 
-**Input** includes user data and retrieved content. Delimit it to make the request easier to interpret. Enforce access, tool authorisation and write validation in the application, because a model can still follow instructions in a supplied document.
+**Input** includes user data and retrieved content. Delimit it to make the request easier to interpret. Enforce access, tool authorization and write validation in the application, because a model can still follow instructions in a supplied document.
 
 **Output format specification**: if you need JSON, say you need JSON and specify the schema. If you need a list, say you need a list. The more specific you are about output format, the more consistent the output. For structured outputs, use a JSON schema and validate the response against it — don't assume the model produced valid JSON just because you asked for JSON.
 
@@ -83,7 +83,7 @@ Production prompt monitoring needs:
 
 **Latency and cost tracking**: log tokens in, tokens out, latency, and model version for every call. Set budgets. Anomalies in token usage often indicate prompt injection attempts or input distribution shift.
 
-**Failure categorisation**: distinguish between different failure modes — format failures (output wasn't parseable), content failures (output was parseable but semantically wrong), refusals (model declined the task), and rate limit errors. Each requires different handling.
+**Failure categorization**: distinguish between different failure modes — format failures (output wasn't parseable), content failures (output was parseable but semantically wrong), refusals (model declined the task), and rate limit errors. Each requires different handling.
 
 **Model version pinning**: if you're using an API, pin to a specific model version. A model update can change behavior in ways that weren't caught in testing. Know when the model you're using is being deprecated and plan migrations deliberately rather than accepting automatic upgrades.
 
@@ -91,7 +91,7 @@ Production prompt monitoring needs:
 
 Prompts are software. They should be version-controlled, reviewed, tested before deployment, and associated with the deployment that uses them.
 
-In practice: store prompts in version control, reference them by a version identifier in your application, and deploy prompt changes through the same pipeline as code changes. An A/B testing framework for prompts — routing a percentage of production traffic to the new prompt before full rollout — is worth the investment for prompts that handle high-value or high-risk tasks.
+In practice: store prompts in version control, reference them by a version identifier in your application, and deploy prompt changes through the same pipeline as code changes. An A/B testing framework for prompts (routing a percentage of production traffic to the new prompt before full rollout) is worth the investment for prompts that handle high-value or high-risk tasks.
 
 *Building a production AI system and working through the reliability problems? [Happy to compare approaches.](/contact/)*
 
@@ -117,7 +117,7 @@ A response schema checks completed outputs for required fields and types on supp
 
 ## Roll forward or back as a complete unit
 
-Start a shadow comparison on eligible, approved traffic and keep the existing system as the sole writer while the candidate records decisions. Compare disagreement rates by slice and review the high-impact disagreements before a live test. A paired live test can tell you about customer-facing outcomes that shadow traffic cannot, such as whether many internally valid urgency changes overwhelm a particular support queue. Choose the unit of assignment to avoid switching behavior partway through one case, and record which assignment the customer actually received if a fallback ran.
+Start a shadow comparison on eligible, approved traffic and keep the existing system as the sole writer while the candidate records decisions. Compare disagreement rates by slice and review the high-impact disagreements before a live test. A paired live test can tell you about customer-facing outcomes that shadow traffic cannot, such as whether many internally valid urgency changes overwhelm a particular support queue. Choose the unit of assignment to avoid switching behavior partway through one case, and record which assignment the customer received if a fallback ran.
 
 Use a small canary with predefined abort conditions. A dashboard can display response validity, abstention, the rate of verified serious errors, reviewer minutes per hundred messages, and p95 service time. Give every rate a denominator, including attempted messages that timed out. Treat verification delays explicitly. A day with newly launched traffic and no completed audits has an unknown verified error rate. During rollback, restore compatible versions of the renderer and downstream parser together. Keep the review queue available so in-flight items can be reconciled with the policy that applied when their decision was made.
 

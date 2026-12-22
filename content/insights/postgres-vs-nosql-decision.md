@@ -41,7 +41,7 @@ The single most important input is how the data will be accessed: what queries w
 
 A common reason teams choose NoSQL early: concern that PostgreSQL won't scale. PostgreSQL's practical scale ceiling — with appropriate hardware, connection pooling (PgBouncer), read replicas, and well-indexed queries — is substantially higher than most applications require.
 
-Applications that need to scale beyond this exist; they are not the common case. Starting with PostgreSQL and migrating when the limits are actually reached is less risky than starting with a NoSQL database and discovering that the relational guarantees you eventually need require a migration back.
+Applications that need to scale beyond this exist; they are not the common case. Starting with PostgreSQL and migrating when the limits are reached is less risky than starting with a NoSQL database and discovering that the relational guarantees you eventually need require a migration back.
 
 ## The operational experience factor
 
@@ -99,7 +99,7 @@ Conclude with a written decision and a revisit trigger: a measured latency limit
 
 ### Figure methodology
 
-Synthetic ten-tenant workload: nine tenants ×50 requests/second plus one ×550 =1,000. Mean per tenant is 100; largest tenant is 55% of traffic and 5.5× the mean. These are logical tenant loads, not database partition limits or benchmark results.
+Synthetic ten-tenant workload: nine tenants × 50 requests/second plus one × 550 = 1,000. Mean per tenant is 100; largest tenant is 55% of traffic and 5.5 × the mean. These are logical tenant loads, not database partition limits or benchmark results.
 
 | Worked observation | requests per second |
 | --- | ---: |

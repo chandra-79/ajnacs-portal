@@ -8,7 +8,7 @@ seriesOrder: 3
 format: article
 ---
 
-Container networking is the source of a disproportionate fraction of production incidents. Containers cannot reach each other, external traffic cannot reach a container, DNS resolution fails inside the container, or a connection that works on localhost fails in a deployed environment. These failures are diagnosable once you understand how the network is actually constructed.
+Container networking is the source of a disproportionate fraction of production incidents. Containers cannot reach each other, external traffic cannot reach a container, DNS resolution fails inside the container, or a connection that works on localhost fails in a deployed environment. These failures are diagnosable once you understand how the network is constructed.
 
 ## What to measure
 
@@ -93,7 +93,7 @@ In Kubernetes, the kube-dns or CoreDNS service handles DNS for all pods. Pods ar
 
 A bridge network works on one host. Containers on different hosts need a routable path between those hosts. Overlay encapsulation and direct routing are different ways to provide it.
 
-Docker Swarm uses overlay networks natively. Kubernetes uses a CNI (Container Network Interface) plugin — Flannel, Calico, Cilium, or WeaveNet — to implement overlay networking across nodes.
+Docker Swarm uses overlay networks natively. Kubernetes uses a CNI (Container Network Interface) plugin (Flannel, Calico or Cilium, for example) to connect pods across nodes, using an overlay or direct routing.
 
 All overlay implementations face the same challenge: they must route traffic between containers on different hosts, which have different physical network addresses. The approaches differ:
 
@@ -140,7 +140,7 @@ The most common root causes of container networking failures:
 
 ## Draw the path from the caller's point of view
 
-Start with which process is making the request. A developer's browser, a reverse proxy container, and an application container each see a different loopback address. Write down the name the caller passes to its resolver and the socket address the server actually listens on. Record any address or port translation in between. This makes a request from the same context as the failing application more useful than a successful request from a host terminal. [Docker Engine networking overview](https://docs.docker.com/engine/network/)
+Start with which process is making the request. A developer's browser, a reverse proxy container, and an application container each see a different loopback address. Write down the name the caller passes to its resolver and the socket address the server listens on. Record any address or port translation in between. This makes a request from the same context as the failing application more useful than a successful request from a host terminal. [Docker Engine networking overview](https://docs.docker.com/engine/network/)
 
 In an illustrative single-host setup, the API listens on TCP 3000, joins an isolated bridge with a worker, and publishes its HTTP service as host port 8080 for local testing. The readme can document three separately testable paths.
 
@@ -162,7 +162,7 @@ Suppose 19 of 20 fresh connections return the expected body in 80 ms and one tim
 
 ## Collect a small matrix before changing the network
 
-For a test environment with one API and a controlled payload generator, use a known successful small response and a larger response with the same application behavior. Keep the image digest, client timeout, connection reuse, and request concurrency fixed across cells. Test from the same host, then from a second host on a documented permitted path. If a proxy is part of the route, record the proxy path as its own cell. Start with serial requests and repeat at the concurrency that actually produces the symptom.
+For a test environment with one API and a controlled payload generator, use a known successful small response and a larger response with the same application behavior. Keep the image digest, client timeout, connection reuse, and request concurrency fixed across cells. Test from the same host, then from a second host on a documented permitted path. If a proxy is part of the route, record the proxy path as its own cell. Start with serial requests and repeat at the concurrency that produces the symptom.
 
 A larger response failing only on the cross-host path suggests checking encapsulation and path MTU alongside application response limits and proxy timeouts. A slower request across all cells as concurrency rises suggests a shared bottleneck worth checking separately. Compare the full response body size and status at each hop before interpreting packet retransmission as the root cause. Use aggregates or debug logs cleared for collection. Raw captures can expose payloads and identifiers, so record only the minimum approved diagnostic evidence.
 
@@ -170,6 +170,6 @@ For an illustrative result, record 40 identical requests per cell, exact success
 
 ## Record where naming ends and routing starts
 
-Treat DNS output as an observed input to the connection, especially when multiple addresses are returned. Take a read of the resolved addresses from the caller's network context and note whether failures prefer one address family. An application can use cached answers after a manual resolution succeeds. Compare logs at a common timestamp and verify the resolver path the workload actually uses. On a user-defined Docker network the embedded resolver handles container naming and forwards external lookups. [Docker Engine networking overview](https://docs.docker.com/engine/network/)
+Treat DNS output as an observed input to the connection, especially when multiple addresses are returned. Take a read of the resolved addresses from the caller's network context and note whether failures prefer one address family. An application can use cached answers after a manual resolution succeeds. Compare logs at a common timestamp and verify the resolver path the workload uses. On a user-defined Docker network the embedded resolver handles container naming and forwards external lookups. [Docker Engine networking overview](https://docs.docker.com/engine/network/)
 
 For an operational handoff, include the caller, expected and actual destination, protocol, deployed versions, last known working change, and first unsuccessful test. Do not reset every networking rule during diagnosis. A narrow, documented rollback of the last relevant configuration change gives a better comparison and preserves evidence about unrelated paths. Attach an example of one failed and one successful request with sensitive fields removed. An engineer taking over should be able to reproduce the two paths from that record and know what result would invalidate the current diagnosis.

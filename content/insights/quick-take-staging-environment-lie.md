@@ -8,7 +8,7 @@ format: article
 
 The staging environment was an accurate replica of production when it was set up. That was the last time it was an accurate replica.
 
-Since then: a production schema migration was applied under urgency and never backported to staging. A configuration change was made in production after an incident and propagated to staging three weeks later — or not at all. The staging database snapshot is from last quarter. The third-party integrations in staging point to vendor sandboxes whose behavior has diverged from production.
+Since then: a production schema migration was applied under urgency and never backported to staging. A configuration change was made in production after an incident and propagated to staging three weeks later, or not at all. The staging database snapshot is from last quarter. The third-party integrations in staging point to vendor sandboxes whose behavior has diverged from production.
 
 Staging is not lying to you in the dramatic sense. It is drifting from reality through a hundred small neglected synchronizations.
 

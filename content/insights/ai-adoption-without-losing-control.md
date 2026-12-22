@@ -37,13 +37,13 @@ Before your team ships any AI-integrated feature, walk through this:
 
 Governance without enablement is just friction. Pair the checklist with a three-layer training model:
 
-**Leadership layer** — 2-hour briefing on AI capabilities, limitations, risk categories, and what questions to ask before approving AI projects.
+**Leadership layer**: 2-hour briefing on AI capabilities, limitations, risk categories, and what questions to ask before approving AI projects.
 
-**Practitioner layer** — Hands-on workshops for engineers and product managers: prompt engineering, tool evaluation, API integration patterns, and responsible use.
+**Practitioner layer**: Hands-on workshops for engineers and product managers: prompt engineering, tool evaluation, API integration patterns, and responsible use.
 
-**Team layer** — Embedded AI champions per squad who own the team's approved toolchain, run internal demos, and act as the first escalation point for governance questions.
+**Team layer**: Embedded AI champions per squad who own the team's approved toolchain, run internal demos, and act as the first escalation point for governance questions.
 
-This is how you scale AI adoption without a central team becoming a bottleneck — or a liability.
+This is how you scale AI adoption without a central team becoming a bottleneck, or a liability.
 
 ## A proposed rollout sequence
 

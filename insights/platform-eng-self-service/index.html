@@ -14,7 +14,7 @@
 <meta property="og:title" content="Self-Service Infrastructure: How to Build It Without Losing Operational Control">
 <meta property="og:description" content="Scaffolding tools, infrastructure templates, self-service portals, and the approval workflows that give developers autonomy without turning the platform in…">
 <meta property="og:url" content="https://ajnacs.com/insights/platform-eng-self-service/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/platform-eng-self-service.png?v=5f585660193d">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/platform-eng-self-service.png?v=beefc6f72dbc">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An approved infrastructure template provisions standard requests and routes exceptions through human review before the resource is ready.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Self-Service Infrastructure: How to Build It Without Losing Operational Control">
 <meta name="twitter:description" content="Scaffolding tools, infrastructure templates, self-service portals, and the approval workflows that give developers autonomy without turning the platform in…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/platform-eng-self-service.png?v=5f585660193d">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/platform-eng-self-service.png?v=beefc6f72dbc">
 <meta name="twitter:image:alt" content="An approved infrastructure template provisions standard requests and routes exceptions through human review before the resource is ready.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Self-Service Infrastructure: How to Build It Without Losing Operational Control","description":"Scaffolding tools, infrastructure templates, self-service portals, and the approval workflows that give developers autonomy without turning the platform into a liability.","datePublished":"2026-05-07","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/platform-eng-self-service/","image":"https://ajnacs.com/assets/og/articles/platform-eng-self-service.png?v=5f585660193d","keywords":"Engineering Leadership, DevSecOps, Fundamentals","articleSection":"Platform & Delivery","wordCount":1524}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Self-Service Infrastructure: How to Build It Without Losing Operational Control","description":"Scaffolding tools, infrastructure templates, self-service portals, and the approval workflows that give developers autonomy without turning the platform into a liability.","datePublished":"2026-05-07","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/platform-eng-self-service/","image":"https://ajnacs.com/assets/og/articles/platform-eng-self-service.png?v=beefc6f72dbc","keywords":"Engineering Leadership, DevSecOps, Fundamentals","articleSection":"Platform & Delivery","wordCount":1524}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Platform & Delivery","item":"https://ajnacs.com/learn/platform-delivery/"},{"@type":"ListItem","position":4,"name":"Self-Service Infrastructure: How to Build It Without Losing Operational Control"}]}</script>
 </head>
 <body class="article-frame" data-topic="Engineering Leadership">
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Engineering Leadership"><img data-article-art="platform-eng-self-service" src="/assets/covers/platform-eng-self-service.svg?v=4a68ba9cd6a8" width="1280" height="720" alt="An approved infrastructure template provisions standard requests and routes exceptions through human review before the resource is ready." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Engineering Leadership"><img data-article-art="platform-eng-self-service" src="/assets/covers/platform-eng-self-service.svg?v=b0d0bd261634" width="1280" height="720" alt="An approved infrastructure template provisions standard requests and routes exceptions through human review before the resource is ready." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#what-self-service-infrastructure-looks-like-in-practice">What Self-Service Infrastructure Looks Like in Practice</a></li><li><a href="#infrastructure-templates-the-technical-foundation">Infrastructure Templates: The Technical Foundation</a></li><li><a href="#scaffolding-new-services">Scaffolding New Services</a></li><li><a href="#approval-workflows-when-to-require-human-judgment">Approval Workflows: When to Require Human Judgment</a></li><li><a href="#measuring-self-service-adoption">Measuring Self-Service Adoption</a></li><li><a href="#give-a-request-a-durable-lifecycle">Give a request a durable lifecycle</a></li><li><a href="#prove-that-provisioned-means-usable">Prove that provisioned means usable</a></li><li><a href="#measure-where-the-work-went">Measure where the work went</a></li><li><a href="#design-for-the-lifecycle-after-creation">Design for the lifecycle after creation</a></li></ol>
@@ -144,7 +144,7 @@ platform db create \
 ## # Your database is ready. Connection details available via:
 ## platform secret get billing-service/db-connection-string
 </code></pre>
-<p>Behind that command: the platform applies a Terraform module that provisions the database with the organisation&#39;s standard configuration — encryption at rest, automated backups, the correct network policies, monitoring setup, and secrets stored in the approved secrets manager. The developer gets a working database; the platform team gets consistent, policy-compliant infrastructure.</p>
+<p>Behind that command: the platform applies a Terraform module that provisions the database with the organization&#39;s standard configuration — encryption at rest, automated backups, the correct network policies, monitoring setup, and secrets stored in the approved secrets manager. The developer gets a working database; the platform team gets consistent, policy-compliant infrastructure.</p>
 <h2 id="infrastructure-templates-the-technical-foundation"><a class="h-anchor" href="#infrastructure-templates-the-technical-foundation" aria-hidden="true" tabindex="-1">#</a>Infrastructure Templates: The Technical Foundation</h2>
 <p>Terraform modules and Helm charts are the building blocks of self-service infrastructure. Each template encodes one approved pattern:</p>
 <pre><code class="language-hcl">## modules/postgresql/main.tf — approved PostgreSQL pattern
@@ -285,7 +285,7 @@ approval-sla: 4 hours   # platform commitment to review time
 
 
 
-      <section class="lane-reading" data-lane-continuation="platform-delivery" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#237a75"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/platform-eng-observability/"><strong>Platform Observability: Building the Visibility Layer Every Application Team Gets Automatically</strong><span class="lane-reading-reason">Make visibility a default property of every team’s deployments.</span><span class="lane-reading-meta">7 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/multipass-local-vm-development/"><strong>Multipass for Reproducible Ubuntu Development Labs</strong><span class="lane-reading-reason">Validate bootstrap scripts and service behaviour in disposable Ubuntu VMs, with explicit limits on what local tests establish.</span></a></li><li><a data-lane-related href="/insights/platform-engineering-idp-2026/"><strong>Platform Onboarding: Measure the Path to a First Deployment</strong><span class="lane-reading-reason">Pilot a self-service path, measure time to a first qualifying deployment, and track completion, controls, and support effort.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/platform-delivery/">All Platform &amp; Delivery articles</a></section>
+      <section class="lane-reading" data-lane-continuation="platform-delivery" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#237a75"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/platform-eng-observability/"><strong>Platform Observability: Building the Visibility Layer Every Application Team Gets Automatically</strong><span class="lane-reading-reason">Make visibility a default property of every team’s deployments.</span><span class="lane-reading-meta">7 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/multipass-local-vm-development/"><strong>Multipass for Reproducible Ubuntu Development Labs</strong><span class="lane-reading-reason">Validate bootstrap scripts and service behavior in disposable Ubuntu VMs, with explicit limits on what local tests establish.</span></a></li><li><a data-lane-related href="/insights/platform-engineering-idp-2026/"><strong>Platform Onboarding: Measure the Path to a First Deployment</strong><span class="lane-reading-reason">Pilot a self-service path, measure time to a first qualifying deployment, and track completion, controls, and support effort.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/platform-delivery/">All Platform &amp; Delivery articles</a></section>
       <footer class="article-foot">
         <div class="row" style="gap:.4rem">
           <a class="chip" href="/topics/engineering-leadership/">Engineering Leadership</a><a class="chip" href="/topics/devsecops/">DevSecOps</a><a class="chip" href="/topics/fundamentals/">Fundamentals</a>
@@ -379,7 +379,7 @@ approval-sla: 4 hours   # platform commitment to review time
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

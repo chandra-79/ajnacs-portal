@@ -26,11 +26,11 @@ These are contract management questions as much as technical ones. Answer them b
 
 ## Check a consumer, not just the schema
 
-Imagine a fictional shipping API with six supported clients. An added status value is accepted by four clients, while two exhaustive switches reject it. The server considers the field additive, but the supported consumer behaviour reveals a compatibility problem. Four of six passing clients is about 66.7% test coverage of successful upgrades, not a safe partial deployment strategy.
+Imagine a fictional shipping API with six supported clients. An added status value is accepted by four clients, while two exhaustive switches reject it. The server considers the field additive, but the supported consumer behavior reveals a compatibility problem. Four of six passing clients is about 66.7% test coverage of successful upgrades, not a safe partial deployment strategy.
 
-Reproduce the case with recorded synthetic responses. Test an unknown enum, an omitted optional field, an additional object property, and an error response. Determine which behaviours are actually part of the compatibility promise. Keep those tests beside the published contract so the next change is evaluated against evidence rather than intuition.
+Reproduce the case with recorded synthetic responses. Test an unknown enum, an omitted optional field, an additional object property, and an error response. Determine which behaviors are part of the compatibility promise. Keep those tests beside the published contract so the next change is evaluated against evidence rather than intuition.
 
-Document how a client selects a version and what happens when it omits the selector. A stable default is a support decision; “latest” can silently change behaviour for consumers that did not deploy anything. Check gateway, cache, and webhook behaviour as well as the application handler.
+Document how a client selects a version and what happens when it omits the selector. A stable default is a support decision; “latest” can silently change behavior for consumers that did not deploy anything. Check gateway, cache, and webhook behavior as well as the application handler.
 
 Before announcing retirement, maintain an inventory of owners and migration evidence. Use the relevant operating cycle: a monthly reconciliation client may not appear in a one-day traffic sample. Set a support contact and a procedure for unresolved integrations. A sunset date is useful when it coordinates work; it is dangerous when treated as proof that the work has already happened.
 

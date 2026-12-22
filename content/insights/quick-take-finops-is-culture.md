@@ -27,7 +27,7 @@ A team that is measured only on feature delivery speed will optimize for feature
 
 ## The organizational levers
 
-**Showback/chargeback.** Teams that can see their cloud cost — attributed to their work — develop cost intuition over time. Teams that cannot see it have no feedback loop.
+**Showback/chargeback.** Teams that can see their cloud cost (attributed to their work) develop cost intuition over time. Teams that cannot see it have no feedback loop.
 
 **Cost as a definition-of-done criterion.** If a feature story does not include an infrastructure cost estimate, and if the cost is not reviewed in the completion check, cost is not part of how the team defines done.
 

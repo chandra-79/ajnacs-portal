@@ -1,10 +1,10 @@
 ---
 title: "Monitoring tells you something is wrong. Observability tells you why."
-description: "Monitoring tells you something is wrong. Observability tells you why."
+description: "A dashboard can show that checkout is slow. Finding out which users, which path and why takes a different kind of telemetry."
 date: 2029-02-16
 tags: ["Observability", "Engineering Leadership", "Cloud Architecture"]
 format: note
-derived: true
+derived: false
 ---
 
 Monitoring tells you something is wrong. Observability tells you why.
@@ -19,7 +19,7 @@ The difference matters most when:
 - The failure is in a dependency you don't own
 - The system is behaving unexpectedly but no alerts fired
 
-Investing in observability — structured logs, distributed tracing, carefully selected metric dimensions and correlated event context — pays back every time something goes wrong in a way nobody predicted.
+Investing in observability (structured logs, distributed tracing, carefully selected metric dimensions and correlated event context) pays back every time something goes wrong in a way nobody predicted.
 
 Which is every interesting production incident.
 

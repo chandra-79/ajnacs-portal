@@ -1,29 +1,29 @@
 ---
 title: "On Conferences: What's Worth It and What Isn't"
-description: "I have attended a lot of technology conferences. KubeCon, AWS re:Invent, Google Cloud Next, a number of smaller specialist events."
+description: "I have attended a lot of technology conferences, from KubeCon and re:Invent to small specialist events. What made some worth the trip."
 date: 2025-06-10
 tags: ["Personal", "Career", "Community"]
 format: article
-derived: true
+derived: false
 ---
 
 I have attended a lot of technology conferences. KubeCon, AWS re:Invent, Google Cloud Next, a number of smaller specialist events. The pattern I've noticed is that the value of a conference correlates weakly with its size and strongly with the people you are already going to talk to when you arrive.
 
 For me, most of the value is between sessions.
 
-This is not a criticism of conference talks. Some are excellent, and the best ones — a genuine practitioner sharing hard-won lessons from a production environment, a researcher presenting findings that challenge a common assumption — are worth the time. But the median conference talk is a polished version of information you could have found in a blog post.
+This is not a criticism of conference talks. Some are excellent, and the best ones (a genuine practitioner sharing hard-won lessons from a production environment, a researcher presenting findings that challenge a common assumption) are worth the time. But the median conference talk is a polished version of information you could have found in a blog post.
 
-The large conference sessions at the major events are often marketing. The vendor-sponsored talks are marketing by definition. Even the community talks are optimized for the format: 40 minutes, a narrative arc, memorable takeaways — which is a format that rewards certain kinds of knowledge (lessons learned, opinions, frameworks) and underserves others (nuance, ambiguity, genuine uncertainty).
+The large conference sessions at the major events are often marketing. The vendor-sponsored talks are marketing by definition. Even the community talks are optimized for the format: 40 minutes, a narrative arc, memorable takeaways, which is a format that rewards certain kinds of knowledge (lessons learned, opinions, frameworks) and underserves others (nuance, ambiguity, genuine uncertainty).
 
-What is actually valuable at conferences:
+What is valuable at conferences:
 
 The hallway conversations. The person you end up talking to after a session, or at lunch, who is working on a problem adjacent to yours. These conversations are unstructured, honest, and often produce more insight than the sessions because neither party is presenting — both are thinking aloud.
 
-The people you already know. A conference is a time-boxed excuse to have in-person conversations with people you have been in professional contact with remotely. The investment in those relationships — which compounds over years — is worth the trip cost.
+The people you already know. A conference is a time-boxed excuse to have in-person conversations with people you have been in professional contact with remotely. The investment in those relationships (which compounds over years) is worth the trip cost.
 
-The single workshop or working session where a small group actually works through something together. These are rarer but consistently the highest-value conference format I have encountered. A problem, a room of practitioners, structured discussion. The output is not a slide deck; it is understanding.
+The single workshop or working session where a small group works through something together. These are rarer but consistently the highest-value conference format I have encountered. A problem, a room of practitioners, structured discussion. The output is not a slide deck; it is understanding.
 
-What I've stopped doing at conferences: attending sessions because they are on topics I "should" know more about. The sessions that land are the ones where I have genuine context — where I can evaluate the claims, recognize the gaps, and connect what is being said to problems I've actually encountered. Attending sessions to acquire basic literacy on a topic is an inefficient way to learn that topic.
+What I've stopped doing at conferences: attending sessions because they are on topics I "should" know more about. The sessions that land are the ones where I have genuine context — where I can evaluate the claims, recognize the gaps, and connect what is being said to problems I've encountered. Attending sessions to acquire basic literacy on a topic is an inefficient way to learn that topic.
 
 What I've started doing: attending with a shorter list of people I want to talk to, leaving more unscheduled time, and being willing to skip sessions for a good conversation.
 
@@ -43,6 +43,6 @@ Some questions are better answered in private after the event. A practitioner ma
 
 A little more time between sessions gives a conversation a better ending. Before going to the next room, write down the question, the idea you heard, and the condition under which it might be useful. If the idea was to run a migration rehearsal a different way, note the assumption that made that approach work. Without that assumption the note can turn into advice you repeat to the wrong team six months later.
 
-Follow-up can be modest. Send an agreed link, share the small example you promised, or pass along a correction if you misremembered a detail in the discussion. The useful follow-up is the one that belongs to the conversation both people actually had. A pile of contacts is easy to collect. A few notes that explain why you would want to continue talking are much easier to use.
+Follow-up can be modest. Send an agreed link, share the small example you promised, or pass along a correction if you misremembered a detail in the discussion. The useful follow-up is the one that belongs to the conversation both people had. A pile of contacts is easy to collect. A few notes that explain why you would want to continue talking are much easier to use.
 
 Workshops have a useful advantage here. They give participants something shared to remember. In an imagined design exercise, two people can test the same failure case and leave with a specific disagreement about what counts as recovery. That disagreement might be more valuable than a fully agreed presentation, because both know what evidence to look for next. The same standard is useful when deciding whether to attend at all. Ask what the event can give you that would be difficult to get from the recording or a careful reading session. Sometimes the answer is one conversation or one problem that people will work on together. That is enough to put a trip in perspective.

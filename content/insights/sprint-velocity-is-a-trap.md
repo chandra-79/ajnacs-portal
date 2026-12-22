@@ -7,7 +7,7 @@ format: article
 derived: true
 ---
 
-Sprint velocity became ubiquitous in software engineering planning because it answered a real question — how much can this team deliver in a sprint — with a number that could be plotted over time. The appeal is legitimate. Planning requires some model of throughput. The problem is that velocity measures what teams do, not what teams achieve, and the difference matters enormously.
+Sprint velocity became ubiquitous in software engineering planning because it answered a real question (how much can this team deliver in a sprint) with a number that could be plotted over time. The appeal is legitimate. Planning requires some model of throughput. The problem is that velocity measures what teams do, not what teams achieve, and the difference matters enormously.
 
 A team that inflates story point estimates improves velocity without improving output. This is a rational response to being measured by velocity: the easiest way to improve the metric is to control the inputs to the metric. Story point estimation is subjective enough that calibration drift is difficult to detect from the outside. The team's velocity goes up. The actual value delivered is unchanged.
 
@@ -21,7 +21,7 @@ The engineering leader who stops measuring velocity should replace it with somet
 
 Story points describe a team's local estimate of work. They are not hours, money or a standard unit shared across teams. Even within one team, changing the definition of done or splitting stories differently can alter the series. If velocity is used for planning, record those changes alongside the numbers. A trend without its measurement rules can look precise while describing several different processes.
 
-A useful planning conversation asks what work was actually completed, which items remain unfinished and what changed in the team's capacity. Count only work meeting the agreed completion condition. Do not hide partially completed items by repeatedly moving them to the next sprint without examining age and dependencies. An item that remains blocked for several iterations deserves attention even when the completed-point total looks healthy.
+A useful planning conversation asks what work was completed, which items remain unfinished and what changed in the team's capacity. Count only work meeting the agreed completion condition. Do not hide partially completed items by repeatedly moving them to the next sprint without examining age and dependencies. An item that remains blocked for several iterations deserves attention even when the completed-point total looks healthy.
 
 ## A fictional calibration example
 

@@ -6,7 +6,7 @@ tags: ["Data Engineering", "Oracle", "Performance"]
 format: article
 ---
 
-Oracle DB performance tuning has a reputation for being arcane — and parts of it are. But in my experience, the improvements that actually move the needle on production workloads come from a small set of decisions that are well-established, repeatable, and don't require deep specialisation to implement.
+Oracle DB performance tuning has a reputation for being arcane, and parts of it are. But in my experience, the improvements that move the needle on production workloads come from a small set of decisions that are well-established, repeatable, and don't require deep specialization to implement.
 
 Twenty years and a significant number of production Oracle databases later, here are the ten things I keep coming back to.
 
@@ -20,7 +20,7 @@ Twenty years and a significant number of production Oracle databases later, here
 
 After identifying the slow workload and investigation window, rank SQL by its share of database time and by the resources implicated by the symptoms. Where licensing permits, an AWR report gives a historical view. Otherwise, use the approved telemetry for your deployment.
 
-Prioritise the statements that explain the affected workload. Check execution count, elapsed time per execution, plan changes and workload mix before selecting a fix.
+Prioritize the statements that explain the affected workload. Check execution count, elapsed time per execution, plan changes and workload mix before selecting a fix.
 
 ```sql
 SELECT * FROM (
@@ -35,7 +35,7 @@ SELECT * FROM (
 
 ## 2. Use DBMS_XPLAN.DISPLAY_CURSOR, Not EXPLAIN PLAN
 
-`EXPLAIN PLAN` shows you what the optimiser intends to do. `DBMS_XPLAN.DISPLAY_CURSOR` shows you what it actually did — including cardinality estimates and actual row counts. The gap between estimated and actual cardinality is where most performance problems originate.
+`EXPLAIN PLAN` shows you what the optimizer intends to do. `DBMS_XPLAN.DISPLAY_CURSOR` shows you what it did, including cardinality estimates and actual row counts. The gap between estimated and actual cardinality is where most performance problems originate.
 
 Always use DISPLAY_CURSOR for performance analysis. The estimated plan can diverge significantly from the execution plan under real workload conditions.
 
@@ -47,9 +47,9 @@ Composite indexes should match query predicates in the order they're most select
 
 The second most common mistake: too many indexes on high-write tables. Every index is a write overhead. On tables with high insert/update rates, index maintenance cost can exceed query benefit.
 
-## 4. Statistics Matter More Than Most People Realise
+## 4. Statistics Matter More Than Most People Realize
 
-The CBO (Cost-Based Optimiser) makes execution plan decisions based on object statistics. Stale statistics produce bad execution plans. This is behind a larger fraction of performance regressions than any configuration issue.
+The CBO (Cost-Based Optimizer) makes execution plan decisions based on object statistics. Stale statistics produce bad execution plans. This is behind a larger fraction of performance regressions than any configuration issue.
 
 For most workloads, automated statistics collection is sufficient. For tables with non-uniform data distributions or frequent bulk loads, manual statistics collection with appropriate sample sizes and histograms is worth the investment.
 
@@ -61,13 +61,13 @@ Hard-parsing SQL on every execution consumes significant CPU and creates shared 
 
 Every query that runs more than once should use bind variables — not just for security, but for performance. The shared pool cursor cache reuses execution plans for identical SQL text. Bind variables make SQL identical across different parameter values.
 
-In Java/Spring applications: parameterised queries and PreparedStatement exclusively. Never concatenate parameters into SQL strings.
+In Java/Spring applications: parameterized queries and PreparedStatement exclusively. Never concatenate parameters into SQL strings.
 
 ## 6. SGA Sizing: Memory Is Not the First Answer
 
 SGA sizing is frequently where Oracle performance tuning conversations start. It's rarely where the actual problem is.
 
-The buffer cache should be sized to hold the hot working set of your most frequently accessed data. For OLTP workloads, a buffer cache hit ratio below 95% is a signal to investigate — but investigate whether the reads are necessary before throwing memory at them.
+The buffer cache should be sized to hold the hot working set of your most frequently accessed data. For OLTP workloads, a buffer cache hit ratio below 95% is a signal to investigate, but investigate whether the reads are necessary before throwing memory at them.
 
 Shared pool undersizing is more common than buffer cache undersizing in my experience. Shared pool pressure manifests as high library cache latch contention and ORA-04031 errors.
 
@@ -75,7 +75,7 @@ Shared pool undersizing is more common than buffer cache undersizing in my exper
 
 Undersized redo log groups cause frequent log switches, which force checkpoints and increase I/O on write-heavy workloads. The target is log switches no more frequently than every 20–30 minutes under normal load.
 
-Check log switch frequency and increase redo log group sizes if you're switching more than twice per hour.
+Check log switch frequency and increase redo log group sizes if you're regularly switching more than three times an hour.
 
 ## 8. Partitioning for Large Tables with Range-Based Queries
 
@@ -118,7 +118,7 @@ Suppose a recurring lookup accounts for 3,000 completed executions and 9 million
 
 ## Inspect representative executed plans
 
-Reproduce one fast and one slow case with equivalent session settings and binds in a test environment. For a selected cached cursor, `DBMS_XPLAN.DISPLAY_CURSOR` can display the actual plan and row-source runtime statistics when those statistics were collected. Review the SQL ID and child explicitly. Inspect operation starts, estimated rows, actual rows, reads and work area behaviour together. An operation with 10 estimated rows per start, 500 starts and 6,000 actual rows is a different problem from an operation with 10 estimated rows and 6,000 actual rows on a single start. Use an approved short diagnostic run rather than increasing statistics collection across a busy fleet. [Oracle DBMS_XPLAN reference](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html)
+Reproduce one fast and one slow case with equivalent session settings and binds in a test environment. For a selected cached cursor, `DBMS_XPLAN.DISPLAY_CURSOR` can display the actual plan and row-source runtime statistics when those statistics were collected. Review the SQL ID and child explicitly. Inspect operation starts, estimated rows, actual rows, reads and work area behavior together. An operation with 10 estimated rows per start, 500 starts and 6,000 actual rows is a different problem from an operation with 10 estimated rows and 6,000 actual rows on a single start. Use an approved short diagnostic run rather than increasing statistics collection across a busy fleet. [Oracle DBMS_XPLAN reference](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html)
 
 Consider an example where the same search sees a few hundred rows for most tenants and several million for the largest. Execute both bind classes and include the busiest concurrency profile. A plan that wins for small tenants may be worse for large ones because the access cost changes with selectivity. Review predicate placement, ordering requirements and the first point where intermediate row counts diverge. If a new index appears promising, measure its storage, redo and write cost and confirm the plan after a fresh parse. Keep an explicit way to withdraw a change if it improves the isolated query but hurts the full service.
 
@@ -126,7 +126,7 @@ Consider an example where the same search sees a few hundred rows for most tenan
 
 Start by asking the DBA who owns feature entitlements which tools are available for this database version and edition. Oracle documents management pack conditions for AWR and ASH. Control access and dashboards according to the approved environment. Where those tools are unavailable, work from service spans, operating system metrics and permitted current-session or cursor statistics. Useful evidence includes timestamped pool occupancy, execution counts, volumes and latency by request outcome. Capture critical snapshots before aged-out cursors or a restart make them unavailable. [Oracle Database 19c licensing information](https://docs.oracle.com/en/database/oracle/oracle-database/19/dblic/Licensing-Information.html)
 
-Turn leading waits into hypotheses. A database-wide spike in `log file sync` gives reason to inspect commit frequency and the redo acknowledgement path, including measured latency. Increasing a logfile based on switch frequency alone will not test that hypothesis. In a read investigation, measure physical I/O latency and the cost of specific statements rather than tuning to a general buffer cache hit target. Aggregate ratios can remain stable when a critical workload takes a disproportionate share of slow accesses.
+Turn leading waits into hypotheses. A database-wide spike in `log file sync` gives reason to inspect commit frequency and the redo acknowledgment path, including measured latency. Increasing a logfile based on switch frequency alone will not test that hypothesis. In a read investigation, measure physical I/O latency and the cost of specific statements rather than tuning to a general buffer cache hit target. Aggregate ratios can remain stable when a critical workload takes a disproportionate share of slow accesses.
 
 ## Verify that the workload improves beyond the test query
 

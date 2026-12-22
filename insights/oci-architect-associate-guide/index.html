@@ -14,7 +14,7 @@
 <meta property="og:title" content="OCI Architect Associate Study Guide: What the Exam Actually Tests">
 <meta property="og:description" content="A practitioner&#39;s guide to the Oracle Cloud Infrastructure Architect Associate exam — the topics that get the most questions, the OCI-specific concepts that…">
 <meta property="og:url" content="https://ajnacs.com/insights/oci-architect-associate-guide/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/oci-architect-associate-guide.png?v=53f842ed8527">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/oci-architect-associate-guide.png?v=57964d766964">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An OCI practice design starts with tenancy and authorization, adds network boundaries and workloads, then verifies a recovery exercise.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OCI Architect Associate Study Guide: What the Exam Actually Tests">
 <meta name="twitter:description" content="A practitioner&#39;s guide to the Oracle Cloud Infrastructure Architect Associate exam — the topics that get the most questions, the OCI-specific concepts that…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/oci-architect-associate-guide.png?v=53f842ed8527">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/oci-architect-associate-guide.png?v=57964d766964">
 <meta name="twitter:image:alt" content="An OCI practice design starts with tenancy and authorization, adds network boundaries and workloads, then verifies a recovery exercise.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OCI Architect Associate Study Guide: What the Exam Actually Tests","description":"A practitioner's guide to the Oracle Cloud Infrastructure Architect Associate exam — the topics that get the most questions, the OCI-specific concepts that differ from AWS/Azure, and a focused study path for engineers with prior cloud experience.","datePublished":"2025-01-24","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/oci-architect-associate-guide/","image":"https://ajnacs.com/assets/og/articles/oci-architect-associate-guide.png?v=53f842ed8527","keywords":"Cloud Architecture, OCI, Certifications","articleSection":"Cloud & FinOps","wordCount":1987}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OCI Architect Associate Study Guide: What the Exam Actually Tests","description":"A practitioner's guide to the Oracle Cloud Infrastructure Architect Associate exam — the topics that get the most questions, the OCI-specific concepts that differ from AWS/Azure, and a focused study path for engineers with prior cloud experience.","datePublished":"2025-01-24","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/oci-architect-associate-guide/","image":"https://ajnacs.com/assets/og/articles/oci-architect-associate-guide.png?v=57964d766964","keywords":"Cloud Architecture, OCI, Certifications","articleSection":"Cloud & FinOps","wordCount":1987}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Cloud & FinOps","item":"https://ajnacs.com/learn/cloud-finops/"},{"@type":"ListItem","position":4,"name":"OCI Architect Associate Study Guide: What the Exam Actually Tests"}]}</script>
 </head>
 <body class="article-frame" data-topic="Cloud Architecture">
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Cloud Architecture"><img data-article-art="oci-architect-associate-guide" src="/assets/covers/oci-architect-associate-guide.svg?v=67e2b527f9e0" width="1280" height="720" alt="An OCI practice design starts with tenancy and authorization, adds network boundaries and workloads, then verifies a recovery exercise." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Cloud Architecture"><img data-article-art="oci-architect-associate-guide" src="/assets/covers/oci-architect-associate-guide.svg?v=b9c92a40a434" width="1280" height="720" alt="An OCI practice design starts with tenancy and authorization, adds network boundaries and workloads, then verifies a recovery exercise." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#tenancy-and-iam-the-foundation-the-exam-builds-on">Tenancy and IAM: the foundation the exam builds on</a></li><li><a href="#compute-and-networking">Compute and networking</a></li><li><a href="#storage-the-types-and-their-use-cases">Storage: the types and their use cases</a></li><li><a href="#database-services">Database services</a></li><li><a href="#high-availability-and-disaster-recovery">High availability and disaster recovery</a></li><li><a href="#the-study-approach-for-engineers-with-cloud-experience">The study approach for engineers with cloud experience</a></li><li><a href="#start-every-practice-design-with-identity-scope-and-evidence">Start every practice design with identity, scope and evidence</a></li><li><a href="#trace-routing-and-authorization-as-separate-questions">Trace routing and authorization as separate questions</a></li><li><a href="#practice-one-recovery-scenario-end-to-end">Practice one recovery scenario end to end</a></li><li><a href="#turn-study-time-into-observable-practice">Turn study time into observable practice</a></li></ol>
@@ -130,7 +130,7 @@ d.setAttribute('data-theme',t);
 <p><strong>Dynamic Groups</strong> allow compute instances, functions, and other OCI resources to authenticate with IAM and call OCI APIs. This is the OCI equivalent of AWS IAM Roles for EC2 — essential for any architecture where a compute resource needs to access Object Storage, Secrets Manager, or other services without stored credentials.</p>
 <p><strong>Federation</strong> with identity providers (IDCS, Microsoft Entra ID, Okta) is frequently tested. Know how to set up a federation, understand the difference between IDCS (Oracle&#39;s native identity service) and external providers, and understand group mappings.</p>
 <h2 id="compute-and-networking"><a class="h-anchor" href="#compute-and-networking" aria-hidden="true" tabindex="-1">#</a>Compute and networking</h2>
-<p><strong>Compute shapes</strong> come in four families: Standard (general purpose), Optimised (high CPU frequency), GPU, and Dense I/O (NVMe-attached storage). The Flex shapes (VM.Standard.E4.Flex, VM.Standard3.Flex) let you specify OCPUs and memory independently — know how these work and the ratio limits.</p>
+<p><strong>Compute shapes</strong> come in four families: Standard (general purpose), Optimized (high CPU frequency), GPU, and Dense I/O (NVMe-attached storage). The Flex shapes (VM.Standard.E4.Flex, VM.Standard3.Flex) let you specify OCPUs and memory independently — know how these work and the ratio limits.</p>
 <p><strong>Virtual Cloud Network (VCN)</strong> architecture: VCN → subnets (public or private) → security lists or network security groups. The difference between security lists and network security groups is tested — security lists are attached to subnets and apply to all resources in the subnet; NSGs are attached to individual VNICs and give per-resource control. NSGs are more flexible; new architectures should prefer them.</p>
 <p><strong>Route tables</strong> control traffic flow. Know the default route table, know how to add a route for internet-bound traffic (through an Internet Gateway), and know how Private IPs in different subnets route to each other. The exam includes routing scenarios.</p>
 <p><strong>Load Balancer vs Network Load Balancer</strong>: OCI Load Balancer (Layer 7, HTTP/HTTPS) vs Network Load Balancer (Layer 4, TCP/UDP). Know which to choose for which use case. The exam tests this.</p>
@@ -160,7 +160,7 @@ d.setAttribute('data-theme',t);
 <ol>
 <li><strong>OCI concepts documentation</strong> (not the tutorials, the architecture reference) — read the IAM, Networking, and Compute sections carefully. The architecture is different enough to require careful reading.</li>
 <li><strong>Oracle&#39;s free OCI learning path</strong> on Oracle University — the &quot;OCI Architect Associate&quot; path covers the exam objectives systematically.</li>
-<li><strong>Practice exams</strong> — Oracle provides sample questions; third-party practice exams (Whizlabs, ExamTopics) are useful for pattern recognition.</li>
+<li><strong>Practice exams</strong>: Oracle provides sample questions; third-party practice exams (Whizlabs, ExamTopics) are useful for pattern recognition.</li>
 <li><strong>Hands-on</strong>: OCI Free Tier provides access to most services needed for the exam. Build the architectures — a VCN with subnets, a compute instance, a load balancer, Object Storage policies.</li>
 </ol>
 <p>When reviewing practice questions, explain which architecture meets the constraints and why the other options fail. Verify question count and duration with Oracle for your specific booked exam.</p>
@@ -189,8 +189,8 @@ d.setAttribute('data-theme',t);
     <p>Use the provider&#39;s current objectives to build a coverage checklist. Rehearse a private subnet route and an identity change in a lab, then assess an equivalent design without notes.</p>
     <figure class="delivery-flow">
     <figcaption>Execution sequence</figcaption>
-    <ol><li>Check official catalogue</li><li>Map objectives to labs</li><li>Practice deployment</li><li>Assess unaided</li></ol>
-  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Check official catalogue&quot;},{&quot;label&quot;:&quot;Map objectives to labs&quot;},{&quot;label&quot;:&quot;Practice deployment&quot;},{&quot;label&quot;:&quot;Assess unaided&quot;}]}" hidden></div>
+    <ol><li>Check official catalog</li><li>Map objectives to labs</li><li>Practice deployment</li><li>Assess unaided</li></ol>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Check official catalog&quot;},{&quot;label&quot;:&quot;Map objectives to labs&quot;},{&quot;label&quot;:&quot;Practice deployment&quot;},{&quot;label&quot;:&quot;Assess unaided&quot;}]}" hidden></div>
     <figure class="field-chart case-chart">
     <figcaption>Example comparison <span>Simulated figures</span></figcaption>
     <ul class="case-metrics"><li class="case-metric">
@@ -318,7 +318,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

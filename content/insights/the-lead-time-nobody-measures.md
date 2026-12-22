@@ -9,7 +9,7 @@ derived: true
 
 DORA metrics provided the engineering industry with a credible, research-backed set of measures for delivery performance. DORA delivery measures are useful when their current definitions and service scope are recorded. They describe software-delivery throughput and instability, including production recovery and rework; they do not directly establish whether a delivered feature created the intended business value.
 
-A team with excellent DORA metrics can be consistently delivering software that does not solve user problems. They ship frequently, with low failure rates, and recover quickly from incidents. The features they ship are not adopted, the metrics they were designed to move do not move, and the business outcomes they were supposed to enable do not materialise. From a DORA perspective, this team is high-performing. From a product perspective, they are efficient waste producers.
+A team with excellent DORA metrics can be consistently delivering software that does not solve user problems. They ship frequently, with low failure rates, and recover quickly from incidents. The features they ship are not adopted, the metrics they were designed to move do not move, and the business outcomes they were supposed to enable do not materialize. From a DORA perspective, this team is high-performing. From a product perspective, they are efficient waste producers.
 
 The full lead time includes everything from problem identification to validated outcome: the time a user need exists before it is translated into a product requirement, the time requirements spend in backlog before they enter development, the time in development before deployment, and the time post-deployment before the team knows whether the feature achieved its intended effect.
 

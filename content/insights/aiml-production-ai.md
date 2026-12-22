@@ -8,7 +8,7 @@ seriesOrder: 5
 format: article
 ---
 
-Moving an AI model from a Jupyter notebook to production is not primarily a technical challenge — it is an operational and organisational challenge. The model that produces impressive demos requires latency budgets, cost management, monitoring, access controls, and reliability engineering before it is a production system. This lesson covers what that operational work actually involves.
+Moving an AI model from a Jupyter notebook to production is not primarily a technical challenge — it is an operational and organizational challenge. The model that produces impressive demos requires latency budgets, cost management, monitoring, access controls, and reliability engineering before it is a production system. This lesson covers what that operational work involves.
 
 ## What to measure
 
@@ -24,13 +24,13 @@ Inference (using the model to make predictions) in production is different from 
 - **Throughput requirements**: a popular application serves hundreds of requests per second simultaneously.
 - **Cost at scale**: At an illustrative $0.01 per 1,000 input tokens, 10 million daily requests of 2,000 input tokens cost $200,000 a day and $6 million over 30 days before output or other charges.
 
-**Self-hosted models**: for cost-sensitive or privacy-sensitive workloads, running open-weight models (Llama, Mistral, Qwen) on your own GPU infrastructure can reduce per-result costs at sufficient utilisation and acceptable quality, while adding infrastructure and operational work. Typical serving stack: vLLM or TGI (Text Generation Inference) running on NVIDIA A100s or H100s.
+**Self-hosted models**: for cost-sensitive or privacy-sensitive workloads, running open-weight models (Llama, Mistral, Qwen) on your own GPU infrastructure can reduce per-result costs at sufficient utilization and acceptable quality, while adding infrastructure and operational work. Typical serving stack: vLLM or TGI (Text Generation Inference) running on NVIDIA A100s or H100s.
 
 **API-based models** move inference infrastructure to a provider. The application still owns service integration, reliability and access controls. Compare observed charges, data residency and service limits for the intended workload.
 
 **Hybrid**: use API-based models for low-volume, high-quality use cases; self-hosted models for high-volume, cost-sensitive workloads.
 
-## Latency Optimisation
+## Latency Optimization
 
 ```python
 ## Key levers for LLM latency:
@@ -45,7 +45,7 @@ import anthropic
 
 client = anthropic.Anthropic()
 with client.messages.stream(
-    model="claude-opus-4-5",
+    model="claude-opus-5-6",  # keep this in configuration; models retire
     max_tokens=1024,
     messages=[{"role": "user", "content": user_message}],
 ) as stream:
@@ -129,7 +129,7 @@ Enterprise AI systems require governance that most PoC projects do not have:
 
 **Access controls**: not all users should have access to all AI capabilities. Role-based access at the AI API layer.
 
-**Audit logging** records enough information to trace a decision to the applicable model, policy and authorised actor. Set requirements for collecting or retaining personal identifiers, prompts and responses with the data owner and compliance team for the specific use case.
+**Audit logging** records enough information to trace a decision to the applicable model, policy and authorized actor. Set requirements for collecting or retaining personal identifiers, prompts and responses with the data owner and compliance team for the specific use case.
 
 **Content filtering**: input and output filtering for harmful content, PII exposure, and prompt injection attacks.
 
@@ -155,7 +155,7 @@ Report the resource and outcome distribution by route. A short support lookup ro
 
 ## Decide how the system pauses and recovers
 
-Create service outcomes for complete, deferred, upstream unavailable, and invalid. A user-facing source assistant can return eligible references when generation misses the deadline, while a workflow needing validated fields can stage the record for manual review. Declare which response counts toward the service objective. For a write, persist the intended action and its idempotency key, then reconcile uncertain acknowledgements before making another attempt. Train operators to distinguish a model degradation from a queue backlog or a permission outage. All three can show up as increased deferral.
+Create service outcomes for complete, deferred, upstream unavailable, and invalid. A user-facing source assistant can return eligible references when generation misses the deadline, while a workflow needing validated fields can stage the record for manual review. Declare which response counts toward the service objective. For a write, persist the intended action and its idempotency key, then reconcile uncertain acknowledgments before making another attempt. Train operators to distinguish a model degradation from a queue backlog or a permission outage. All three can show up as increased deferral.
 
 Review prompt, model and retrieval changes together at release, and version the artifacts required for a coherent rollback. Gather operational measures immediately and report verified quality with its label delay. For example, a two-day human review window means fresh serving metrics can decide an abrupt rollback while quality reports should indicate which cohorts have completed review. Sample high-impact outcomes more heavily and retain their slice denominators. Split changes in what customers ask from changes in service quality within the same task category. An increase in long-document requests may explain a latency shift while leaving a separate cited-answer regression unresolved.
 

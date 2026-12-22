@@ -14,7 +14,7 @@ The benefit should be evaluated through observable learning rather than assumed 
 
 ## Why experienced engineers underinvest
 
-**Mentorship is not measured.** The engineer who ships four features this quarter is visibly productive. The engineer who made a junior engineer significantly better this quarter — measurably more capable, producing fewer bugs, making better architectural decisions — produced value that appears nowhere in the performance system.
+**Mentorship is not measured.** The engineer who ships four features this quarter is visibly productive. The engineer who made a junior engineer significantly better this quarter (measurably more capable, producing fewer bugs, making better architectural decisions) produced value that appears nowhere in the performance system.
 
 **Mentorship feels slower.** Doing the work yourself takes an hour. Explaining the work, watching someone else do it, answering questions, and reviewing the result takes three hours. In the short term, doing it yourself is faster. The investment may pay back through reduced support and stronger decisions, but the timing needs to be measured. Most incentive structures measure the short term.
 
@@ -26,7 +26,7 @@ The benefit should be evaluated through observable learning rather than assumed 
 
 The 2-hour-a-week commitment is not the constraint. The constraint is intentionality: actually identifying what a specific junior engineer needs to learn, creating situations where they can learn it (not just assignments, but deliberate challenges and exposures), and providing feedback that is specific enough to change behavior.
 
-Generic mentorship — "ask me if you have questions" — produces generic outcomes. Mentorship that says "I want you to own this incident response independently this month, and we will debrief each one" produces engineers who can own incidents.
+Generic mentorship ("ask me if you have questions") produces generic outcomes. Mentorship that says "I want you to own this incident response independently this month, and we will debrief each one" produces engineers who can own incidents.
 
 The experienced engineers who build strong mentorship practices build organizations that outlast their own tenure in the role. That is a different kind of leverage than individual output, and more durable.
 

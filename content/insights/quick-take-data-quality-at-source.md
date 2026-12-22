@@ -6,13 +6,13 @@ tags: ["Data Engineering", "Engineering Leadership"]
 format: article
 ---
 
-The data engineering team has a cleaning layer in the pipeline. It strips malformed values, coerces types, fills in missing fields with defaults, and normalises inconsistent spellings. The layer is large, carefully maintained, and constantly growing.
+The data engineering team has a cleaning layer in the pipeline. It strips malformed values, coerces types, fills in missing fields with defaults, and normalizes inconsistent spellings. The layer is large, carefully maintained, and constantly growing.
 
 This is not data quality. This is data repair. The distinction matters because repair solves the symptom and leaves the cause in place.
 
 ## Why downstream fixes compound
 
-Every downstream system that consumes the data has to either trust the cleaning layer completely or implement its own defensive logic. When the cleaning layer misses a new pattern — when it misses an untested case — the bad data propagates to every consumer simultaneously.
+Every downstream system that consumes the data has to either trust the cleaning layer completely or implement its own defensive logic. When the cleaning layer misses a new pattern, the bad data propagates to every consumer simultaneously.
 
 The cleaning layer grows because the source system continues to produce bad data. Each new pattern requires a new cleaning rule. Each cleaning rule is a maintenance burden. Each consumer that relies on the cleaning layer is betting that the cleaning layer is complete and correct.
 

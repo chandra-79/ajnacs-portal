@@ -18,7 +18,7 @@ Imagine a hypothetical article containing a numerical claim with no source or me
 
 The standard becomes easier to understand when its purpose is visible. A source is needed because the claim asks the reader to trust a fact beyond the author's observation. A test is needed because the change affects behavior that could fail in a specific way. A migration plan is needed because the old and new versions may coexist. The requirement protects something concrete rather than merely satisfying the reviewer's preference.
 
-This explanation can reveal that a supposed standard is actually a convention or a personal habit. Conventions can still be useful, especially when consistency helps readers or maintainers. But they should not be presented as universal technical necessities. Distinguish a correctness requirement from a team choice and a stylistic suggestion. People can respond more effectively when the kind of feedback is clear.
+This explanation can reveal that a supposed standard is a convention or a personal habit. Conventions can still be useful, especially when consistency helps readers or maintainers. But they should not be presented as universal technical necessities. Distinguish a correctness requirement from a team choice and a stylistic suggestion. People can respond more effectively when the kind of feedback is clear.
 
 A standard should also be appropriate to the work's purpose. A private sketch, an internal proposal, and a public operational guide need different levels of completeness. Requiring publication-level polish from every exploratory note can make early thinking unnecessarily expensive. Accepting exploratory ambiguity in a consequential release document creates a different problem. Name the stage before judging its adequacy.
 

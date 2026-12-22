@@ -14,7 +14,7 @@
 <meta property="og:title" content="Read tail latency from a mergeable distribution">
 <meta property="og:description" content="Combine observation counts at common latency boundaries and explain when a p95 is only a bound.">
 <meta property="og:url" content="https://ajnacs.com/deep-dives/performance/mergeable-latency-percentiles/">
-<meta property="og:image" content="https://ajnacs.com/assets/deep-dives/performance-mergeable-latency-percentiles-social.png?v=9accc592baa0">
+<meta property="og:image" content="https://ajnacs.com/assets/deep-dives/performance-mergeable-latency-percentiles-social.png?v=b2100910d723">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sum counts at matching histogram boundaries before locating the percentile. The enclosing bucket defines the precision of the estimate.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Read tail latency from a mergeable distribution">
 <meta name="twitter:description" content="Combine observation counts at common latency boundaries and explain when a p95 is only a bound.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/deep-dives/performance-mergeable-latency-percentiles-social.png?v=9accc592baa0">
+<meta name="twitter:image" content="https://ajnacs.com/assets/deep-dives/performance-mergeable-latency-percentiles-social.png?v=b2100910d723">
 <meta name="twitter:image:alt" content="Sum counts at matching histogram boundaries before locating the percentile. The enclosing bucket defines the precision of the estimate.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -94,7 +94,7 @@ d.setAttribute('data-theme',t);
       <input id="copyValue" type="text" readonly>
       <span>Select and copy this link.</span>
     </label>
-  </div></header><div class="article-hero"><img src="/assets/deep-dives/performance-mergeable-latency-percentiles-cover.svg?v=f8c91f201eff" width="1280" height="720" alt="Sum counts at matching histogram boundaries before locating the percentile. The enclosing bucket defines the precision of the estimate." fetchpriority="high" decoding="async"></div>
+  </div></header><div class="article-hero"><img src="/assets/deep-dives/performance-mergeable-latency-percentiles-cover.svg?v=9a9f3fdbfa8a" width="1280" height="720" alt="Sum counts at matching histogram boundaries before locating the percentile. The enclosing bucket defines the precision of the estimate." fetchpriority="high" decoding="async"></div>
           <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#count-the-distribution">Count the distribution</a></li><li><a href="#merge-the-counts">Merge the counts</a></li><li><a href="#limits-of-the-example">Limits of the example</a></li></ol>
@@ -112,7 +112,7 @@ d.setAttribute('data-theme',t);
 <p>The input counts are illustrative. Client and server clocks may describe different intervals. With lower traffic, a few requests can move the reported percentile substantially. Avoid merging distributions with incompatible bucket boundaries or different outcome policies.</p>
 <h2>Sources</h2><ul><li><a href="https://prometheus.io/docs/practices/histograms/">Prometheus · Histograms and summaries</a></li><li><a href="https://opentelemetry.io/docs/specs/otel/metrics/data-model/">OpenTelemetry · Metrics data model</a></li></ul></div>
           <nav class="series-box depth-nav" aria-label="Study path navigation"><ul class="series-list">
-            <li><a href="/insights/queueing-theory-for-engineers/">Previous · Queueing Theory for Engineers: How Utilisation and Variability Shape Waits</a></li>
+            <li><a href="/insights/queueing-theory-for-engineers/">Previous · Queueing Theory for Engineers: How Utilization and Variability Shape Waits</a></li>
             <li><a href="/deep-dives/performance/">All levels in Latency and capacity</a></li>
             <li><a href="/deep-dives/performance/queue-saturation-model/">Next · Level 3 · Calculate the cost of saturation with a queue model</a></li>
           </ul></nav></div></div><div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
@@ -161,7 +161,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

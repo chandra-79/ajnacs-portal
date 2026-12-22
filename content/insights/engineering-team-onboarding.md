@@ -6,7 +6,7 @@ tags: ["Engineering Leadership", "Programming"]
 format: article
 ---
 
-The cost of poor onboarding is invisible in a way that makes it easy to underinvest in. A longer onboarding period can reflect avoidable friction, a different role, or different prior knowledge; it is not automatically equivalent to lost output — but it shows up in the headcount number the same way. The new engineer is "onboarded" in both cases. Only one of them is actually ready to contribute.
+The cost of poor onboarding is invisible in a way that makes it easy to underinvest in. A longer onboarding period can reflect avoidable friction, a different role, or different prior knowledge; it is not automatically equivalent to lost output, but it shows up in the headcount number the same way. The new engineer is "onboarded" in both cases. Only one of them is ready to contribute.
 
 Good onboarding is an engineering problem: it has inputs (a new engineer), outputs (a productive, context-rich contributor), and a process that can be measured and improved. Treating it that way produces better outcomes.
 
@@ -15,7 +15,7 @@ Good onboarding is an engineering problem: it has inputs (a new engineer), outpu
 A common mistake is loading new engineers with tasks in the first week. It feels productive. The engineer is busy. In practice, a new engineer doing tasks in week one is incurring substantial rework risk — they don't yet have the context to make good decisions, and the code review overhead on their early work is high for senior engineers.
 
 The first week should be primarily about building context:
-- **The product**: what does the team actually build? What problems does it solve? Whose problems? Walk through the product from a user's perspective, not an engineer's.
+- **The product**: what does the team build? What problems does it solve? Whose problems? Walk through the product from a user's perspective, not an engineer's.
 - **The architecture**: how is the system structured? What are the main services, how do they communicate, what are the dependencies? An architecture diagram walkthrough with a senior engineer, not documentation to read alone.
 - **The development workflow**: how does a change go from laptop to production? Every step. Where are the non-obvious decisions, the tribal knowledge, the "gotchas" that will trip up a new engineer?
 
@@ -55,9 +55,9 @@ The mentor relationship should be temporary and explicit. Review independence ag
 
 Time to first production deployment (the 30-day milestone). Completion of agreed learning and delivery tasks with appropriate support. Retention can be reviewed as contextual evidence with many contributing factors. Satisfaction survey at 30 and 90 days — a simple "what's working, what isn't" surfaces friction before it becomes attrition.
 
-The last metric is the most actionable. New engineers have fresh eyes and will see your environment's friction that existing engineers have normalised. The 30-day survey, taken seriously, is a continuous improvement mechanism for your development environment and culture.
+The last metric is the most actionable. New engineers have fresh eyes and will see your environment's friction that existing engineers have normalized. The 30-day survey, taken seriously, is a continuous improvement mechanism for your development environment and culture.
 
-*Building an onboarding programme from scratch or diagnosing why new hires are taking too long to ramp? [Happy to compare what works.](/contact)*
+*Building an onboarding program from scratch or diagnosing why new hires are taking too long to ramp? [Happy to compare what works.](/contact)*
 
 ## Define readiness through tasks and support
 

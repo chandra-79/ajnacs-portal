@@ -12,7 +12,7 @@ A small team should justify Kubernetes against its workload requirements and ava
 
 ## The signals that you are ready
 
-**You have more services than you can track on a whiteboard.** Below some threshold of service count, the complexity of individual service deployment and management is tractable with simpler tools. Above that threshold, the consistency primitives that Kubernetes provides — standard deployment configuration, standard health checks, standard service discovery — start to deliver real value.
+**You have more services than you can track on a whiteboard.** Below some threshold of service count, the complexity of individual service deployment and management is tractable with simpler tools. Above that threshold, the consistency primitives that Kubernetes provides (standard deployment configuration, standard health checks, standard service discovery) start to deliver real value.
 
 **Your deployment process is a bottleneck.** Teams that have manual deployment processes for multiple services spend significant time on deployment coordination. Kubernetes standardizes deployment enough that this coordination overhead decreases.
 

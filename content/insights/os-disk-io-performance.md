@@ -8,7 +8,7 @@ seriesOrder: 17
 format: article
 ---
 
-Disk I/O problems are the most deceptive category of Linux performance issues. An application stalls, CPU shows low utilisation, memory looks fine — and you discover that everything is waiting on disk. Databases, log pipelines, and container image pulls are the most common offenders. Understanding what the storage stack is telling you is a prerequisite for any serious Linux work.
+Disk I/O problems are the most deceptive category of Linux performance issues. An application stalls, CPU shows low utilization, memory looks fine, and you discover that everything is waiting on disk. Databases, log pipelines, and container image pulls are the most common offenders. Understanding what the storage stack is telling you is a prerequisite for any serious Linux work.
 
 ## What to measure
 
@@ -34,7 +34,7 @@ Before measuring, understand what you are measuring. A write from an application
 ## Install
 apt install sysstat
 
-## Basic: device utilisation every 2 seconds
+## Basic: device utilization every 2 seconds
 iostat -d 2
 
 ## Extended — the key diagnostic view
@@ -52,7 +52,7 @@ iostat -xz 2
 - `r/s`, `w/s` — reads and writes per second (IOPS)
 - `rMB/s`, `wMB/s` — throughput in MB/s
 - `r_await`, `w_await` — average time in milliseconds for a read/write request to complete (from I/O submission to completion). This includes queue wait time. For NVMe: sub-millisecond is normal. For SSD: 1–5ms. For HDD: 5–20ms. Higher means the device is overwhelmed.
-- `aqu-sz` — average queue depth. Read this alongside throughput and tail latency for the same request mix. Parallel devices can sustain multiple outstanding operations.
+- `aqu-sz`: average queue depth. Read this alongside throughput and tail latency for the same request mix. Parallel devices can sustain multiple outstanding operations.
 - `%util` — percentage of time the device had at least one request in flight. For HDDs, 100% = saturated. For SSDs and NVMe, 100% is less meaningful because they can service multiple requests in parallel (check `aqu-sz` instead).
 
 ```bash
@@ -81,7 +81,7 @@ iotop answers "which process is causing this I/O." This is the first question wh
 
 ## fio — benchmarking actual storage performance
 
-`fio` (Flexible I/O Tester) lets you measure what your storage can actually deliver, and test specific access patterns before deploying a workload.
+`fio` (Flexible I/O Tester) lets you measure what your storage can deliver, and test specific access patterns before deploying a workload.
 
 ```bash
 apt install fio
@@ -125,7 +125,7 @@ randread: (groupid=0, jobs=4): err= 0: pid=12345
     lat (usec): 95.00th=[1221], 99.00th=[1533], 99.50th=[1713], 99.90th=[2212]
 ```
 
-IOPS, bandwidth, and latency percentiles. The 99th and 99.9th latency percentiles matter more than averages for database workloads — those tail latencies are what users and queries actually experience.
+IOPS, bandwidth, and latency percentiles. The 99th and 99.9th latency percentiles matter more than averages for database workloads — those tail latencies are what users and queries experience.
 
 ## The I/O Scheduler
 
@@ -160,7 +160,7 @@ cat /proc/meminfo | grep -E "Dirty|Writeback"
 ## High Dirty (several GB) = writes are buffered but not flushed
 ## High Writeback = currently flushing to disk
 
-## Tuning page cache flush behaviour
+## Tuning page cache flush behavior
 ## /etc/sysctl.conf
 vm.dirty_ratio = 10          # writing processes participate at 10% of eligible memory
 vm.dirty_background_ratio = 5  # background writeback threshold at 5% of eligible memory
@@ -177,10 +177,10 @@ sysctl -p   # apply immediately
 ## Diagnosing I/O Latency Spikes
 
 Latency spikes (not sustained high latency) are usually caused by:
-1. **Write-back flushes** — the page cache flushes a burst of dirty pages
-2. **GC/compaction** — SSDs and NVMe doing garbage collection
-3. **Snapshots** — LVM/EBS snapshots causing copy-on-write delays
-4. **Network storage** — EBS, NFS, or iSCSI network hiccups
+1. **Write-back flushes**: the page cache flushes a burst of dirty pages
+2. **GC/compaction**: SSDs and NVMe doing garbage collection
+3. **Snapshots**: LVM/EBS snapshots causing copy-on-write delays
+4. **Network storage**: EBS, NFS, or iSCSI network hiccups
 
 ```bash
 ## Capture per-request latency with blktrace
@@ -202,9 +202,9 @@ The output is a histogram of I/O completion times in microseconds, showing exact
 
 ## Start with the time the application actually waits
 
-Pick a user-visible operation such as a transaction commit and record its elapsed time. Break the timeline into application work, writes issued, durability calls, and acknowledgement. Align these with device-level reads, writes, and queue metrics. Use the process, container, and filesystem identities to correlate them. A single elevated device average cannot explain the path of a particular transaction. For remote storage, include client-side request time and the provider’s resource metrics because the issue can be outside the guest’s block layer.
+Pick a user-visible operation such as a transaction commit and record its elapsed time. Break the timeline into application work, writes issued, durability calls, and acknowledgment. Align these with device-level reads, writes, and queue metrics. Use the process, container, and filesystem identities to correlate them. A single elevated device average cannot explain the path of a particular transaction. For remote storage, include client-side request time and the provider’s resource metrics because the issue can be outside the guest’s block layer.
 
-A buffered write can finish quickly while the kernel still holds dirty data. For a service that promises durable results, collect timing for the operation that actually forces the intended durability guarantee. Compare the storage benchmark’s completion semantics to the application’s. Direct I/O, synchronous open options, and explicit synchronization calls answer different questions. The Linux kernel’s [virtual-memory documentation](https://docs.kernel.org/admin-guide/sysctl/vm.html) distinguishes the thresholds for background writeback and for write-generating processes to participate. Verify database access and synchronization behavior for the installed database version. For example, PostgreSQL uses its own shared buffers and may use the operating-system page cache. Its [resource configuration documentation](https://www.postgresql.org/docs/current/runtime-config-resource.html) discusses their interaction.
+A buffered write can finish quickly while the kernel still holds dirty data. For a service that promises durable results, collect timing for the operation that forces the intended durability guarantee. Compare the storage benchmark’s completion semantics to the application’s. Direct I/O, synchronous open options, and explicit synchronization calls answer different questions. The Linux kernel’s [virtual-memory documentation](https://docs.kernel.org/admin-guide/sysctl/vm.html) distinguishes the thresholds for background writeback and for write-generating processes to participate. Verify database access and synchronization behavior for the installed database version. For example, PostgreSQL uses its own shared buffers and may use the operating-system page cache. Its [resource configuration documentation](https://www.postgresql.org/docs/current/runtime-config-resource.html) discusses their interaction.
 
 ## Interpret queue depth as a workload measurement
 
@@ -224,7 +224,7 @@ Record the measurement window when using pressure averages. Two dashboard sample
 
 Use a disposable file on the intended mount, record the file size, and preserve enough free space for the test and existing services. Write-test only a nonproduction target prepared for the experiment. Choose an I/O engine and verify achieved queue depth rather than reading it only from the command line. A nominal queue depth can differ from actual concurrency depending on the engine, buffered operation, and workload shape. Review the I/O depth distribution together with completion latency and scheduling delays in the tool output. The [fio reference](https://fio.readthedocs.io/en/latest/fio_doc.html) documents these options and output.
 
-Build a load series with shallow concurrency to capture baseline latency and larger concurrency to find where throughput stops growing. Test the real read/write mix and include synchronization if the application actually synchronizes durable transactions. Use a documented warm-up, run long enough to detect temporary volume burst limits, and repeat the same schedule after a change. Save job files and volume settings including provisioned bandwidth or IOPS limits. Comparing runs on different volume types or burst states can be useful when those conditions are the variable being studied. Keep the baseline consistent when isolating another factor.
+Build a load series with shallow concurrency to capture baseline latency and larger concurrency to find where throughput stops growing. Test the real read/write mix and include synchronization if the application synchronizes durable transactions. Use a documented warm-up, run long enough to detect temporary volume burst limits, and repeat the same schedule after a change. Save job files and volume settings including provisioned bandwidth or IOPS limits. Comparing runs on different volume types or burst states can be useful when those conditions are the variable being studied. Keep the baseline consistent when isolating another factor.
 
 A hypothetical device holds p99 read latency under 4 ms through 12,000 IOPS and reaches 15,000 IOPS at p99 14 ms. A service with a 5 ms storage budget would need to operate closer to the first measured point or change its workload. Those figures illustrate the comparison, rather than forecasting a specific class of device. Retain enough samples to interpret high percentiles, and compare only like latency definitions. A percentile from an I/O generator does not include the rest of the application’s request path.
 

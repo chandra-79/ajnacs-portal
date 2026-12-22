@@ -18,7 +18,7 @@ Words such as ready, approved, stable, and supported can carry different meaning
 
 Consider a hypothetical engineer invited to help with a deployment delay. The engineer sees a manual review and suggests removing it. The receiving team explains that the review checks whether a partner has completed a required change. Now the useful question is different: how can that dependency become visible and verifiable without relying on one person's memory? Understanding the purpose makes a better intervention possible.
 
-This is why asking to follow one real piece of work is often more useful than requesting a grand explanation of the organization. Walk through a recent example from beginning to end. Notice where information changes hands, where people wait, and where they make judgments that the diagram omits. The goal is not to catch a team contradicting its process. It is to see the process at the scale where people actually use it.
+This is why asking to follow one real piece of work is often more useful than requesting a grand explanation of the organization. Walk through a recent example from beginning to end. Notice where information changes hands, where people wait, and where they make judgments that the diagram omits. The goal is not to catch a team contradicting its process. It is to see the process at the scale where people use it.
 
 There is a courtesy in learning names correctly, reading the shared material, and arriving with a small number of prepared questions. It signals that the team does not have to begin every conversation from zero for the visitor's convenience. Preparation also makes it easier to hear what is unfamiliar, because basic context is no longer competing for attention.
 

@@ -65,7 +65,7 @@ variable "environment" {
 
 This surfaces misconfigurations during `terraform plan` rather than after a failed apply.
 
-**Define a deliberate output contract**: export the stable identifiers and values that callers actually need. Adding an output does not by itself require migrating resource state. Avoid exposing secrets or internal implementation details unnecessarily, and document changes to the module interface.
+**Define a deliberate output contract**: export the stable identifiers and values that callers need. Adding an output does not by itself require migrating resource state. Avoid exposing secrets or internal implementation details unnecessarily, and document changes to the module interface.
 
 **Versioned modules**: pin module versions in calling code. A module reference to `source = "git::https://github.com/org/modules//vpc?ref=v2.1.0"` is reproducible. A reference to `?ref=main` will silently change when the module is updated.
 

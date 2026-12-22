@@ -1,8 +1,8 @@
 ---
-title: "Reserved Instance Rationalisation: How to Commit to the Right Resources"
+title: "Reserved Instance Rationalization: How to Commit to the Right Resources"
 description: "Committed use discounts (Reserved Instances, Savings Plans, CUDs) are one of the highest-return FinOps actions — but committing to the wrong shape or term locks in waste. Here's the analysis process for getting it right."
 date: 2025-11-20
-tags: ["FinOps", "Cost Optimisation", "Cloud Architecture"]
+tags: ["FinOps", "Cost Optimization", "Cloud Architecture"]
 series: "FinOps from Zero to Production"
 seriesOrder: 2
 format: article
@@ -14,11 +14,11 @@ On most instance types, the 1-year no-upfront Reserved Instance discount runs so
 
 The risk: commit to an EC2 instance type that you end up not using (because you migrated to containers, or the workload scaled differently than expected, or a newer instance type became available), and you're paying for something you've moved away from.
 
-The analysis that makes the difference is identifying what's genuinely stable — and being honest about what isn't.
+The analysis that makes the difference is identifying what's genuinely stable, and being honest about what isn't.
 
 ## What to measure
 
-**Commitment savings after waste.** Suppose equivalent on-demand usage costs $10,000. If the combination of commitments (used and unused) plus uncovered usage costs $8,700, realised savings are $1,300, or 13%. Track hourly utilisation as well as monthly totals to expose persistent surplus.
+**Commitment savings after waste.** Suppose equivalent on-demand usage costs $10,000. If the combination of commitments (used and unused) plus uncovered usage costs $8,700, realized savings are $1,300, or 13%. Track hourly utilization as well as monthly totals to expose persistent surplus.
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
@@ -58,18 +58,18 @@ There are two metrics that matter for committed use discount programs:
 
 **Coverage**: what percentage of your on-demand spend is covered by commitments? Higher is better, but not at the cost of committing to things you won't use.
 
-**Utilisation**: what percentage of your commitments are actually being used? An unutilised Reserved Instance is wasted money. 100% utilization means you're using everything you committed to.
+**Utilization**: what percentage of your commitments are being used? An unutilized Reserved Instance is wasted money. 100% utilization means you're using everything you committed to.
 
 The goal: high coverage on stable workloads, high utilization by not over-committing. These are in tension — pushing for higher coverage increases the risk of under-utilization.
 
-Set your coverage target from the stable portion of hourly demand. Model utilisation after a downsizing or migration, then buy incrementally once you know the commitment survives those changes.
+Set your coverage target from the stable portion of hourly demand. Model utilization after a downsizing or migration, then buy incrementally once you know the commitment survives those changes.
 
 ## The right cadence for reviewing commitments
 
 Commitments should be reviewed quarterly:
 - Are any 1-year commitments expiring in the next 90 days? Decide whether to renew.
 - Has utilization dropped below 80% on any commitment? Investigate — workload may have migrated.
-- Are there significant on-demand costs that have now stabilised enough to commit?
+- Are there significant on-demand costs that have now stabilized enough to commit?
 - Has the cloud provider released new instance types in the family that would suggest the current shape is being phased out?
 
 The cloud providers' own tools (AWS Cost Explorer's RI recommendations, Azure Advisor's reservation recommendations) generate recommendations based on usage data. These are useful starting points, but review them with the context of your roadmap — the tools don't know you're planning to move the workload off EC2 next quarter.

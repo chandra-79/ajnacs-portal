@@ -6,7 +6,7 @@ tags: ["Engineering Leadership", "DevSecOps"]
 format: article
 ---
 
-The incident is real. The systems are impacted. The engineers are working the problem. And meanwhile, every stakeholder who knows something is wrong is watching a status page that says "investigating" — which was last updated 45 minutes ago.
+The incident is real. The systems are impacted. The engineers are working the problem. And meanwhile, every stakeholder who knows something is wrong is watching a status page that says "investigating", which was last updated 45 minutes ago.
 
 The engineering is going well. The communication is a disaster.
 
@@ -30,7 +30,7 @@ Technical skill gets the resolution. Communication skill manages the impact.
 
 ## How to build the skill
 
-Incident communication improves with deliberate practice, not just experience. After every incident, review the communication timeline: was the first acknowledgement fast enough? were the updates clear about impact? was the resolution summary complete? Identify the gaps. Address them in the next incident template.
+Incident communication improves with deliberate practice, not just experience. After every incident, review the communication timeline: was the first acknowledgment fast enough? were the updates clear about impact? was the resolution summary complete? Identify the gaps. Address them in the next incident template.
 
 The engineer who writes clear, timely, customer-focused incident communication is not just a technical asset. They are how the engineering team appears during the moments that matter most.
 

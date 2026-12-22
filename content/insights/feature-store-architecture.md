@@ -37,7 +37,7 @@ The signal that you're ready for a feature store:
 - **Batch-only inference**: if your models are scoring batches overnight, not serving real-time requests, you don't need a low-latency online store. The offline store component alone is less differentiated from a well-managed data lakehouse.
 - **No cross-team feature sharing**: if ML features are developed and used within a single team, the discoverability and reuse benefits don't apply.
 
-The default for teams starting ML infrastructure: a well-structured feature engineering codebase with versioned feature computation outputs stored in the data warehouse or lakehouse. Build the feature store when the coordination problems actually arrive — not in anticipation of them.
+The default for teams starting ML infrastructure: a well-structured feature engineering codebase with versioned feature computation outputs stored in the data warehouse or lakehouse. Build the feature store when the coordination problems arrive, not in anticipation of them.
 
 ## The Implementation Reality
 
@@ -45,7 +45,7 @@ For organizations that do invest in a feature store, the implementation challeng
 
 **Backfilling historical feature values**: generating historical feature values for a new feature at the time-point granularity you need can require expensive batch recomputation. This is a data engineering task that often takes longer than the feature store setup itself.
 
-**Online-offline store consistency**: keeping the online store (low-latency serving) and offline store (historical training data) consistent requires careful pipeline design. The transformation logic must be identical in both paths — which is the training-serving skew problem reframed at the feature store layer.
+**Online-offline store consistency**: keeping the online store (low-latency serving) and offline store (historical training data) consistent requires careful pipeline design. The transformation logic must be identical in both paths, which is the training-serving skew problem reframed at the feature store layer.
 
 **Change management**: introducing a feature store requires engineering teams to adopt a new workflow for feature development and registration. The organizational buy-in for this is non-trivial, particularly for teams with established feature engineering practices.
 
@@ -59,7 +59,7 @@ The teams that get the most value from feature stores are the ones who introduce
 
 A feature store is justified by a specific operating problem, not a model-count threshold. One high-consequence online model may need stronger historical reconstruction than twenty independent batch models. Conversely, a shared library and versioned warehouse tables may solve the coordination problem without adding an online serving tier.
 
-List the repeated work: duplicated transformations, inconsistent definitions, historical joins, low-latency lookups, access control and consumer discovery. Estimate the effort and incidents associated with each. Then identify which capabilities a proposed feature store actually supplies and which remain the team's responsibility. Ingestion, semantic correctness and ownership do not disappear when a registry is introduced.
+List the repeated work: duplicated transformations, inconsistent definitions, historical joins, low-latency lookups, access control and consumer discovery. Estimate the effort and incidents associated with each. Then identify which capabilities a proposed feature store supplies and which remain the team's responsibility. Ingestion, semantic correctness and ownership do not disappear when a registry is introduced.
 
 ## Worked example: account for migration effort
 
@@ -69,13 +69,13 @@ The chart compares 60 hours of duplicated maintenance, 24 hours of shared platfo
 
 These numbers are synthetic and omit infrastructure charges, training and potential reliability benefits. If platform work rises to 36 hours instead of 24, recurring effort becomes 36 + 24 = 60 and the labor saving disappears. This sensitivity check is useful because early estimates often undercount operational ownership. A feature store can still be worthwhile for correctness or governance, but the justification should state that benefit rather than inventing cost savings.
 
-Measure the baseline before deciding. Teams may describe their pipelines as duplicates while they actually implement different business definitions. Consolidating them without resolving those differences creates a shared source of error. Agree on semantics and migration responsibility before treating every similar column as a reusable feature.
+Measure the baseline before deciding. Teams may describe their pipelines as duplicates while they implement different business definitions. Consolidating them without resolving those differences creates a shared source of error. Agree on semantics and migration responsibility before treating every similar column as a reusable feature.
 
 ## Understand the two storage paths
 
 The offline path supports historical reconstruction and training datasets. The online path supports timely lookups for current inference. They may use different storage engines and refresh mechanisms. A common registry can coordinate definitions, but parity still depends on transformation code, timestamps, defaults and materialization behavior.
 
-For point-in-time retrieval, distinguish when an event happened from when its derived feature became available. A later correction can be valid for retrospective reporting but unavailable to the original prediction. Test the actual store's behavior for late and backfilled rows. A feature labelled point-in-time correct can still leak information if the source timestamps do not represent serving availability.
+For point-in-time retrieval, distinguish when an event happened from when its derived feature became available. A later correction can be valid for retrospective reporting but unavailable to the original prediction. Test the actual store's behavior for late and backfilled rows. A feature labeled point-in-time correct can still leak information if the source timestamps do not represent serving availability.
 
 Online freshness needs a product-specific budget. A daily account profile and a recent transaction count need different update guarantees. Define what happens when the online value is stale or absent: use a documented default, compute on demand, route to a fallback or defer the prediction. Silently returning the latest stored value without its freshness status can hide a prolonged ingestion failure.
 

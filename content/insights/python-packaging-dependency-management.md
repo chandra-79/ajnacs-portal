@@ -20,11 +20,11 @@ That era is genuinely ending. The standards consolidated, and the tooling caught
 
 Everything about a Python project now lives in **`pyproject.toml`** — metadata, dependencies, optional extras, build backend, and tool configuration. `setup.py` is legacy (still executable, no longer where new work goes); standalone `requirements.txt` survives only as an *export format*. The standards behind this (PEP 517/518/621 and successors) mean tools interoperate instead of inventing private universes: any modern builder can build any compliant project, and any resolver can read its requirements.
 
-The second consolidation is newer and more consequential for teams: **uv** — the Rust-based package/project manager — has effectively become the default recommendation for new work. One binary that replaces pip, pip-tools, virtualenv, and most of poetry's project-management surface, 10–100× faster at resolution and installation, with first-class lockfiles and Python-version management (`uv python install 3.12` — it will fetch and pin interpreters too). Speed sounds like a luxury until you remember every CI job on every PR pays the install tax; estates that switched routinely cut minutes per build. (pip + pip-tools remains a fine conservative stack, and Poetry is still respectable; but if you're choosing today with no legacy constraints, the argument for uv is short.)
+The second consolidation is newer and more consequential for teams: **uv**, the Rust-based package/project manager, has effectively become the default recommendation for new work. One binary that replaces pip, pip-tools, virtualenv, and most of poetry's project-management surface, 10–100× faster at resolution and installation, with first-class lockfiles and Python-version management (`uv python install 3.12` — it will fetch and pin interpreters too). Speed sounds like a luxury until you remember every CI job on every PR pays the install tax; estates that switched routinely cut minutes per build. (pip + pip-tools remains a fine conservative stack, and Poetry is still respectable; but if you're choosing today with no legacy constraints, the argument for uv is short.)
 
 ## The core discipline: intentions vs. resolutions
 
-Every mature dependency setup — in any language — separates two files with two jobs:
+Every mature dependency setup, in any language, separates two files with two jobs:
 
 **What you intend** (`pyproject.toml` dependencies): loose, human-edited, semantic. `fastapi>=0.110`, `pydantic~=2.7`. This expresses compatibility policy, not exact state.
 
@@ -54,7 +54,7 @@ The good news: this migration is mechanical, service-by-service, and each step p
 4. **Point everything at the internal proxy** and turn on hash checking + vulnerability scanning as merge gates (warn-then-enforce, per the usual rollout playbook).
 5. **Schedule the upgrade cadence:** a weekly or fortnightly automated lock-refresh PR (Renovate/Dependabot equivalents work with modern lockfiles) with test suite as arbiter. Estates that upgrade continuously in small diffs never have to do the multi-year framework leap again — the same lesson Java estates learned the expensive way.
 
-The one-page policy worth adopting verbatim: *pyproject.toml for intentions, committed lockfile for state, CI verifies the lockfile and installs verified dependencies from approved sources, automated refresh PRs on a cadence, and no pip install anywhere outside those rails.* Python packaging spent two decades as a running joke; it's now — quietly, finally — a solved problem for teams willing to adopt the solution.
+The one-page policy worth adopting verbatim: *pyproject.toml for intentions, committed lockfile for state, CI verifies the lockfile and installs verified dependencies from approved sources, automated refresh PRs on a cadence, and no pip install anywhere outside those rails.* Python packaging spent two decades as a running joke; it's now (quietly, finally) a solved problem for teams willing to adopt the solution.
 
 ## Make the lockfile policy testable in CI
 

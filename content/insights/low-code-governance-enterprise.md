@@ -32,7 +32,7 @@ A personal application can still process sensitive information or trigger conseq
 
 For a fictional procurement workflow, identify who submits a request, who approves it, which system creates the purchase order, and which identity performs that action. The low-code interface may be simple while the underlying authority is substantial. Review the connector's effective permissions, not just the maker's visible screen.
 
-Separate development, test, and production behaviour where the platform supports it. Use synthetic records in test environments and avoid connecting a prototype to production merely because the connector is convenient. Document environment-specific configuration and connection references so promotion does not silently preserve a developer's personal credential.
+Separate development, test, and production behavior where the platform supports it. Use synthetic records in test environments and avoid connecting a prototype to production merely because the connector is convenient. Document environment-specific configuration and connection references so promotion does not silently preserve a developer's personal credential.
 
 ## A hypothetical application-inventory review
 
@@ -54,7 +54,7 @@ Managed credentials also require lifecycle work. Some connectors support workloa
 
 Keep a versioned representation of the application where supported, including flows, configuration references, and required dependencies. Use the platform's documented solution and application-lifecycle mechanisms rather than assuming that exporting a visual app captures every operational dependency. A connection, external table, or scheduled trigger may require additional setup.
 
-Before promotion, test the business outcome and important failure cases. An approval must not be accepted from an unauthorised person; a duplicate trigger must not create two purchase orders; a connector timeout must leave a visible recoverable state. These are ordinary software obligations even when the implementation is assembled visually.
+Before promotion, test the business outcome and important failure cases. An approval must not be accepted from an unauthorized person; a duplicate trigger must not create two purchase orders; a connector timeout must leave a visible recoverable state. These are ordinary software obligations even when the implementation is assembled visually.
 
 Recovery needs a rehearsal. Restore or redeploy the application into a clean test environment, reconnect only the approved test dependencies, and verify a representative workflow. Confirm what data is included in the backup and what remains in an external system. A successful export operation is not proof that the business process can be restored.
 
@@ -62,7 +62,7 @@ Recovery needs a rehearsal. Restore or redeploy the application into a clean tes
 
 Select one shared workflow and ask its maker to demonstrate a normal case, a rejected case, and a failed integration. An engineer records the states, identities, data stores, and side effects. Together, turn that record into a small acceptance checklist and identify the highest-impact missing control.
 
-Then simulate the maker leaving the organisation: use the deputy's account, disable the test personal connection, and attempt a release or repair. Any hidden reliance on the original maker becomes an actionable ownership gap. Perform this only in a sandbox so the exercise cannot interrupt a live process.
+Then simulate the maker leaving the organization: use the deputy's account, disable the test personal connection, and attempt a release or repair. Any hidden reliance on the original maker becomes an actionable ownership gap. Perform this only in a sandbox so the exercise cannot interrupt a live process.
 
 Decide whether to retain, strengthen, or replace the low-code implementation. Replacement should follow a demonstrated need, such as unsupported integration semantics, unacceptable recovery limits, or unsustainable operating cost. Keeping a well-controlled low-code application can be the appropriate long-term choice. Promotion need not automatically mean rewriting everything in a conventional framework.
 

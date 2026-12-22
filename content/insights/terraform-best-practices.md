@@ -6,7 +6,7 @@ tags: ["DevSecOps", "Infrastructure as Code", "Cloud Architecture"]
 format: article
 ---
 
-Terraform works well until the codebase grows, more teams start contributing, and the infrastructure it manages becomes large enough that any change feels potentially risky. The problems at scale — state file conflicts, modules that don't quite fit the use case, plan outputs that show 200 resources changing when you expected 2 — are mostly solvable with the right practices established early.
+Terraform works well until the codebase grows, more teams start contributing, and the infrastructure it manages becomes large enough that any change feels potentially risky. The problems at scale (state file conflicts, modules that don't quite fit the use case, plan outputs that show 200 resources changing when you expected 2) are mostly solvable with the right practices established early.
 
 ## State file management is the foundation
 
@@ -72,7 +72,7 @@ Workspaces are appropriate when: the differences between environments are minima
 
 ## Drift detection and handling
 
-Drift is when the real infrastructure doesn't match the Terraform state — because someone applied a manual change in the console, or an external process modified a resource.
+Drift is when the real infrastructure doesn't match the Terraform state, because someone applied a manual change in the console, or an external process modified a resource.
 
 `terraform plan` detects drift — it shows differences between state and actual infrastructure. Running a scheduled plan (not apply) in CI and alerting when drift is detected is a common pattern.
 
@@ -93,7 +93,7 @@ Every `terraform apply` should be preceded by a reviewed plan in CI. The pattern
 
 `terraform apply -auto-approve` without a reviewed plan is an antipattern outside of sandboxes. The plan output is the human-review step that catches unintended changes before they happen.
 
-Tools that formalise this workflow: Atlantis (self-hosted), Terraform Cloud, Spacelift, Scalr. Any of these is better than a raw `terraform apply` in a CI script with no review.
+Tools that formalize this workflow: Atlantis (self-hosted), Terraform Cloud, Spacelift, Scalr. Any of these is better than a raw `terraform apply` in a CI script with no review.
 
 *Scaling your Terraform setup or untangling an existing codebase? [Happy to compare approaches.](/contact)*
 

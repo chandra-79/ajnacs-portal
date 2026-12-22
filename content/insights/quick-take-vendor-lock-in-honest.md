@@ -18,7 +18,7 @@ Switching cost has three components:
 
 **Migration effort:** how long would it take, and how much would it cost, to migrate off this provider or service to an alternative? For a database service, this includes data migration, schema changes, query rewriting, and testing. For a messaging service, it includes reconfiguring producers and consumers. For a compute platform, it might be straightforward.
 
-**Switching trigger probability:** how likely is it that you will actually switch? If the service is working well, the price is competitive, and the vendor is stable — the actual probability of a forced switch in the next five years is low. If the vendor is a startup, has pricing that scales badly, or is in a consolidating market, the probability is higher.
+**Switching trigger probability:** how likely is it that you will switch? If the service is working well, the price is competitive, and the vendor is stable — the actual probability of a forced switch in the next five years is low. If the vendor is a startup, has pricing that scales badly, or is in a consolidating market, the probability is higher.
 
 **Opportunity cost of avoiding lock-in:** what capabilities are you not using, what complexity are you adding, and what development speed are you sacrificing in order to maintain optionality?
 
@@ -38,7 +38,7 @@ Make the decision based on the numbers. Not the anxiety.
 
 A portable API surface can hide incompatible behavior. Two queues may both offer send and receive operations while differing in ordering, redelivery, acknowledgment deadlines and transaction boundaries. An abstraction that preserves method names but loses those semantics has not established safe portability. Define the properties that application code relies on before estimating an exit.
 
-For a hypothetical messaging service, estimate migration effort as 12 engineer-days for client integration, 18 for data and replay tooling, 20 for behavioral tests and ten for cutover rehearsal. The total is 60 days. A proposed compatibility wrapper costs 15 days to build and six days each year to maintain. Across three years its direct effort is 33 days, before any remaining migration work. The comparison is not 33 versus zero: test which portions of the 60-day exit the wrapper actually removes.
+For a hypothetical messaging service, estimate migration effort as 12 engineer-days for client integration, 18 for data and replay tooling, 20 for behavioral tests and ten for cutover rehearsal. The total is 60 days. A proposed compatibility wrapper costs 15 days to build and six days each year to maintain. Across three years its direct effort is 33 days, before any remaining migration work. The comparison is not 33 versus zero: test which portions of the 60-day exit the wrapper removes.
 
 If the wrapper saves only the 12 integration days, its direct three-year effort exceeds that saving by 21 days. It may still provide a benefit such as simpler local tests or a mandated interface, but that benefit should be named separately. These illustrative effort inputs are not estimates of a specific provider's migration difficulty.
 

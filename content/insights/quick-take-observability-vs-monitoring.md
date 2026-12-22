@@ -22,11 +22,11 @@ Observability is the property of a system that allows you to understand its inte
 
 Three useful forms of telemetry are:
 
-**Metrics** — aggregate counts, rates and distributions over time. They support both detection and diagnosis when dimensions and time windows preserve the relevant distinctions.
+**Metrics**: aggregate counts, rates and distributions over time. They support both detection and diagnosis when dimensions and time windows preserve the relevant distinctions.
 
-**Logs** — recorded events with context. Their value depends on what was captured, timestamp quality, correlation fields and retention; an absent log entry does not necessarily prove an event never happened.
+**Logs**: recorded events with context. Their value depends on what was captured, timestamp quality, correlation fields and retention; an absent log entry does not necessarily prove an event never happened.
 
-**Traces** — linked spans representing observed work across instrumented boundaries. Sampling, missing propagation and uninstrumented dependencies limit the request path they can reconstruct.
+**Traces**: linked spans representing observed work across instrumented boundaries. Sampling, missing propagation and uninstrumented dependencies limit the request path they can reconstruct.
 
 The combination allows a specific question like "why is user ID 42 experiencing 8-second response times when the average is 300ms?" to be answered by following their requests through the trace, finding the slow component, looking at the logs from that component during their requests, and correlating with the metrics at that time.
 
@@ -48,7 +48,7 @@ Monitoring and observability overlap: a latency distribution, an error counter o
 
 Consider a hypothetical search endpoint serving two tenant cohorts. Ninety requests finish in 100 ms, while ten finish in 1,100 ms. The arithmetic mean is (90 × 100 + 10 × 1,100) / 100 = 200 ms. That mean conceals the ten slow experiences. A chart of the two cohort means exposes the difference, but it does not identify its cause. Trace timing might show a database wait, while a query plan or lock event helps distinguish a bad plan from contention. Correlation narrows the investigation; it is not proof of causality.
 
-For the worksheet, write a user question such as “why do large catalogues time out while small ones succeed?” Identify the permitted dimensions needed to separate the cohorts, the completion event defining success and the evidence needed at each dependency. Prefer a bounded catalogue-size bucket over putting every tenant ID into metric labels. Detailed identifiers may be appropriate in access-controlled traces or events, subject to privacy, retention and cost policies.
+For the worksheet, write a user question such as “why do large catalogs time out while small ones succeed?” Identify the permitted dimensions needed to separate the cohorts, the completion event defining success and the evidence needed at each dependency. Prefer a bounded catalog-size bucket over putting every tenant ID into metric labels. Detailed identifiers may be appropriate in access-controlled traces or events, subject to privacy, retention and cost policies.
 
 ## Build a falsifiable diagnostic exercise
 

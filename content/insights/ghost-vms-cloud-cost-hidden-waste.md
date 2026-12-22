@@ -8,14 +8,14 @@ format: article
 
 ## How Ghost VMs Accumulate
 
-One plausible pattern is: A project stands up infrastructure. The project finishes, pivots, or gets cancelled. The infrastructure doesn't get cleaned up because:
+One plausible pattern is: A project stands up infrastructure. The project finishes, pivots, or gets canceled. The infrastructure doesn't get cleaned up because:
 
 - The team that provisioned it disbanded
 - Nobody has explicit decommission ownership
 - The shutdown process requires approvals that feel harder than the monthly bill
 - The VM is part of a shared account and nobody notices the orphan among hundreds
 
-**Auto-scaling remnants** are a specific variant. A group scales out during a traffic event and scales in — but not all the way. One instance stays because the scale-in policy has a minimum of 1 and nobody revisited the minimum when traffic dropped permanently.
+**Auto-scaling remnants** are a specific variant. A group scales out during a traffic event and scales in, but not all the way. One instance stays because the scale-in policy has a minimum of 1 and nobody revisited the minimum when traffic dropped permanently.
 
 **Development environments** are another common source. A developer provisions a VM for local testing. The project ships. The VM stays because it costs $40/month and the developer doesn't think about it again. Multiply by 200 developers over three years.
 
@@ -46,7 +46,7 @@ Detecting and remediating ghost VMs is a cleanup exercise. Preventing them requi
 
 Every VM provisioning request should include a **decommission date** or an **evergreen justification** (a reason the VM should exist indefinitely with a named team responsible for it). Set up an automated workflow that pings owners 30 days before the decommission date. If there is no response, escalate ownership and follow an approved change policy rather than treating silence as proof of safety.
 
-This is harder to implement than it sounds — it requires buy-in from engineering teams who resent the administrative overhead. The argument that works: "This will prevent the cloud cost review where we ask you to explain $4,000 of infrastructure nobody recognises."
+This is harder to implement than it sounds — it requires buy-in from engineering teams who resent the administrative overhead. The argument that works: "This will prevent the cloud cost review where we ask you to explain $4,000 of infrastructure nobody recognizes."
 
 The ghost VMs aren't a technical problem. They're an organizational one that technology can surface and policy can prevent.
 
@@ -104,7 +104,7 @@ Track candidate count, investigation age, false-positive rate, confirmed retirem
 
 ### Figure methodology
 
-Synthetic inventory:20 VMs×(100 compute+20 storage)=2,400/month. Stopping eight saves 8×100=800, leaving 1,600. Removing their storage saves 8×20=160 more, leaving 1,440. Assumes usage-based billing and excludes snapshots, addresses and commitment effects.
+Synthetic inventory: 20 VMs × (100 compute+20 storage) = 2,400/month. Stopping eight saves 8 × 100 = 800, leaving 1,600. Removing their storage saves 8 × 20 = 160 more, leaving 1,440. Assumes usage-based billing and excludes snapshots, addresses and commitment effects.
 
 | Worked observation | currency units per month |
 | --- | ---: |

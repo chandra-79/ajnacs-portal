@@ -18,7 +18,7 @@ Cloud infrastructure reduces some DR costs significantly. It doesn't reduce the 
 
 Simplest and cheapest. Automated snapshots, cross-region backup storage, documented restore procedures. Appropriate for workloads where several hours of downtime and data loss are acceptable — internal tools, development environments, low-criticality batch systems.
 
-The risk: RPO and RTO that look acceptable in theory become unacceptable the first time you actually exercise them. Be honest about the business impact of the RTO before choosing this pattern.
+The risk: RPO and RTO that look acceptable in theory become unacceptable the first time you exercise them. Be honest about the business impact of the RTO before choosing this pattern.
 
 **Pilot Light (RPO: minutes, RTO: 30–60 minutes)**
 
@@ -44,7 +44,7 @@ The implementation challenge isn't the architecture — it's the data consistenc
 
 DR plans that aren't tested on a schedule degrade. The technical drift is real, but the organizational drift is worse: the engineer who built the recovery runbook left, the person who replaced them has never run a failover, and the first time the runbook is exercised under pressure is during an actual incident.
 
-What A possible failure pattern is work for maintaining DR readiness:
+What tends to work for maintaining DR readiness:
 
 **Quarterly tabletop exercises**: walk through the recovery scenario with the on-call team. Not a live test — a discussion. What happens if the primary region is unavailable? Who declares the incident? Who executes the failover? What's the first step? Tabletops surface gaps in runbooks and RACI without requiring downtime.
 

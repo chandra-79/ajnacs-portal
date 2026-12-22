@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Training Cluster Networking: Architecture for Large-Scale Model Training | Ajna CS</title>
-<meta name="description" content="Training large models at scale requires network architecture that most data centres aren&#39;t built for. Here&#39;s how to think about the networking stack for AI…">
+<meta name="description" content="Training large models at scale requires network architecture that most data centers aren&#39;t built for. Here&#39;s how to think about the networking stack for AI…">
 <meta name="author" content="Chandra Lanka">
 <link rel="canonical" href="https://ajnacs.com/insights/ai-training-cluster-networking/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -12,9 +12,9 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ajna Consulting Services">
 <meta property="og:title" content="AI Training Cluster Networking: Architecture for Large-Scale Model Training">
-<meta property="og:description" content="Training large models at scale requires network architecture that most data centres aren&#39;t built for. Here&#39;s how to think about the networking stack for AI…">
+<meta property="og:description" content="Training large models at scale requires network architecture that most data centers aren&#39;t built for. Here&#39;s how to think about the networking stack for AI…">
 <meta property="og:url" content="https://ajnacs.com/insights/ai-training-cluster-networking/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/ai-training-cluster-networking.png?v=8029ba285b06">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/ai-training-cluster-networking.png?v=7f203ad5e982">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Accelerator workers meet at a collective exchange, with exposed communication time showing what remains on the training step&#39;s critical path.">
@@ -23,8 +23,8 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Training Cluster Networking: Architecture for Large-Scale Model Training">
-<meta name="twitter:description" content="Training large models at scale requires network architecture that most data centres aren&#39;t built for. Here&#39;s how to think about the networking stack for AI…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/ai-training-cluster-networking.png?v=8029ba285b06">
+<meta name="twitter:description" content="Training large models at scale requires network architecture that most data centers aren&#39;t built for. Here&#39;s how to think about the networking stack for AI…">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/ai-training-cluster-networking.png?v=7f203ad5e982">
 <meta name="twitter:image:alt" content="Accelerator workers meet at a collective exchange, with exposed communication time showing what remains on the training step&#39;s critical path.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI Training Cluster Networking: Architecture for Large-Scale Model Training","description":"Training large models at scale requires network architecture that most data centres aren't built for. Here's how to think about the networking stack for AI training clusters — topology, bandwidth requirements, collective operations, and the trade-offs between InfiniBand and high-speed Ethernet.","datePublished":"2025-04-08","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/ai-training-cluster-networking/","image":"https://ajnacs.com/assets/og/articles/ai-training-cluster-networking.png?v=8029ba285b06","keywords":"Systems, AI & MLOps, HPC","articleSection":"AI & Data Engineering","wordCount":786}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI Training Cluster Networking: Architecture for Large-Scale Model Training","description":"Training large models at scale requires network architecture that most data centers aren't built for. Here's how to think about the networking stack for AI training clusters — topology, bandwidth requirements, collective operations, and the trade-offs between InfiniBand and high-speed Ethernet.","datePublished":"2025-04-08","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/ai-training-cluster-networking/","image":"https://ajnacs.com/assets/og/articles/ai-training-cluster-networking.png?v=7f203ad5e982","keywords":"Systems, AI & MLOps, HPC","articleSection":"AI & Data Engineering","wordCount":786}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"AI & Data Engineering","item":"https://ajnacs.com/learn/ai-data/"},{"@type":"ListItem","position":4,"name":"AI Training Cluster Networking: Architecture for Large-Scale Model Training"}]}</script>
 </head>
 <body class="article-frame" data-topic="AI &amp; MLOps">
@@ -91,7 +91,7 @@ d.setAttribute('data-theme',t);
     <header class="article-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/ai-data/">AI &amp; Data Engineering</a></nav>
       <h1 class="h1">AI Training Cluster Networking: Architecture for Large-Scale Model Training</h1>
-      <p class="lede" style="margin-top:1rem">Training large models at scale requires network architecture that most data centres aren&#39;t built for. Here&#39;s how to think about the networking stack for AI training clusters — topology, bandwidth requirements, collective operations, and the trade-offs between InfiniBand and high-speed Ethernet.</p>
+      <p class="lede" style="margin-top:1rem">Training large models at scale requires network architecture that most data centers aren&#39;t built for. Here&#39;s how to think about the networking stack for AI training clusters — topology, bandwidth requirements, collective operations, and the trade-offs between InfiniBand and high-speed Ethernet.</p>
       <div class="article-meta">
         <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
         <span class="dot" aria-hidden="true"></span><time datetime="2025-04-08">8 Apr 2025</time>
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="ai-training-cluster-networking" src="/assets/covers/ai-training-cluster-networking.svg?v=ed375d51d101" width="1280" height="720" alt="Accelerator workers meet at a collective exchange, with exposed communication time showing what remains on the training step&#39;s critical path." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="ai-training-cluster-networking" src="/assets/covers/ai-training-cluster-networking.svg?v=93d9850731a2" width="1280" height="720" alt="Accelerator workers meet at a collective exchange, with exposed communication time showing what remains on the training step&#39;s critical path." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#estimate-communication-by-participant-and-boundary">Estimate communication by participant and boundary</a></li><li><a href="#evaluate-the-fit">Evaluate the fit</a></li><li><a href="#estimate-exposed-communication-before-sizing-links">Estimate exposed communication before sizing links</a></li><li><a href="#divide-the-experiment-into-local-inter-host-and-full-job-run">Divide the experiment into local, inter-host and full-job runs</a></li><li><a href="#set-an-acceptance-criterion-for-a-failed-path">Set an acceptance criterion for a failed path</a></li><li><a href="#sources">Sources</a></li></ol>
@@ -276,7 +276,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

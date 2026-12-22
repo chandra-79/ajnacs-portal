@@ -26,7 +26,7 @@ Ask for the current reason. “We have always done it” explains persistence, n
 
 A process may appear simple because the difficult parts happen outside its documented boundary. An onboarding form is submitted, and later access appears. Between those events, an experienced colleague may chase several owners, correct missing fields, and interpret ambiguous responses.
 
-That hidden work matters. It consumes capacity and can make the process unreliable when the experienced colleague is unavailable. A measurement that begins after their intervention may describe a smooth path that newcomers cannot actually enter alone.
+That hidden work matters. It consumes capacity and can make the process unreliable when the experienced colleague is unavailable. A measurement that begins after their intervention may describe a smooth path that newcomers cannot enter alone.
 
 Ask people to narrate a recent ordinary case, including the messages and checks they do almost automatically. Do not treat this as surveillance or a search for someone to blame. The goal is to understand what the system currently requires to function.
 
@@ -40,7 +40,7 @@ Look for recurrence and consequence. Does the same confusion affect many newcome
 
 A single example can reveal a mechanism worth investigating, but it does not establish prevalence. Check a bounded sample or compare several recent cases before claiming that the whole process is broken. Preserve exceptions that show where the routine works well.
 
-The [platform onboarding guide](/insights/platform-engineering-idp-2026/) offers one setting for this kind of inquiry. Completion time becomes more informative when the start, finish, eligible attempts, and uncompleted cases are all defined rather than selected for a favourable story.
+The [platform onboarding guide](/insights/platform-engineering-idp-2026/) offers one setting for this kind of inquiry. Completion time becomes more informative when the start, finish, eligible attempts, and uncompleted cases are all defined rather than selected for a favorable story.
 
 ## Change the smallest consequential part
 

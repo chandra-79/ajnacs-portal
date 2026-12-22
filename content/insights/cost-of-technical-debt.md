@@ -73,7 +73,7 @@ Consider a hypothetical recurring reconciliation task performed eight times per 
 
 The improvement requires forty hours to implement and two hours of monthly maintenance. Net recurring capacity released is therefore eight minus two, or six hours per month. Simple effort payback is forty divided by six, approximately 6.7 months. If the task runs only four times monthly, gross reduction becomes four hours and net reduction becomes two, extending payback to twenty months.
 
-These inputs are synthetic and assume the workflow remains in use. The model excludes discounting, cash effects, incident risk, and opportunity cost. It demonstrates why frequency and upkeep can change a remediation decision. Before presenting a real payback claim, measure the recurring activity and test whether the proposed change actually removes the work rather than moving it to another team.
+These inputs are synthetic and assume the workflow remains in use. The model excludes discounting, cash effects, incident risk, and opportunity cost. It demonstrates why frequency and upkeep can change a remediation decision. Before presenting a real payback claim, measure the recurring activity and test whether the proposed change removes the work rather than moving it to another team.
 
 ## Reliability benefits need a causal explanation
 
@@ -93,7 +93,7 @@ Use a decision record to preserve the tradeoff. Record what is being accepted fo
 
 ## A cost worksheet that can survive review
 
-Record the recurring task, observed frequency, active effort, elapsed delay, proposed change, implementation effort, upkeep, and expected lifetime. Keep measured inputs separate from estimates. Add a sensitivity case for the input most likely to change the answer. Link the evidence and name the owner who can validate whether the work actually disappeared after implementation.
+Record the recurring task, observed frequency, active effort, elapsed delay, proposed change, implementation effort, upkeep, and expected lifetime. Keep measured inputs separate from estimates. Add a sensitivity case for the input most likely to change the answer. Link the evidence and name the owner who can validate whether the work disappeared after implementation.
 
 Review outcomes after a representative period. Compare like-for-like tasks and explain changes in work mix. If the benefit did not materialize, investigate rather than quietly changing the baseline. The original estimate can still be useful if it reveals which assumption was wrong. That learning improves the next investment decision.
 

@@ -12,9 +12,9 @@ The training metrics were real. The production performance is also real. They me
 
 ## The training-production gap
 
-**Distribution shift.** The training data represents the world as it was when the data was collected. Production data represents the world as it is now. In domains where the world changes — fraud patterns, user language, product catalog, market conditions — a model trained on historical data drifts in predictive quality as time passes. The model learned the old distribution. Production has a new distribution.
+**Distribution shift.** The training data represents the world as it was when the data was collected. Production data represents the world as it is now. In domains where the world changes (fraud patterns, user language, product catalog, market conditions), a model trained on historical data drifts in predictive quality as time passes. The model learned the old distribution. Production has a new distribution.
 
-**Label quality and definition mismatch.** The test set labels were created by a labeling process that may not match the ground truth in production. Annotators who disagreed systematically in one direction produce training data with systematic bias. The 94% accuracy on the test set is 94% accuracy on the labels — which may not be 94% accuracy on the thing you actually care about.
+**Label quality and definition mismatch.** The test set labels were created by a labeling process that may not match the ground truth in production. Annotators who disagreed systematically in one direction produce training data with systematic bias. The 94% accuracy on the test set is 94% accuracy on the labels, which may not be 94% accuracy on the thing you care about.
 
 **Feedback loop contamination.** In production, model outputs influence future data. A recommendation model that surfaces popular items produces user behavior that increasingly confirms that popular items are good, because users are mostly seeing popular items. The training data for the next model is contaminated by the previous model's outputs.
 
@@ -29,7 +29,7 @@ Deployment can fail in the surrounding system even when the learned model is unc
 - Model serialization introduces floating-point precision differences
 - The monitoring is set up for traditional software metrics (latency, error rate) and not for model-specific metrics (prediction distribution, feature drift)
 
-The deployment fails silently. The model is running. Predictions are returned. The error rate is zero. The model is just wrong — but not in a way that the monitoring catches, because the monitoring was never configured to detect it.
+The deployment fails silently. The model is running. Predictions are returned. The error rate is zero. The model is just wrong, but not in a way that the monitoring catches, because the monitoring was never configured to detect it.
 
 ## The fix
 
@@ -55,7 +55,7 @@ A sudden feature-distribution change after a deployment is different from a grad
 
 Labels may arrive hours or weeks after prediction. Show the maturity of the labeled cohort alongside quality metrics so that recent incomplete outcomes do not appear as sudden improvement. Preserve the threshold used for each prediction; otherwise a threshold change can be mistaken for a model-quality change.
 
-The worksheet includes feature name, prediction deadline, training availability, serving availability, freshness rule, fallback, and owner. Add the action an operator takes when availability drops. Release the model only when the team has tested that action and can restore the prior artifact. This connects data science evaluation to the operational system that actually supplies the model's inputs.
+The worksheet includes feature name, prediction deadline, training availability, serving availability, freshness rule, fallback, and owner. Add the action an operator takes when availability drops. Release the model only when the team has tested that action and can restore the prior artifact. This connects data science evaluation to the operational system that supplies the model's inputs.
 
 ## Sources and further study
 

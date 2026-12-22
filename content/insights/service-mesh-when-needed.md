@@ -14,25 +14,25 @@ The architecture: intercept every service-to-service connection through platform
 
 ## The capability audit: mesh versus alternatives, honestly
 
-**mTLS everywhere** — the strongest single argument. Workload identity and encrypted, mutually-authenticated service traffic as a platform default (the certificate machinery from TLS practice, fully automated — per-workload certs rotated hourly, no code changes) is what zero-trust-internal-traffic actually looks like implemented, and the compliance conversation ("all internal traffic encrypted with workload identity" as a checkbox backed by configuration) is often what funds the mesh. *Alternatives*: per-language TLS libraries (the uniformity problem across forty services and five languages is exactly the point of failure), or network-layer encryption (node-to-node WireGuard-class — encrypts links but doesn't authenticate *workloads*, which is the property the security model wants).
+**mTLS everywhere**: the strongest single argument. Workload identity and encrypted, mutually-authenticated service traffic as a platform default (the certificate machinery from TLS practice, fully automated — per-workload certs rotated hourly, no code changes) is what zero-trust-internal-traffic actually looks like implemented, and the compliance conversation ("all internal traffic encrypted with workload identity" as a checkbox backed by configuration) is often what funds the mesh. *Alternatives*: per-language TLS libraries (the uniformity problem across forty services and five languages is exactly the point of failure), or network-layer encryption (node-to-node WireGuard-class — encrypts links but doesn't authenticate *workloads*, which is the property the security model wants).
 
-**Traffic management** — the canary percentage-splitting, retries with budgets, timeouts, circuit breaking, and locality-aware routing from deployment and resilience practice, as declarative config. *Alternatives*: a good ingress/gateway handles north-south splitting (if canarying at the edge suffices, it usually does for a while); resilience libraries handle retries/timeouts per service (with the polyglot-consistency decay every library strategy suffers — the mesh's value is that the timeout policy *cannot* be forgotten by the team that skipped the middleware).
+**Traffic management**: the canary percentage-splitting, retries with budgets, timeouts, circuit breaking, and locality-aware routing from deployment and resilience practice, as declarative config. *Alternatives*: a good ingress/gateway handles north-south splitting (if canarying at the edge suffices, it usually does for a while); resilience libraries handle retries/timeouts per service (with the polyglot-consistency decay every library strategy suffers — the mesh's value is that the timeout policy *cannot* be forgotten by the team that skipped the middleware).
 
-**Observability** — uniform golden-signal metrics and trace propagation for every hop, without touching code. *Alternative*: OpenTelemetry auto-instrumentation has closed most of this gap for the common languages — the mesh's telemetry is now a convenience and a consistency floor rather than a unique capability (and mesh spans *without* app-level context are skeleton traces; you want OTel regardless).
+**Observability**: uniform golden-signal metrics and trace propagation for every hop, without touching code. *Alternative*: OpenTelemetry auto-instrumentation has closed most of this gap for the common languages — the mesh's telemetry is now a convenience and a consistency floor rather than a unique capability (and mesh spans *without* app-level context are skeleton traces; you want OTel regardless).
 
-**Authorization policy** — service-to-service allow/deny by identity ("payments may call ledger; nothing else may") as platform config: the network-policy segmentation from cloud-network practice, lifted to workload identity at L7. *Alternative*: Kubernetes NetworkPolicies (L3/L4, IP/namespace-based — coarser identity, no method-level policy) cover the basic segmentation tier.
+**Authorization policy**: service-to-service allow/deny by identity ("payments may call ledger; nothing else may") as platform config: the network-policy segmentation from cloud-network practice, lifted to workload identity at L7. *Alternative*: Kubernetes NetworkPolicies (L3/L4, IP/namespace-based — coarser identity, no method-level policy) cover the basic segmentation tier.
 
 The audit's typical verdict: any *one* capability has a cheaper point solution; the mesh wins when you need **three or more as uniform, enforced, auditable platform properties** — which is a function of estate shape, not architecture fashion.
 
 ## The adoption signals, in both directions
 
-**Signals that say yes**: service count past the point where per-team library consistency demonstrably fails (the timeout-policy audit that finds nine variants is the tell); polyglot reality (the mesh is the only uniform layer when JVM, Python, Node, and Go all carry traffic); regulatory pressure making mTLS-with-identity and traffic audit *requirements* rather than aspirations; multi-cluster/multi-region topologies where the mesh's cross-cluster identity and routing genuinely simplify (the failover machinery from multi-region practice, given a control plane); and — the organizational one — a platform team with capacity to *own* the mesh as a product (per the platform-engineering rules: a mesh without a staffed owner is an outage multiplier wearing a CNCF sticker).
+**Signals that say yes**: service count past the point where per-team library consistency demonstrably fails (the timeout-policy audit that finds nine variants is the tell); polyglot reality (the mesh is the only uniform layer when JVM, Python, Node, and Go all carry traffic); regulatory pressure making mTLS-with-identity and traffic audit *requirements* rather than aspirations; multi-cluster/multi-region topologies where the mesh's cross-cluster identity and routing genuinely simplify (the failover machinery from multi-region practice, given a control plane); and, the organizational one, a platform team with capacity to *own* the mesh as a product (per the platform-engineering rules: a mesh without a staffed owner is an outage multiplier wearing a CNCF sticker).
 
 **Signals that say not yet**: modest service counts (a dozen services calling each other do not need a mesh; they need a shared HTTP client library and NetworkPolicies), a single-language estate where one well-maintained middleware stack delivers the resilience tier, no dedicated platform capacity (the mesh control plane joins the tier-zero dependency list — etcd-grade operational stakes, per the consensus-layer entitlements), and — the disqualifier — adopting for the *roadmap slide* rather than a named capability gap (the mesh bought for "future flexibility" is the classic complexity purchased before its problem arrives).
 
 **The adoption path that works**, when the signals say go: mTLS-permissive mode first (observe, don't enforce — the warn-then-enforce rollout from every policy discipline), one capability at a time (identity → strict mTLS → authz policy → traffic management), per-namespace incremental onboarding with the escape hatch tested (can you *un-mesh* a namespace during an incident?), and the fitness-function guardrails (mesh-config changes through GitOps review like everything else — a mesh is a fleet-wide blast radius, and its config is production change of the highest order).
 
-The closing calibration, in the spirit of every adoption question in this series: the mesh is neither the microservices tax nor the microservices cure — it's the *consolidation layer* for network-level cross-cutting concerns, correctly adopted at the estate shape where per-team solutions demonstrably stopped scaling, and correctly deferred everywhere else. Run the capability audit, count the signals, price the current generation rather than 2021's — and let the estate's actual shape, not the ecosystem's gravity, make the call.
+The closing calibration, in the spirit of every adoption question in this series: the mesh is neither the microservices tax nor the microservices cure — it's the *consolidation layer* for network-level cross-cutting concerns, correctly adopted at the estate shape where per-team solutions demonstrably stopped scaling, and correctly deferred everywhere else. Run the capability audit, count the signals, price the current generation rather than 2021's, and let the estate's actual shape, not the ecosystem's gravity, make the call.
 
 ## Make the operating contract explicit
 
@@ -80,7 +80,7 @@ A fictional pilot sends the same workload through three configurations: direct s
 
 **Failure independence.** List which operations depend on a healthy control plane and which can continue with cached configuration.
 
-**Upgrade route.** Test compatibility and rollback across the versions and deployment mode you actually operate.
+**Upgrade route.** Test compatibility and rollback across the versions and deployment mode you operate.
 
 ## Rehearse the failure boundary
 
@@ -90,7 +90,7 @@ A fictional pilot sends the same workload through three configurations: direct s
 
 3. **Apply a restrictive policy.** Confirm the intended denial and the recovery route without requiring an unrestricted permanent bypass.
 
-4. **Retry a write request.** Prove application idempotency before enabling any automatic retry policy.
+4. **Retry a write request.** Prove application idempotency before enabling any automatic retry policy in the mesh.
 
 ## Sources for the mechanisms
 

@@ -26,7 +26,7 @@ The proper integration is backlogged. The backlog grows. The temporary API is no
 
 **The original context is gone.** The engineer who wrote it has moved on. The reasoning is lost. Modifying it now requires understanding what it does from first principles, which is expensive and scary.
 
-**The replacement takes work.** The right solution still takes three weeks — or more now, because of backward compatibility requirements — and the priority queue has not shortened.
+**The replacement takes work.** The right solution still takes three weeks (or more now, because of backward compatibility requirements), and the priority queue has not shortened.
 
 ## The minimal intervention
 
@@ -36,17 +36,17 @@ The temporary API that is documented is already better than the temporary API th
 
 ## Inventory what the shortcut now promises
 
-The safest first intervention is to identify the contract consumers already rely on. Record authentication, authorisation, input shape, response ordering, pagination, errors, and side effects. An endpoint with no formal schema still has observable behaviour. Changing that behaviour while calling the work “cleanup” can create a breaking change for an integration nobody has interviewed.
+The safest first intervention is to identify the contract consumers already rely on. Record authentication, authorization, input shape, response ordering, pagination, errors, and side effects. An endpoint with no formal schema still has observable behavior. Changing that behavior while calling the work “cleanup” can create a breaking change for an integration nobody has interviewed.
 
 Use a fictional inventory of eight callers. Five are registered service accounts with named owners, two appear in logs but have no registry entry, and one is a batch job mentioned in an old runbook. The chart shows five accounted-for and three unresolved callers. Do not discard the batch job because it has not run this week; its business cycle may be longer than the observation window.
 
 An API registry need not begin as a large platform. A versioned file can record route, purpose, owner, consumer identifiers, data classification, lifecycle status, and intended replacement. The file becomes useful when it is reviewed with changes to the endpoint and when unknown callers can be reconciled against it. A stale inventory is not a control simply because it exists.
 
-## Decide whether to stabilise or retire
+## Decide whether to stabilize or retire
 
-A useful temporary integration may deserve to become a supported API. Compare that option with replacing it. Stabilisation may require a clear error contract, bounded requests, proper authorisation, and compatibility tests. Retirement may require consumer migration, retained historical data, and removal of credentials. Both have costs; neither should be hidden behind a label.
+A useful temporary integration may deserve to become a supported API. Compare that option with replacing it. Stabilization may require a clear error contract, bounded requests, proper authorization, and compatibility tests. Retirement may require consumer migration, retained historical data, and removal of credentials. Both have costs; neither should be hidden behind a label.
 
-For a replacement, pick one known consumer and exercise its full path in a test environment. Include a timeout after the service may have completed a write. Determine whether the client can retry safely, query the operation status, or needs an idempotency key. Equivalent success JSON is insufficient if error or retry behaviour differs.
+For a replacement, pick one known consumer and exercise its full path in a test environment. Include a timeout after the service may have completed a write. Determine whether the client can retry safely, query the operation status, or needs an idempotency key. Equivalent success JSON is insufficient if error or retry behavior differs.
 
 Track consumer cutover by evidence. A completed migration has an identified owner, a tested replacement, and a verified removal of the old dependency. Traffic observations help, but they do not replace that evidence. Keep unresolved callers in the report until they are understood.
 

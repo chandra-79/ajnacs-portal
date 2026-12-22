@@ -1,25 +1,25 @@
 ---
-title: "Cloud Migration Is Not Modernisation: The Difference Matters"
-description: "Moving an application to the cloud preserves its problems in a more expensive environment. Modernisation requires addressing those problems. Conflating the two leads to disappointment."
+title: "Cloud Migration Is Not Modernization: The Difference Matters"
+description: "Moving an application to the cloud preserves its problems in a more expensive environment. Modernization requires addressing those problems. Conflating the two leads to disappointment."
 date: 2028-06-07
 tags: ["Cloud Architecture", "Infrastructure"]
 format: article
 ---
 
-The pitch for cloud migration often includes words like transformation, modernisation, and agility. These words are doing a lot of work.
+The pitch for cloud migration often includes words like transformation, modernization, and agility. These words are doing a lot of work.
 
-Moving a 2008-era monolithic application from a data center to EC2 instances is not modernisation. It is relocation. The application has the same architecture, the same codebase, the same data model, and the same operational characteristics — plus the overhead of learning to operate in the cloud, plus a monthly bill that may be higher than the data center cost it replaced.
+Moving a 2008-era monolithic application from a data center to EC2 instances is not modernization. It is relocation. The application has the same architecture, the same codebase, the same data model, and the same operational characteristics — plus the overhead of learning to operate in the cloud, plus a monthly bill that may be higher than the data center cost it replaced.
 
-This is not a failure. Relocation is a legitimate first step. The mistake is calling it modernisation and measuring success against modernisation outcomes.
+This is not a failure. Relocation is a legitimate first step. The mistake is calling it modernization and measuring success against modernization outcomes.
 
 ## What lift and shift actually buys you
 
 Lift and shift buys you:
 
-- **Elasticity in principle**, though most migrated workloads do not actually autoscale without additional work
-- **Managed infrastructure** — no more physical server procurement or data center maintenance
-- **Geographic flexibility** — easier to add regions if the architecture supports it
-- **A starting point** for the actual modernisation work
+- **Elasticity in principle**, though most migrated workloads do not autoscale without additional work
+- **Managed infrastructure**: no more physical server procurement or data center maintenance
+- **Geographic flexibility**: easier to add regions if the architecture supports it
+- **A starting point** for the actual modernization work
 
 What it does not buy you:
 
@@ -30,15 +30,15 @@ What it does not buy you:
 
 ## Where expectations go wrong
 
-Organisations that migrate expecting modernisation outcomes from a lift-and-shift motion get disappointed. The cloud bill is higher than expected. The application is not faster. Deployments are not more frequent. The architecture is the same, just hosted differently.
+Organizations that migrate expecting modernization outcomes from a lift-and-shift motion get disappointed. The cloud bill is higher than expected. The application is not faster. Deployments are not more frequent. The architecture is the same, just hosted differently.
 
-The resulting narrative — "cloud doesn't deliver value for us" — is a misattribution. The cloud delivered exactly what a lift-and-shift provides. The organisation expected what a rearchitecture provides.
+The resulting narrative ("cloud doesn't deliver value for us") is a misattribution. The cloud delivered exactly what a lift-and-shift provides. The organization expected what a rearchitecture provides.
 
 ## The honest conversation before migration
 
-Before migrating, decide: what are we actually doing?
+Before migrating, decide: what are we doing?
 
-If the answer is "we want to get out of the data center and defer modernisation" — that is a valid choice. Measure it on data center exit and operational cost.
+If the answer is "we want to get out of the data center and defer modernization" — that is a valid choice. Measure it on data center exit and operational cost.
 
 If the answer is "we want cloud-native architecture, managed services, and elastic scale" — that is a rearchitecture program. It takes longer, costs more upfront, and produces different outcomes. Plan accordingly.
 
@@ -46,11 +46,11 @@ Both are legitimate. They are different programs with different timelines and di
 
 ## Put separate acceptance tests on relocation and redesign
 
-A migration can deliver a valuable deadline even when its first release preserves the application architecture. An expiring data-centre contract, an unsupported operating system or a disaster-recovery gap can justify moving first. Avoid promising automatic savings or assuming costs must rise: compare complete costs for the actual workload, licensing, support, migration overlap and staff responsibilities.
+A migration can deliver a valuable deadline even when its first release preserves the application architecture. An expiring data-center contract, an unsupported operating system or a disaster-recovery gap can justify moving first. Avoid promising automatic savings or assuming costs must rise: compare complete costs for the actual workload, licensing, support, migration overlap and staff responsibilities.
 
 Consider an illustrative monthly operating baseline of 30,000 currency units. The relocated application costs 34,000 during its initial steady period. Later changes reduce unused capacity by 5,000 and replace a scheduled polling task with a design that costs 2,000 less. The resulting total is 27,000. Relocation initially increases the model by 13.3%; the subsequent design reaches 10% below the original baseline. These are scenario inputs, not market prices or an Ajna customer result. They exclude the one-time cost of both projects, which must remain visible in the investment case.
 
-A useful worksheet has two acceptance columns. Relocation requires verified data integrity, supported access paths, restore evidence and an exercised cutover. Modernisation requires the specific capability purchased: independent releases, a shorter deployment path, a lower cost per completed unit or recovery within the chosen objective. Neither column should borrow evidence from the other.
+A useful worksheet has two acceptance columns. Relocation requires verified data integrity, supported access paths, restore evidence and an exercised cutover. Modernization requires the specific capability purchased: independent releases, a shorter deployment path, a lower cost per completed unit or recovery within the chosen objective. Neither column should borrow evidence from the other.
 
 ## Test a thin slice before changing every dependency
 

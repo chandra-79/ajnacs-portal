@@ -38,7 +38,7 @@ Keep token validation explicit. A signed token is not necessarily intended for t
 
 ## Follow one identity through logout and revocation
 
-Draw the access forms created by a sign-in: browser session, access token, refresh token, delegated service token and any background task authority. For each, identify the issuer, storage location, validation point and expiration or revocation mechanism. This prevents a common design gap in which the logout button removes a browser cookie while another credential continues granting access. The user-facing statement should match the scope that the implementation actually revokes.
+Draw the access forms created by a sign-in: browser session, access token, refresh token, delegated service token and any background task authority. For each, identify the issuer, storage location, validation point and expiration or revocation mechanism. This prevents a common design gap in which the logout button removes a browser cookie while another credential continues granting access. The user-facing statement should match the scope that the implementation revokes.
 
 Session identifiers should change across authentication and privilege transitions when the design requires protection against fixation. Keep them unpredictable and avoid carrying them in URLs, where browser history, referrers and logs can expose them. A signed identifier is not a substitute for sufficient unpredictability when it functions as a bearer credential. Use the framework's maintained session mechanism rather than inventing a token format for convenience.
 

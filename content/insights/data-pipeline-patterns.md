@@ -54,7 +54,7 @@ Where quarantine is allowed, configure it before launch. After a retry budget ch
 - The ability to investigate without data loss
 - A path to replay after the root cause is fixed
 
-DLQ monitoring — alert when depth exceeds zero for more than a configurable period — is part of the same infrastructure. A DLQ that nobody watches is a silent data loss mechanism.
+DLQ monitoring (alert when depth exceeds zero for more than a configurable period) is part of the same infrastructure. A DLQ that nobody watches is a silent data loss mechanism.
 
 ## Pattern 5: Backfill and Replay as First-Class Capabilities
 
@@ -68,7 +68,7 @@ Design for backfill before you ship.
 
 ## Pattern 6: Data Quality as a Pipeline Step
 
-Data quality validation — completeness, conformance, consistency checks — should run as a pipeline stage, not as an after-the-fact monitoring exercise.
+Data quality validation (completeness, conformance, consistency checks) should run as a pipeline stage, not as an after-the-fact monitoring exercise.
 
 Great Expectations, dbt tests, or custom validation logic embedded in the pipeline: validate before the data moves downstream. If validation fails, route to DLQ or halt the pipeline and alert — don't propagate bad data silently.
 
@@ -116,7 +116,7 @@ Review the operational burden after incidents: manual replay steps, ambiguous ow
 
 ### Figure methodology
 
-Synthetic interval has 10,000 unique source events plus 200 duplicate deliveries. Deduplication leaves 10,000;150 fail validation and 9,850 are accepted. Delivery attempts and unique outcomes are different denominators, so chart bars are not additive.
+Synthetic interval has 10,000 unique source events plus 200 duplicate deliveries. Deduplication leaves 10,000; 150 fail validation and 9,850 are accepted. Delivery attempts and unique outcomes are different denominators, so chart bars are not additive.
 
 | Worked observation | records |
 | --- | ---: |

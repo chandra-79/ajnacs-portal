@@ -54,7 +54,7 @@ Use the same expectations when evaluating the early ramp. If access, documentati
 
 After an appropriate period, compare interview evidence with the job's real demands. Did the exercise resemble the work? Did the rubric capture an important capability? Did an irrelevant requirement exclude otherwise suitable candidates? Small samples are useful for discovering process defects but are not enough to establish broad predictive validity.
 
-Avoid unsupported claims that internally developed engineers will stay longer or contribute more than experienced hires. Either can thrive or struggle depending on the role and environment. A defensible hiring decision combines current capability, evidence of learning, job requirements and the support the organization can actually provide. Potential is a reason to investigate thoughtfully, not permission to make confident predictions about a person's future.
+Avoid unsupported claims that internally developed engineers will stay longer or contribute more than experienced hires. Either can thrive or struggle depending on the role and environment. A defensible hiring decision combines current capability, evidence of learning, job requirements and the support the organization can provide. Potential is a reason to investigate thoughtfully, not permission to make confident predictions about a person's future.
 
 ## Sources and further reading
 

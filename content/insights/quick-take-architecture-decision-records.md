@@ -41,9 +41,9 @@ Consider a fictional order service choosing between synchronous validation and a
 
 ## Capture the condition that changes the decision
 
-Record the invariant first: an order cannot be marked approved until all required checks pass. Then explain which status the user sees while approval is pending, how duplicate requests are recognised, and which component owns the transition. The alternatives section should show why a single blocking request was rejected for work that may need human intervention. The consequences section should acknowledge that consumers now need to handle pending and rejected states.
+Record the invariant first: an order cannot be marked approved until all required checks pass. Then explain which status the user sees while approval is pending, how duplicate requests are recognized, and which component owns the transition. The alternatives section should show why a single blocking request was rejected for work that may need human intervention. The consequences section should acknowledge that consumers now need to handle pending and rejected states.
 
-Add a revisit condition. For example, review the design if a new downstream rule requires a decision before reserving inventory, or if consumers cannot safely represent a pending order. These conditions are more helpful than a vague promise to revisit every six months. A calendar reminder can organise review, but it does not identify what would make the decision wrong.
+Add a revisit condition. For example, review the design if a new downstream rule requires a decision before reserving inventory, or if consumers cannot safely represent a pending order. These conditions are more helpful than a vague promise to revisit every six months. A calendar reminder can organize review, but it does not identify what would make the decision wrong.
 
 ## Test whether a new engineer can use it
 

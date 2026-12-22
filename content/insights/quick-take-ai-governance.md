@@ -24,7 +24,7 @@ The gap between a stated requirement and demonstrated behavior is an operational
 
 Is an engineer who is about to use a customer's data to fine-tune a model aware that this requires a review? Not because they were told once in a training session, but because there is a process they encounter when they try to do it?
 
-When a new AI feature is designed, is the governance review a step in the design process — before engineering begins — or a checkbox that happens after the feature is built and ready to ship?
+When a new AI feature is designed, is the governance review a step in the design process (before engineering begins) or a checkbox that happens after the feature is built and ready to ship?
 
 When an AI system behaves unexpectedly in production, is there a defined escalation path, and does the team know what it is?
 

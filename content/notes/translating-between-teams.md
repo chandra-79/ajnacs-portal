@@ -10,17 +10,17 @@ Two teams can use the same word and discuss different things. “Available” ma
 
 Translation is part of technical leadership because work crosses these boundaries constantly. The task is not to simplify everything until nobody objects. It is to preserve the important meaning while making it understandable enough for another discipline to act on.
 
-A good translator also tries to make future translation less dependent on them. If every conversation requires one person to interpret the organisation to itself, that person becomes both valuable and a bottleneck. Shared examples, definitions, and decisions can distribute the understanding.
+A good translator also tries to make future translation less dependent on them. If every conversation requires one person to interpret the organization to itself, that person becomes both valuable and a bottleneck. Shared examples, definitions, and decisions can distribute the understanding.
 
 ## Start with the consequence
 
 An infrastructure team may describe a constraint in terms of capacity, queue depth, or a recovery window. A product team may need to understand which customer action will be delayed and what choice is required before a launch. Both accounts can be correct, but neither automatically answers the other's question.
 
-Begin by connecting the technical condition to the consequence relevant to the listener. Then preserve the mechanism underneath it. “A delayed payment confirmation may cause customers to retry; the retry path must recognise the same order” carries more useful meaning than either an unexplained technical term or a vague warning that the system is risky.
+Begin by connecting the technical condition to the consequence relevant to the listener. Then preserve the mechanism underneath it. “A delayed payment confirmation may cause customers to retry; the retry path must recognize the same order” carries more useful meaning than either an unexplained technical term or a vague warning that the system is risky.
 
 The direction also runs the other way. A business request that sounds like a cosmetic change may carry a contractual or operational requirement. Ask what the requester needs to be true, who will rely on it, and what failure would mean. Translate that need into observable acceptance conditions before proposing implementation.
 
-This is a collaborative act. The translator should check the account with the people whose concern is being represented. Otherwise translation can become a confident distortion that neither side recognises.
+This is a collaborative act. The translator should check the account with the people whose concern is being represented. Otherwise translation can become a confident distortion that neither side recognizes.
 
 ## Keep important distinctions intact
 
@@ -52,7 +52,7 @@ The object should be small enough to correct in conversation. A polished present
 
 After agreement, place the object where both teams can find it. Assign an owner for changes and identify which other material depends on it. Translation becomes reusable when the resulting understanding survives the meeting.
 
-## Practise with one overloaded word
+## Practice with one overloaded word
 
 Choose a word that appears repeatedly in your team's conversations: ready, critical, supported, secure, done, available. Ask two people from different roles to describe a concrete situation that meets the word and one that does not.
 
@@ -60,4 +60,4 @@ Compare their examples without deciding immediately which definition wins. They 
 
 Try the revised language in the next planning discussion. Notice whether it changes the questions people ask or the assumptions they make. If the confusion persists, the issue may be an unresolved responsibility rather than vocabulary alone.
 
-The diagram here follows meaning from the originating concern through a concrete example into an agreed condition. Translation is complete when the receiving team can act and the originating team recognises what has been carried across. The person doing the translating should eventually be able to step away without taking the shared understanding with them.
+The diagram here follows meaning from the originating concern through a concrete example into an agreed condition. Translation is complete when the receiving team can act and the originating team recognizes what has been carried across. The person doing the translating should eventually be able to step away without taking the shared understanding with them.

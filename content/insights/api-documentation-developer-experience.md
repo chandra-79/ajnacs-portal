@@ -6,17 +6,17 @@ tags: ["API Design", "Developer Experience", "Documentation", "Platform Engineer
 format: article
 ---
 
-Every API team eventually learns the asymmetry: the quality of the API is discovered slowly, but the quality of its documentation is discovered in the first ten minutes — and for the developer deciding between your platform and an alternative, those ten minutes are frequently the whole evaluation. Documentation isn't a description of the product; for APIs and internal platforms alike, **it is the user interface** — the surface through which every capability is discovered, understood, and adopted. Teams that staff and measure it accordingly win integrations; teams that treat it as the chore after the sprint produce the support tickets and the Slack archaeology that pass for documentation everywhere else.
+Every API team eventually learns the asymmetry: the quality of the API is discovered slowly, but the quality of its documentation is discovered in the first ten minutes, and for the developer deciding between your platform and an alternative, those ten minutes are frequently the whole evaluation. Documentation isn't a description of the product; for APIs and internal platforms alike, **it is the user interface** — the surface through which every capability is discovered, understood, and adopted. Teams that staff and measure it accordingly win integrations; teams that treat it as the chore after the sprint produce the support tickets and the Slack archaeology that pass for documentation everywhere else.
 
 ## The architecture: four kinds of docs, four different jobs
 
-The most useful organizing insight (popularized as the Diátaxis framework) is that "documentation" is four products with conflicting requirements, and mixing them produces the mush that serves nobody: **tutorials** (learning-oriented: take a beginner to a working result — a supported learning path with explicit prerequisites and a verifiable result; this is where time-to-first-call lives), **how-to guides** (task-oriented: "accept a payment with a saved card," "rotate a webhook secret" — recipes for people who know the basics and have a job to do; a task-focused tier whose usage should be measured for the actual audience), **reference** (information-oriented: every endpoint, field, error, and limit — complete, accurate, generated, searchable; consulted, never read), and **explanation** (understanding-oriented: the concepts — idempotency model, auth architecture, rate-limit philosophy — that make the reference *make sense*). The recurring failure is writing only reference (complete and unusable for newcomers) or only tutorials (welcoming and useless by week two); the audit question for any docs set is which of the four quadrants is starved — and it's usually how-to guides, because they require knowing the users' actual tasks, which requires talking to them.
+The most useful organizing insight (popularized as the Diátaxis framework) is that "documentation" is four products with conflicting requirements, and mixing them produces the mush that serves nobody: **tutorials** (learning-oriented: take a beginner to a working result — a supported learning path with explicit prerequisites and a verifiable result; this is where time-to-first-call lives), **how-to guides** (task-oriented: "accept a payment with a saved card," "rotate a webhook secret" — recipes for people who know the basics and have a job to do; a task-focused tier whose usage should be measured for the actual audience), **reference** (information-oriented: every endpoint, field, error, and limit — complete, accurate, generated, searchable; consulted, never read), and **explanation** (understanding-oriented: the concepts — idempotency model, auth architecture, rate-limit philosophy — that make the reference *make sense*). The recurring failure is writing only reference (complete and unusable for newcomers) or only tutorials (welcoming and useless by week two); the audit question for any docs set is which of the four quadrants is starved, and it's usually how-to guides, because they require knowing the users' actual tasks, which requires talking to them.
 
 ## The engineering: docs as a build artifact
 
 Documentation that lives apart from code drifts from truth at the speed of deployment, so the mature pipeline treats docs as code with the same disciplines: **reference generated from the contract** (OpenAPI/GraphQL schemas as the single source — with the crucial caveat that generation can improve structural coverage but cannot establish completeness or quality beyond the input contract: a generated page of undescribed fields is technically complete and practically useless; the human work is descriptions, examples, and error semantics in the spec itself, reviewed like code because it is code), **examples that are tested** (every snippet in CI — compiled, executed against a sandbox, asserted; nothing erodes trust faster than the quickstart that doesn't run, and nothing prevents it except making broken examples break the build), **docs changes in the same PR as behavior changes** (the review-gate question "does this change the contract? then where's the docs diff?" — enforced culturally or mechanically), and **versioning that matches the API's** (docs for the version the reader runs, deprecations visible with dates and migration paths — the API-evolution discipline surfaced where users actually look).
 
-The experiential layer that separates good from great is *runnable-ness*: the interactive explorer ("try it" against a sandbox with the reader's own test key pre-filled), copy-paste-ready snippets in the reader's language (generated per-language from the spec, then tested against the supported runtime and API), and sandbox environments where the first call can't hurt anything — because the real product being sold in the first ten minutes is *confidence*, and nothing builds it like a 200 response.
+The experiential layer that separates good from great is *runnable-ness*: the interactive explorer ("try it" against a sandbox with the reader's own test key pre-filled), copy-paste-ready snippets in the reader's language (generated per-language from the spec, then tested against the supported runtime and API), and sandbox environments where the first call can't hurt anything, because the real product being sold in the first ten minutes is *confidence*, and nothing builds it like a 200 response.
 
 ## The measurement: docs have vitals too
 
@@ -30,7 +30,7 @@ The summary for the platform review: treat docs as the product surface they are 
 
 ## Define success as a meaningful task
 
-A successful HTTP response is a useful milestone, but it may not mean the reader has accomplished the intended task. An empty list, a call made with an overly broad administrator key, or a copied example whose output is not understood can all produce 200. Define the tutorial outcome in terms of useful behaviour: create a test resource, retrieve it with the intended permissions, and explain how to remove it.
+A successful HTTP response is a useful milestone, but it may not mean the reader has accomplished the intended task. An empty list, a call made with an overly broad administrator key, or a copied example whose output is not understood can all produce 200. Define the tutorial outcome in terms of useful behavior: create a test resource, retrieve it with the intended permissions, and explain how to remove it.
 
 For a fictional reporting API, the first task might be submitting a synthetic dataset and downloading a completed report. The documentation should explain the asynchronous job state, the polling or notification mechanism, and the cleanup step. A quickstart that stops at job acceptance leaves the most important part of the workflow unexplained.
 
@@ -42,7 +42,7 @@ Imagine twelve volunteers with comparable prerequisites attempt the same tutoria
 
 The three assisted completions are not equivalent to unaided success. Record where clarification was needed: credential scope, an unexplained identifier, a missing dependency, or an ambiguous output. The two incomplete attempts also need reasons. A network outage and an unclear instruction suggest different improvements.
 
-Do not overinterpret a small convenience sample. Prior experience, participant selection, environment, and task difficulty affect results. Use the exercise to find specific usability failures, then repeat after a targeted change. If collecting real analytics, minimise personal information and define the event boundaries and consent requirements appropriate to the environment.
+Do not overinterpret a small convenience sample. Prior experience, participant selection, environment, and task difficulty affect results. Use the exercise to find specific usability failures, then repeat after a targeted change. If collecting real analytics, minimize personal information and define the event boundaries and consent requirements appropriate to the environment.
 
 ## Give examples an executable contract
 
@@ -64,9 +64,9 @@ Document failure recovery next to the operation. If a request times out after su
 
 A version selector is useful only when examples, limits, and migration guidance correspond to the selected API version. Record which service or SDK release each runnable example is tested against. Preserve redirects and clear historical labels when moving pages so old links remain understandable.
 
-A deprecation notice should name the affected behaviour, replacement, applicable dates, and verification steps. A generic banner saying “upgrade soon” does not help an integration owner estimate work. Include a small before-and-after example and a way to confirm that the old behaviour is no longer used.
+A deprecation notice should name the affected behavior, replacement, applicable dates, and verification steps. A generic banner saying “upgrade soon” does not help an integration owner estimate work. Include a small before-and-after example and a way to confirm that the old behavior is no longer used.
 
-Generated reference should be reviewed for descriptions, security scopes, error schemas, and examples as well as structural completeness. An OpenAPI document can be syntactically valid while omitting a gateway error or a business constraint. Compare the specification with tested runtime behaviour and keep unresolved differences visible.
+Generated reference should be reviewed for descriptions, security scopes, error schemas, and examples as well as structural completeness. An OpenAPI document can be syntactically valid while omitting a gateway error or a business constraint. Compare the specification with tested runtime behavior and keep unresolved differences visible.
 
 ## A documentation maintenance worksheet
 
@@ -78,7 +78,7 @@ Keep an archive policy for obsolete material. Preserve historically useful expla
 
 ## Design for both human and automated readers
 
-Stable URLs, semantic headings, code languages, explicit units, and source links help people and tools interpret the same content. Machine-readable contracts can complement prose, but no special file or formatting convention guarantees that an assistant will answer correctly. Publish the authoritative behaviour clearly and make examples verifiable.
+Stable URLs, semantic headings, code languages, explicit units, and source links help people and tools interpret the same content. Machine-readable contracts can complement prose, but no special file or formatting convention guarantees that an assistant will answer correctly. Publish the authoritative behavior clearly and make examples verifiable.
 
 The final acceptance exercise is simple to state and demanding to perform: give a reader the task and the public documentation, then observe whether they can complete and recover from it without private knowledge. The resulting evidence tells the team what to improve next and keeps documentation tied to the product's actual use.
 

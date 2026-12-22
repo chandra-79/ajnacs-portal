@@ -31,7 +31,7 @@ strace -t ls /tmp
 ## Trace with high-resolution timestamps (relative from start)
 strace -T ls /tmp    # -T: show time spent in each syscall
 
-## Summary statistics; interrupt after a short authorised observation
+## Summary statistics; interrupt after a short authorized observation
 strace -c -p 1234
 ## Shows: syscall counts, time in each call, error counts
 
@@ -98,7 +98,7 @@ cat /proc/1234/status | grep State
 ## D state: check iostat for I/O saturation, or look for lock contention
 ```
 
-**Which config file is actually being read?**
+**Which config file is being read?**
 ```bash
 strace -e trace=openat nginx -t 2>&1 | grep -v ENOENT | grep '"/'
 ## ENOENT = file not found; filter those out to see files that were actually opened
@@ -118,11 +118,11 @@ Format: `syscall(arguments) = return_value [error message]`
 Return values:
 - Non-negative = success (often a file descriptor number for open calls)
 - `-1` = error; the `E*` code tells you what failed
-  - `ENOENT` — no such file or directory
-  - `EACCES` — permission denied
-  - `ECONNREFUSED` — TCP connection refused (port is not listening)
-  - `ETIMEDOUT` — connection timed out (firewall drop, host unreachable)
-  - `EAGAIN` — resource temporarily unavailable (non-blocking socket, try again)
+  - `ENOENT`: no such file or directory
+  - `EACCES`: permission denied
+  - `ECONNREFUSED`: TCP connection refused (port is not listening)
+  - `ETIMEDOUT`: connection timed out (firewall drop, host unreachable)
+  - `EAGAIN`: resource temporarily unavailable (non-blocking socket, try again)
 
 ## ltrace — library call tracing
 
@@ -158,7 +158,7 @@ sudo timeout 10s perf trace -e openat,read,write -p 1234
 ## Summary statistics; measure overhead for the chosen event volume
 sudo timeout 30s perf trace -s -p 1234
 
-## System-wide capture: use only in an authorised disposable lab
+## System-wide capture: use only in an authorized disposable lab
 sudo timeout 10s perf trace -a -o perf-trace.log
 ## timeout normally exits 124 when its time limit stops the capture
 ```
@@ -202,7 +202,7 @@ A trace is most useful when it tests a specific hypothesis: is the process openi
 
 Define the stop condition before attaching: enough evidence to observe one failing operation, a small time limit, or a maximum file size under the chosen capture method. Keep the output on storage that cannot fill the application's critical volume. Verify permissions and tracing policy in the environment rather than reaching immediately for unrestricted privileges.
 
-Do not assume summary mode removes instrumentation cost. `strace -c` reduces printed detail but still observes the traced calls. The slowdown depends on syscall frequency, process behaviour, kernel features, filters, and capture mode. Measure the effect on a representative test process before treating it as acceptable for a latency-sensitive service.
+Do not assume summary mode removes instrumentation cost. `strace -c` reduces printed detail but still observes the traced calls. The slowdown depends on syscall frequency, process behavior, kernel features, filters, and capture mode. Measure the effect on a representative test process before treating it as acceptable for a latency-sensitive service.
 
 ## Distinguish syscall time from request time
 
@@ -226,13 +226,13 @@ Use a tiny program that reads a synthetic configuration file and prints a non-se
 
 Keep the fixture directory private to the exercise. Trace arguments and read buffers can contain file contents, tokens, and personal information. Use harmless strings and avoid broad read/write tracing against a service processing real records. Truncation limits reduce output size but do not constitute reliable redaction.
 
-Next, make the program try two candidate paths in order, with only the second present. Observe the expected first failure and eventual success. This demonstrates why counting errors without understanding fallback behaviour can produce a false incident. Write the expected path sequence before running the test and verify it against the trace.
+Next, make the program try two candidate paths in order, with only the second present. Observe the expected first failure and eventual success. This demonstrates why counting errors without understanding fallback behavior can produce a false incident. Write the expected path sequence before running the test and verify it against the trace.
 
 Finally, compare elapsed execution time with and without tracing using the same input and several trials. Report the environment and tool options. Do not publish the ratio as a universal property of strace: a file-heavy loop and a CPU-heavy computation expose very different instrumentation costs. The useful result is whether this capture mode perturbs this workload enough to invalidate the observation.
 
 ## Choose a different tool when the boundary is wrong
 
-If the process spends its time in user-space computation, a syscall trace may show very little. A CPU profiler, runtime stack sampler, or application trace can provide better evidence. If threads are waiting on a user-space synchronisation primitive, the kernel wait alone may not identify the lock owner or the business operation holding it.
+If the process spends its time in user-space computation, a syscall trace may show very little. A CPU profiler, runtime stack sampler, or application trace can provide better evidence. If threads are waiting on a user-space synchronization primitive, the kernel wait alone may not identify the lock owner or the business operation holding it.
 
 `ltrace` observes supported dynamically linked call boundaries, not every function executed. Static linking, inlining, symbol visibility, and implementation details can limit what appears. A missing library call in the output is therefore not proof that the application never performed the corresponding work. Verify that the tool can observe the implementation you are testing.
 
@@ -240,7 +240,7 @@ If the process spends its time in user-space computation, a syscall trace may sh
 
 ## Write the conclusion at the evidence level
 
-A defensible finding is: during the capture, this process attempted to open this expected path and received `EACCES`; running with the intended group membership in the test environment made that operation succeed. A weaker finding is: permissions were broken everywhere. Keep the conclusion bounded to the operation and evidence actually observed.
+A defensible finding is: during the capture, this process attempted to open this expected path and received `EACCES`; running with the intended group membership in the test environment made that operation succeed. A weaker finding is: permissions were broken everywhere. Keep the conclusion bounded to the operation and evidence observed.
 
 Retain the minimal relevant excerpt with sensitive values removed, the command options, time interval, process identity, and environmental context. Delete unnecessary raw captures under the team's retention policy. If the hypothesis was not supported, record that too and choose the next instrument deliberately. Tracing is a way to reduce uncertainty, not a requirement to force every problem into a syscall explanation.
 

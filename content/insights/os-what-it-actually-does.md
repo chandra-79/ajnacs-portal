@@ -64,17 +64,17 @@ Linux is widely used in cloud systems. Windows and other operating systems also 
 
 Linux is open source, so its implementation and design documentation are available for deeper investigation. Source-code size is not a useful measure of what an application engineer needs to learn.
 
-The following lessons in this series cover the Linux concepts every cloud and systems engineer needs: processes and concurrency, the file system and storage, networking, and practical Linux commands that diagnose the production issues you will actually encounter.
+The following lessons in this series cover the Linux concepts every cloud and systems engineer needs: processes and concurrency, the file system and storage, networking, and practical Linux commands that diagnose the production issues you will encounter.
 
 ## Follow a request across the boundaries
 
-Imagine a fictional document service receiving one small upload. The application validates an account, writes a temporary file, calculates a checksum, and records metadata. The kernel provides sockets and file operations, but it does not understand the business rule that an account may upload only its own documents. The application must enforce that rule. Operating-system isolation and application authorisation work at different levels.
+Imagine a fictional document service receiving one small upload. The application validates an account, writes a temporary file, calculates a checksum, and records metadata. The kernel provides sockets and file operations, but it does not understand the business rule that an account may upload only its own documents. The application must enforce that rule. Operating-system isolation and application authorization work at different levels.
 
-A useful model separates running, runnable, and waiting. A running thread is executing on a CPU. A runnable thread can execute but may be waiting for a scheduler allocation. A waiting thread cannot progress until an event occurs, such as data arriving or a lock becoming available. A slow request can move through all three states. Adding cores helps only when the limiting work can actually run in parallel.
+A useful model separates running, runnable, and waiting. A running thread is executing on a CPU. A runnable thread can execute but may be waiting for a scheduler allocation. A waiting thread cannot progress until an event occurs, such as data arriving or a lock becoming available. A slow request can move through all three states. Adding cores helps only when the limiting work can run in parallel.
 
 Suppose one request takes 100 milliseconds of elapsed time: 20 milliseconds of CPU execution, 60 waiting for storage, and 20 waiting for a downstream response. These invented durations are mutually exclusive intervals along one serial request path. They add to 100 milliseconds; durations from concurrent spans would not necessarily add this way. The chart represents the assumed breakdown, not an operating-system benchmark.
 
-Even eliminating half the CPU work saves only ten milliseconds under this model. Eliminating all CPU work would leave 80 milliseconds. This is a useful upper bound before spending days on a loop optimisation. It also explains why low CPU utilisation does not establish good user experience. A dependency can be slow while the local CPU remains mostly idle.
+Even eliminating half the CPU work saves only ten milliseconds under this model. Eliminating all CPU work would leave 80 milliseconds. This is a useful upper bound before spending days on a loop optimization. It also explains why low CPU utilization does not establish good user experience. A dependency can be slow while the local CPU remains mostly idle.
 
 ## A small observation exercise
 

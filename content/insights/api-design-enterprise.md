@@ -38,7 +38,7 @@ For internal APIs with a limited, known consumer base, header versioning is clea
 - Adding new endpoints
 - Adding new enum values (though consumers should handle unknown enum values gracefully)
 
-Build consumers to be tolerant of new fields in responses — if your JSON deserialisation fails on unknown fields, you'll have a harder time adding fields non-breakingly.
+Build consumers to be tolerant of new fields in responses — if your JSON deserialization fails on unknown fields, you'll have a harder time adding fields non-breakingly.
 
 ## Error models: structured, consistent, actionable
 
@@ -65,7 +65,7 @@ Components:
 - **`request_id`**: the ID that ties the error to your internal logs. Tell consumers to include this when reporting issues — it eliminates a round trip of "what were you doing when this happened?"
 - **`documentation_url`**: optional but genuinely useful for common errors.
 
-Use HTTP status codes correctly: 400 for client errors (invalid input), 401 for unauthenticated, 403 for authenticated but unauthorised, 404 for not found, 409 for conflict (duplicate resource, optimistic locking failure), 422 for valid JSON but semantically invalid request, 429 for rate limiting, 503 for service unavailable.
+Use HTTP status codes correctly: 400 for client errors (invalid input), 401 for unauthenticated, 403 for authenticated but unauthorized, 404 for not found, 409 for conflict (duplicate resource, optimistic locking failure), 422 for valid JSON but semantically invalid request, 429 for rate limiting, 503 for service unavailable.
 
 ## Idempotency: safe retries without duplicate operations
 
@@ -119,7 +119,7 @@ What to avoid: long-lived API keys with no expiration, shared keys used by multi
 
 An API that isn't documented is an API that requires its consumers to read your code or ask your team questions. For internal APIs, this is friction. For external APIs, it's a barrier to adoption.
 
-OpenAPI (Swagger) specification as the source of truth, generated documentation published alongside the API, and runnable examples (Swagger UI or Redoc) are the minimum. An API changelog documenting what changed in each version — especially breaking changes — is worth maintaining even for internal APIs.
+OpenAPI (Swagger) specification as the source of truth, generated documentation published alongside the API, and runnable examples (Swagger UI or Redoc) are the minimum. An API changelog documenting what changed in each version, especially breaking changes, is worth maintaining even for internal APIs.
 
 The documentation is the contract. When consumers build against the documentation, the documentation becomes the specification you're committed to maintaining.
 
@@ -133,17 +133,17 @@ When a change requires moving clients to a new contract, make the migration meas
 
 ## Make a retried mutation an observable state machine
 
-For an order-creation endpoint, scope a key to the authenticated tenant and operation. Persist a fingerprint of the inputs that determine the action. Define what happens while work is in progress, after success and after an error. A key reused with a different request is an input conflict even when the original request has finished. Responses must be scoped to the same actor or owner authorised to retrieve the result. Avoid storing secrets in a fingerprint diagnostic, and document how clients can recover when the original result is no longer retained.
+For an order-creation endpoint, scope a key to the authenticated tenant and operation. Persist a fingerprint of the inputs that determine the action. Define what happens while work is in progress, after success and after an error. A key reused with a different request is an input conflict even when the original request has finished. Responses must be scoped to the same actor or owner authorized to retrieve the result. Avoid storing secrets in a fingerprint diagnostic, and document how clients can recover when the original result is no longer retained.
 
 The key claim and the local write need a clear atomic boundary. In a single relational store, a unique key and transaction can let one request establish the operation before performing a write. For work involving an external system, a committed order and a pending message can be recorded together, with the downstream operation correlated using its own idempotency or reconciliation contract. Keep a stable lookup resource or status so a lost response does not require creating another order. Pick a retention period long enough to cover real retry and recovery windows. If an operation can be retried after it expires, consider a durable business identifier that survives the deduplication record.
 
-Test concurrent duplicates, a disconnect after commit, a crash after an external action, different bodies under the same key and a retry after expiry. Suppose an illustrative exercise issues 12 concurrent duplicate requests for one order. The useful result is one order, one allowed side effect and 12 observations tied to the same operation, with intermediate responses consistent with the published status contract. A uniform status code across responses tells you little about those invariants. HTTP defines a method as idempotent based on the intended effect, and a POST operation’s retry behaviour depends on the contract you implement. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+Test concurrent duplicates, a disconnect after commit, a crash after an external action, different bodies under the same key and a retry after expiry. Suppose an illustrative exercise issues 12 concurrent duplicate requests for one order. The useful result is one order, one allowed side effect and 12 observations tied to the same operation, with intermediate responses consistent with the published status contract. A uniform status code across responses tells you little about those invariants. HTTP defines a method as idempotent based on the intended effect, and a POST operation’s retry behavior depends on the contract you implement. [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
 
-## Write the cursor contract around real update behaviour
+## Write the cursor contract around real update behavior
 
-Order rows by a stable, deterministic tuple such as creation time and record ID. Use the entire tuple, including the tie-breaker, to resume where the page ended. Treat cursors as opaque externally and validate their scope, compatible filters and expiration on arrival. An encoded cursor alone does not provide integrity or authorisation. Check the permissions at each request, including after a user's access changes between pages.
+Order rows by a stable, deterministic tuple such as creation time and record ID. Use the entire tuple, including the tie-breaker, to resume where the page ended. Treat cursors as opaque externally and validate their scope, compatible filters and expiration on arrival. An encoded cursor alone does not provide integrity or authorization. Check the permissions at each request, including after a user's access changes between pages.
 
-A live cursor gives a stable position relative to its sort key. It is different from a snapshot. If a user changes a sort key such as priority during a scan, the record can move to either side of the boundary. If the consumer is exporting a settlement batch, use a stable high-water mark, a snapshot capability or a separately materialised export with a stated revision. Then document how corrections after the cutoff become visible. For an activity feed, a live view can be sufficient if its behaviour around inserts and deletions is explicit.
+A live cursor gives a stable position relative to its sort key. It is different from a snapshot. If a user changes a sort key such as priority during a scan, the record can move to either side of the boundary. If the consumer is exporting a settlement batch, use a stable high-water mark, a snapshot capability or a separately materialized export with a stated revision. Then document how corrections after the cutoff become visible. For an activity feed, a live view can be sufficient if its behavior around inserts and deletions is explicit.
 
 Create a pagination fixture with multiple rows having the same timestamp and a small page size. Test navigating across the tie, deleting an already returned row and inserting a new record at each side of the boundary. Show whether each test expects a stable snapshot, a live position or an intentionally expired cursor. Test the documented maximum page size as part of resource budgeting.
 
@@ -151,7 +151,7 @@ Create a pagination fixture with multiple rows having the same timestamp and a s
 
 Use the HTTP status for the broad interaction and a stable problem identifier for consumer logic. RFC 9457 specifies the `application/problem+json` representation with a problem `type` and fields such as `status` and `detail`. Consumers should be able to decide whether to correct input, refresh credentials, retry or escalate without interpreting human prose. Publish test responses for malformed inputs and transient failures. Avoid echoing internal stack traces or sensitive request data, and keep a correlation identifier that support can use. [Problem Details for HTTP APIs, RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
 
-If a partner is rate limited, make the quota dimensions and retry behaviour clear. When applicable, use `Retry-After` and demonstrate how callers should cap and spread their retries so recovery does not create a second burst. Include error formats emitted by the gateway as part of the contract and test the result when a request is rejected before it reaches the service. When credentials rotate, test how callers observe the change and how long it takes for the new credential to work. OAuth access tokens can be opaque or structured. Apply the validation required by the chosen issuer and token profile, and centralise decisions such as audience and permission verification. [OAuth 2.0 security best current practice, RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html)
+If a partner is rate limited, make the quota dimensions and retry behavior clear. When applicable, use `Retry-After` and demonstrate how callers should cap and spread their retries so recovery does not create a second burst. Include error formats emitted by the gateway as part of the contract and test the result when a request is rejected before it reaches the service. When credentials rotate, test how callers observe the change and how long it takes for the new credential to work. OAuth access tokens can be opaque or structured. Apply the validation required by the chosen issuer and token profile, and centralize decisions such as audience and permission verification. [OAuth 2.0 security best current practice, RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html)
 
 ## Measure use after shipping the contract
 

@@ -14,17 +14,17 @@
 <meta property="og:title" content="Varnish Cache Configuration: A Practical Guide to VCL and Caching Strategy">
 <meta property="og:description" content="Varnish is a powerful HTTP accelerator, but the configuration language (VCL) has a steep learning curve. Here&#39;s how to configure Varnish for real workloads…">
 <meta property="og:url" content="https://ajnacs.com/insights/varnish-cache-configuration/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/varnish-cache-configuration.png?v=af759c54a5e4">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/varnish-cache-configuration.png?v=369eb30d936f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Varnish request policy separates private pass-through traffic from cache lookups and applies freshness rules to expired objects.">
 <meta property="article:published_time" content="2025-03-04">
-<meta property="article:modified_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Varnish Cache Configuration: A Practical Guide to VCL and Caching Strategy">
 <meta name="twitter:description" content="Varnish is a powerful HTTP accelerator, but the configuration language (VCL) has a steep learning curve. Here&#39;s how to configure Varnish for real workloads…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/varnish-cache-configuration.png?v=af759c54a5e4">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/varnish-cache-configuration.png?v=369eb30d936f">
 <meta name="twitter:image:alt" content="Varnish request policy separates private pass-through traffic from cache lookups and applies freshness rules to expired objects.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Varnish Cache Configuration: A Practical Guide to VCL and Caching Strategy","description":"Varnish is a powerful HTTP accelerator, but the configuration language (VCL) has a steep learning curve. Here's how to configure Varnish for real workloads — including cache key design, TTL strategy, authentication handling, and ESI for partial caching.","datePublished":"2025-03-04","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/varnish-cache-configuration/","image":"https://ajnacs.com/assets/og/articles/varnish-cache-configuration.png?v=af759c54a5e4","keywords":"CDN & Caching, Infrastructure, Architecture","articleSection":"Systems Architecture","wordCount":1875}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Varnish Cache Configuration: A Practical Guide to VCL and Caching Strategy","description":"Varnish is a powerful HTTP accelerator, but the configuration language (VCL) has a steep learning curve. Here's how to configure Varnish for real workloads — including cache key design, TTL strategy, authentication handling, and ESI for partial caching.","datePublished":"2025-03-04","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/varnish-cache-configuration/","image":"https://ajnacs.com/assets/og/articles/varnish-cache-configuration.png?v=369eb30d936f","keywords":"CDN & Caching, Infrastructure, Architecture","articleSection":"Systems Architecture","wordCount":1875}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Systems Architecture","item":"https://ajnacs.com/learn/systems-architecture/"},{"@type":"ListItem","position":4,"name":"Varnish Cache Configuration: A Practical Guide to VCL and Caching Strategy"}]}</script>
 </head>
 <body class="article-frame" data-topic="Infrastructure">
@@ -95,7 +95,7 @@ d.setAttribute('data-theme',t);
       <div class="article-meta">
         <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
         <span class="dot" aria-hidden="true"></span><time datetime="2025-03-04">4 Mar 2025</time>
-        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
         <span class="dot"></span><span>8 min read</span>
         <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Infrastructure"><img data-article-art="varnish-cache-configuration" src="/assets/covers/varnish-cache-configuration.svg?v=60ba1c835c16" width="1280" height="720" alt="Varnish request policy separates private pass-through traffic from cache lookups and applies freshness rules to expired objects." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Infrastructure"><img data-article-art="varnish-cache-configuration" src="/assets/covers/varnish-cache-configuration.svg?v=5688ea245fa5" width="1280" height="720" alt="Varnish request policy separates private pass-through traffic from cache lookups and applies freshness rules to expired objects." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-vcl-request-lifecycle">The VCL request lifecycle</a></li><li><a href="#the-minimum-config-that-makes-varnish-useful">The minimum config that makes Varnish useful</a></li><li><a href="#cache-key-design">Cache key design</a></li><li><a href="#ttl-strategy">TTL strategy</a></li><li><a href="#handling-authenticated-content">Handling authenticated content</a></li><li><a href="#purging-cached-content">Purging cached content</a></li><li><a href="#monitoring-what-varnish-is-doing">Monitoring what Varnish is doing</a></li><li><a href="#put-the-origin-and-vcl-under-the-same-cache-contract">Put the origin and VCL under the same cache contract</a></li><li><a href="#test-expiry-with-representative-timing">Test expiry with representative timing</a></li><li><a href="#keep-fragment-freshness-independently-testable">Keep fragment freshness independently testable</a></li><li><a href="#count-the-requests-that-actually-reach-the-origin">Count the requests that actually reach the origin</a></li></ol>
@@ -116,7 +116,7 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <div class="prose">
 <p class="article-opening">VCL changes are ready for rollout when they preserve response ownership and freshness under a varied request mix.</p>
-<p>Varnish Cache sits in front of your web servers and caches responses in memory. For content-heavy sites with high read traffic, a correctly configured Varnish instance absorbs most of the load that would otherwise hit your application servers. The challenge is &quot;correctly configured&quot; — Varnish&#39;s Varnish Configuration Language (VCL) is C-like and the default behavior needs adjustment for most real workloads.</p>
+<p>Varnish Cache sits in front of your web servers and caches responses in memory. The original open source project is <a href="https://vinyl-cache.org/organization/on_vinyl_cache_and_varnish_cache.html" rel="noopener" target="_blank">now called Vinyl Cache</a>, and Varnish Software publishes its own Varnish Cache distribution. Check which one your packages come from, because names and versions now differ. For content-heavy sites with high read traffic, a correctly configured Varnish instance absorbs most of the load that would otherwise hit your application servers. The challenge is &quot;correctly configured&quot; — Varnish&#39;s Varnish Configuration Language (VCL) is C-like and the default behavior needs adjustment for most real workloads.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Avoided origin work by route.</strong> If a cacheable route receives 50,000 requests and Varnish serves 40,000 from cache, request hit rate is 80%. Break out hit-for-pass, grace and revalidation according to the actual counters so origin load is not inferred from one number.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
@@ -132,7 +132,7 @@ d.setAttribute('data-theme',t);
 </ul>
 <p>You override behavior by adding logic to these subroutines in your VCL file.</p>
 <h2 id="the-minimum-config-that-makes-varnish-useful"><a class="h-anchor" href="#the-minimum-config-that-makes-varnish-useful" aria-hidden="true" tabindex="-1">#</a>The minimum config that makes Varnish useful</h2>
-<p>Default Varnish won&#39;t cache requests with cookies. Since most modern applications set cookies, this means nothing gets cached by default. The first VCL customisation: strip cookies for assets that don&#39;t need them.</p>
+<p>Default Varnish won&#39;t cache requests with cookies. Since most modern applications set cookies, this means nothing gets cached by default. The first VCL customization: strip cookies for assets that don&#39;t need them.</p>
 <pre><code class="language-vcl">sub vcl_recv {
     // Strip cookies for static assets
     if (req.url ~ &quot;\.(css|js|png|jpg|jpeg|gif|ico|woff|woff2|svg)$&quot;) {
@@ -149,7 +149,7 @@ d.setAttribute('data-theme',t);
 <h2 id="cache-key-design"><a class="h-anchor" href="#cache-key-design" aria-hidden="true" tabindex="-1">#</a>Cache key design</h2>
 <p>The default cache key is <code>Host</code> + <code>URL</code>. For most applications this is correct, but some workloads need adjustment.</p>
 <p><strong>Vary headers</strong>: if your application serves different content based on <code>Accept-Encoding</code> or <code>Accept-Language</code>, the <code>Vary</code> response header tells Varnish to cache separate versions per value. A <code>Vary: Accept-Encoding</code> header means Varnish caches both the gzip and non-gzip versions of each URL separately. Too many Vary headers fragment the cache and reduce hit rates.</p>
-<p><strong>Normalise query strings</strong>: URLs with different query parameter orderings are cached separately by default. <code>?sort=name&amp;page=2</code> and <code>?page=2&amp;sort=name</code> produce different cache entries. Normalise query strings to increase cache hits:</p>
+<p><strong>Normalize query strings</strong>: URLs with different query parameter orderings are cached separately by default. <code>?sort=name&amp;page=2</code> and <code>?page=2&amp;sort=name</code> produce different cache entries. Normalize query strings to increase cache hits:</p>
 <pre><code class="language-vcl">sub vcl_recv {
     // Sort query string parameters for consistent cache keys
     set req.url = regsuball(req.url, &quot;([?&amp;])utm_[^&amp;]+&amp;?&quot;, &quot;\1&quot;);  // strip UTM params
@@ -189,7 +189,7 @@ d.setAttribute('data-theme',t);
 }
 </code></pre>
 <p><code>return (pass)</code> sends the request to the backend without caching the response and without serving from cache. The backend handles authentication; Varnish is bypassed for these requests.</p>
-<p>For applications with a mix of public and personalised content on the same page, Edge Side Includes (ESI) allow caching the public parts:</p>
+<p>For applications with a mix of public and personalized content on the same page, Edge Side Includes (ESI) allow caching the public parts:</p>
 <pre><code class="language-vcl">sub vcl_backend_response {
     set beresp.do_esi = true;  // enable ESI processing
 }
@@ -198,7 +198,7 @@ d.setAttribute('data-theme',t);
 <pre><code class="language-html">&lt;esi:include src=&quot;/api/user-header&quot; /&gt;
 &lt;esi:include src=&quot;/content/article-body&quot; /&gt;
 </code></pre>
-<p>Set each fragment’s freshness using its origin response headers and VCL. A personalised fragment must bypass shared caching. Treat the assembled response as personalised as well and verify it cannot be reused by a shared cache downstream. Start with two synthetic identities and test both request orders. See <a href="https://www.varnish.org/docs/users-guide/esi/" rel="noopener" target="_blank">Varnish ESI</a>.</p>
+<p>Set each fragment’s freshness using its origin response headers and VCL. A personalized fragment must bypass shared caching. Treat the assembled response as personalized as well and verify it cannot be reused by a shared cache downstream. Start with two synthetic identities and test both request orders. See <a href="https://www.varnish.org/docs/users-guide/esi/" rel="noopener" target="_blank">Varnish ESI</a>.</p>
 <h2 id="purging-cached-content"><a class="h-anchor" href="#purging-cached-content" aria-hidden="true" tabindex="-1">#</a>Purging cached content</h2>
 <p>When content changes, you need to invalidate the cached version. Varnish provides several mechanisms:</p>
 <p><strong>BAN</strong>: mark all cached objects matching an expression as invalid</p>
@@ -214,12 +214,12 @@ d.setAttribute('data-theme',t);
 <p>The built-in VCL still matters when a custom subroutine falls through without an explicit return. A response can remain uncacheable because of its own directives or cookies even if the request entered the cache flow. Preserve those safeguards when layering policy. In a test fixture, compare a public route for two independent clients and ensure the test is capable of detecting a difference by using a separate private route with deliberately distinct responses. Confirm both the observed body and whether the origin handled the request. <a href="https://www.varnish.org/docs/users-guide/vcl-built-in-code/" rel="noopener" target="_blank">Varnish built-in VCL</a></p>
 <p>Prefer a URL parser or well-scoped VMOD for normalization that needs to understand parameter structure. Test multiple values for the same parameter, URL encoding, case differences, sorting and the absence of optional parameters. Query parameters can be order-sensitive for some backends. Even a query-cleaning rule intended only to remove analytics data needs contract tests, including cases where the analytics parameter appears before, after or between representation parameters. Apply a different rule to URLs whose original form is part of an origin signature.</p>
 <h2 id="test-expiry-with-representative-timing"><a class="h-anchor" href="#test-expiry-with-representative-timing" aria-hidden="true" tabindex="-1">#</a>Test expiry with representative timing</h2>
-<p>Grace specifies how long a stored response can remain available beyond its freshness lifetime, subject to the selected VCL and circumstances. Keep gives the cache additional opportunity to retain an expired object for a conditional backend request when a validator is available. An expired object that was evicted for storage pressure may be unavailable for either. Document the desired behaviour separately for healthy origin, busy origin and failed origin, then assert it in a harness that can control backend timing. <a href="https://www.varnish.org/docs/users-guide/vcl-grace/" rel="noopener" target="_blank">Varnish grace and keep</a></p>
+<p>Grace specifies how long a stored response can remain available beyond its freshness lifetime, subject to the selected VCL and circumstances. Keep gives the cache additional opportunity to retain an expired object for a conditional backend request when a validator is available. An expired object that was evicted for storage pressure may be unavailable for either. Document the desired behavior separately for healthy origin, busy origin and failed origin, then assert it in a harness that can control backend timing. <a href="https://www.varnish.org/docs/users-guide/vcl-grace/" rel="noopener" target="_blank">Varnish grace and keep</a></p>
 <p>Consider a public article with a 60-second fresh lifetime and 120 seconds of permitted grace. A test introduced after 75 seconds can check a request against an expired object within the configured window. Another introduced after 190 seconds tests a period beyond both allowances. Use a body with a revision marker, begin with a known warm object and record whether and when a backend fetch occurs. Repeat from cold storage and under concurrent requests. In Varnish, tests written for <code>varnishtest</code> can simulate clients, backends and response timing in a repeatable run. <a href="https://www.varnish.org/docs/reference/vtc/" rel="noopener" target="_blank">Varnish test-file reference</a></p>
 <p>Include negative responses in the policy. A public missing asset can justify a very brief stored 404, while a new product page undergoing publication may need a faster transition to the real response. Decide how to validate the transition from missing to present. Purges and bans may apply at a specific layer or point in a request path. Rehearse a control-plane action with two cache instances and check that both eventually serve the expected revision. Prefer self-contained versioned URLs for immutable assets, such as an image whose filename changes with its bytes.</p>
 <h2 id="keep-fragment-freshness-independently-testable"><a class="h-anchor" href="#keep-fragment-freshness-independently-testable" aria-hidden="true" tabindex="-1">#</a>Keep fragment freshness independently testable</h2>
 <p>An assembled page can couple the public shell to several backend resources. Enumerate the independently fetched fragments and give each a cache policy at the fragment endpoint or in explicit VCL. An HTML attribute on an ESI include alone does not set the response freshness lifetime in Varnish. For a personalized fragment, use an explicit bypass and test controlled sessions with distinct expected output. When composition would require delicate propagation of user context, a separately fetched account panel can preserve the public shell and simplify verification. <a href="https://www.varnish.org/docs/users-guide/esi/" rel="noopener" target="_blank">Varnish Edge Side Includes</a></p>
-<p>Test missing and slow fragments against the publisher’s intended experience. A catalogue page might continue to work with recommendations omitted. An error on the asset that holds the main content could be required to show a controlled error instead. Measure first byte, completed transfers and correct visible output together. A header can already have been sent when a streamed include fails, so monitoring just the original HTTP status misses some of the customer-facing result. Limit and observe the number of backend fetches that one assembly can trigger.</p>
+<p>Test missing and slow fragments against the publisher’s intended experience. A catalog page might continue to work with recommendations omitted. An error on the asset that holds the main content could be required to show a controlled error instead. Measure first byte, completed transfers and correct visible output together. A header can already have been sent when a streamed include fails, so monitoring just the original HTTP status misses some of the customer-facing result. Limit and observe the number of backend fetches that one assembly can trigger.</p>
 <h2 id="count-the-requests-that-actually-reach-the-origin"><a class="h-anchor" href="#count-the-requests-that-actually-reach-the-origin" aria-hidden="true" tabindex="-1">#</a>Count the requests that actually reach the origin</h2>
 <p>Suppose that 10,000 incoming requests reach a test cache over five minutes. Of those, 7,500 serve a fresh object without origin work, 800 serve stale content, 1,200 pass through and 500 are direct misses. During the window, suppose stale handling starts 160 additional refresh fetches. The hypothetical origin count is then 1,860, so 8,140 fetches were avoided relative to a one-origin-request-per-client baseline. This simplification assumes a workload without ESI, redirects or extra retries. A real deployment’s origin-side count, correlated by route and backend, handles those cases more reliably.</p>
 <p>Keep the same labels at the edge and origin for a limited rollout. Compare origin rate and latency with response correctness, hit categories, evictions and memory pressure. Record concentrations by route and by newly invalidated content. The important decision may be to alter freshness for one high-cost response family instead of moving an instance-wide hit ratio. Keep the VCL version with the test runs so a later incident can be replayed against its exact policy.</p>
@@ -230,7 +230,7 @@ d.setAttribute('data-theme',t);
     <h2 id="worked-example">Worked example</h2>
     <p class="case-notice">This scenario and its results are illustrative.</p>
     
-    <p>Replay static, public and authenticated responses with explicit cacheability expectations. Change one origin version and verify purging or bounded ageing before widening use.</p>
+    <p>Replay static, public and authenticated responses with explicit cacheability expectations. Change one origin version and verify purging or bounded aging before widening use.</p>
     <figure class="delivery-flow">
     <figcaption>Execution sequence</figcaption>
     <ol><li>Define cacheable requests</li><li>Replay VCL</li><li>Invalidate known item</li><li>Review origin load</li></ol>
@@ -258,7 +258,7 @@ d.setAttribute('data-theme',t);
   <h2 id="refs-h" class="refs-title">References &amp; further reading</h2>
   <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
   <ul>
-    <li><a href="https://www.rfc-editor.org/rfc/rfc9111" rel="noopener" target="_blank">IETF RFC 9111 · HTTP Caching</a><span>Shared-cache semantics, freshness and validation.</span></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" rel="noopener" target="_blank">IETF RFC 9111 · HTTP Caching</a><span>Shared-cache semantics, freshness and validation.</span></li>
     <li><a href="https://varnish-cache.org/docs/" rel="noopener" target="_blank">Varnish Cache documentation</a><span>VCL and version-specific cache operations.</span></li>
   </ul>
 </aside>
@@ -363,7 +363,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

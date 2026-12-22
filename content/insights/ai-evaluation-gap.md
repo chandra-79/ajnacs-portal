@@ -1,10 +1,10 @@
 ---
 title: "The AI system went live without a systematic evaluation framework. That is the real risk."
-description: "Software engineering has decades of practice around automated testing."
+description: "Software teams have decades of practice with automated tests. AI systems need the same discipline before launch, not after the first complaint."
 date: 2028-11-24
 tags: ["AI & MLOps", "Enterprise AI"]
 format: article
-derived: true
+derived: false
 ---
 
 A model that returns an answer without an exception has passed a transport test. It has not necessarily answered the question, used an authorized source, or respected the task boundary. Evaluation supplies evidence for those separate properties. It belongs beside ordinary software tests, because a reliable retrieval API and an unreliable answer can coexist in the same successful HTTP response.

@@ -8,7 +8,7 @@ format: article
 
 Technical documentation is often treated as overhead — something that gets done after the real work is finished, quickly, and mostly as proof that it happened. The result is documents that are accurate at the time of writing, complete by some definition, and never consulted again.
 
-Documentation that gets read has different properties. It is structured for the reader's purpose rather than the writer's convenience. It is specific about what it covers and what it doesn't. It is written to answer the questions a reader will actually have.
+Documentation that gets read has different properties. It is structured for the reader's purpose rather than the writer's convenience. It is specific about what it covers and what it doesn't. It is written to answer the questions a reader will have.
 
 ## The question a reader is trying to answer
 

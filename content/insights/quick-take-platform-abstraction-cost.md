@@ -24,7 +24,7 @@ Abstraction is worthwhile when: the cost saved by application teams not dealing 
 
 Abstraction is not worthwhile when: the abstraction is not meaningfully simpler than the thing it wraps; when there are few consumers; or when the underlying technology changes frequently enough that the abstraction requires constant updates.
 
-The platform team that builds abstractions with this calculus explicitly produces fewer, more valuable abstractions that application teams actually use. The platform team that builds abstractions reflexively produces a complex, under-maintained collection that becomes the biggest source of engineering friction in the organization.
+The platform team that builds abstractions with this calculus explicitly produces fewer, more valuable abstractions that application teams use. The platform team that builds abstractions reflexively produces a complex, under-maintained collection that becomes the biggest source of engineering friction in the organization.
 
 Build fewer abstractions. Make them excellent. Maintain them as a commitment, not as an afterthought.
 

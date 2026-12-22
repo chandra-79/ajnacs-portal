@@ -12,7 +12,7 @@ The first category tends to succeed. The second tends to produce demos that don'
 
 ## Patterns with concrete evaluation opportunities
 
-**Document processing and extraction.** Taking unstructured documents — contracts, reports, invoices, emails — and extracting structured information offers a concrete opportunity to measure value. The task is well-defined, the output is verifiable, and the alternative (manual extraction) is slow and error-prone. This pattern works: a human still reviews the output, but the volume they can handle in a day increases significantly.
+**Document processing and extraction.** Taking unstructured documents (contracts, reports, invoices, emails), and extracting structured information offers a concrete opportunity to measure value. The task is well-defined, the output is verifiable, and the alternative (manual extraction) is slow and error-prone. This pattern works: a human still reviews the output, but the volume they can handle in a day increases significantly.
 
 **First-draft generation with human review.** Using an LLM to generate a first draft of reports, summaries, emails, or documentation — with a human reviewing, editing, and approving before it goes anywhere. The key phrase is "first draft." This pattern works because it removes the blank-page problem and the repetitive formatting work, while keeping a human responsible for accuracy. It fails when the review step is removed or treated as a formality.
 
@@ -24,7 +24,7 @@ The first category tends to succeed. The second tends to produce demos that don'
 
 ## The patterns that struggle
 
-**Open-ended insight generation.** "Ask the AI what insights we should take from this data." The problem: insights require context, judgment, and knowledge of what's already known that an LLM doesn't have. You get plausible-sounding outputs that require significant domain expertise to evaluate — which means the people doing the evaluation are doing most of the actual work.
+**Open-ended insight generation.** "Ask the AI what insights we should take from this data." The problem: insights require context, judgment, and knowledge of what's already known that an LLM doesn't have. You get plausible-sounding outputs that require significant domain expertise to evaluate, which means the people doing the evaluation are doing most of the actual work.
 
 **Autonomous agents for complex multi-step tasks.** The demos are genuinely impressive. The production reality: autonomous agents for complex, multi-step workflows fail in unpredictable ways when they encounter situations outside their training distribution, and recovering from agent failures is often harder than just doing the task manually. The useful framing: treat agents as tools that assist humans in multi-step tasks, not autonomous systems that replace human judgment.
 

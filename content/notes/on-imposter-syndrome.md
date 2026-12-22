@@ -1,15 +1,15 @@
 ---
 title: "The imposter thing doesn't go away. But it changes shape."
-description: "I spent a lot of my early career waiting for someone to notice I didn't know what I was doing."
+description: "I spent much of my early career waiting for someone to notice I didn't know what I was doing. The feeling stayed, but it changed."
 date: 2026-03-09
 tags: ["Career", "Reflection", "Tech"]
 format: article
-derived: true
+derived: false
 ---
 
 I spent a lot of my early career waiting for someone to notice I didn't know what I was doing.
 
-Not because I didn't know what I was doing — I did, most of the time, well enough. But there was always a gap between how much confidence the room seemed to expect and how certain I actually felt. The assumption that the gap was visible and damning took years to revise.
+Not because I didn't know what I was doing — I did, most of the time, well enough. But there was always a gap between how much confidence the room seemed to expect and how certain I felt. The assumption that the gap was visible and damning took years to revise.
 
 I’ve learned that feeling like an impostor is a poor way to judge my own competence. I've met genuinely mediocre engineers who were absolutely certain of their own ability, and I've met exceptional ones who carried chronic low-level uncertainty about whether they belonged in the rooms they were regularly invited into.
 
@@ -27,9 +27,9 @@ If you're feeling it: that's probably not evidence you don't belong. It's probab
 
 ## Put a name to the uncertainty
 
-Consider two people preparing for the same review. One understands the design and is uncertain how to discuss it with people from another part of the business. The other can explain the design fluently but has never tested the one assumption on which the estimate depends. Both may describe the job as intimidating. The next thing to do is different. One can practise explaining the decision and ask somebody to point out missing context. The other should run the test or make the unknown explicit in the plan.
+Consider two people preparing for the same review. One understands the design and is uncertain how to discuss it with people from another part of the business. The other can explain the design fluently but has never tested the one assumption on which the estimate depends. Both may describe the job as intimidating. The next thing to do is different. One can practice explaining the decision and ask somebody to point out missing context. The other should run the test or make the unknown explicit in the plan.
 
-The distinction is easy to miss when you start from the question of whether you belong in the room. Trying to answer that question can consume the time you might have spent identifying the unknown. It is more useful to say what would help you do the work responsibly. You may need an introduction, access to earlier decisions, time to learn a method, or permission to start with a small version of the problem. Those are requests another person can understand and respond to. They also make it easier to recognise the places where your concern pointed at something real.
+The distinction is easy to miss when you start from the question of whether you belong in the room. Trying to answer that question can consume the time you might have spent identifying the unknown. It is more useful to say what would help you do the work responsibly. You may need an introduction, access to earlier decisions, time to learn a method, or permission to start with a small version of the problem. Those are requests another person can understand and respond to. They also make it easier to recognize the places where your concern pointed at something real.
 
 ## Use evidence at the scale of the work
 

@@ -6,7 +6,7 @@ tags: ["FinOps", "Cloud Architecture"]
 format: article
 ---
 
-GCP cost management has a different character than AWS or Azure FinOps. GCP's pricing model (particularly Sustained Use Discounts and Committed Use Discounts) is less visible than AWS Reserved Instances but often results in lower effective compute prices for workloads with consistent usage. The tooling — Recommender API, Active Assist, billing export to BigQuery — is sophisticated once you know where to find it.
+GCP cost management has a different character than AWS or Azure FinOps. GCP's pricing model (particularly Sustained Use Discounts and Committed Use Discounts) is less visible than AWS Reserved Instances but often results in lower effective compute prices for workloads with consistent usage. The tooling (Recommender API, Active Assist, billing export to BigQuery) is sophisticated once you know where to find it.
 
 ## What to measure
 
@@ -92,7 +92,7 @@ GCP billing export + labels = team-level cost showback without requiring separat
 
 ## Build an invoice view and a usage view
 
-First identify which export you have. Google Cloud documents both [standard usage cost data](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage) and [detailed usage cost data](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage). Detailed fields can identify individual resources where the product provides them. Missing resource identifiers are a real attribution outcome. Do not turn them into fake resources or allocate them to the current project owner without recording the rule. Check which service and SKU fields are available for the data you actually query.
+First identify which export you have. Google Cloud documents both [standard usage cost data](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage) and [detailed usage cost data](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage). Detailed fields can identify individual resources where the product provides them. Missing resource identifiers are a real attribution outcome. Do not turn them into fake resources or allocate them to the current project owner without recording the rule. Check which service and SKU fields are available for the data you query.
 
 Build an invoice view grouped by invoice month and currency, including cost types such as taxes and adjustments where they belong in the reconciliation. Build an operational view grouped by usage time with an explicit late-arrival policy. A record used last month can arrive or be invoiced later. Do not explain the difference by telling finance that its invoice period is wrong or telling engineering that the work took place in the month the bill landed. Show the amount in transit and resolve it when the export and invoice cutoff are known.
 

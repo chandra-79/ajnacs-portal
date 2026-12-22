@@ -33,7 +33,7 @@ Verbs matter: `inspect` (list), `read` (inspect + get), `use` (read + update ope
 
 ## Compute and networking
 
-**Compute shapes** come in four families: Standard (general purpose), Optimised (high CPU frequency), GPU, and Dense I/O (NVMe-attached storage). The Flex shapes (VM.Standard.E4.Flex, VM.Standard3.Flex) let you specify OCPUs and memory independently — know how these work and the ratio limits.
+**Compute shapes** come in four families: Standard (general purpose), Optimized (high CPU frequency), GPU, and Dense I/O (NVMe-attached storage). The Flex shapes (VM.Standard.E4.Flex, VM.Standard3.Flex) let you specify OCPUs and memory independently — know how these work and the ratio limits.
 
 **Virtual Cloud Network (VCN)** architecture: VCN → subnets (public or private) → security lists or network security groups. The difference between security lists and network security groups is tested — security lists are attached to subnets and apply to all resources in the subnet; NSGs are attached to individual VNICs and give per-resource control. NSGs are more flexible; new architectures should prefer them.
 
@@ -75,7 +75,7 @@ For engineers already certified on AWS or Azure:
 
 1. **OCI concepts documentation** (not the tutorials, the architecture reference) — read the IAM, Networking, and Compute sections carefully. The architecture is different enough to require careful reading.
 2. **Oracle's free OCI learning path** on Oracle University — the "OCI Architect Associate" path covers the exam objectives systematically.
-3. **Practice exams** — Oracle provides sample questions; third-party practice exams (Whizlabs, ExamTopics) are useful for pattern recognition.
+3. **Practice exams**: Oracle provides sample questions; third-party practice exams (Whizlabs, ExamTopics) are useful for pattern recognition.
 4. **Hands-on**: OCI Free Tier provides access to most services needed for the exam. Build the architectures — a VCN with subnets, a compute instance, a load balancer, Object Storage policies.
 
 When reviewing practice questions, explain which architecture meets the constraints and why the other options fail. Verify question count and duration with Oracle for your specific booked exam.

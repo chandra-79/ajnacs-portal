@@ -10,7 +10,7 @@ format: article
 
 Astro is a strong option for a site where most content can be rendered before a reader requests it and interactivity is local to a few controls. Its islands model makes the boundary between static content and hydrated components explicit. That is a useful architectural choice, not proof that every Astro site is fast or that another framework is unsuitable.
 
-A finished page can still become slow through oversized images, font loading, third-party scripts, expensive client components, or a slow server-rendered path. Ordinary scripts and integrations can add JavaScript without a `client:` directive. The meaningful review is the delivered page and its behaviour, rather than a framework's default configuration in isolation.
+A finished page can still become slow through oversized images, font loading, third-party scripts, expensive client components, or a slow server-rendered path. Ordinary scripts and integrations can add JavaScript without a `client:` directive. The meaningful review is the delivered page and its behavior, rather than a framework's default configuration in isolation.
 
 Next.js supports static export, and Astro supports server-rendered features. Those capabilities make categorical statements such as “a checkout cannot be an Astro project” or “a blog should never use Next.js” misleading. Evaluate the actual feature, integration, and support requirements. A team already maintaining a capable stack may reasonably prefer consistency over adopting another tool.
 
@@ -26,7 +26,7 @@ Choose the loading trigger according to the task. Code needed for a primary cont
 
 A content collection schema can catch missing required metadata and invalid field types. It cannot determine that a technical claim is true, that an illustration explains the topic, or that an article has a useful title. Add editorial checks for those concerns separately. Treat schema validation as a boundary check, not an editorial quality certificate.
 
-Create a representative draft containing a heading link, a table, code, an image, and a related-article link. Verify preview behaviour and confirm that an unpublished draft is absent from production navigation, feeds, and the sitemap. Test what happens when its title changes but its public slug remains stable. A stable URL should not depend on a cosmetic headline edit unless that is an intentional publishing policy.
+Create a representative draft containing a heading link, a table, code, an image, and a related-article link. Verify preview behavior and confirm that an unpublished draft is absent from production navigation, feeds, and the sitemap. Test what happens when its title changes but its public slug remains stable. A stable URL should not depend on a cosmetic headline edit unless that is an intentional publishing policy.
 
 For a larger archive, measure a clean build and an incremental build using the same content set and dependency lockfile. Image processing, syntax highlighting, remote data, and plugins can dominate build time. Do not infer a linear or constant build-time guarantee from the framework's architecture. Keep the content count and machine specifications with the measurement.
 
@@ -38,7 +38,7 @@ Test the page with a failed optional script and a slow image. The article should
 
 ## Use evidence for the framework decision
 
-Build the smallest representative feature in the candidate stack, inspect its shipped assets, and measure the workflows readers actually use. Record authoring effort and deployment obligations alongside browser performance. The best choice is the one that meets those requirements with a maintainable implementation, rather than the one with the strongest general claim about being a content framework.
+Build the smallest representative feature in the candidate stack, inspect its shipped assets, and measure the workflows readers use. Record authoring effort and deployment obligations alongside browser performance. The best choice is the one that meets those requirements with a maintainable implementation, rather than the one with the strongest general claim about being a content framework.
 
 This portal uses its own static generator. The examples above are illustrative design comparisons and do not report a migration of this site to Astro, a customer engagement, or an observed benchmark. The official documentation linked below describes the supported rendering approaches; measurements for a particular project must come from that project's implementation.
 

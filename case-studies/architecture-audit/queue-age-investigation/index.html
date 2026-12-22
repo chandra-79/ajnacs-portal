@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Separate queue delay from worker processing time | Ajna CS</title>
-<meta name="description" content="Hypothetical engagement. Diagnose queue ageing by measuring admission, start and completion under a fixed arrival schedule.">
+<meta name="description" content="Hypothetical engagement. Diagnose queue aging by measuring admission, start and completion under a fixed arrival schedule.">
 <meta name="author" content="Chandra Lanka">
 <link rel="canonical" href="https://ajnacs.com/case-studies/architecture-audit/queue-age-investigation/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -12,9 +12,9 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ajna Consulting Services">
 <meta property="og:title" content="Separate queue delay from worker processing time">
-<meta property="og:description" content="Hypothetical engagement. Diagnose queue ageing by measuring admission, start and completion under a fixed arrival schedule.">
+<meta property="og:description" content="Hypothetical engagement. Diagnose queue aging by measuring admission, start and completion under a fixed arrival schedule.">
 <meta property="og:url" content="https://ajnacs.com/case-studies/architecture-audit/queue-age-investigation/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-queue-age-investigation.png?v=98e8b0b5a14c">
+<meta property="og:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-queue-age-investigation.png?v=3ee49e8490b2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Two timing intervals distinguish queue delay from worker processing. Admission to first claim measures time spent waiting. Claim to durable completion measures work after the worker starts.">
@@ -23,8 +23,8 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Separate queue delay from worker processing time">
-<meta name="twitter:description" content="Hypothetical engagement. Diagnose queue ageing by measuring admission, start and completion under a fixed arrival schedule.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-queue-age-investigation.png?v=98e8b0b5a14c">
+<meta name="twitter:description" content="Hypothetical engagement. Diagnose queue aging by measuring admission, start and completion under a fixed arrival schedule.">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/pages/case-studies-architecture-audit-queue-age-investigation.png?v=3ee49e8490b2">
 <meta name="twitter:image:alt" content="Two timing intervals distinguish queue delay from worker processing. Admission to first claim measures time spent waiting. Claim to durable completion measures work after the worker starts.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Separate queue delay from worker processing time","description":"Hypothetical engagement. The organisation, delivery events, and measurements are simulated. Diagnose queue ageing by measuring admission, start and completion under a fixed arrival schedule.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/queue-age-investigation/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Separate queue delay from worker processing time","description":"Hypothetical engagement. The organization, delivery events, and measurements are simulated. Diagnose queue aging by measuring admission, start and completion under a fixed arrival schedule.","author":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/case-studies/architecture-audit/queue-age-investigation/"}</script>
 </head>
 <body class="article-frame" data-topic="Architecture">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -89,8 +89,8 @@ d.setAttribute('data-theme',t);
     <header class="article-head">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/case-studies/">Case studies</a><span aria-hidden="true">/</span><a href="/case-studies/architecture-audit/">Architecture audit</a></nav>
       <h1 class="h1">Separate queue delay from worker processing time</h1>
-      <p class="lede field-intro">Diagnose queue ageing by measuring admission, start and completion under a fixed arrival schedule.</p>
-      <p class="case-notice">Hypothetical engagement. The organisation, delivery events, and measurements are simulated.</p>
+      <p class="lede field-intro">Diagnose queue aging by measuring admission, start and completion under a fixed arrival schedule.</p>
+      <p class="case-notice">Hypothetical engagement. The organization, delivery events, and measurements are simulated.</p>
       <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
     <span class="sr-only" id="copyStatus" role="status"></span>
@@ -100,7 +100,7 @@ d.setAttribute('data-theme',t);
     </label>
   </div>
     </header>
-    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/queue-age-investigation.png?v=49ad9beaaa74" alt="Two timing intervals distinguish queue delay from worker processing. Admission to first claim measures time spent waiting. Claim to durable completion measures work after the worker starts." width="960" height="540" fetchpriority="high" decoding="async"></div>
+    <div class="article-hero" data-topic="Architecture"><img src="/assets/cases/queue-age-investigation.png?v=c3d419f88839" alt="Two timing intervals distinguish queue delay from worker processing. Admission to first claim measures time spent waiting. Claim to durable completion measures work after the worker starts." width="960" height="540" fetchpriority="high" decoding="async"></div>
     <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#situation-and-scope">Situation and scope</a></li><li><a href="#plan-and-execution">Plan and execution</a></li><li><a href="#rollout-and-handover">Rollout and handover</a></li><li><a href="#how-to-read-the-numbers">How to read the numbers</a></li><li><a href="#make-the-lifecycle-visible-across-worker-attempts">Make the lifecycle visible across worker attempts</a></li><li><a href="#confirm-that-the-faster-queue-still-treats-job-classes-fairl">Confirm that the faster queue still treats job classes fairly</a></li></ol>
@@ -108,14 +108,14 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <figure class="delivery-flow">
     <figcaption>Technical workflow</figcaption>
-    <ol><li>Job admitted</li><li>Worker claims job</li><li>Processing and acknowledgement</li><li>Queue-age review</li></ol>
-  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Job admitted&quot;},{&quot;label&quot;:&quot;Worker claims job&quot;},{&quot;label&quot;:&quot;Processing and acknowledgement&quot;},{&quot;label&quot;:&quot;Queue-age review&quot;}]}" hidden></div>
+    <ol><li>Job admitted</li><li>Worker claims job</li><li>Processing and acknowledgment</li><li>Queue-age review</li></ol>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Job admitted&quot;},{&quot;label&quot;:&quot;Worker claims job&quot;},{&quot;label&quot;:&quot;Processing and acknowledgment&quot;},{&quot;label&quot;:&quot;Queue-age review&quot;}]}" hidden></div>
       <div class="prose"><h2 id="situation-and-scope"><a class="h-anchor" href="#situation-and-scope" aria-hidden="true" tabindex="-1">#</a>Situation and scope</h2>
 <p>End-of-day exports fall behind despite modest average CPU. Scope the audit to a FIFO batch with two job sizes. Set an acceptance target of 95% done within 30 minutes, and keep the completion threshold for smaller jobs while reducing large-job backlog. Keep queue wait and processing time separately visible.</p>
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
-<p>Capture enqueue, claim, finish, and final acknowledgement from a common time base. Include failed jobs in the completion denominator and retain attempt identifiers beside logical job identifiers. Replay 1,000 jobs with a majority of short exports and a burst of long reports. One hypothesis is that long work consumes all executor slots. Test separate concurrency budgets for exports and reports before changing total capacity.</p>
+<p>Capture enqueue, claim, finish, and final acknowledgment from a common time base. Include failed jobs in the completion denominator and retain attempt identifiers beside logical job identifiers. Replay 1,000 jobs with a majority of short exports and a burst of long reports. One hypothesis is that long work consumes all executor slots. Test separate concurrency budgets for exports and reports before changing total capacity.</p>
 <h2 id="rollout-and-handover"><a class="h-anchor" href="#rollout-and-handover" aria-hidden="true" tabindex="-1">#</a>Rollout and handover</h2>
-<p>Verify worker restart behaviour, lease expiration and redelivery. Start by segmenting a known queue with explicit routing ownership. Stop on delivery starvation or increased failed acknowledgements. Hand over the routing rule, queue-age dashboard and scale-out limit. Notify the team when unresolved jobs approach the user wait budget even if CPU remains low.</p>
+<p>Verify worker restart behavior, lease expiration and redelivery. Start by segmenting a known queue with explicit routing ownership. Stop on delivery starvation or increased failed acknowledgments. Hand over the routing rule, queue-age dashboard and scale-out limit. Notify the team when unresolved jobs approach the user wait budget even if CPU remains low.</p>
 <h2 id="how-to-read-the-numbers"><a class="h-anchor" href="#how-to-read-the-numbers" aria-hidden="true" tabindex="-1">#</a>How to read the numbers</h2>
 <p>The p95 wait is calculated on jobs that reached a worker during each run. Completion counts retain all admitted jobs. The two populations answer different questions. Replay again with the long-job fraction doubled before adopting the same pool weights elsewhere.</p>
 <h2 id="make-the-lifecycle-visible-across-worker-attempts"><a class="h-anchor" href="#make-the-lifecycle-visible-across-worker-attempts" aria-hidden="true" tabindex="-1">#</a>Make the lifecycle visible across worker attempts</h2>
@@ -216,7 +216,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

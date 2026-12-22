@@ -6,7 +6,7 @@ tags: ["Distributed Systems", "Data Engineering", "Programming", "Cloud Architec
 format: article
 ---
 
-"We need workflow orchestration" is a sentence that launches a hundred mismatched tool evaluations, because it names a symptom — multi-step processes duct-taped together with cron, queues, and prayer — rather than a workload. The orchestration market is really **several overlapping tool families with different workload strengths**, and most selection pain comes from evaluating across families: comparing Airflow to Temporal is comparing a dishwasher to a washing machine because both involve water. Here's the taxonomy, the representative tools, and the placement rules.
+"We need workflow orchestration" is a sentence that launches a hundred mismatched tool evaluations, because it names a symptom (multi-step processes duct-taped together with cron, queues, and prayer) rather than a workload. The orchestration market is really **several overlapping tool families with different workload strengths**, and most selection pain comes from evaluating across families: comparing Airflow to Temporal is comparing a dishwasher to a washing machine because both involve water. Here's the taxonomy, the representative tools, and the placement rules.
 
 ## Family one: batch/data orchestrators (Airflow and descendants)
 
@@ -30,7 +30,7 @@ Strengths: reduced control-plane operations, deep provider integration, honest d
 
 Three questions place almost any workload. **What triggers it?** Calendar/data-arrival → family one; business event/API call → family two or three. **What's the failure requirement?** "Rerun the batch" → family one; "must resume mid-process with compensations" → family two; "retry the step" → any. **Where does the logic live?** In data transformations → one; in code with complex business rules → two; in wiring between managed services → three.
 
-And the estate-level truths that outrank tool zeal: **mature estates legitimately run one of each** (the data platform on Airflow/Dagster, transactional processes on Temporal-class, cloud glue on Step Functions) — consolidation across families buys contortion, not simplicity (the *within*-family sprawl — four Airflow instances, say — is what deserves consolidation). **The workflow layer is production infrastructure, not scaffolding**: it needs the same observability (per-run tracing, stuck-run alerting by age — the "no workflow silently stalls" invariant), the same CI (workflow definitions are code: reviewed, tested, versioned), and the same security posture (orchestrator and worker identities need only the permissions required by their tasks — they're privileged-automation surfaces per the IAM disciplines, and a compromised orchestrator is a compromised estate). And **estimate the full cost before building a workflow engine**: the hand-rolled workflow engine — a status column, a poller, a growing pile of edge cases — is among the most-repeated infrastructure mistakes of the past decade; compare the full persistence, recovery and operational cost of a custom state machine with adopting an existing platform.
+And the estate-level truths that outrank tool zeal: **mature estates legitimately run one of each** (the data platform on Airflow/Dagster, transactional processes on Temporal-class, cloud glue on Step Functions) — consolidation across families buys contortion, not simplicity (the *within*-family sprawl — four Airflow instances, say — is what deserves consolidation). **The workflow layer is production infrastructure, not scaffolding**: it needs the same observability (per-run tracing, stuck-run alerting by age — the "no workflow silently stalls" invariant), the same CI (workflow definitions are code: reviewed, tested, versioned), and the same security posture (orchestrator and worker identities need only the permissions required by their tasks — they're privileged-automation surfaces per the IAM disciplines, and a compromised orchestrator is a compromised estate). And **estimate the full cost before building a workflow engine**: the hand-rolled workflow engine (a status column, a poller, a growing pile of edge cases) is among the most-repeated infrastructure mistakes of the past decade; compare the full persistence, recovery and operational cost of a custom state machine with adopting an existing platform.
 
 The compact placement rule to leave in the design review: **data on schedules → Airflow-family; money and state machines in code → Temporal-family; cloud-service wiring → Step Functions-family** — with idempotent steps everywhere, because execution guarantees differ by product and mode while external effects still require an explicit retry contract.
 
@@ -76,7 +76,7 @@ The final decision record should state the chosen process shape, its tested fail
 
 ### Figure methodology
 
-Synthetic attempts each take 2 seconds, with backoffs of 5 then 10 seconds. Cumulative times are 2, 2+5+2=9 and 9+10+2=21 seconds. Queueing, jitter and external uncertainty are excluded; this is a retry-budget exercise, not a product benchmark.
+Synthetic attempts each take 2 seconds, with backoffs of 5 then 10 seconds. Cumulative times are 2, 2+5+2 = 9 and 9+10+2 = 21 seconds. Queueing, jitter and external uncertainty are excluded; this is a retry-budget exercise, not a product benchmark.
 
 | Worked observation | elapsed seconds |
 | --- | ---: |

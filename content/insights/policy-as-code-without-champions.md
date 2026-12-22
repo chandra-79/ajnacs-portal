@@ -9,7 +9,7 @@ derived: true
 
 OPA, Sentinel, Azure Policy, and similar tools are genuinely useful for expressing security, compliance, and operational constraints as code. They're also remarkably easy to deploy in ways that have no practical effect.
 
-Policy-as-code programmes fail when policies run in "audit mode" indefinitely. Teams with audit-mode policies have warnings. They don't have enforcement. The violations accumulate in a report that gets reviewed quarterly, if at all. The policies exist as documentation of intent, not as active controls.
+Policy-as-code programs fail when policies run in "audit mode" indefinitely. Teams with audit-mode policies have warnings. They don't have enforcement. The violations accumulate in a report that gets reviewed quarterly, if at all. The policies exist as documentation of intent, not as active controls.
 
 The pattern that makes policy-as-code effective:
 - Policies block deployments, not generate warnings. A preventive policy blocks the relevant operation; a detective policy can also be a control when findings have a reliable response and evidence process.
@@ -17,7 +17,7 @@ The pattern that makes policy-as-code effective:
 - Exceptions are documented and time-limited. A waiver granted without justification or expiry is a permanent hole in your policy coverage.
 - Policy decisions are explained. Future maintainers and auditors need to understand why a specific policy exists, not just what it enforces.
 
-The governance model surrounding the technology is what determines whether policy-as-code produces security outcomes or compliance theatre. The code is straightforward. Getting the organization to treat violations as requiring response is the harder work.
+The governance model surrounding the technology is what determines whether policy-as-code produces security outcomes or compliance theater. The code is straightforward. Getting the organization to treat violations as requiring response is the harder work.
 
 ## Treat policy decisions as an operational queue
 

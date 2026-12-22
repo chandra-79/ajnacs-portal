@@ -8,7 +8,7 @@ format: article
 
 The Terraform state says there are three t3.medium instances. The AWS console shows five. The extra two were provisioned through the console by an engineer who was debugging an issue last month and forgot to clean up.
 
-This is unmanaged infrastructure alongside the declared estate. Changes to existing managed objects are a related drift problem; both require reconciliation and accountable ownership. The technical solution — immutable infrastructure, policy enforcement, drift detection — is available and effective. Drift can arise from human changes, legitimate controllers, provider defaults and incomplete modeling. The response needs both technical evidence and workflow context.
+This is unmanaged infrastructure alongside the declared estate. Changes to existing managed objects are a related drift problem; both require reconciliation and accountable ownership. The technical solution (immutable infrastructure, policy enforcement, drift detection) is available and effective. Drift can arise from human changes, legitimate controllers, provider defaults and incomplete modeling. The response needs both technical evidence and workflow context.
 
 ## Why drift happens
 

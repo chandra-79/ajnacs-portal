@@ -16,7 +16,7 @@ This is a practical act of kindness toward a future reader whose memory and circ
 
 An answer without its question can be difficult to interpret. A command, a number, or a copied paragraph may be accurate and still fail to explain why it was saved. Begin with the problem the material helps address.
 
-In a fictional debugging note, “increase timeout” is too thin. “The export completes on the server after the client has stopped waiting; check the timeout boundary before changing retry behaviour” preserves the relationship that matters. It also avoids presenting a tentative action as a finished fix.
+In a fictional debugging note, “increase timeout” is too thin. “The export completes on the server after the client has stopped waiting; check the timeout boundary before changing retry behavior” preserves the relationship that matters. It also avoids presenting a tentative action as a finished fix.
 
 For reading notes, write the idea in your own words and attach the source. Separate the author's claim from your interpretation. Future you should be able to tell whether a sentence came from evidence, an inference, or a question that remained open.
 
@@ -24,7 +24,7 @@ A note about a decision should include the relevant conditions. The chosen optio
 
 ## Prefer a useful small record to an ideal system
 
-It is easy to spend more time designing a note-taking system than using notes to think. Categories multiply, tags become elaborate, and the structure begins to demand maintenance of its own. Organisation can help, but it should serve retrieval and understanding rather than become an independent ambition.
+It is easy to spend more time designing a note-taking system than using notes to think. Categories multiply, tags become elaborate, and the structure begins to demand maintenance of its own. Organization can help, but it should serve retrieval and understanding rather than become an independent ambition.
 
 Start with a small set of needs. Can you find the note by its subject? Can you tell its status? Can you follow its source? Can you identify the next action if the work is unfinished? If those needs are met, the system may already be sufficient.
 
@@ -40,7 +40,7 @@ Be specific about the next action. “Continue investigation” offers little di
 
 Record actions already attempted when repeating them would be costly or confusing. Include the result, not only the command. A future reader should know whether the attempt failed, was inconclusive, or ruled out a plausible explanation.
 
-Keep secrets and sensitive data out of ordinary working notes. Use references to authorised records where needed. A note that becomes easy to share should not accidentally become a collection of credentials or private details gathered during an investigation.
+Keep secrets and sensitive data out of ordinary working notes. Use references to authorized records where needed. A note that becomes easy to share should not accidentally become a collection of credentials or private details gathered during an investigation.
 
 ## Revisit the note as a reader
 
@@ -56,7 +56,7 @@ If a private note becomes a shared guide, revise it for the new audience. Expand
 
 At the end of one working session, write a note with four parts: the question, the most useful observation, the current interpretation, and the next action. Keep the source or artifact link beside the observation that depends on it.
 
-The next day, read the note before opening the rest of the work. Can you identify what is established and what remains uncertain? Can you take the next step safely? Add the missing context and notice how little or how much was actually needed.
+The next day, read the note before opening the rest of the work. Can you identify what is established and what remains uncertain? Can you take the next step safely? Add the missing context and notice how little or how much was needed.
 
 The accompanying diagram follows capture through context and later retrieval. It is a model of use, not a prescription for a particular application. The related note on [leaving work findable](/notes/leave-work-findable/) extends the same care to colleagues and future maintainers.
 

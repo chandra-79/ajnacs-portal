@@ -14,7 +14,7 @@
 <meta property="og:title" content="Turn an MTU into a payload budget">
 <meta property="og:description" content="Separate packet size from useful application bytes and account for the headers added at each layer.">
 <meta property="og:url" content="https://ajnacs.com/deep-dives/networks/mtu-payload-budget/">
-<meta property="og:image" content="https://ajnacs.com/assets/deep-dives/networks-mtu-payload-budget-social.png?v=3277e9cff73d">
+<meta property="og:image" content="https://ajnacs.com/assets/deep-dives/networks-mtu-payload-budget-social.png?v=37e98ffe4baa">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Start from the effective path MTU, subtract IP and TCP headers, then allow for framing when estimating how many application bytes can fit.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Turn an MTU into a payload budget">
 <meta name="twitter:description" content="Separate packet size from useful application bytes and account for the headers added at each layer.">
-<meta name="twitter:image" content="https://ajnacs.com/assets/deep-dives/networks-mtu-payload-budget-social.png?v=3277e9cff73d">
+<meta name="twitter:image" content="https://ajnacs.com/assets/deep-dives/networks-mtu-payload-budget-social.png?v=37e98ffe4baa">
 <meta name="twitter:image:alt" content="Start from the effective path MTU, subtract IP and TCP headers, then allow for framing when estimating how many application bytes can fit.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -94,7 +94,7 @@ d.setAttribute('data-theme',t);
       <input id="copyValue" type="text" readonly>
       <span>Select and copy this link.</span>
     </label>
-  </div></header><div class="article-hero"><img src="/assets/deep-dives/networks-mtu-payload-budget-cover.svg?v=665f8edd3fae" width="1280" height="720" alt="Start from the effective path MTU, subtract IP and TCP headers, then allow for framing when estimating how many application bytes can fit." fetchpriority="high" decoding="async"></div>
+  </div></header><div class="article-hero"><img src="/assets/deep-dives/networks-mtu-payload-budget-cover.svg?v=e5ac35c0c4e8" width="1280" height="720" alt="Start from the effective path MTU, subtract IP and TCP headers, then allow for framing when estimating how many application bytes can fit." fetchpriority="high" decoding="async"></div>
           <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#budget-from-the-network-layer">Budget from the network layer</a></li><li><a href="#find-the-governing-interface">Find the governing interface</a></li><li><a href="#limits-of-the-example">Limits of the example</a></li></ol>
@@ -110,7 +110,7 @@ d.setAttribute('data-theme',t);
 <p>Keep a known small request and a representative large transfer in the same test. A healthy small exchange does not exclude a path-MTU problem. Look for repeated retransmissions and compare the observed packet sizes before changing the interface or workload defaults.</p>
 <h2 id="limits-of-the-example"><a class="h-anchor" href="#limits-of-the-example" aria-hidden="true" tabindex="-1">#</a>Limits of the example</h2>
 <p>The example uses minimum headers, no TCP options, and assumed effective MTUs. It is not a throughput prediction. Confirm tunneling, fragmentation behavior, and negotiated segment sizes in the actual environment.</p>
-<h2>Sources</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc894">RFC 894 · Transmission of IP datagrams over Ethernet</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293 · Transmission Control Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8200">RFC 8200 · Internet Protocol Version 6</a></li></ul></div>
+<h2>Sources</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc894.html">RFC 894 · Transmission of IP datagrams over Ethernet</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9293.html">RFC 9293 · Transmission Control Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc8200.html">RFC 8200 · Internet Protocol Version 6</a></li></ul></div>
           <nav class="series-box depth-nav" aria-label="Study path navigation"><ul class="series-list">
             <li><a href="/insights/k8s-networking-cni/">Previous · Kubernetes Networking: CNI Plugins, Network Policies, and Why It Matters for Security</a></li>
             <li><a href="/deep-dives/networks/">All levels in Networks and workload isolation</a></li>
@@ -161,7 +161,7 @@ d.setAttribute('data-theme',t);
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

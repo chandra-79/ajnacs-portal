@@ -6,9 +6,9 @@ tags: ["AI & MLOps", "Architecture", "Enterprise AI"]
 format: article
 ---
 
-RAG — Retrieval-Augmented Generation — has become the go-to architecture for enterprise LLM applications where you need the model to answer questions about internal knowledge: documents, policies, technical documentation, historical records.
+RAG (Retrieval-Augmented Generation) has become the go-to architecture for enterprise LLM applications where you need the model to answer questions about internal knowledge: documents, policies, technical documentation, historical records.
 
-The basic concept is simple. The implementation that actually works in production is less so.
+The basic concept is simple. The implementation that works in production is less so.
 
 ## The basic architecture and where people assume it's simpler than it is
 
@@ -43,11 +43,11 @@ Choose a store by measured retrieval, filtering, update and operating requiremen
 
 The gap between a demo that impresses and a system that users trust is mostly about two things: answer quality and attribution.
 
-**Prompt engineering matters more than most people plan for.** The system prompt for a RAG system — how you instruct the LLM to use the retrieved context, what to say when context is insufficient, how to handle contradictory sources — affects answer behavior alongside retrieval quality. This requires iteration on real queries and real documents, not just testing on clean examples.
+**Prompt engineering matters more than most people plan for.** The system prompt for a RAG system (how you instruct the LLM to use the retrieved context, what to say when context is insufficient, how to handle contradictory sources) affects answer behavior alongside retrieval quality. This requires iteration on real queries and real documents, not just testing on clean examples.
 
-**Citation is non-negotiable for enterprise use.** If the system says "the policy on X is Y," users need to be able to verify that against the source document. Return citations with every answer — document name, section, and ideally a link to the source. Citations give readers a route to inspect evidence, but the application must verify that each source exists, is accessible to that reader and supports the associated claim. Neither is useful.
+**Citation is non-negotiable for enterprise use.** If the system says "the policy on X is Y," users need to be able to verify that against the source document. Return citations with every answer — document name, section, and ideally a link to the source. Citations give readers a route to inspect evidence, but the application must verify that each source exists, is accessible to that reader and supports the associated claim. A citation that fails any of those checks is not evidence.
 
-**Handle "I don't know" gracefully.** When retrieved context doesn't contain relevant information for a query, the LLM should say so — not hallucinate an answer. This requires explicit instruction in the system prompt and testing on queries you expect to fail. The failure mode where the system confidently generates an answer not supported by the retrieved context is the one that damages user trust irreparably.
+**Handle "I don't know" gracefully.** When retrieved context doesn't contain relevant information for a query, the LLM should say so, not hallucinate an answer. This requires explicit instruction in the system prompt and testing on queries you expect to fail. The failure mode where the system confidently generates an answer not supported by the retrieved context is the one that damages user trust irreparably.
 
 ## A production-ready pipeline
 
@@ -64,9 +64,9 @@ A starting architecture to evaluate:
 
 If steps 7 and 8 are omitted, changes in retrieval and answer quality can remain undetected; ownership and a review cadence make those changes observable.
 
-RAG is a useful pattern for making LLMs work on enterprise knowledge — but the gap between a prototype and a production system that users actually rely on is significant. The architecture is the easy part. The document processing, evaluation discipline, and monitoring are where the real work is.
+RAG is a useful pattern for making LLMs work on enterprise knowledge, but the gap between a prototype and a production system that users rely on is significant. The architecture is the easy part. The document processing, evaluation discipline, and monitoring are where the real work is.
 
-*Building a RAG system or evaluating your current one? [Happy to talk through the specifics.](/about)*
+*Building a RAG system or evaluating your current one? [Happy to talk through the specifics.](/contact/)*
 
 ## Establish the document contract first
 
@@ -96,7 +96,7 @@ Retrieved text remains untrusted input. A document can contain instructions that
 
 ## Design answers for verification
 
-Citations need a claim-to-evidence relationship. A link to a vaguely related document is not support for the sentence beside it. In evaluation, check whether the cited passage actually entails or directly substantiates the claim, whether it is the right version and whether the reader can access it. Distinguish a quotation from a synthesis across sources.
+Citations need a claim-to-evidence relationship. A link to a vaguely related document is not support for the sentence beside it. In evaluation, check whether the cited passage entails or directly substantiates the claim, whether it is the right version and whether the reader can access it. Distinguish a quotation from a synthesis across sources.
 
 When sources conflict, present the conflict with effective dates and ownership where available. A source-selection policy can prefer a current approved document over an obsolete draft, but the policy should be explicit and inspectable. Do not ask the model to silently decide which department's policy is authoritative based on writing style or semantic similarity.
 

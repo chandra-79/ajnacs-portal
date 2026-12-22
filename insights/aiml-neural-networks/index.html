@@ -14,7 +14,7 @@
 <meta property="og:title" content="Neural Networks Explained: What They Are, How They Learn, and Why They Work">
 <meta property="og:description" content="Neurons, layers, weights, activation functions, backpropagation, and gradient descent — the actual mechanics of how a neural network learns from data, expl…">
 <meta property="og:url" content="https://ajnacs.com/insights/aiml-neural-networks/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/aiml-neural-networks.png?v=980202e6b3b2">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/aiml-neural-networks.png?v=969788008bef">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="One training update makes a prediction, compares it to its target, propagates gradients backward, and updates weights before repeating.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Neural Networks Explained: What They Are, How They Learn, and Why They Work">
 <meta name="twitter:description" content="Neurons, layers, weights, activation functions, backpropagation, and gradient descent — the actual mechanics of how a neural network learns from data, expl…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/aiml-neural-networks.png?v=980202e6b3b2">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/aiml-neural-networks.png?v=969788008bef">
 <meta name="twitter:image:alt" content="One training update makes a prediction, compares it to its target, propagates gradients backward, and updates weights before repeating.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neural Networks Explained: What They Are, How They Learn, and Why They Work","description":"Neurons, layers, weights, activation functions, backpropagation, and gradient descent — the actual mechanics of how a neural network learns from data, explained without the mathematics becoming the obstacle.","datePublished":"2026-09-04","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/aiml-neural-networks/","image":"https://ajnacs.com/assets/og/articles/aiml-neural-networks.png?v=980202e6b3b2","keywords":"AI & MLOps, Fundamentals","articleSection":"AI & Data Engineering","wordCount":1598}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Neural Networks Explained: What They Are, How They Learn, and Why They Work","description":"Neurons, layers, weights, activation functions, backpropagation, and gradient descent — the actual mechanics of how a neural network learns from data, explained without the mathematics becoming the obstacle.","datePublished":"2026-09-04","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/aiml-neural-networks/","image":"https://ajnacs.com/assets/og/articles/aiml-neural-networks.png?v=969788008bef","keywords":"AI & MLOps, Fundamentals","articleSection":"AI & Data Engineering","wordCount":1598}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"AI & Data Engineering","item":"https://ajnacs.com/learn/ai-data/"},{"@type":"ListItem","position":4,"name":"Neural Networks Explained: What They Are, How They Learn, and Why They Work"}]}</script>
 </head>
 <body class="article-frame" data-topic="AI &amp; MLOps">
@@ -108,10 +108,10 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="aiml-neural-networks" src="/assets/covers/aiml-neural-networks.svg?v=cb42b6d2053d" width="1280" height="720" alt="One training update makes a prediction, compares it to its target, propagates gradients backward, and updates weights before repeating." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="AI &amp; MLOps"><img data-article-art="aiml-neural-networks" src="/assets/covers/aiml-neural-networks.svg?v=5c0faef9b187" width="1280" height="720" alt="One training update makes a prediction, compares it to its target, propagates gradients backward, and updates weights before repeating." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
-  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-basic-unit-the-artificial-neuron">The Basic Unit: The Artificial Neuron</a></li><li><a href="#why-activation-functions-matter">Why Activation Functions Matter</a></li><li><a href="#layers-organising-neurons-into-networks">Layers: Organising Neurons into Networks</a></li><li><a href="#how-learning-works-loss-gradient-descent-backpropagation">How Learning Works: Loss, Gradient Descent, Backpropagation</a></li><li><a href="#what-quottrainingquot-looks-like-operationally">What &quot;Training&quot; Looks Like Operationally</a></li><li><a href="#why-neural-networks-generalise">Why Neural Networks Generalise</a></li><li><a href="#follow-one-training-update-all-the-way-through">Follow one training update all the way through</a></li><li><a href="#match-the-output-head-to-the-target">Match the output head to the target</a></li><li><a href="#check-that-the-implementation-can-learn-before-tuning-it">Check that the implementation can learn before tuning it</a></li><li><a href="#use-error-inspection-to-decide-what-to-change">Use error inspection to decide what to change</a></li></ol>
+  <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-basic-unit-the-artificial-neuron">The Basic Unit: The Artificial Neuron</a></li><li><a href="#why-activation-functions-matter">Why Activation Functions Matter</a></li><li><a href="#layers-organizing-neurons-into-networks">Layers: Organizing Neurons into Networks</a></li><li><a href="#how-learning-works-loss-gradient-descent-backpropagation">How Learning Works: Loss, Gradient Descent, Backpropagation</a></li><li><a href="#what-quottrainingquot-looks-like-operationally">What &quot;Training&quot; Looks Like Operationally</a></li><li><a href="#why-neural-networks-generalize">Why Neural Networks Generalize</a></li><li><a href="#follow-one-training-update-all-the-way-through">Follow one training update all the way through</a></li><li><a href="#match-the-output-head-to-the-target">Match the output head to the target</a></li><li><a href="#check-that-the-implementation-can-learn-before-tuning-it">Check that the implementation can learn before tuning it</a></li><li><a href="#use-error-inspection-to-decide-what-to-change">Use error inspection to decide what to change</a></li></ol>
 </nav><nav class="chapters" aria-label="Articles in this series">
       <p class="chapters-title">AI, ML, LLMs, and Neural Networks: A Practitioner&#39;s Introduction</p>
       <ol><li><a href="/insights/aiml-what-is-machine-learning/">What Machine Learning Actually Is — Before the Hype and After the Buzzwords</a></li><li aria-current="true"><a href="/insights/aiml-neural-networks/">Neural Networks Explained: What They Are, How They Learn, and Why They Work</a></li><li><a href="/insights/aiml-llms-explained/">Large Language Models: What They Are, How They Are Built, and What They Cannot Do</a></li><li><a href="/insights/aiml-rag-and-prompting/">RAG, Prompting, and Building Applications on LLMs: The Practitioner&#39;s Guide</a></li><li><a href="/insights/aiml-production-ai/">Putting AI in Production: What Enterprise AI Deployment Actually Requires</a></li></ol>
@@ -119,9 +119,9 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <div class="prose">
 <p class="article-opening">Start with the task and comparison baseline before changing the neural network&#39;s depth or width.</p>
-<p>Neural networks have produced most of the significant AI results of the last decade: image recognition that surpasses human accuracy, protein structure prediction that eluded biology for fifty years, and language models that can write, reason, and code. Understanding the basic mechanics — why neural networks are capable of learning complex functions — is foundational for any engineer working with modern AI systems.</p>
+<p>Neural networks have produced most of the significant AI results of the last decade: image recognition that surpasses human accuracy, protein structure prediction that eluded biology for fifty years, and language models that can write, reason, and code. Understanding the basic mechanics (why neural networks are capable of learning complex functions) is foundational for any engineer working with modern AI systems.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
-<p><strong>Generalisation gap.</strong> Use disjoint training and validation sets. An accuracy of 96% on training data and 84% on validation data gives a 12-percentage-point gap. Compare both against a simple baseline and inspect class-level errors before changing the network.</p>
+<p><strong>Generalization gap.</strong> Use disjoint training and validation sets. An accuracy of 96% on training data and 84% on validation data gives a 12-percentage-point gap. Compare both against a simple baseline and inspect class-level errors before changing the network.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
 <h2 id="the-basic-unit-the-artificial-neuron"><a class="h-anchor" href="#the-basic-unit-the-artificial-neuron" aria-hidden="true" tabindex="-1">#</a>The Basic Unit: The Artificial Neuron</h2>
 <p>An artificial neuron performs a simple computation: it takes multiple input values, multiplies each by a weight, sums the weighted inputs, adds a bias, and passes the result through an activation function.</p>
@@ -139,10 +139,10 @@ d.setAttribute('data-theme',t);
 <p>A stack composed only of affine layers, each with weights and a bias, still computes one affine transformation. Nonlinear activations allow layers to represent more complex relationships.</p>
 <p><strong>ReLU</strong> (Rectified Linear Unit): <code>f(x) = max(0, x)</code>. The most commonly used activation in hidden layers. Simple, computationally cheap, and empirically effective.</p>
 <p><strong>Sigmoid</strong>: <code>f(x) = 1 / (1 + e^(-x))</code>. Squashes output to (0, 1). Used in binary classification output layers.</p>
-<p><strong>Softmax</strong>: normalises a vector of values to probabilities that sum to 1. Used in multi-class classification output layers.</p>
+<p><strong>Softmax</strong>: normalizes a vector of values to probabilities that sum to 1. Used in multi-class classification output layers.</p>
 <p><strong>GELU</strong> (Gaussian Error Linear Unit): used in transformer models (GPT, BERT). Smoother than ReLU; empirically performs better for language tasks.</p>
-<h2 id="layers-organising-neurons-into-networks"><a class="h-anchor" href="#layers-organising-neurons-into-networks" aria-hidden="true" tabindex="-1">#</a>Layers: Organising Neurons into Networks</h2>
-<p>Neurons are organised into layers:</p>
+<h2 id="layers-organizing-neurons-into-networks"><a class="h-anchor" href="#layers-organizing-neurons-into-networks" aria-hidden="true" tabindex="-1">#</a>Layers: Organizing Neurons into Networks</h2>
+<p>Neurons are organized into layers:</p>
 <ul>
 <li><strong>Input layer</strong>: one node per input feature (or per pixel for image input)</li>
 <li><strong>Hidden layers</strong>: intermediate computation layers — the &quot;deep&quot; in deep learning</li>
@@ -168,7 +168,7 @@ class SimpleNetwork(nn.Module):
         return self.layers(x)
 </code></pre>
 <h2 id="how-learning-works-loss-gradient-descent-backpropagation"><a class="h-anchor" href="#how-learning-works-loss-gradient-descent-backpropagation" aria-hidden="true" tabindex="-1">#</a>How Learning Works: Loss, Gradient Descent, Backpropagation</h2>
-<p>Training adjusts the weights and biases to minimise prediction error. The process:</p>
+<p>Training adjusts the weights and biases to minimize prediction error. The process:</p>
 <p><strong>1. Forward pass</strong>: run the input through the network, get a prediction.</p>
 <p><strong>2. Calculate loss</strong>: measure how wrong the prediction was. Common loss functions:</p>
 <ul>
@@ -179,7 +179,7 @@ class SimpleNetwork(nn.Module):
 <p><strong>4. Update weights</strong>: adjust each weight in the direction that reduces loss, by a step size called the <strong>learning rate</strong>.</p>
 <pre><code>new_weight = old_weight - learning_rate × gradient
 </code></pre>
-<p><strong>5. Repeat</strong>: for many examples, many times (multiple epochs). The network gradually learns to minimise prediction error.</p>
+<p><strong>5. Repeat</strong>: for many examples, many times (multiple epochs). The network gradually learns to minimize prediction error.</p>
 <h2 id="what-quottrainingquot-looks-like-operationally"><a class="h-anchor" href="#what-quottrainingquot-looks-like-operationally" aria-hidden="true" tabindex="-1">#</a>What &quot;Training&quot; Looks Like Operationally</h2>
 <pre><code class="language-python">## Training loop skeleton
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
@@ -202,10 +202,10 @@ for epoch in range(num_epochs):
 
     print(f&quot;Epoch {epoch}: loss = {loss.item():.4f}&quot;)
 </code></pre>
-<h2 id="why-neural-networks-generalise"><a class="h-anchor" href="#why-neural-networks-generalise" aria-hidden="true" tabindex="-1">#</a>Why Neural Networks Generalise</h2>
-<p>The universal approximation theorem shows that a sufficiently large neural network can approximate any continuous function. But approximating the training data is easy — the interesting question is why neural networks often generalise well to new data.</p>
-<p>The empirical answer: neural networks, when trained correctly with regularisation (dropout, weight decay), tend to learn compressed, generalisable representations of patterns rather than memorising specific examples. The large parameter count is offset by the regularisation pressure and the gradient descent dynamics that favour smooth, generalisable solutions over sharp, overfit ones.</p>
-<p>Understanding this tension — between fitting the training data and generalising to new data — is the central challenge of every supervised learning project. The next lesson applies these foundations to the architecture that produced the current generation of AI systems: the transformer.</p>
+<h2 id="why-neural-networks-generalize"><a class="h-anchor" href="#why-neural-networks-generalize" aria-hidden="true" tabindex="-1">#</a>Why Neural Networks Generalize</h2>
+<p>The universal approximation theorem shows that a sufficiently large neural network can approximate any continuous function. But approximating the training data is easy — the interesting question is why neural networks often generalize well to new data.</p>
+<p>The empirical answer: neural networks, when trained correctly with regularization (dropout, weight decay), tend to learn compressed, generalizable representations of patterns rather than memorizing specific examples. The large parameter count is offset by the regularization pressure and the gradient descent dynamics that favor smooth, generalizable solutions over sharp, overfit ones.</p>
+<p>Understanding this tension (between fitting the training data and generalizing to new data) is the central challenge of every supervised learning project. The next lesson applies these foundations to the architecture that produced the current generation of AI systems: the transformer.</p>
 <h2 id="follow-one-training-update-all-the-way-through"><a class="h-anchor" href="#follow-one-training-update-all-the-way-through" aria-hidden="true" tabindex="-1">#</a>Follow one training update all the way through</h2>
 <p>Take a small binary classifier for whether a product return needs manual review. Suppose two input features have been transformed to values of 2 and 1. In an illustrative linear layer with weights 0.4 and −0.3 and bias 0.1, the logit is 0.6. A sigmoid maps that logit to a score of about 0.646. If the example is truly positive, the corresponding binary cross-entropy is about 0.437. The derivative with respect to the logit is the score minus the label, approximately −0.354. Multiplying by the first input value gives a gradient of about −0.708 for the first weight. A plain gradient descent step of 0.1 then adds about 0.071 to that weight.</p>
 <p>This path explains what the numbers in the training loop mean. A positive label that the network scores too low produces a gradient that pushes the logit upward for that example. The change also affects every other example that uses the same weight. A later batch can push in the other direction. Adaptive optimizers add state and change how individual updates are scaled, so do not expect an Adam trace to match this one-step gradient descent illustration.</p>
@@ -226,7 +226,7 @@ for epoch in range(num_epochs):
     <h2 id="worked-example">Worked example</h2>
     <p class="case-notice">This scenario and its results are illustrative.</p>
     
-    <p>Train two small classifiers with the same split. Compare held-out loss and minority-class errors. Choose a regularisation or early-stopping setting on validation data before opening the test set.</p>
+    <p>Train two small classifiers with the same split. Compare held-out loss and minority-class errors. Choose a regularization or early-stopping setting on validation data before opening the test set.</p>
     <figure class="delivery-flow">
     <figcaption>Execution sequence</figcaption>
     <ol><li>Lock split</li><li>Train variants</li><li>Choose with validation</li><li>Score held-out results</li></ol>
@@ -254,8 +254,8 @@ for epoch in range(num_epochs):
   <h2 id="refs-h" class="refs-title">References &amp; further reading</h2>
   <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
   <ul>
-    <li><a href="https://www.deeplearningbook.org/" rel="noopener" target="_blank">Goodfellow, Bengio and Courville · Deep Learning</a><span>Graduate treatment of optimisation, generalisation and neural networks.</span></li>
-    <li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html" rel="noopener" target="_blank">PyTorch · CrossEntropyLoss</a><span>Loss definition and unnormalised logits.</span></li>
+    <li><a href="https://www.deeplearningbook.org/" rel="noopener" target="_blank">Goodfellow, Bengio and Courville · Deep Learning</a><span>Graduate treatment of optimization, generalization and neural networks.</span></li>
+    <li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html" rel="noopener" target="_blank">PyTorch · CrossEntropyLoss</a><span>Loss definition and unnormalized logits.</span></li>
     <li><a href="https://pytorch.org/docs/stable/" rel="noopener" target="_blank">PyTorch</a><span>Reference for the APIs discussed.</span></li>
   </ul>
 </aside>
@@ -360,7 +360,7 @@ for epoch in range(num_epochs):
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

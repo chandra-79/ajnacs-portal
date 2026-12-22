@@ -20,7 +20,7 @@ Ask which decision the draft should support and what is still open to change. A 
 
 The reviewer should also state the boundary of their review. If you checked the data model but did not examine the security implications, say so. Approval of one part should not silently become approval of the whole artifact.
 
-This is especially important when a person's title gives their comments more authority than intended. A casual “looks good” from a senior colleague may be copied into a decision record as sign-off. Use language that matches the review actually performed.
+This is especially important when a person's title gives their comments more authority than intended. A casual “looks good” from a senior colleague may be copied into a decision record as sign-off. Use language that matches the review performed.
 
 ## Put the concern beside its consequence
 

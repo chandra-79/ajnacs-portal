@@ -13,7 +13,7 @@ Some of these assumptions are explicit — validated at ingestion, enforced by s
 
 Six months later, an upstream change violates a fact and the pipeline fails in production. The failure often looks cryptic because the original assumption wasn't explicit — you're not seeing "schema validation failed," you're seeing a null pointer exception or a type cast error three transformations downstream.
 
-The engineering practice that prevents this: treat schema as a formal contract at every integration boundary. Schema registries (Confluent Schema Registry, AWS Glue Data Catalog, Apache Avro with evolution rules) make schema explicit and evolution traceable. Validation at ingestion — before the transformation layer — means schema drift produces a clean failure at the boundary rather than a mysterious failure in the middle.
+The engineering practice that prevents this: treat schema as a formal contract at every integration boundary. Schema registries (Confluent Schema Registry, AWS Glue Data Catalog, Apache Avro with evolution rules) make schema explicit and evolution traceable. Validation at ingestion (before the transformation layer) means schema drift produces a clean failure at the boundary rather than a mysterious failure in the middle.
 
 Schema changes should be visible engineering events: reviewed, communicated to downstream consumers, and deployed with evolution rules that specify whether the change is backwards-compatible. Not something that shows up in the error logs on a Monday morning.
 
@@ -21,7 +21,7 @@ Schema changes should be visible engineering events: reviewed, communicated to d
 
 Schema is more than a list of column types. A nullable string can still have an undocumented set of permitted values. A timestamp can still lack a timezone convention. A key can remain a string while its uniqueness boundary changes from global to per tenant. Those changes may pass a type checker and still alter a business result.
 
-Consider a synthetic orders dataset with 1,000 rows. The producer introduces a new status, REVIEW, on 80 rows. A downstream transform accepts only PAID and CANCELLED and silently drops everything else. The output contains 920 rows, an 8% completeness loss. If the transform instead quarantines the 80 unfamiliar rows and raises a visible contract failure, it still cannot publish a complete answer, but it can explain the missing work. Recovery requires an agreed meaning for REVIEW, not an arbitrary mapping to an existing status.
+Consider a synthetic orders dataset with 1,000 rows. The producer introduces a new status, REVIEW, on 80 rows. A downstream transform accepts only PAID and CANCELED and silently drops everything else. The output contains 920 rows, an 8% completeness loss. If the transform instead quarantines the 80 unfamiliar rows and raises a visible contract failure, it still cannot publish a complete answer, but it can explain the missing work. Recovery requires an agreed meaning for REVIEW, not an arbitrary mapping to an existing status.
 
 ## Build the contract around one decision
 

@@ -8,7 +8,7 @@ format: article
 
 WebLogic Server has been running critical workloads in banks, telcos, insurers, and government systems for over twenty-five years, and it isn't going anywhere soon — there is simply too much revenue-generating code deployed on it. Yet most engineers who inherit a WebLogic estate learn it by archaeology: poking at a domain someone built in 2014, guessing at why there are eleven managed servers and a cluster named `cluster1_NEW_final`.
 
-This post is the explainer I wish those engineers had. Not exam trivia — the domain model as it actually matters in production.
+This post is the explainer I wish those engineers had. Not exam trivia — the domain model as it matters in production.
 
 ## What to measure
 
@@ -24,7 +24,7 @@ The practical implication that trips people up: **resources don't cross domains*
 
 How many domains should you have? The pattern I recommend, and the one that survives audits well:
 
-- **One domain per environment per application tier** — separate domains for dev, test, staging, production. Never share a domain across environments.
+- **One domain per environment per application tier**: separate domains for dev, test, staging, production. Never share a domain across environments.
 - **Group applications by lifecycle and ownership, not by convenience.** If two applications release on different schedules, are owned by different teams, or have different availability requirements, separate domains. A domain restart for one team's patch shouldn't take down another team's service.
 - **Regulated workloads get their own domain.** Sharing a security realm between a PCI-scoped application and everything else drags everything else into scope.
 
@@ -54,15 +54,15 @@ Sizing guidance from years of tuning these things:
 
 A **cluster** is a group of managed servers working together to provide scalability and high availability. This is the piece people half-understand, because a load balancer in front of two independent servers looks the same from the outside — until a failover happens.
 
-What clustering actually gives you:
+What clustering gives you:
 
-**HTTP session replication.** In-memory session state is replicated to a secondary server (the default is async replication to one secondary, chosen by the replication group rules). When a server dies, the load balancer or the WebLogic plug-in routes the user to the server holding the replica, and the session survives. Without clustering, a server failure logs out every user on it. Note the discipline this imposes on application code: session attributes must be serializable, and replication triggers on `setAttribute` — mutating an object already in the session without calling `setAttribute` again means the change never replicates. This is the root cause of a whole genus of "session randomly loses data during failover" bugs.
+**HTTP session replication.** In-memory session state can be replicated to one secondary server, chosen by the replication group rules. It is off until you ask for it: the [default `persistent-store-type` is `memory`](https://docs.oracle.com/en/middleware/standalone/weblogic-server/15.1.1/wbapp/weblogic_xml.html), so set `replicated_if_clustered`, or an `async-` variant if you accept losing the latest changes. When a server dies, the load balancer or the WebLogic plug-in routes the user to the server holding the replica, and the session survives. Without replication, a server failure logs out every user on it. Note the discipline this imposes on application code: session attributes must be serializable, and replication triggers on `setAttribute` — mutating an object already in the session without calling `setAttribute` again means the change never replicates. This is the root cause of a whole genus of "session randomly loses data during failover" bugs.
 
 **Cluster-aware JNDI and RMI.** EJB and RMI clients get cluster-aware stubs that fail over and load-balance calls across members.
 
-**Service migration.** Singleton services — JMS servers, JTA transaction recovery — can migrate automatically from a failed server to a survivor. If you run JMS in a cluster and haven't configured service migration (or JMS store high availability), your queues stop when their host server does, cluster or no cluster.
+**Service migration.** Singleton services (JMS servers, JTA transaction recovery) can migrate automatically from a failed server to a survivor. If you run JMS in a cluster and haven't configured service migration (or JMS store high availability), your queues stop when their host server does, cluster or no cluster.
 
-Communication between cluster members uses either **unicast** (the default and correct choice since 10.3.6) or multicast (legacy; requires network support that most modern data centres and every cloud provider make painful). If you're still on multicast, moving to unicast is one of the cheapest reliability wins available.
+Communication between cluster members uses either **unicast** (the default and correct choice since 10.3.6) or multicast (legacy; requires network support that most modern data centers and every cloud provider make painful). If you're still on multicast, moving to unicast is one of the cheapest reliability wins available.
 
 ## Machines and Node Manager: process supervision
 
@@ -82,7 +82,7 @@ WebLogic configuration changes flow through a lock-and-edit / activate cycle aga
 
 The fix is to treat the domain as a build artifact:
 
-- **Script domain creation** with WLST offline scripts or Weblogic Deploy Tooling (WDT). WDT in particular — model-based domain definition in YAML — makes domains reproducible and diffable, and it's the same tooling that underpins WebLogic Kubernetes Operator deployments, so the investment carries forward if containers are in your future.
+- **Script domain creation** with WLST offline scripts or Weblogic Deploy Tooling (WDT). WDT in particular (model-based domain definition in YAML) makes domains reproducible and diffable, and it's the same tooling that underpins WebLogic Kubernetes Operator deployments, so the investment carries forward if containers are in your future.
 - **No console changes in production.** Every change is a scripted WLST/WDT change, reviewed and applied through the same pipeline discipline as application code. The console is for reading, not writing.
 - **Keep secrets out of the model.** WDT supports variable and encrypted credential injection; use it rather than committing datasource passwords to Git, encrypted or otherwise.
 
@@ -90,13 +90,13 @@ The fix is to treat the domain as a build artifact:
 
 If you retain one thing, retain this layering:
 
-1. **Domain** — the administrative and security boundary. Resources live here.
-2. **Admin server** — the control plane. One per domain. No applications on it.
-3. **Managed servers** — the JVMs doing the work.
-4. **Clusters** — groups of managed servers providing session replication, failover, and service migration.
-5. **Machines + Node Manager** — the mapping onto hosts, and the process supervision that keeps it all running.
+1. **Domain**: the administrative and security boundary. Resources live here.
+2. **Admin server**: the control plane. One per domain. No applications on it.
+3. **Managed servers**: the JVMs doing the work.
+4. **Clusters**: groups of managed servers providing session replication, failover, and service migration.
+5. **Machines + Node Manager**: the mapping onto hosts, and the process supervision that keeps it all running.
 
-Every WebLogic production incident I've been called into ultimately traced back to a violation at one of these layers: applications on the admin server, JMS singletons without migration, sessions that weren't serializable, servers started outside Node Manager, or configuration that existed nowhere but the running domain. The product is old, but it is coherent — and estates that respect the model are quiet estates.
+Every WebLogic production incident I've been called into ultimately traced back to a violation at one of these layers: applications on the admin server, JMS singletons without migration, sessions that weren't serializable, servers started outside Node Manager, or configuration that existed nowhere but the running domain. The product is old, but it is coherent, and estates that respect the model are quiet estates.
 
 ## Build an inventory around a request that matters
 
@@ -110,7 +110,7 @@ Export an inventory from the Administration Server alongside a snapshot of live 
 
 Start in a staging topology that preserves routing, target placement, and session behavior. Create test users with disposable data and capture a healthy run. Stop a managed server cleanly after withdrawing it from the load balancer. Then do a separate process-loss run without draining. The first experiment measures the maintenance procedure and the second measures automatic reactions to failure. In both runs, sample live reads and writes, login and session operations, and processing of newly submitted background work.
 
-Run an Administration Server outage test in which managed servers keep serving. Try the same request and then restart a previously known managed server. This separates the availability of running applications from the availability of a restart path. In WebLogic Server 14.1.2, Oracle documents Managed Server Independence using a local replica of `config.xml`, security files, and staged deployment artifacts. Verify that those prerequisites exist on the intended host and that external security services remain reachable. Older runbooks may refer to `msi-config.xml`; confirm recovery procedure details against the version you actually run. See Oracle’s [server failure recovery documentation](https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/14.1.2/start/failures.html).
+Run an Administration Server outage test in which managed servers keep serving. Try the same request and then restart a previously known managed server. This separates the availability of running applications from the availability of a restart path. In WebLogic Server 14.1.2, Oracle documents Managed Server Independence using a local replica of `config.xml`, security files, and staged deployment artifacts. Verify that those prerequisites exist on the intended host and that external security services remain reachable. Older runbooks may refer to `msi-config.xml`; confirm recovery procedure details against the version you run. See Oracle’s [server failure recovery documentation](https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/14.1.2/start/failures.html).
 
 Exercise Node Manager failure separately. An application can continue serving while process supervision is unavailable. Check how operators detect that condition and regain managed lifecycle control. Also rehearse the loss of a host and verify that replacements have the right secrets, network routes, and mount points before sending traffic. An independent monitor should alert both on unavailable service and on a lost ability to administer or restart it.
 

@@ -2,22 +2,22 @@
 
 ## Find the timeout budget that checkout can actually meet
 @meta checkout-timeout-budget | Trace a slow checkout through its retrying dependencies and verify a bounded request budget.
-@flow Checkout entry | Payment authorisation | Order commit | Trace and error-budget review
+@flow Checkout entry | Payment authorization | Order commit | Trace and error-budget review
 @metric End-to-end p95 | ms | 1840 | 790
 @metric Timed-out requests | % | 38/2000 | 9/2000
 @ref Google SRE · Implementing SLOs | https://sre.google/workbook/implementing-slos/
 
 ### Situation and scope
 
-A retailer's checkout times out occasionally while its payment provider dashboard looks healthy. The audit covers one checkout route, from request receipt to committed order or terminal error. A good pilot sustains an end-to-end p95 below 900 ms at the same offered load, preserves idempotency, and keeps an uncertain authorisation from being mistaken for failure.
+A retailer's checkout times out occasionally while its payment provider dashboard looks healthy. The audit covers one checkout route, from request receipt to committed order or terminal error. A good pilot sustains an end-to-end p95 below 900 ms at the same offered load, preserves idempotency, and keeps an uncertain authorization from being mistaken for failure.
 
 ### Plan and execution
 
-Join order and payment spans with an opaque request identifier. Group by authorisation response class and inspect the critical path, including queueing and retry backoff. Avoid adding percentiles from separate hops. Construct a laboratory replay with the same request mix, a provider stub, and an explicit long tail. Compare an inherited retry policy to a route where the total deadline propagates and discretionary work runs after the response.
+Join order and payment spans with an opaque request identifier. Group by authorization response class and inspect the critical path, including queueing and retry backoff. Avoid adding percentiles from separate hops. Construct a laboratory replay with the same request mix, a provider stub, and an explicit long tail. Compare an inherited retry policy to a route where the total deadline propagates and discretionary work runs after the response.
 
 ### Rollout and handover
 
-Review payment semantics with the order owner. For a request with an uncertain result, query or reconcile by the stable idempotency key. Run the candidate route for a small, stable cohort and stop on rising terminal errors, failed reconciliation, or multiple authorisations. Deliver a latency breakdown, budget table, dashboard, and a runbook showing how to trace a failed checkout.
+Review payment semantics with the order owner. For a request with an uncertain result, query or reconcile by the stable idempotency key. Run the candidate route for a small, stable cohort and stop on rising terminal errors, failed reconciliation, or multiple authorizations. Deliver a latency breakdown, budget table, dashboard, and a runbook showing how to trace a failed checkout.
 
 ### How to read the numbers
 
@@ -34,8 +34,8 @@ Include three named variants in the fixture. Delay the payment request until it 
 The example has 29 fewer request timeouts across equal arrivals. That comparison says little about incorrectly completed orders unless the reconciler accounts for every request that timed out. Keep a results column for correctly failed or deferred checkouts and one for pending or ambiguous payment commitments. A route that responds quickly while leaving more commitments unresolved does not pass the same acceptance gate.
 
 ## Separate queue delay from worker processing time
-@meta queue-age-investigation | Diagnose queue ageing by measuring admission, start and completion under a fixed arrival schedule.
-@flow Job admitted | Worker claims job | Processing and acknowledgement | Queue-age review
+@meta queue-age-investigation | Diagnose queue aging by measuring admission, start and completion under a fixed arrival schedule.
+@flow Job admitted | Worker claims job | Processing and acknowledgment | Queue-age review
 @metric p95 admission-to-start delay | minutes | 42 | 11
 @metric Jobs done within 30 minutes | % | 850/1000 | 962/1000
 @ref Google SRE Workbook · Monitoring | https://sre.google/workbook/monitoring/
@@ -46,11 +46,11 @@ End-of-day exports fall behind despite modest average CPU. Scope the audit to a 
 
 ### Plan and execution
 
-Capture enqueue, claim, finish, and final acknowledgement from a common time base. Include failed jobs in the completion denominator and retain attempt identifiers beside logical job identifiers. Replay 1,000 jobs with a majority of short exports and a burst of long reports. One hypothesis is that long work consumes all executor slots. Test separate concurrency budgets for exports and reports before changing total capacity.
+Capture enqueue, claim, finish, and final acknowledgment from a common time base. Include failed jobs in the completion denominator and retain attempt identifiers beside logical job identifiers. Replay 1,000 jobs with a majority of short exports and a burst of long reports. One hypothesis is that long work consumes all executor slots. Test separate concurrency budgets for exports and reports before changing total capacity.
 
 ### Rollout and handover
 
-Verify worker restart behaviour, lease expiration and redelivery. Start by segmenting a known queue with explicit routing ownership. Stop on delivery starvation or increased failed acknowledgements. Hand over the routing rule, queue-age dashboard and scale-out limit. Notify the team when unresolved jobs approach the user wait budget even if CPU remains low.
+Verify worker restart behavior, lease expiration and redelivery. Start by segmenting a known queue with explicit routing ownership. Stop on delivery starvation or increased failed acknowledgments. Hand over the routing rule, queue-age dashboard and scale-out limit. Notify the team when unresolved jobs approach the user wait budget even if CPU remains low.
 
 ### How to read the numbers
 
@@ -99,7 +99,7 @@ The candidate uses nine hours of direct work and two hours of upkeep per fortnig
 
 ### Rehearse the handoff on a partly finished operation
 
-Make the action log record the input identifier, operator or automation identity, previous checkpoint, decision and expected final state. Simulate an interruption between commitment and checkpoint acknowledgement. Ask the next on-call engineer to identify which downstream effect already happened before allowing a replay. Verify that escalation gives an operator the context needed to finish safely when the action cannot proceed automatically. A reduction in intervention count can hide a smaller set of harder incidents, so compare the remaining events and the longest operator sessions alongside total time.
+Make the action log record the input identifier, operator or automation identity, previous checkpoint, decision and expected final state. Simulate an interruption between commitment and checkpoint acknowledgment. Ask the next on-call engineer to identify which downstream effect already happened before allowing a replay. Verify that escalation gives an operator the context needed to finish safely when the action cannot proceed automatically. A reduction in intervention count can hide a smaller set of harder incidents, so compare the remaining events and the longest operator sessions alongside total time.
 
 ## Diagnose a PostgreSQL plan that changes with the tenant
 @meta postgres-tenant-query-plan | Compare plans for skewed tenant sizes and validate a targeted index under read and write load.
@@ -151,7 +151,7 @@ Inventory database snapshots, replay logs, key access, application configuration
 
 ### Rollout and handover
 
-Update the restore job, staged credentials and owner escalation. Require a service owner to perform the second rehearsal using the runbook. Deliver the measured timeline, latest safe transaction timestamp, exception method and recurring test schedule. For a production disaster decision, identify who authorises traffic cutover and confirms write reconciliation.
+Update the restore job, staged credentials and owner escalation. Require a service owner to perform the second rehearsal using the runbook. Deliver the measured timeline, latest safe transaction timestamp, exception method and recurring test schedule. For a production disaster decision, identify who authorizes traffic cutover and confirms write reconciliation.
 
 ### How to read the numbers
 
@@ -211,11 +211,11 @@ Check usage and costs by product or delivery class. A change in the share of exp
 
 ### Situation and scope
 
-A cluster has enough aggregate CPU utilisation headroom, yet new Pods queue for a node. Scope one deployment and one node pool. Success requires lower reserved CPU while maintaining the service's p95 under 260 ms and at least 98.5% of requests within the service objective.
+A cluster has enough aggregate CPU utilization headroom, yet new Pods queue for a node. Scope one deployment and one node pool. Success requires lower reserved CPU while maintaining the service's p95 under 260 ms and at least 98.5% of requests within the service objective.
 
 ### Plan and execution
 
-Compare requests, limits, actual CPU, throttling and memory under steady traffic, burst and a drain. Distinguish a scheduler fit problem from a runtime saturation problem. Test a lower CPU request with the application and autoscaling owners. Hold limits and traffic mix constant for the first comparison, and account for any horizontal autoscaler tied to utilisation as a proportion of requested CPU.
+Compare requests, limits, actual CPU, throttling and memory under steady traffic, burst and a drain. Distinguish a scheduler fit problem from a runtime saturation problem. Test a lower CPU request with the application and autoscaling owners. Hold limits and traffic mix constant for the first comparison, and account for any horizontal autoscaler tied to utilization as a proportion of requested CPU.
 
 ### Rollout and handover
 
@@ -248,15 +248,15 @@ A platform migration left multiple workloads with a shared broad role. Review th
 
 ### Plan and execution
 
-Map identities to code owners and intended resource use. Use observed access as one input. Include recurring jobs, monthly reconciliation and recovery permissions that a short observation period might miss. For each candidate policy, test expected success and denial cases in a staging environment. Keep human recovery access separate from routine service access, with authorised operators and a documented review trail.
+Map identities to code owners and intended resource use. Use observed access as one input. Include recurring jobs, monthly reconciliation and recovery permissions that a short observation period might miss. For each candidate policy, test expected success and denial cases in a staging environment. Keep human recovery access separate from routine service access, with authorized operators and a documented review trail.
 
 ### Rollout and handover
 
-Switch one workload at a time, watch authorisation errors and compare task completion. Preserve a documented and time-bounded recovery option if critical operations fail. Have the owning team sign off on the test matrix and schedule a re-review after the next monthly job.
+Switch one workload at a time, watch authorization errors and compare task completion. Preserve a documented and time-bounded recovery option if critical operations fail. Have the owning team sign off on the test matrix and schedule a re-review after the next monthly job.
 
 ### How to read the numbers
 
-The grant count uses a consistent definition in both scenarios: one identity-action-resource entry after normalisation. The 48 checks cover only the listed workflows. A lower grant count is evidence of reduced scope in this simulation. Review effective inherited permissions and resource sensitivity separately.
+The grant count uses a consistent definition in both scenarios: one identity-action-resource entry after normalization. The 48 checks cover only the listed workflows. A lower grant count is evidence of reduced scope in this simulation. Review effective inherited permissions and resource sensitivity separately.
 
 ### Score the proposed changes with an authorization matrix
 

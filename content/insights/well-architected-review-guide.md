@@ -6,19 +6,19 @@ tags: ["Cloud Architecture", "Engineering Leadership"]
 format: article
 ---
 
-The AWS Well-Architected Framework is one of the most referenced documents in cloud architecture. Most teams have read it. Far fewer have run an actual Well-Architected Review — a structured review of a specific workload against the framework's pillars — and used it to drive concrete improvements.
+The AWS Well-Architected Framework is one of the most referenced documents in cloud architecture. Most teams have read it. Far fewer have run an actual Well-Architected Review (a structured review of a specific workload against the framework's pillars), and used it to drive concrete improvements.
 
 A review that produces a generic list of best practices you already knew isn't useful. A review that surfaces specific gaps in a specific workload, ranked by risk, with concrete remediation plans — that's the version worth running.
 
 ## What a Well-Architected Review is
 
-The AWS Well-Architected Framework organises architectural best practices across six pillars:
+The AWS Well-Architected Framework organizes architectural best practices across six pillars:
 - **Operational Excellence**: how you run and monitor systems to deliver business value
 - **Security**: how you protect information, systems, and assets
 - **Reliability**: how a system recovers from failures and meets demands
 - **Performance Efficiency**: how you use computing resources efficiently
-- **Cost Optimisation**: how you avoid unnecessary costs
-- **Sustainability**: how you minimise environmental impact
+- **Cost Optimization**: how you avoid unnecessary costs
+- **Sustainability**: how you minimize environmental impact
 
 A Well-Architected Review is a structured interview and assessment against these pillars for a specific workload. AWS provides the Well-Architected Tool (a service in the console) that guides you through hundreds of questions across all six pillars and generates a report of findings with improvement recommendations.
 
@@ -49,13 +49,13 @@ The review should involve:
 
 90-120 minutes for the facilitated review of a medium-complexity workload. The tool generates a report at the end.
 
-## Prioritising the findings
+## Prioritizing the findings
 
 The report typically produces dozens of findings. Not all are equal.
 
-Prioritisation criteria:
+Prioritization criteria:
 - **Blast radius**: what's the worst-case impact if this gap causes an incident? A single-point-of-failure in a customer-facing payment flow is higher priority than the same gap in a batch job.
-- **Likelihood**: how likely is this gap to actually cause a problem? Missing backup on a rarely-changed configuration is lower likelihood than missing rate limiting on a public API endpoint.
+- **Likelihood**: how likely is this gap to cause a problem? Missing backup on a rarely-changed configuration is lower likelihood than missing rate limiting on a public API endpoint.
 - **Remediation cost**: how much effort is the fix? High-impact, low-effort fixes should happen immediately. High-impact, high-effort fixes need to be on the roadmap.
 
 Score each finding and sort. The top 5-10 become the workload improvement plan.
@@ -70,7 +70,7 @@ Score each finding and sort. The top 5-10 become the workload improvement plan.
 
 **Performance Efficiency**: instance types chosen by default rather than workload requirement; no caching between application and database; N+1 query patterns.
 
-**Cost Optimisation**: no Reserved Instances or Savings Plans for steady-state workloads; over-provisioned instances with consistently low CPU; untagged resources preventing cost attribution.
+**Cost Optimization**: no Reserved Instances or Savings Plans for steady-state workloads; over-provisioned instances with consistently low CPU; untagged resources preventing cost attribution.
 
 ## Tracking improvements over time
 
@@ -81,7 +81,7 @@ The cadence that works:
 - Quarterly check-in on progress against findings from the last review
 - Add new findings when significant architectural changes are made
 
-AWS Partner reviews (conducted by an APN Partner) are worth doing for critical workloads — an external perspective surfaces gaps that the owning team has normalised.
+AWS Partner reviews (conducted by an APN Partner) are worth doing for critical workloads — an external perspective surfaces gaps that the owning team has normalized.
 
 *Running a Well-Architected Review for the first time or trying to get more value from the process? [Happy to compare approaches.](/contact)*
 
@@ -89,7 +89,7 @@ AWS Partner reviews (conducted by an APN Partner) are worth doing for critical w
 
 An architecture review should produce decisions and executable follow-up work. Start with one workload and the outcomes it must deliver, then inspect evidence across reliability, security, performance, cost and operations. A framework question is a prompt to investigate; a yes answer without evidence is not a control. Ask for the deployment record, access path, recovery result or cost allocation that demonstrates the claim.
 
-Prioritize findings by consequences and uncertainty rather than by the order of the questionnaire. A missing recovery key can matter more than several cosmetic naming issues. A poorly understood dependency can justify an experiment before a large redesign. Assign an owner who can actually change the relevant system, define the acceptance evidence and choose a review date. The goal is to improve the workload, not maximize the number of closed checklist items.
+Prioritize findings by consequences and uncertainty rather than by the order of the questionnaire. A missing recovery key can matter more than several cosmetic naming issues. A poorly understood dependency can justify an experiment before a large redesign. Assign an owner who can change the relevant system, define the acceptance evidence and choose a review date. The goal is to improve the workload, not maximize the number of closed checklist items.
 
 Separate the review from compliance certification. Architectural guidance can identify useful improvements without proving conformity to a legal, regulatory or contractual requirement. Conversely, satisfying a narrow compliance control does not prove the service meets its availability or recovery objectives. Keep those decisions connected but explicit so that a review is not used as evidence for a conclusion it was never designed to establish.
 
@@ -103,7 +103,7 @@ Schedule follow-up around the work rather than an arbitrary maturity score. The 
 
 Distinguish missing evidence from failed behavior. A control may work but lack a reproducible record, or it may have a polished record while failing in practice. These require different actions. The former needs a demonstration and sustainable evidence capture; the latter needs a design or implementation correction. The review should preserve that distinction so documentation work does not substitute for engineering work.
 
-Use the same review language when reporting progress. A completed document, a deployed control and an exercised control are three different states. Naming those states accurately helps leadership understand what risk has actually changed and prevents a closed ticket from being interpreted as stronger operational evidence than it contains.
+Use the same review language when reporting progress. A completed document, a deployed control and an exercised control are three different states. Naming those states accurately helps leadership understand what risk has changed and prevents a closed ticket from being interpreted as stronger operational evidence than it contains.
 
 Record the reviewer, test date and remaining uncertainty alongside the decision.
 

@@ -6,7 +6,7 @@ tags: ["AI & MLOps", "FinOps", "Enterprise AI"]
 format: article
 ---
 
-The first month an LLM-powered feature goes to production is usually fine. The second month, after you've seen the invoice, is when cost management conversations start. The problem is that by then the patterns are already set — prompt sizes, model selection, caching decisions — and changing them means regression-testing features that users are now depending on.
+The first month an LLM-powered feature goes to production is usually fine. The second month, after you've seen the invoice, is when cost management conversations start. The problem is that by then the patterns are already set (prompt sizes, model selection, caching decisions), and changing them means regression-testing features that users are now depending on.
 
 Getting cost management right before production is much cheaper than retrofitting it after.
 
@@ -92,16 +92,19 @@ A 30% reduction in average input token count on a feature processing 500,000 req
 Not every task requires the most capable model. A classification task with a small label set, a simple extraction from structured text, or a straightforward summarization with clear requirements can often be handled by a smaller model.
 
 ```python
+import os
+
+# Model IDs live in configuration because providers retire them on a schedule.
+SMALL_MODEL = os.environ["SMALL_MODEL"]
+LARGE_MODEL = os.environ["LARGE_MODEL"]
+
 def select_model(task_type: str, complexity_score: float) -> str:
-    if task_type == "classification" and complexity_score < 0.4:
-        return "gpt-4o-mini"
-    elif task_type == "extraction" and complexity_score < 0.6:
-        return "gpt-4o-mini"
-    elif task_type == "generation" and complexity_score > 0.8:
-        return "gpt-4o"
-    else:
-        return "gpt-4o-mini"  # default to cheaper model; escalate if needed
+    if task_type == "generation" and complexity_score > 0.8:
+        return LARGE_MODEL
+    return SMALL_MODEL  # default to the cheaper model; escalate if needed
 ```
+
+Keep the model names out of the routing logic. Providers publish retirement dates, and a request to a retired model fails.
 
 The complexity score can be derived from input characteristics: length, presence of specialized terminology, ambiguity signals from a lightweight pre-classifier.
 

@@ -6,7 +6,7 @@ tags: ["Observability", "Cloud Architecture", "DevSecOps"]
 format: article
 ---
 
-Observability is one of those terms that means different things to different people. For some teams it means dashboards. For others it means alerts. The technical definition — the ability to understand the internal state of a system from its external outputs — is more specific, and more useful.
+Observability is one of those terms that means different things to different people. For some teams it means dashboards. For others it means alerts. The technical definition (the ability to understand the internal state of a system from its external outputs) is more specific, and more useful.
 
 A fully observable system is one where, given a symptom (high error rate, slow P99 latency, increased database connections), you can determine the cause without needing to access the system directly. That requires three types of signal: metrics, logs, and traces. More importantly, it requires them to be correlated.
 
@@ -76,7 +76,7 @@ For most frameworks (Spring Boot, Quarkus, Micronaut), the OTel Java agent auto-
 
 Metrics are numerical measurements at points in time — request rate, error rate, latency percentiles, resource utilization. OTel defines a metrics API that produces these measurements; the standard export format is OTLP to a Prometheus-compatible backend.
 
-**The USE method** (Utilisation, Saturation, Errors) for infrastructure resources: measure each resource's utilization (how busy), saturation (how much it's queuing work), and errors.
+**The USE method** (Utilization, Saturation, Errors) for infrastructure resources: measure each resource's utilization (how busy), saturation (how much it's queuing work), and errors.
 
 **The RED method** (Rate, Errors, Duration) for services: every service should have metrics for request rate, error rate, and request duration percentiles (P50, P95, P99).
 
@@ -119,7 +119,7 @@ Logs are the most familiar signal but the least actionable when not correlated w
 
 The `trace_id` field connects the log entry to the distributed trace. In Grafana (with Loki for logs and Tempo for traces), clicking the trace ID in a log entry opens the full trace.
 
-## The OTel Collector: centralise your pipeline
+## The OTel Collector: centralize your pipeline
 
 The OTel Collector is a standalone process that receives telemetry from your services, processes it, and exports it to your backends. Running a Collector means your services send to a local endpoint rather than directly to Datadog, Prometheus, Jaeger, etc.
 
@@ -197,11 +197,11 @@ Choose histogram buckets around the service objective. If the objective is 300 m
 
 Estimate series growth before deploying a new attribute combination. In an illustrative upper-bound sketch, 40 routes, six outcomes and 12 instances can create up to 2,880 combinations for one instrument when all combinations are observed and the backend retains instance identity. Adding 500 customer identifiers would multiply that bound to 1.44 million even before histogram bucket representation. Actual cardinality depends on which combinations occur and how the backend stores them. Remove customer IDs from the metric key and use approved trace or log attributes for individual investigations.
 
-If tail sampling keeps all errors and a small fraction of normal traces, a trace-store error percentage measures the retained sample. Build the service error-rate objective from a representative metric population instead. Set separate controls for fidelity and cost. For example, keep enough normal traffic to observe route diversity, and verify that latency or errors still get captured when cardinality is high. A published sampling policy should identify what is systematically underrepresented, including events where the route was never recognised.
+If tail sampling keeps all errors and a small fraction of normal traces, a trace-store error percentage measures the retained sample. Build the service error-rate objective from a representative metric population instead. Set separate controls for fidelity and cost. For example, keep enough normal traffic to observe route diversity, and verify that latency or errors still get captured when cardinality is high. A published sampling policy should identify what is systematically underrepresented, including events where the route was never recognized.
 
 ## Measure buffering and loss at each boundary
 
-Write down the expected failure behaviour for the SDK, collector, exporter and backend. At ingress, count data accepted and refused. Between processors, check whether filters and samplers remove data intentionally. At egress, check queue pressure, retryable exporter failures and records ultimately sent or lost. Choose per-signal units such as spans, metric points or log records. OTLP requests can contain batches, so a request count does not necessarily describe the volume affected. [Collector internal telemetry](https://opentelemetry.io/docs/collector/internal-telemetry/)
+Write down the expected failure behavior for the SDK, collector, exporter and backend. At ingress, count data accepted and refused. Between processors, check whether filters and samplers remove data intentionally. At egress, check queue pressure, retryable exporter failures and records ultimately sent or lost. Choose per-signal units such as spans, metric points or log records. OTLP requests can contain batches, so a request count does not necessarily describe the volume affected. [Collector internal telemetry](https://opentelemetry.io/docs/collector/internal-telemetry/)
 
 Consider an illustrative exporter receiving 4,000 kept spans per second. A 90-second backend pause creates 360,000 spans waiting to export when no traffic drains. At 700 encoded bytes per span, that is around 252 MB of payload in decimal units. This leaves out batch headers, compression, queue indexes and in-memory representation. Once the backend can accept 6,000 spans per second and arrivals continue at 4,000, clearing the illustrative backlog takes about three minutes. Verify actual disk or memory use, exporter limits and queue units with the specific build and workload. [Collector resiliency](https://opentelemetry.io/docs/collector/resiliency/)
 

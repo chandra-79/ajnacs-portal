@@ -8,7 +8,7 @@ format: article
 
 Zhamak Dehghani introduced the data-mesh approach in 2019 and elaborated its principles in 2020. In that time it has attracted both genuine adoption and substantial hype. The result is a term used to mean everything from "we federated our data warehouse" to "we have completely restructured how data ownership works across the organization."
 
-The underlying principles — domain ownership of data, data as a product, self-serve infrastructure, federated governance — are sound. The difficulty is that implementing them requires organizational change that most technology-first programs underestimate.
+The underlying principles (domain ownership of data, data as a product, self-serve infrastructure, federated governance) are sound. The difficulty is that implementing them requires organizational change that most technology-first programs underestimate.
 
 ## The actual problem data mesh solves
 
@@ -54,7 +54,7 @@ The biggest decision in a data mesh adoption is where data engineers sit.
 
 A fully embedded model is one organizational option, not a mandatory consequence of the principles. It is also the hardest to manage: data engineers in domain teams can become isolated from peers, lose access to learning and career development communities, and drift toward domain-specific implementations that create governance problems.
 
-No implementation gets the organizational design right immediately. Building in review mechanisms — quarterly assessment of the model, explicit feedback channels from both domain data engineers and the platform team — is more important than picking the perfect structure at the start.
+No implementation gets the organizational design right immediately. Building in review mechanisms (quarterly assessment of the model, explicit feedback channels from both domain data engineers and the platform team) is more important than picking the perfect structure at the start.
 
 *Evaluating data mesh adoption or working through how to restructure data ownership in a growing organization? The organizational decisions are usually more consequential than the technology choices. [Happy to compare notes.](/contact/)*
 
@@ -106,7 +106,7 @@ At a review, compare the pilot with its documented baseline and ask what improve
 
 ### Figure methodology
 
-Synthetic baseline stages are 2+3+4+1=10 business days for discovery, access, semantics and validation. Proposed stages are 1+1+2+1=5; difference=5. These are planning assumptions, not observed results or a causal claim about data mesh.
+Synthetic baseline stages are 2+3+4+1 = 10 business days for discovery, access, semantics and validation. Proposed stages are 1+1+2+1 = 5; difference = 5. These are planning assumptions, not observed results or a causal claim about data mesh.
 
 | Worked observation | business days |
 | --- | ---: |

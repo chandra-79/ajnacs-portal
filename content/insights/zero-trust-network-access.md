@@ -28,7 +28,7 @@ For devices: device posture assessment as part of the access decision. Is the de
 
 **2. Least-privilege access, per-session**
 
-Access is granted to specific resources for specific purposes, not to entire network segments. A developer who needs to debug a production service gets access to that service's logs — not to the entire production VPC.
+Access is granted to specific resources for specific purposes, not to entire network segments. A developer who needs to debug a production service gets access to that service's logs, not to the entire production VPC.
 
 Implementing this: resource-level RBAC (IAM policies that grant specific permissions on specific resources), just-in-time access provisioning (Teleport, BeyondCorp, Boundary), and time-limited credentials that expire after the session ends.
 
@@ -52,7 +52,7 @@ This is where many zero trust implementations stop short — they implement stro
 
 **5. Logging and assuming breach**
 
-Zero trust includes the assumption that a breach has occurred or will occur. The response: comprehensive logging of all access decisions (who requested what, when, whether it was granted), centralised and tamper-evident, with anomaly detection.
+Zero trust includes the assumption that a breach has occurred or will occur. The response: comprehensive logging of all access decisions (who requested what, when, whether it was granted), centralized and tamper-evident, with anomaly detection.
 
 The logging requirement: every authentication event, every access decision, every resource access, with enough context to reconstruct the sequence of events in an incident investigation. SIEM integration for real-time anomaly detection.
 
@@ -117,7 +117,7 @@ A fictional pilot evaluates forty access cases for one internal application. Thi
 
 **Decision signals.** Use only attributes with known provenance, update behavior and operational ownership.
 
-**Enforcement point.** Locate the control that can actually prevent the action, including direct paths around a proxy.
+**Enforcement point.** Locate the control that can prevent the action, including direct paths around a proxy.
 
 **Freshness contract.** Bound the time during which a revoked identity or changed device state can remain accepted.
 

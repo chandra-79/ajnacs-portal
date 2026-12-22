@@ -41,9 +41,9 @@ ss -tan | awk 'NR>1{counts[$1]++} END{for(s in counts) print counts[s], s}' | so
 ```
 
 **TCP states to watch**:
-- `ESTABLISHED` — active connections
-- `TIME_WAIT` — connection closed, waiting for delayed packets (normal, but high counts = connection churn)
-- `CLOSE_WAIT` — remote side closed, local side has not yet (often a code bug — the application is not calling close())
+- `ESTABLISHED`: active connections
+- `TIME_WAIT`: connection closed, waiting for delayed packets (normal, but high counts = connection churn)
+- `CLOSE_WAIT`: remote side closed, local side has not yet (often a code bug — the application is not calling close())
 - `SYN_SENT` / `SYN_RECV` — connection establishment states; growth can reflect traffic, packet loss, unreachable peers, backlog pressure or abuse
 - `FIN_WAIT1` / `FIN_WAIT2` — local side initiated close
 
@@ -80,7 +80,7 @@ sudo tcpdump -i eth0 'tcp[13] & 2 != 0 and tcp[13] & 1 = 0'
 ## IPv4 ICMP packets, including echo and control/error messages
 sudo tcpdump -i eth0 icmp
 
-## Save 1000 packets, then analyse
+## Save 1000 packets, then analyze
 sudo tcpdump -i eth0 -c 1000 -w /tmp/capture.pcap
 tcpdump -r /tmp/capture.pcap 'tcp[13] & 4 != 0'   # read and filter RSTs
 ```

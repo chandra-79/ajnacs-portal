@@ -14,17 +14,17 @@
 <meta property="og:title" content="Running LLMs Locally: What Six Months of Daily Use Actually Taught Me">
 <meta property="og:description" content="I started running local LLMs as a cost experiment. It became a privacy practice, a performance benchmark, and an education in what language models actually…">
 <meta property="og:url" content="https://ajnacs.com/insights/running-local-llm-lessons/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/running-local-llm-lessons.png?v=bb9bf1ec5975">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/running-local-llm-lessons.png?v=deadfc4f7386">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A local inference profile separates prompt prefill, time to first token, decode speed, and peak working-set memory.">
 <meta property="article:published_time" content="2025-06-05">
-<meta property="article:modified_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-22">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Running LLMs Locally: What Six Months of Daily Use Actually Taught Me">
 <meta name="twitter:description" content="I started running local LLMs as a cost experiment. It became a privacy practice, a performance benchmark, and an education in what language models actually…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/running-local-llm-lessons.png?v=bb9bf1ec5975">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/running-local-llm-lessons.png?v=deadfc4f7386">
 <meta name="twitter:image:alt" content="A local inference profile separates prompt prefill, time to first token, decode speed, and peak working-set memory.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Running LLMs Locally: What Six Months of Daily Use Actually Taught Me","description":"I started running local LLMs as a cost experiment. It became a privacy practice, a performance benchmark, and an education in what language models actually need to function well. Here's the honest version of what I found.","datePublished":"2025-06-05","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/running-local-llm-lessons/","image":"https://ajnacs.com/assets/og/articles/running-local-llm-lessons.png?v=bb9bf1ec5975","keywords":"Enterprise AI, Emerging Technology","articleSection":"AI & Data Engineering","wordCount":1806}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Running LLMs Locally: What Six Months of Daily Use Actually Taught Me","description":"I started running local LLMs as a cost experiment. It became a privacy practice, a performance benchmark, and an education in what language models actually need to function well. Here's the honest version of what I found.","datePublished":"2025-06-05","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/running-local-llm-lessons/","image":"https://ajnacs.com/assets/og/articles/running-local-llm-lessons.png?v=deadfc4f7386","keywords":"Enterprise AI, Emerging Technology","articleSection":"AI & Data Engineering","wordCount":1806}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"AI & Data Engineering","item":"https://ajnacs.com/learn/ai-data/"},{"@type":"ListItem","position":4,"name":"Running LLMs Locally: What Six Months of Daily Use Actually Taught Me"}]}</script>
 </head>
 <body class="article-frame" data-topic="Enterprise AI">
@@ -95,7 +95,7 @@ d.setAttribute('data-theme',t);
       <div class="article-meta">
         <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
         <span class="dot" aria-hidden="true"></span><time datetime="2025-06-05">5 Jun 2025</time>
-        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
         <span class="dot"></span><span>8 min read</span>
         <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Enterprise AI"><img data-article-art="running-local-llm-lessons" src="/assets/covers/running-local-llm-lessons.svg?v=fd9c1fdaeea0" width="1280" height="720" alt="A local inference profile separates prompt prefill, time to first token, decode speed, and peak working-set memory." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Enterprise AI"><img data-article-art="running-local-llm-lessons" src="/assets/covers/running-local-llm-lessons.svg?v=916a90da7ff4" width="1280" height="720" alt="A local inference profile separates prompt prefill, time to first token, decode speed, and peak working-set memory." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-tooling-that-actually-works">The Tooling That Actually Works</a></li><li><a href="#what-hardware-you-actually-need">What Hardware You Actually Need</a></li><li><a href="#the-models-worth-running-locally">The Models Worth Running Locally</a></li><li><a href="#the-enterprise-case-that39s-being-underweighted">The Enterprise Case That&#39;s Being Underweighted</a></li><li><a href="#what-local-llms-still-can39t-do-well">What Local LLMs Still Can&#39;t Do Well</a></li><li><a href="#describe-what-fills-memory-while-the-model-is-running">Describe what fills memory while the model is running</a></li><li><a href="#measure-an-interactive-request-in-stages">Measure an interactive request in stages</a></li><li><a href="#run-the-privacy-test-across-the-whole-path">Run the privacy test across the whole path</a></li><li><a href="#benchmark-the-result-your-team-needs">Benchmark the result your team needs</a></li></ol>
@@ -119,40 +119,40 @@ d.setAttribute('data-theme',t);
 <p>I started running LLMs locally because I was spending more than I expected on API calls. That&#39;s the honest origin — cost, not principle. What I discovered over the following six months changed how I think about AI infrastructure for enterprise environments more broadly.</p>
 <p>The short version: local LLMs are genuinely useful for a specific set of tasks, the tooling has matured considerably, and the enterprise case for on-premises model hosting is stronger than most cloud-first conversations acknowledge.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
-<p><strong>Prefill, decode and working-set memory.</strong> With the same prompt length, model and quantisation, record time to first token, generated tokens/s and peak resident memory. A 300-token completion at 30 tokens/s spends about 10 seconds decoding after prefill. Report context length and hardware with the result.</p>
+<p><strong>Prefill, decode and working-set memory.</strong> With the same prompt length, model and quantization, record time to first token, generated tokens/s and peak resident memory. A 300-token completion at 30 tokens/s spends about 10 seconds decoding after prefill. Report context length and hardware with the result.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
 <h2 id="the-tooling-that-actually-works"><a class="h-anchor" href="#the-tooling-that-actually-works" aria-hidden="true" tabindex="-1">#</a>The Tooling That Actually Works</h2>
-<p><strong>Ollama</strong> is where most people should start. It handles model downloads, quantisation selection, and an OpenAI-compatible API endpoint that means your existing integrations often just work with a URL swap. The developer experience is clean:</p>
+<p><strong>Ollama</strong> is where most people should start. It handles model downloads, quantization selection, and an OpenAI-compatible API endpoint that means your existing integrations often just work with a URL swap. The developer experience is clean:</p>
 <pre><code class="language-bash">ollama pull llama3.2
 ollama run llama3.2
 </code></pre>
 <p>The native Ollama API exposes <code>/api/chat</code> and <code>/api/generate</code>. Tools expecting an OpenAI-style API can use the supported <a href="https://docs.ollama.com/api/openai-compatibility" rel="noopener" target="_blank">compatibility endpoints</a> under <code>/v1/</code> and should verify the operations they need.</p>
-<p><strong>LM Studio</strong> is the right choice if you want a GUI and want to experiment with models from Hugging Face without writing anything. It handles quantised model downloads (GGUF format), has a built-in chat interface, and exposes a local API server. For non-technical stakeholders who want to evaluate local models, LM Studio lowers the barrier considerably.</p>
+<p><strong>LM Studio</strong> is the right choice if you want a GUI and want to experiment with models from Hugging Face without writing anything. It handles quantized model downloads (GGUF format), has a built-in chat interface, and exposes a local API server. For non-technical stakeholders who want to evaluate local models, LM Studio lowers the barrier considerably.</p>
 <p><strong>Jan</strong> is an open-source alternative to LM Studio worth watching. Lighter footprint, active development, and a clean interface. Not as mature as LM Studio but improving quickly.</p>
-<p>For production-style deployments where you need inference server semantics — batching, concurrent requests, metrics — <strong>llama.cpp server</strong> or <strong>vLLM</strong> (if you have a GPU) are the serious options. Llama.cpp&#39;s server mode serves a subset of the OpenAI API and handles multiple concurrent users reasonably well on CPU-only hardware.</p>
+<p>For production-style deployments where you need inference server semantics (batching, concurrent requests, metrics), <strong>llama.cpp server</strong> or <strong>vLLM</strong> (if you have a GPU) are the serious options. Llama.cpp&#39;s server mode serves a subset of the OpenAI API and handles multiple concurrent users reasonably well on CPU-only hardware.</p>
 <h2 id="what-hardware-you-actually-need"><a class="h-anchor" href="#what-hardware-you-actually-need" aria-hidden="true" tabindex="-1">#</a>What Hardware You Actually Need</h2>
 <p>The honest answer: less than the internet will tell you, but more than you might have.</p>
 <p>Apple Silicon shares memory across the CPU and GPU. Model weights compete for that memory with context cache, runtime buffers and other processes. Measure the expected context, prompt processing speed, time to first token and decode speed before sizing a machine.</p>
-<p>CPU-only inference can be useful for batch or lower-volume workloads. Benchmark the exact model and quantisation against your response-time target. SIMD instruction support, memory bandwidth, thread count and runtime all affect the result.</p>
+<p>CPU-only inference can be useful for batch or lower-volume workloads. Benchmark the exact model and quantization against your response-time target. SIMD instruction support, memory bandwidth, thread count and runtime all affect the result.</p>
 <p>GPU acceleration can change throughput and concurrency. Size memory for weights and the KV cache together, and verify the deployed runtime’s support for your hardware and operators.</p>
 <h2 id="the-models-worth-running-locally"><a class="h-anchor" href="#the-models-worth-running-locally" aria-hidden="true" tabindex="-1">#</a>The Models Worth Running Locally</h2>
-<p>Not every model is worth the weight. My practical shortlist as of mid-2026:</p>
+<p>Not every model is worth the weight. My practical shortlist is below. Open-weight models are replaced quickly, so check for a newer release in the same family before you download one:</p>
 <p><strong>Llama 3.2 text models</strong> are published at 1B and 3B. Llama 3.1 includes an 8B model. Compare the exact weights, context and license for the intended use.</p>
-<p><strong>Mistral 7B and Mistral Nemo</strong> — fast, capable, and surprisingly good at structured output tasks. The Nemo variant has a 128K context window, which changes what you can do with long documents locally.</p>
-<p><strong>Qwen2.5 (7B and 14B)</strong> — strong multilingual capability and notably good coding performance. If your work involves multiple languages, Qwen outperforms the Llama family here.</p>
-<p><strong>Phi-4</strong> — Microsoft&#39;s small model series punches well above its parameter count for reasoning tasks. Excellent choice when you need capability on constrained hardware.</p>
-<p><strong>DeepSeek-R1 distillations</strong> — if you need chain-of-thought reasoning locally, the distilled versions of DeepSeek-R1 (7B and 14B) bring reasoning capability to consumer hardware that didn&#39;t exist 12 months ago.</p>
+<p><strong>Mistral 7B and Mistral Nemo</strong>: fast, capable, and surprisingly good at structured output tasks. The Nemo variant has a 128K context window, which changes what you can do with long documents locally.</p>
+<p><strong>Qwen2.5 (7B and 14B)</strong>: strong multilingual capability and notably good coding performance. If your work involves multiple languages, Qwen outperforms the Llama family here.</p>
+<p><strong>Phi-4</strong>: Microsoft&#39;s small model series punches well above its parameter count for reasoning tasks. Excellent choice when you need capability on constrained hardware.</p>
+<p><strong>DeepSeek-R1 distillations</strong>: if you need chain-of-thought reasoning locally, the distilled versions of DeepSeek-R1 (7B and 14B) bring step-by-step reasoning to consumer hardware.</p>
 <h2 id="the-enterprise-case-that39s-being-underweighted"><a class="h-anchor" href="#the-enterprise-case-that39s-being-underweighted" aria-hidden="true" tabindex="-1">#</a>The Enterprise Case That&#39;s Being Underweighted</h2>
 <p>The privacy argument is obvious — data that doesn&#39;t leave your network can&#39;t be logged, trained on, or breached at the provider level. But there are stronger enterprise arguments that get less attention.</p>
 <p><strong>Air-gapped environments.</strong> Classified or sensitive networks can&#39;t reach commercial AI APIs. Local inference is not optional — it&#39;s the only path. The same applies to operational technology networks in critical infrastructure.</p>
 <p><strong>Multi-step workflows.</strong> Time the whole run, including prompt processing, generation and system calls. A local runtime avoids the trip to the inference provider, while model speed, capacity and workflow quality still need testing.</p>
-<p><strong>Cost at scale.</strong> Estimate effective cost per accepted result across expected load. Include idle capacity, the host, maintenance and the quality effects of quantisation. A break-even point requires measured utilisation and quality, and depends on the alternative service price.</p>
+<p><strong>Cost at scale.</strong> Estimate effective cost per accepted result across expected load. Include idle capacity, the host, maintenance and the quality effects of quantization. A break-even point requires measured utilization and quality, and depends on the alternative service price.</p>
 <h2 id="what-local-llms-still-can39t-do-well"><a class="h-anchor" href="#what-local-llms-still-can39t-do-well" aria-hidden="true" tabindex="-1">#</a>What Local LLMs Still Can&#39;t Do Well</h2>
 <p>Honesty requires balance. Local models lag hosted frontier models on:</p>
 <ul>
 <li>Complex multi-step reasoning (though this gap is closing rapidly)</li>
 <li>Reliable tool use and function calling at production quality</li>
-<li>Multimodal tasks — vision models locally are capable but behind GPT-4V and Claude 3</li>
+<li>Multimodal tasks — vision models locally are capable, but compare them with a current hosted model on your own images</li>
 <li>Context windows beyond 128K without significant memory investment</li>
 </ul>
 <p>The right framing is not &quot;local vs. cloud&quot; but &quot;which tasks warrant local and which warrant cloud.&quot; Routine, high-volume, latency-sensitive tasks with data sensitivity concerns → local. Novel, complex reasoning tasks where quality is the primary constraint → cloud. Most organizations need both.</p>
@@ -162,7 +162,7 @@ ollama run llama3.2
 <p>The attention key-value cache is another part of the budget. For a standard cache that holds both key and value tensors for each layer and active position, a rough per-sequence estimate is two times the layer count, key-value head count, head dimension, bytes per element, and cached token count. In an illustrative model with 32 layers, eight key-value heads of dimension 128 and two-byte elements, the estimate is 128 KiB per token. At 8,192 tokens that becomes 1 GiB. Four independent such sequences would need about 4 GiB just for those uncompressed caches. That example omits pad and block overhead, model weights and temporary allocations. Multimodal inputs, sliding-window attention, cache sharing, and cache quantization can change the result.</p>
 <p>Cap maximum prompt length and concurrency based on observed peak memory rather than a successful short chat. Test a full-length prompt with two other independent sessions open, and notice whether the machine swaps or pauses. Some runtime metrics track accelerator allocations and omit host memory. On a shared-memory machine, compare system pressure as well as process figures. The <a href="https://huggingface.co/docs/transformers/en/kv_cache" rel="noopener" target="_blank">Hugging Face cache guide</a> explains several ways runtimes can trade memory, flexibility and speed when retaining attention state.</p>
 <h2 id="measure-an-interactive-request-in-stages"><a class="h-anchor" href="#measure-an-interactive-request-in-stages" aria-hidden="true" tabindex="-1">#</a>Measure an interactive request in stages</h2>
-<p>Use representative task fixtures, such as a short question over one paragraph and an extraction over a full design note. Record the actual prompt and output token counts. Record model and quantization revisions, chat template, runtime version, device selection, threads, and any prefix caching. If the same prefix is reused during repeated tests, keep a separate cold result for a first-time user. Report warm results only when the workload actually has warm sessions.</p>
+<p>Use representative task fixtures, such as a short question over one paragraph and an extraction over a full design note. Record the actual prompt and output token counts. Record model and quantization revisions, chat template, runtime version, device selection, threads, and any prefix caching. If the same prefix is reused during repeated tests, keep a separate cold result for a first-time user. Report warm results only when the workload has warm sessions.</p>
 <p>Split elapsed time into queueing, tokenization and prefill, first displayed token, and generation after that token. Reserve a separate category for tool use and any review or retry. A faster reported decode rate can still make for a slower interaction when a model spends longer on the prompt. Use a monotonic clock on the client for perceived latency and save runtime metrics to explain it. Capture medians and tails with the sample size and concurrency level. In a small trial include per-run times, since a percentile based on a handful of samples adds little confidence.</p>
 <p>For illustration, compare a runtime that spends one second until its first visible token then emits the remaining 119 tokens at 20 per second, with another that spends 3.5 seconds then emits them at 35 per second. Their simplified end-to-end times are roughly 6.95 and 6.9 seconds. The first looks more responsive from the start. Long outputs can favor the second on these assumptions. Keep a fixed evaluation cap, because a verbose answer can make an otherwise fast runtime look slower when both tasks produced equally useful work.</p>
 <h2 id="run-the-privacy-test-across-the-whole-path"><a class="h-anchor" href="#run-the-privacy-test-across-the-whole-path" aria-hidden="true" tabindex="-1">#</a>Run the privacy test across the whole path</h2>
@@ -222,7 +222,7 @@ ollama run llama3.2
     <li><a href="/field-guides/data/local-inference.csv" download>Download the six observations (CSV)</a></li>
     <li><a href="/field-guides/data/run-local-inference-lab.py" download>Download the Python runner</a></li>
   </ul>
-  <p>Tokenisers and weight formats differ. The run measures decoding on one short prompt with one model loaded at a time. It does not measure answer quality, first-token latency, memory, GPU acceleration or multi-user capacity.</p>
+  <p>Tokenizers and weight formats differ. The run measures decoding on one short prompt with one model loaded at a time. It does not measure answer quality, first-token latency, memory, GPU acceleration or multi-user capacity.</p>
   <div class="prose"><pre><code>python3 run-local-inference-lab.py /path/to/gemma.gguf /path/to/qwen.gguf results.csv</code></pre></div>
 </section>
 <aside class="refs" aria-labelledby="refs-h">
@@ -335,7 +335,7 @@ ollama run llama3.2
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

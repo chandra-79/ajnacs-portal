@@ -7,9 +7,9 @@ format: note
 derived: true
 ---
 
-Chargeback programmes create the most friction when teams encounter them without context. A team that has never seen their cloud costs presented clearly will respond to an internal bill with confusion and defensiveness, not cost accountability.
+Chargeback programs create the most friction when teams encounter them without context. A team that has never seen their cloud costs presented clearly will respond to an internal bill with confusion and defensiveness, not cost accountability.
 
-Use showback first when teams need to validate an unfamiliar allocation model. Give teams visibility into their cloud consumption — attributed by tag, by resource group, by project — before any billing conversation happens. A defined showback review period can serve several purposes; choose its duration from readiness evidence.
+Use showback first when teams need to validate an unfamiliar allocation model. Give teams visibility into their cloud consumption (attributed by tag, by resource group, by project) before any billing conversation happens. A defined showback review period can serve several purposes; choose its duration from readiness evidence.
 
 It reveals attribution gaps. Before you charge teams for costs, you need to know which costs belong to which teams. Untagged resources, shared services with unclear ownership, and cross-team dependencies all surface as questions during showback that would become billing disputes during chargeback.
 

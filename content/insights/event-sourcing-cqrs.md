@@ -6,13 +6,13 @@ tags: ["Architecture", "Data Engineering"]
 format: article
 ---
 
-Event sourcing and CQRS (Command Query Responsibility Segregation) are frequently mentioned together and often applied together. They are separate patterns that solve different problems and can be applied independently. Conflating them leads to applying both patterns to problems that only one — or neither — addresses.
+Event sourcing and CQRS (Command Query Responsibility Segregation) are frequently mentioned together and often applied together. They are separate patterns that solve different problems and can be applied independently. Conflating them leads to applying both patterns to problems that only one, or neither, addresses.
 
 ## CQRS: the simpler pattern
 
 CQRS separates the read model (queries) from the write model (commands). In a traditional CRUD system, the same data model handles both reading and writing. In a CQRS system, writes update one model; reads use a different, potentially denormalized model optimized for the specific query patterns needed.
 
-**Why this helps**: relational write models normalized for consistency are often inefficient for reads. A complex dashboard query may benefit from a specialised read model, but join count alone does not establish poor performance; inspect the actual plan, indexes and workload. CQRS allows maintaining a separate read model (a materialized view, a separate cache, a search index) that is optimized for the queries that actually need to be answered.
+**Why this helps**: relational write models normalized for consistency are often inefficient for reads. A complex dashboard query may benefit from a specialized read model, but join count alone does not establish poor performance; inspect the actual plan, indexes and workload. CQRS allows maintaining a separate read model (a materialized view, a separate cache, a search index) that is optimized for the queries that need to be answered.
 
 **The operational cost**: when the write model is updated, the read model must also be updated (synchronously or asynchronously). This is additional complexity. For systems where read and write patterns are similar and performance requirements are modest, CQRS adds complexity without sufficient benefit.
 
@@ -79,7 +79,7 @@ Two writers can read the same aggregate version and both decide there is enough 
 
 An event identifier helps distinguish a repeated command from a new one, but identity and expected version solve different problems. Document both. Include a test where the client loses the response after a successful append and retries the same command. The system should return or reconstruct the prior outcome under the declared idempotency contract.
 
-## Snapshots are an optimisation with a validity rule
+## Snapshots are an optimization with a validity rule
 
 A snapshot can store aggregate state at a known stream position so reconstruction starts from that point. It is not a replacement for understanding the events that follow. Record the snapshot schema and the position it covers; reject an incompatible snapshot or rebuild it from the source history.
 

@@ -8,7 +8,7 @@ format: article
 
 Docker Compose starts four services, a database, and a cache. Everything runs locally. The developer pushes to staging. Something breaks that worked perfectly on their machine.
 
-This is not the famous "works on my machine" problem. This is the gap between what Docker Compose provides and what production actually requires.
+This is not the famous "works on my machine" problem. This is the gap between what Docker Compose provides and what production requires.
 
 ## What the gap actually is
 
@@ -22,7 +22,7 @@ Local development environments are optimized for iteration speed. Production env
 
 **Service discovery.** Local Compose uses simple DNS resolution between containers. Kubernetes uses its own DNS, service objects, and endpoint resolution. An application that assumes a specific hostname format may fail when the format changes.
 
-**Volume and storage.** Local development uses host-mounted volumes for data persistence. Production uses persistent volume claims with specific storage classes. Performance and failure behaviour can differ with the driver, backend, network and deployment. Test the production storage contract explicitly; a local mount does not establish durability or availability for the production path.
+**Volume and storage.** Local development uses host-mounted volumes for data persistence. Production uses persistent volume claims with specific storage classes. Performance and failure behavior can differ with the driver, backend, network and deployment. Test the production storage contract explicitly; a local mount does not establish durability or availability for the production path.
 
 ## Closing the gap
 
@@ -36,7 +36,7 @@ The goal is not identical environments — that is impractical. The goal is envi
 
 ## Choose the failure you want to reproduce
 
-A local environment is useful when it answers a bounded question. A VM can reproduce a Linux service manager, permissions, and a constrained memory budget. A local Kubernetes cluster can exercise manifests and some control-plane behaviour. Neither reproduces a cloud identity service, a multi-zone network, or a managed database merely because the application starts successfully.
+A local environment is useful when it answers a bounded question. A VM can reproduce a Linux service manager, permissions, and a constrained memory budget. A local Kubernetes cluster can exercise manifests and some control-plane behavior. Neither reproduces a cloud identity service, a multi-zone network, or a managed database merely because the application starts successfully.
 
 Write the parity contract down. For one service, it might include the same application build, startup command, database major version, schema migration, and declared resource limit. List deliberate differences separately: one local node, synthetic data, test credentials, and a local queue. The list helps reviewers understand what a passing test establishes and what still requires a staging or production-safe test.
 
@@ -46,11 +46,11 @@ Consider a hypothetical worker that needs 350 MiB while idle and adds approximat
 
 Create a disposable VM from a versioned bootstrap description. Set a named CPU and memory allocation rather than inheriting the developer laptop's available capacity. Start the application as a non-root user using the same service command intended for deployment. Use a synthetic document with a known checksum, process it, and compare the expected output before introducing failure.
 
-Next, run two and then four concurrent jobs. Record throughput, peak memory, queue wait, and the exit status when a process is terminated. Restart the worker and determine whether a partially completed job is duplicated, lost, or safely resumed. The valuable result is the recovery behaviour, not a screenshot showing four green containers.
+Next, run two and then four concurrent jobs. Record throughput, peak memory, queue wait, and the exit status when a process is terminated. Restart the worker and determine whether a partially completed job is duplicated, lost, or safely resumed. The valuable result is the recovery behavior, not a screenshot showing four green containers.
 
 Test the credential interface with a dedicated development account or an explicit test adapter. Production secrets do not belong in the VM image or bootstrap file. Access to a real secret store can be valuable in an isolated test account, but local tests should not depend on permission to read production data.
 
-Destroy and recreate the VM when the exercise is complete, then rerun the bootstrap without manual repair. Any undocumented command needed to make the second run work becomes part of the setup defect list. Keep cloud-specific identity, load-balancer behaviour, and storage durability in a separate validation plan. Local parity reduces uncertainty; it does not eliminate it.
+Destroy and recreate the VM when the exercise is complete, then rerun the bootstrap without manual repair. Any undocumented command needed to make the second run work becomes part of the setup defect list. Keep cloud-specific identity, load-balancer behavior, and storage durability in a separate validation plan. Local parity reduces uncertainty; it does not eliminate it.
 
 ## Further reading and source boundaries
 

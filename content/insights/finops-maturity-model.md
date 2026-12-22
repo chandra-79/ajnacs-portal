@@ -6,48 +6,48 @@ tags: ["FinOps", "Cloud Architecture"]
 format: article
 ---
 
-The FinOps Foundation's Crawl/Walk/Run maturity model is one of the cleaner frameworks in the space — but it obscures more than it reveals about where programs actually get stuck.
+The FinOps Foundation's Crawl/Walk/Run maturity model is one of the cleaner frameworks in the space, but it obscures more than it reveals about where programs get stuck.
 
 ## Stage 1 — Crawl: The Dashboard Phase
 
 Most organizations enter FinOps with a visibility problem. They can't see what they're spending. An initial visibility effort may include:
 
 - Getting a cost management tool deployed (AWS Cost Explorer, Azure Cost Management, CloudHealth, etc.)
-- Implementing tagging — or retroactively cleaning up the absence of it
+- Implementing tagging, or retroactively cleaning up the absence of it
 - Getting the first showback report to engineering leads
 
 This stage feels like progress because visibility is genuinely valuable. The risk is mistaking visibility for action. A dashboard showing you're overspending is not the same as a process that reduces it.
 
-One possible barrier is that FinOps is owned by a centralised platform or finance team, with no engineering accountability mechanism.
+One possible barrier is that FinOps is owned by a centralized platform or finance team, with no engineering accountability mechanism.
 
 ## Stage 2 — Walk: Where Most Programs Actually Stall
 
-The Walk stage is where FinOps becomes genuinely difficult — not technically, but organisationally.
+The Walk stage is where FinOps becomes genuinely difficult — not technically, but organizationally.
 
 Walking requires:
-- **Engineering teams owning cost as a metric** — not just observing it
-- **Unit economics defined and tracked** — cost per user, cost per transaction, cost per API call
-- **RI/savings plan decisions made on evidence** — utilization analysis before commitment, not after
-- **Regular optimization cycles** — not a one-time right-sizing project, but a quarterly practice
+- **Engineering teams owning cost as a metric**: not just observing it
+- **Unit economics defined and tracked**: cost per user, cost per transaction, cost per API call
+- **RI/savings plan decisions made on evidence**: utilization analysis before commitment, not after
+- **Regular optimization cycles**: not a one-time right-sizing project, but a quarterly practice
 
 The fix is ownership, not tooling. You need cost as a first-class engineering metric — same status as latency, availability, and error rate. Until it is, Walking stays theoretical.
 
-## Stage 3 — Run: The Discipline of Continuous Optimisation
+## Stage 3 — Run: The Discipline of Continuous Optimization
 
-Running organizations treat FinOps as a living practice, not a programme. What distinguishes them:
+Running organizations treat FinOps as a living practice, not a program. What distinguishes them:
 
 - **Timely cost alerting aligned with data availability** integrated with squad-level dashboards
 - **Automated rightsizing** for non-critical compute based on utilization data
-- **FinOps in the architecture review process** — cost modelling at design time, not post-deployment
-- **Feedback loops** — engineers see cost effects with a documented reporting delay
+- **FinOps in the architecture review process**: cost modeling at design time, not post-deployment
+- **Feedback loops**: engineers see cost effects with a documented reporting delay
 
 ## The Transition That Matters Most
 
 One useful transition to examine is the move from visibility (Crawl) to ownership (Walk).
 
-The technical work is tractable. The harder problem is cultural: persuading engineering teams that cloud cost is their problem, not finance's — and that solving it makes their systems better, not just cheaper.
+The technical work is tractable. The harder problem is cultural: persuading engineering teams that cloud cost is their problem, not finance's, and that solving it makes their systems better, not just cheaper.
 
-That argument is easiest to make when you can show what over-provisioned infrastructure actually delays: deployment speed, incident response, architectural flexibility. Cost efficiency and operational excellence are usually the same conversation.
+That argument is easiest to make when you can show what over-provisioned infrastructure delays: deployment speed, incident response, architectural flexibility. Cost efficiency and operational excellence are usually the same conversation.
 
 *Questions about building a FinOps practice that sticks? [Let's talk.](/contact/)*
 

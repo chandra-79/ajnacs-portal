@@ -30,7 +30,7 @@ The chart uses the same currency, month and qualification rule. It assumes costs
 
 ## Commitments need a break-even calculation
 
-Reserved capacity and savings commitments exchange flexibility for a pricing arrangement. There is no universal utilization percentage at which every commitment becomes worthwhile. Compare the payable commitment against the on-demand cost of the eligible usage that actually receives the benefit. Include term, scope, payment timing, exchange or cancellation rules and the risk of architectural change.
+Reserved capacity and savings commitments exchange flexibility for a pricing arrangement. There is no universal utilization percentage at which every commitment becomes worthwhile. Compare the payable commitment against the on-demand cost of the eligible usage that receives the benefit. Include term, scope, payment timing, exchange or cancellation rules and the risk of architectural change.
 
 As a separate hypothetical calculation, suppose a commitment costs 700 units for a period and the equivalent fully utilized on-demand capacity would cost 1,000. Ignoring financing and other differences, break-even eligible utilization is 700 / 1,000 = 70 percent. At 60 percent usage, on-demand would cost 600 and the commitment costs 100 more. At 90 percent, on-demand would cost 900 and the commitment saves 200. Those values are invented; the real formula must use the actual product's benefit application rules.
 
@@ -58,7 +58,7 @@ Then model one architectural change and one commercial change separately. The fi
 
 ### Figure methodology
 
-Synthetic monthly costs and completed jobs: A=12,000/600,000=0.020; B=9,000/300,000=0.030; C=15,000/1,000,000=0.015. Common currency, scope and quality are assumed. No vendor ranking or customer outcome is implied.
+Synthetic monthly costs and completed jobs: A = 12,000/600,000 = 0.020; B = 9,000/300,000 = 0.030; C = 15,000/1,000,000 = 0.015. Common currency, scope and quality are assumed. No vendor ranking or customer outcome is implied.
 
 | Worked observation | currency units per job |
 | --- | ---: |

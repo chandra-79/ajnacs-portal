@@ -18,7 +18,7 @@ The question that makes the constraint explicit: can the team that will own this
 
 ## Put support capacity into the design model
 
-Team size is a warning signal, not a formula that chooses a topology. A small team with excellent deployment automation can operate several services. A large organisation can maintain a modular monolith with stable ownership. Neither arrangement removes the requirements for isolation, security, latency, and data integrity. Those requirements can rule out a convenient design even when the team prefers it.
+Team size is a warning signal, not a formula that chooses a topology. A small team with excellent deployment automation can operate several services. A large organization can maintain a modular monolith with stable ownership. Neither arrangement removes the requirements for isolation, security, latency, and data integrity. Those requirements can rule out a convenient design even when the team prefers it.
 
 Consider a hypothetical team with 120 engineering hours available in a week after leave and recurring obligations. The current application consumes 12 hours of routine maintenance and incident follow-up. A proposal introduces six separately deployed components. Estimate four hours per component for dependency updates, dashboard review, deployment care, and recovery exercises. The resulting 24 hours are 20% of capacity, compared with the current 10%. These are planning assumptions, not measured service costs. A shared platform could reduce them; unfamiliar technology could increase them.
 
@@ -30,7 +30,7 @@ Ask the proposed on-call engineer to diagnose a deliberately failed dependency i
 
 Create an ownership worksheet with one row per deployable: primary owner, backup owner, release procedure, data restored, dependency credentials, and escalation route. Empty cells are design work, not paperwork for a later operations team. Review the worksheet with the people expected to take the rotation.
 
-Approve the smallest boundary that meets the actual requirement. Revisit the choice when a measured constraint changes: release coordination becomes the main delay, one workload needs independent capacity, or a trust boundary changes. This makes organisational fit an explicit input while preserving the technical obligations the system must satisfy.
+Approve the smallest boundary that meets the actual requirement. Revisit the choice when a measured constraint changes: release coordination becomes the main delay, one workload needs independent capacity, or a trust boundary changes. This makes organizational fit an explicit input while preserving the technical obligations the system must satisfy.
 
 ## Further reading and source boundaries
 

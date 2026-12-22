@@ -36,7 +36,7 @@ This makes commitments visible. A team should also record useful learning and ex
 
 ## Begin with the previous decision
 
-Open the next retrospective by reviewing the last experiment's evidence. Did the team actually try it? Was the result observable? Did the underlying problem change? A missed action can indicate insufficient capacity, an unclear owner or a plan that depended on somebody outside the team. Treat that information as part of the process being inspected rather than a reason to repeat the commitment more forcefully.
+Open the next retrospective by reviewing the last experiment's evidence. Did the team try it? Was the result observable? Did the underlying problem change? A missed action can indicate insufficient capacity, an unclear owner or a plan that depended on somebody outside the team. Treat that information as part of the process being inspected rather than a reason to repeat the commitment more forcefully.
 
 A retrospective does not require a new ticket every time. It can confirm that an existing change should continue, reveal that an assumption was wrong or decide that no intervention is currently worthwhile. Record that decision and its reasoning. The aim is adaptation where useful, not an action-item quota.
 

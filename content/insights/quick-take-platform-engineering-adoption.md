@@ -32,7 +32,7 @@ Voluntary adoption produces honest feedback: either teams adopt the platform bec
 
 The platform's success is measured by: what percentage of application teams voluntarily use it for new projects, and what percentage actively choose it over the alternative when they have a choice?
 
-If those numbers are not growing, the platform is not winning on developer experience. Everything else — architecture quality, security posture, observability — depends on the platform being used.
+If those numbers are not growing, the platform is not winning on developer experience. Everything else (architecture quality, security posture, observability) depends on the platform being used.
 
 ## Measure onboarding as a funnel with a qualifying finish
 

@@ -16,13 +16,13 @@ At its core, platform engineering is about treating your internal infrastructure
 
 The alternative is what most organizations have: infrastructure as a set of tickets, tribal knowledge, and manual processes that developers navigate themselves, with varying success.
 
-The shift isn't primarily technical. It's organizational. The technical parts — Kubernetes, Terraform, CI/CD pipelines, service templates — are the implementation. The actual change is deciding that developer productivity is worth a dedicated team's attention, and that infrastructure should serve developers rather than the other way around.
+The shift isn't primarily technical. It's organizational. The technical parts (Kubernetes, Terraform, CI/CD pipelines, service templates) are the implementation. The actual change is deciding that developer productivity is worth a dedicated team's attention, and that infrastructure should serve developers rather than the other way around.
 
 ## What a good internal developer platform actually looks like
 
 The platforms that work share a few consistent characteristics:
 
-**A self-service golden path.** Developers can provision a new service — with networking, IAM roles, CI/CD pipeline, monitoring, and basic security controls configured — without raising a ticket or asking the platform team for help. The golden path is opinionated (it makes choices for you) but not a straitjacket (you can deviate when you have a reason to).
+**A self-service golden path.** Developers can provision a new service (with networking, IAM roles, CI/CD pipeline, monitoring, and basic security controls configured) without raising a ticket or asking the platform team for help. The golden path is opinionated (it makes choices for you) but not a straitjacket (you can deviate when you have a reason to).
 
 **Abstractions at the right level.** The platform hides Kubernetes, Terraform, and cloud-provider-specific details behind simpler interfaces. A developer deploying an API shouldn't need to understand how an AWS Application Load Balancer target group works. They should be able to say "I want an HTTP API with 3 replicas and this memory limit" and have the platform translate that into the right infrastructure.
 
@@ -34,20 +34,20 @@ The platforms that work share a few consistent characteristics:
 
 **Building a platform team that becomes a bottleneck.** The whole point is self-service. If your platform team is still the one who runs Terraform for every new environment, or who has to approve every CI/CD change, you've just created a different queue. The test: can a new engineer provision a complete service environment without talking to the platform team?
 
-**Building the platform before understanding the users.** A hypothetical platform team could build a deployment system before discovering that developers most need better local environments. Validate that assumption with users before committing the roadmap. Talk to your developer users. Prioritise based on where they're actually losing time.
+**Building the platform before understanding the users.** A hypothetical platform team could build a deployment system before discovering that developers most need better local environments. Validate that assumption with users before committing the roadmap. Talk to your developer users. Prioritize based on where they're losing time.
 
 **Over-engineering the abstraction.** There's a temptation to build a perfect, unified abstraction across every cloud provider, every runtime, every deployment pattern. The result is usually a lowest-common-denominator system that's good at nothing. Start narrower. Build excellent abstractions for the most common 80% of cases and let the 20% edge cases use lower-level tools directly.
 
-**Treating the platform as infrastructure, not a product.** Product teams do user research, prioritize features, measure adoption, and iterate based on feedback. Platform teams that operate like infrastructure teams — reactive, ticket-driven, no roadmap — build platforms that developers route around.
+**Treating the platform as infrastructure, not a product.** Product teams do user research, prioritize features, measure adoption, and iterate based on feedback. Platform teams that operate like infrastructure teams (reactive, ticket-driven, no roadmap) build platforms that developers route around.
 
 ## The metrics worth tracking
 
 If you're trying to understand whether your internal platform is working:
 
-- **Time to first deployment** — from a developer being onboarded to their first service running in staging. This is the most direct measure of platform friction.
-- **Self-service rate** — what percentage of infrastructure provisioning happens without a platform team ticket?
-- **Change lead time** — how long from a code commit to running in production? Platforms that improve this have demonstrably improved engineering velocity.
-- **Developer satisfaction** — regular surveys, not just incident counts. Platform teams that don't measure this often discover accumulated frustration too late.
+- **Time to first deployment**: from a developer being onboarded to their first service running in staging. This is the most direct measure of platform friction.
+- **Self-service rate**: what percentage of infrastructure provisioning happens without a platform team ticket?
+- **Change lead time**: how long from a code commit to running in production? Platforms that improve this have demonstrably improved engineering velocity.
+- **Developer satisfaction**: regular surveys, not just incident counts. Platform teams that don't measure this often discover accumulated frustration too late.
 
 ## Where to start if you don't have one yet
 
@@ -63,7 +63,7 @@ The teams that build successful internal platforms are almost always the ones th
 
 ## Define the platform's product boundary
 
-An internal platform should make a useful class of work easier while preserving required controls. Start with the developer journey and the operational result, not a portal feature list. A team may need a reliable local test environment, a repeatable database restore or a supported deployment path before it needs a new service catalogue interface.
+An internal platform should make a useful class of work easier while preserving required controls. Start with the developer journey and the operational result, not a portal feature list. A team may need a reliable local test environment, a repeatable database restore or a supported deployment path before it needs a new service catalog interface.
 
 Choose one workload class and define what the platform promises. For a small HTTP service, that might include a reproducible build, appropriate runtime identity, health signals, a deployment route and a documented rollback. State what remains the application team's responsibility, including business authorization, data correctness and workload-specific performance. Secure defaults reduce repeated work but do not automatically establish compliance for every application.
 

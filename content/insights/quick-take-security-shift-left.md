@@ -6,7 +6,7 @@ tags: ["DevSecOps", "Engineering Leadership"]
 format: article
 ---
 
-Shift left is the principle that security controls should be applied as early as possible in the development lifecycle — in design, in development, in CI/CD — rather than in a late-stage security review before release.
+Shift left is the principle that security controls should be applied as early as possible in the development lifecycle (in design, in development, in CI/CD) rather than in a late-stage security review before release.
 
 This is correct. Security issues found in design are cheap to fix. Security issues found in production are expensive.
 
@@ -22,7 +22,7 @@ This is not shifting security left. It is removing security review while hoping 
 
 **Security requirements at the design stage.** Threat modeling, data classification, and access control design should happen before the first line of code is written for significant features. Security architects or engineers involved in design reviews catch architectural vulnerabilities that no amount of code-level scanning will find.
 
-**Security specialists who are enabling, not auditing.** The shifted-left security team spends less time doing final audits and more time writing secure patterns, reviewing libraries, maintaining the automated tooling, and consulting on design decisions. They are earlier and more embedded — not eliminated.
+**Security specialists who are enabling, not auditing.** The shifted-left security team spends less time doing final audits and more time writing secure patterns, reviewing libraries, maintaining the automated tooling, and consulting on design decisions. They are earlier and more embedded, not eliminated.
 
 ## The failure mode
 

@@ -14,7 +14,7 @@
 <meta property="og:title" content="Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting">
 <meta property="og:description" content="How Linux storage works from physical disk to mounted filesystem — block devices, partition tables, LVM for flexible volume management, filesystem creation…">
 <meta property="og:url" content="https://ajnacs.com/insights/os-storage-management/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/os-storage-management.png?v=0322fd50467f">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/os-storage-management.png?v=d74ef2e32ad4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A Linux storage stack traces a block device through partitioning, logical volume allocation, a filesystem, and its mounted directory.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting">
 <meta name="twitter:description" content="How Linux storage works from physical disk to mounted filesystem — block devices, partition tables, LVM for flexible volume management, filesystem creation…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/os-storage-management.png?v=0322fd50467f">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/os-storage-management.png?v=d74ef2e32ad4">
 <meta name="twitter:image:alt" content="A Linux storage stack traces a block device through partitioning, logical volume allocation, a filesystem, and its mounted directory.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting","description":"How Linux storage works from physical disk to mounted filesystem — block devices, partition tables, LVM for flexible volume management, filesystem creation and tuning, and NFS for network storage.","datePublished":"2024-10-08","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/os-storage-management/","image":"https://ajnacs.com/assets/og/articles/os-storage-management.png?v=0322fd50467f","keywords":"Programming, Fundamentals","articleSection":"Software Engineering","wordCount":2527}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting","description":"How Linux storage works from physical disk to mounted filesystem — block devices, partition tables, LVM for flexible volume management, filesystem creation and tuning, and NFS for network storage.","datePublished":"2024-10-08","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/os-storage-management/","image":"https://ajnacs.com/assets/og/articles/os-storage-management.png?v=d74ef2e32ad4","keywords":"Programming, Fundamentals","articleSection":"Software Engineering","wordCount":2527}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Software Engineering","item":"https://ajnacs.com/learn/software-engineering/"},{"@type":"ListItem","position":4,"name":"Linux Storage Management: Disks, Partitions, LVM, Filesystems, and Mounting"}]}</script>
 </head>
 <body class="article-frame" data-topic="Programming">
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Programming"><img data-article-art="os-storage-management" src="/assets/covers/os-storage-management.svg?v=9ceda661fb47" width="1280" height="720" alt="A Linux storage stack traces a block device through partitioning, logical volume allocation, a filesystem, and its mounted directory." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Programming"><img data-article-art="os-storage-management" src="/assets/covers/os-storage-management.svg?v=5349eef70c95" width="1280" height="720" alt="A Linux storage stack traces a block device through partitioning, logical volume allocation, a filesystem, and its mounted directory." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#the-storage-stack">The Storage Stack</a></li><li><a href="#identifying-block-devices">Identifying Block Devices</a></li><li><a href="#partitioning">Partitioning</a></li><li><a href="#filesystems">Filesystems</a></li><li><a href="#mounting">Mounting</a></li><li><a href="#etcfstab-persistent-mounts">/etc/fstab: Persistent Mounts</a></li><li><a href="#lvm-logical-volume-management">LVM: Logical Volume Management</a></li><li><a href="#disk-usage-monitoring">Disk Usage Monitoring</a></li><li><a href="#nfs-network-file-system">NFS: Network File System</a></li><li><a href="#trace-the-application-path-back-to-its-actual-volume">Trace the application path back to its actual volume</a></li><li><a href="#diagnose-disagreement-between-filesystem-and-directory-total">Diagnose disagreement between filesystem and directory totals</a></li><li><a href="#expand-from-the-lowest-changed-layer-upwards">Expand from the lowest changed layer upwards</a></li><li><a href="#check-the-thin-pool-and-the-snapshot-separately">Check the thin pool and the snapshot separately</a></li><li><a href="#give-network-storage-an-explicit-failure-policy">Give network storage an explicit failure policy</a></li></ol>
@@ -119,7 +119,7 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <div class="prose">
 <p class="article-opening">A storage change finishes when the next operator can mount the intended filesystem after a restart and confirm its data.</p>
-<p>Storage management is a core Linux administration skill that becomes critical when a filesystem fills up at 3am, when you need to expand a volume without downtime, or when you are provisioning a new server. Understanding the full stack — from block device to mounted filesystem — lets you make correct decisions quickly under pressure.</p>
+<p>Storage management is a core Linux administration skill that becomes critical when a filesystem fills up at 3am, when you need to expand a volume without downtime, or when you are provisioning a new server. Understanding the full stack (from block device to mounted filesystem) lets you make correct decisions quickly under pressure.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Growth runway and recovery verification.</strong> If a volume has 120 GiB free and recent growth is 8 GiB/day, the simple linear runway is 15 days. Recalculate with peak-day growth and restore a sample from an independent backup before treating a resize as your only recovery measure.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
@@ -353,7 +353,7 @@ server:/data  /mnt/data  nfs  defaults,_netdev,hard  0  0
 showmount -e server               # what a server is exporting
 nfsstat                           # NFS statistics
 </code></pre>
-<p>Storage management decisions made under pressure — expanding a full volume, adding a new disk to a running system — go smoothly when you understand the stack from block device to mount point. LVM in particular is the tool that converts what would otherwise be a risky repartitioning operation into a straightforward online resize.</p>
+<p>Storage management decisions made under pressure (expanding a full volume, adding a new disk to a running system) go smoothly when you understand the stack from block device to mount point. LVM in particular is the tool that converts what would otherwise be a risky repartitioning operation into a straightforward online resize.</p>
 <h2 id="trace-the-application-path-back-to-its-actual-volume"><a class="h-anchor" href="#trace-the-application-path-back-to-its-actual-volume" aria-hidden="true" tabindex="-1">#</a>Trace the application path back to its actual volume</h2>
 <p>Start from the path the application really opens, including the pathname as seen by the application process. A change made to the host mount table may be invisible inside a container or service with its own mount namespace. Record the filesystem type and source, then map its device and the lower layers to physical or cloud storage identifiers. Keep provider volume IDs, filesystem UUIDs, and LVM identities in the inventory so another engineer can identify the same disk after a reboot or instance replacement.</p>
 <p>Compare <code>findmnt --target /data</code> with what the application can write, and check that the result names the expected mount target. If a mount fails, an ordinary directory can remain at the mount path and receive writes on the root filesystem. The workload may look healthy until the root disk fills. Test restart with the intended mount absent on a disposable system. A service handling authoritative data should refuse to become ready when it sees the wrong source. Set service startup ordering so volume availability and permissions are verified before the application uses it.</p>
@@ -418,7 +418,7 @@ nfsstat                           # NFS statistics
 
 
 
-      <section class="lane-reading" data-lane-continuation="software-engineering" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#50764b"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/os-disk-io-performance/"><strong>Disk I/O Performance Analysis on Linux</strong><span class="lane-reading-reason">Continue with the next published chapter in this series.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/tech-debt-triage/"><strong>Technical Debt Triage: A Framework for Prioritising What to Actually Fix</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li><li><a data-lane-related href="/insights/children-of-the-jvm/"><strong>Children of the JVM: How New Languages Burst Out of Java</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/software-engineering/">All Software Engineering articles</a></section>
+      <section class="lane-reading" data-lane-continuation="software-engineering" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#50764b"><h2 id="lane-reading-title" class="h3">Next in this series</h2><a class="lane-reading-next" data-lane-next href="/insights/os-disk-io-performance/"><strong>Disk I/O Performance Analysis on Linux</strong><span class="lane-reading-reason">Continue with the next published chapter in this series.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/tech-debt-triage/"><strong>Technical Debt Triage: A Framework for Prioritizing What to Actually Fix</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li><li><a data-lane-related href="/insights/children-of-the-jvm/"><strong>Children of the JVM: How New Languages Burst Out of Java</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/software-engineering/">All Software Engineering articles</a></section>
       <footer class="article-foot">
         <div class="row" style="gap:.4rem">
           <a class="chip" href="/topics/programming/">Programming</a><a class="chip" href="/topics/fundamentals/">Fundamentals</a>
@@ -512,7 +512,7 @@ nfsstat                           # NFS statistics
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

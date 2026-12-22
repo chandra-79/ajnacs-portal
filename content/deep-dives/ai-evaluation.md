@@ -6,7 +6,7 @@
 @value Valid abstentions | 2/3
 @match grounded | groundedness | citation | hallucination | retrieval augmented | rag | unsupported
 @source NIST AI 600-1 · Generative AI Profile | https://doi.org/10.6028/NIST.AI.600-1
-@source Microsoft Learn · Groundedness evaluation | https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-evaluators/rag-evaluators
+@source Microsoft Learn · Groundedness evaluation | https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators
 
 ## Make support independently reviewable
 

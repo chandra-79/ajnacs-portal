@@ -4,10 +4,13 @@ export const featuredCollections = [
   { slug: 'cloud-unit-economics', label: 'Cloud cost', description: 'Calculate cloud spend per order, request or other business outcome.' },
 ];
 
+// Published addresses outlive a spelling change in the topic's name.
+const publishedSlugs = { 'cost-optimization': 'cost-optimisation' };
+
 export function topicPath(topic, hubs) {
   if (!hubs.has(topic)) return `/insights/?topic=${encodeURIComponent(topic)}`;
   const slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  return `/topics/${slug}/`;
+  return `/topics/${publishedSlugs[slug] || slug}/`;
 }
 
 export function relatedArticles(article, candidates) {

@@ -14,7 +14,7 @@ Here's how to make it work.
 
 **Rehost (lift and shift)**: move the application as-is to cloud infrastructure. No code changes; run the same VMs in EC2 or Azure VMs instead of on-premises.
 
-Where it's valid: applications with tight timelines (data centre exit, lease expiration), applications that are candidates for retirement in 1-2 years, or as a first move to get the workload under cloud-native management tooling before a second-wave optimization.
+Where it's valid: applications with tight timelines (data center exit, lease expiration), applications that are candidates for retirement in 1-2 years, or as a first move to get the workload under cloud-native management tooling before a second-wave optimization.
 
 The common mistake: treating rehost as a permanent strategy rather than a temporary staging point. A rehost preserves many application characteristics, while total cost and benefits depend on the operating model. It can be an intermediate step or a justified longer-term choice for the workload.
 
@@ -52,9 +52,9 @@ Plotting applications on a 2×2 (business value × migration complexity) creates
 
 ## Wave planning: sequencing that creates optionality
 
-Migrations succeed when they're organised into waves that build on each other. The foundational wave is not the most visible applications — it's the shared infrastructure that everything else depends on:
+Migrations succeed when they're organized into waves that build on each other. The foundational wave is not the most visible applications — it's the shared infrastructure that everything else depends on:
 
-**Wave 0 (foundation)**: cloud network design (VPC/VNet structure, connectivity back to on-premises), identity and directory services federation (SSO, Active Directory replication), security baselines (GuardDuty/Defender, centralised logging, Config/Policy), and landing zone deployment.
+**Wave 0 (foundation)**: cloud network design (VPC/VNet structure, connectivity back to on-premises), identity and directory services federation (SSO, Active Directory replication), security baselines (GuardDuty/Defender, centralized logging, Config/Policy), and landing zone deployment.
 
 Teams that skip Wave 0 and start migrating workloads directly spend months retrofitting security and networking controls onto applications that were migrated without them.
 
@@ -70,7 +70,7 @@ Teams that skip Wave 0 and start migrating workloads directly spend months retro
 
 **Rehosting applications that should be retired**: an application with 3 users and a clear sunset date doesn't need a cloud migration. The migration effort, plus the ongoing cloud costs, plus eventual decommissioning, is more total effort than just retiring it now. Be honest in the portfolio review about what should be retired.
 
-**Treating cloud migration and application modernisation as the same project**: these are different work with different timelines. Combining a refactor with migration can compound uncertainty and change the recovery path; no universal risk multiplier is established. Replatform first, stabilise in the cloud, then refactor with the improved operational capabilities available.
+**Treating cloud migration and application modernization as the same project**: these are different work with different timelines. Combining a refactor with migration can compound uncertainty and change the recovery path; no universal risk multiplier is established. Replatform first, stabilize in the cloud, then refactor with the improved operational capabilities available.
 
 *Working through a cloud migration strategy or portfolio assessment? [Happy to compare approaches and sequencing decisions.](/contact)*
 

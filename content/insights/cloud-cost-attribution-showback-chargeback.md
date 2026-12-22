@@ -6,15 +6,15 @@ tags: ["FinOps", "Cloud Architecture", "Engineering Leadership"]
 format: article
 ---
 
-One of the first questions in any FinOps engagement is whether to implement showback or chargeback. It sounds like a technical decision. It isn't. It's an organizational one — and the answer reveals a lot about the culture you're working in.
+One of the first questions in any FinOps engagement is whether to implement showback or chargeback. It sounds like a technical decision. It isn't. It's an organizational one, and the answer reveals a lot about the culture you're working in.
 
 ## What the Difference Actually Means
 
 **Showback**: Teams can see their cloud spend attributed to them. Costs are reported for visibility and decisions without automatically posting internal charges.
 
-**Chargeback**: Cloud spend is allocated back to business units or cost centres as actual financial charges. The number affects the team's budget.
+**Chargeback**: Cloud spend is allocated back to business units or cost centers as actual financial charges. The number affects the team's budget.
 
-## Why Showback Often Doesn't Change Behaviour
+## Why Showback Often Doesn't Change Behavior
 
 Showback assumes that visibility alone is sufficient to motivate cost discipline. Sometimes it is. More often, it produces awareness without accountability.
 
@@ -22,7 +22,7 @@ Visibility without consequences is a polite suggestion.
 
 ## Why Chargeback Often Fails
 
-Chargeback introduces consequences — but often the wrong ones. The failure modes:
+Chargeback introduces consequences, but often the wrong ones. The failure modes:
 
 **Attribution fights.** When spend maps to budget, teams spend significant energy disputing attribution accuracy rather than reducing spend. Shared services, cross-team data transfer, central tooling — all become contested line items.
 
@@ -34,7 +34,7 @@ Chargeback introduces consequences — but often the wrong ones. The failure mod
 
 Practically: each squad sees their cost metrics — weekly, in the same dashboard as reliability metrics. Cost efficiency targets are set quarterly as part of OKRs. There are no financial penalties, but cost discipline is visible to engineering leads and feeds into quarterly planning.
 
-This works because it separates two things chargeback conflates: **financial accountability** (which belongs at the business unit level) and **engineering accountability** (which belongs at the squad level, where decisions actually get made).
+This works because it separates two things chargeback conflates: **financial accountability** (which belongs at the business unit level) and **engineering accountability** (which belongs at the squad level, where decisions get made).
 
 Engineers who see cost efficiency as part of how their work is evaluated behave differently from engineers who see it as finance's problem. That shift doesn't require chargeback — it requires leadership that treats cost as a first-class engineering metric.
 
@@ -43,10 +43,10 @@ Engineers who see cost efficiency as part of how their work is evaluated behave 
 Credible reporting requires allocation evidence; resource tags are one input alongside accounts, projects, ownership registries and shared-cost rules.
 
 Mandatory tags at provisioning time:
-- `team` — owning squad
-- `env` — production / staging / dev / sandbox
-- `workload` — service or application name
-- `cost-centre` — for chargeback or showback rollup
+- `team`: owning squad
+- `env`: production / staging / dev / sandbox
+- `workload`: service or application name
+- `cost-centre`: for chargeback or showback rollup
 
 Validate supported ownership metadata in provisioning and monitor resources whose creation paths do not support the same controls. Retroactive ownership reconstruction can be incomplete and should retain explicit uncertainty.
 
@@ -88,7 +88,7 @@ Before applying actual charges, rehearse a disputed bill, a late credit and a se
 
 ### Figure methodology
 
-Synthetic monthly bill is 10,000: direct A=4,000, direct B=3,000, shared=2,000, unallocated=1,000. Shared usage weights are 60/40, yielding A=5,200 and B=3,800. Sum remains 10,000. Allocation weights are illustrative policy inputs.
+Synthetic monthly bill is 10,000: direct A = 4,000, direct B = 3,000, shared = 2,000, unallocated = 1,000. Shared usage weights are 60/40, yielding A = 5,200 and B = 3,800. Sum remains 10,000. Allocation weights are illustrative policy inputs.
 
 | Worked observation | currency units |
 | --- | ---: |

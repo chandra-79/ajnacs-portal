@@ -1,5 +1,5 @@
 ---
-title: "Your Cloud Tagging Problem Is an Organisational Problem, Not a Technical One"
+title: "Your Cloud Tagging Problem Is an Organizational Problem, Not a Technical One"
 description: "Define accountable tagging rules, measure coverage against eligible spend, and manage exceptions across provider enforcement limits."
 date: 2028-02-18
 tags: ["FinOps", "Cloud Architecture", "Engineering Leadership"]
@@ -62,7 +62,7 @@ Review the outcomes with service owners. If they cannot recognize the resources 
 
 ### Figure methodology
 
-Synthetic 200-resource inventory. Tag presence is 170/200=85%; valid ownership is 150/200=75%. Categories are disjoint. Resource-count coverage is separate from cost-weighted attribution.
+Synthetic 200-resource inventory. Tag presence is 170/200 = 85%; valid ownership is 150/200 = 75%. Categories are disjoint. Resource-count coverage is separate from cost-weighted attribution.
 
 | Worked observation | resources |
 | --- | ---: |

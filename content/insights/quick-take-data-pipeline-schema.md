@@ -36,7 +36,7 @@ An implicit dependency breaks silently. An explicit dependency fails loudly.
 
 **Documented data contracts.** A data contract is a formal agreement between the producer and consumer of data: here is the schema, here are the field semantics, here is the expected value distribution, here is the notification process when changes are planned. Contracts exist between teams, not just in code.
 
-**Consumer notification in the change process.** When a team changes a shared data source, they should know who depends on it and notify them. This requires a data catalog that records lineage — which datasets read from which sources, which pipelines depend on which tables.
+**Consumer notification in the change process.** When a team changes a shared data source, they should know who depends on it and notify them. This requires a data catalog that records lineage, which datasets read from which sources, which pipelines depend on which tables.
 
 The debugging session that traces a wrong dashboard number upstream through three transformations to a new status value in a source system that changed six weeks ago is preventable. The prevention is not hard. It requires making the implicit explicit.
 
@@ -44,7 +44,7 @@ The debugging session that traces a wrong dashboard number upstream through thre
 
 Suppose a field named total remains a decimal in a new producer version. The old version represented the amount before tax; the new one includes tax. A schema compatibility check can accept the type while a revenue report changes meaning. Contracts need business semantics as well as syntactic compatibility.
 
-Use a fictional fixture of 100 orders at a pretax amount of $50 each, with $5 tax per order. The pretax total is $5,000 and the tax-inclusive total is $5,500. A consumer expecting pretax revenue would report a 10% increase if it silently accepted the new meaning. Nothing about that increase demonstrates business growth. The figure shows the two valid totals under different definitions rather than labelling one dataset corrupt.
+Use a fictional fixture of 100 orders at a pretax amount of $50 each, with $5 tax per order. The pretax total is $5,000 and the tax-inclusive total is $5,500. A consumer expecting pretax revenue would report a 10% increase if it silently accepted the new meaning. Nothing about that increase demonstrates business growth. The figure shows the two valid totals under different definitions rather than labeling one dataset corrupt.
 
 ## Specify the boundary in a reviewable contract
 
@@ -64,7 +64,7 @@ A completed contract change includes the producer implementation, consumer adopt
 
 ### Figure methodology
 
-Synthetic 100-order fixture with $50 pretax amount and $5 tax per order. Totals are 100×50 and 100×55. A 10% difference reflects semantics, not business growth. Currency and order population are held constant.
+Synthetic 100-order fixture with $50 pretax amount and $5 tax per order. Totals are 100 × 50 and 100 × 55. A 10% difference reflects semantics, not business growth. Currency and order population are held constant.
 
 | Worked observation | USD |
 | --- | ---: |

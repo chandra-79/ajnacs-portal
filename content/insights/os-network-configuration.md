@@ -14,7 +14,7 @@ Network configuration on Linux has evolved significantly. The `ifconfig` and `ro
 
 `ip` has a consistent structure: `ip [object] [command]`
 
-Objects: `link` (interfaces), `addr` (addresses), `route` (routing), `neigh` (IPv4 ARP and IPv6 neighbour table), `rule` (routing rules)
+Objects: `link` (interfaces), `addr` (addresses), `route` (routing), `neigh` (IPv4 ARP and IPv6 neighbor table), `rule` (routing rules)
 
 ```bash
 ## Network interfaces
@@ -315,19 +315,19 @@ The return path matters too. A client may send a packet successfully while the s
 
 Use two or three disposable namespaces with veth links and documentation or private address ranges chosen to avoid overlap with the host's existing networks. The host's production interfaces and default route should remain untouched. Record the namespace topology and the interface names created by the setup so cleanup can target only the exercise.
 
-Start with read-only inspection inside a namespace: addresses, link state, routes, and rules. Add one directly connected network and verify neighbour discovery between the two endpoints. Then introduce a second destination prefix through an exercise router and predict the selected route before sending traffic.
+Start with read-only inspection inside a namespace: addresses, link state, routes, and rules. Add one directly connected network and verify neighbor discovery between the two endpoints. Then introduce a second destination prefix through an exercise router and predict the selected route before sending traffic.
 
 Use `ip route get` to compare destinations that match different prefixes. Add a more-specific route and observe the lookup change. If testing policy routing, give the rule an explicit priority and create the table's required connected route as well as its default route. A gateway must be reachable in the relevant context; a default route that names an unreachable next hop does not establish a working path.
 
-Test an absent route, an unavailable neighbour, and a closed application port separately. Record the expected error or timeout and the layer each case exercises. A route lookup can succeed even when no process is listening at the destination. A ping can fail because ICMP is filtered while the required application connection still works. These observations answer different questions.
+Test an absent route, an unavailable neighbor, and a closed application port separately. Record the expected error or timeout and the layer each case exercises. A route lookup can succeed even when no process is listening at the destination. A ping can fail because ICMP is filtered while the required application connection still works. These observations answer different questions.
 
 ## Diagnose names through the resolver the application uses
 
 A direct DNS query and an application name lookup are not necessarily equivalent. `dig` asks a DNS server; an application using the system resolver may also consult local files and other Name Service Switch modules. Applications may additionally use their own resolver or cache. Begin with the actual application's resolution path before declaring a disagreement to be a DNS-server failure.
 
-Use `getent ahosts` where appropriate to inspect the system's configured host-resolution path, then compare it with the relevant DNS query. With systemd-resolved, inspect per-link DNS settings and routing domains. A split-DNS configuration can send an internal suffix to one resolver and other names elsewhere. Replacing it with a public resolver may break internal resolution or expose queries that should remain within the organisation's boundary.
+Use `getent ahosts` where appropriate to inspect the system's configured host-resolution path, then compare it with the relevant DNS query. With systemd-resolved, inspect per-link DNS settings and routing domains. A split-DNS configuration can send an internal suffix to one resolver and other names elsewhere. Replacing it with a public resolver may break internal resolution or expose queries that should remain within the organization's boundary.
 
-Check both address families. A name can return IPv4 and IPv6 addresses with different reachability. Record which address the application actually attempted, the connection outcome, and any fallback behavior. Do not infer that DNS is correct merely because one address appears in a command's output, or that the network is broken because one family is unavailable in an environment that intentionally supports only the other.
+Check both address families. A name can return IPv4 and IPv6 addresses with different reachability. Record which address the application attempted, the connection outcome, and any fallback behavior. Do not infer that DNS is correct merely because one address appears in a command's output, or that the network is broken because one family is unavailable in an environment that intentionally supports only the other.
 
 Cache state can explain differences between clients, but flushing caches is an experiment, not a diagnosis. Record the original answer, its scope and lifetime where available, and the expected authoritative answer before changing local state. Otherwise the action may remove evidence without establishing why the old answer appeared.
 
@@ -335,7 +335,7 @@ Cache state can explain differences between clients, but flushing caches is an e
 
 Prepare the intended configuration in the manager's supported format and validate it before applying. Confirm the interface match, address prefix, gateway, DNS scope, and route ownership. A typographical error in an interface name can leave a carefully written file unused, while an overly broad match can affect an unintended interface.
 
-Netplan's trial mechanism can revert unconfirmed changes, but its documented limitations still require checking that rollback actually occurred. Virtual devices and particular renderer behaviors may need special attention. After a failed trial, inspect both runtime state and the configuration that would apply on the next boot rather than assuming that a timer proves the machine is fully restored.
+Netplan's trial mechanism can revert unconfirmed changes, but its documented limitations still require checking that rollback occurred. Virtual devices and particular renderer behaviors may need special attention. After a failed trial, inspect both runtime state and the configuration that would apply on the next boot rather than assuming that a timer proves the machine is fully restored.
 
 For an accepted change, verify a new administrative connection, required application traffic, internal and external name resolution as applicable, and the return route. Keep the original session until the new path has been checked, but do not treat that established connection as the only test. Existing sessions can survive conditions that prevent new ones.
 
@@ -347,7 +347,7 @@ Interface counters usually accumulate over time and can reset when an interface 
 
 Driver-specific counters require driver-specific interpretation. A drop at one layer may represent filtering, queue pressure, unsupported traffic, or another mechanism. Correlate it with the relevant application flow and with counters on the peer where available. Aggregate bytes on a shared interface do not directly establish the throughput available to one connection.
 
-MTU changes deserve end-to-end testing. Setting a large MTU on one interface does not make every hop support it. Encapsulation can reduce the usable payload size, and blocked path-MTU signalling can cause failures that appear only for larger transfers. Test the actual application path rather than accepting a small successful packet as sufficient evidence.
+MTU changes deserve end-to-end testing. Setting a large MTU on one interface does not make every hop support it. Encapsulation can reduce the usable payload size, and blocked path-MTU signaling can cause failures that appear only for larger transfers. Test the actual application path rather than accepting a small successful packet as sufficient evidence.
 
 Finish with a network worksheet: interface owner, desired addresses, selected routes for representative destinations, resolver path, allowed management sources, persistence mechanism, and recovery method. This connects commands to the service they support and makes the next change easier to review without repeating the entire investigation.
 

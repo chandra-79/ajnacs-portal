@@ -1,12 +1,12 @@
 ---
 title: "Choosing a Message Queue: Kafka, RabbitMQ, SQS, and the Questions That Actually Decide It"
-description: "Choose messaging by acknowledgement, ordering and replay semantics. Calculate backlog recovery and test duplicate and ambiguous deliveries."
+description: "Choose messaging by acknowledgment, ordering and replay semantics. Calculate backlog recovery and test duplicate and ambiguous deliveries."
 date: 2027-03-17
 tags: ["Distributed Systems", "Messaging", "Programming", "Architecture"]
 format: article
 ---
 
-Message-queue selection is a genre of architecture decision that attracts maximal opinion and minimal framework. Teams inherit Kafka because it's what serious companies use, or SQS because it was one click away, or RabbitMQ because someone knew it — and then spend years discovering that the technology's *semantics* fit or fight their actual workload. The corrective is to start from the questions whose answers genuinely partition the space, because the products differ less in quality than in *shape*.
+Message-queue selection is a genre of architecture decision that attracts maximal opinion and minimal framework. Teams inherit Kafka because it's what serious companies use, or SQS because it was one click away, or RabbitMQ because someone knew it, and then spend years discovering that the technology's *semantics* fit or fight their actual workload. The corrective is to start from the questions whose answers genuinely partition the space, because the products differ less in quality than in *shape*.
 
 ## The fundamental split: queue semantics vs log semantics
 
@@ -20,13 +20,13 @@ Half of all messaging-selection pain is teams buying one shape while needing the
 
 ## The deciding questions
 
-**Ordering — how much, scoped to what?** Global ordering is expensive everywhere and almost never actually required; the real requirement is usually *per-entity* ordering (all events for order 123 in sequence), which Kafka delivers via partition keys (a stable key mapping selects a partition; producer and consumer behavior must preserve the intended entity order), SQS via FIFO message groups (with throughput ceilings worth reading before promising), and RabbitMQ only with care (single queue, single consumer — parallelism and strict order are natural enemies). If someone claims to need global order, make them defend it; if per-entity order is genuinely required, the log side of the ledger gets a strong pull.
+**Ordering — how much, scoped to what?** Global ordering is expensive everywhere and almost never required; the real requirement is usually *per-entity* ordering (all events for order 123 in sequence), which Kafka delivers via partition keys (a stable key mapping selects a partition; producer and consumer behavior must preserve the intended entity order), SQS via FIFO message groups (with throughput ceilings worth reading before promising), and RabbitMQ only with care (single queue, single consumer — parallelism and strict order are natural enemies). If someone claims to need global order, make them defend it; if per-entity order is genuinely required, the log side of the ledger gets a strong pull.
 
 **Replay and retention — will anyone need the past?** Event sourcing, audit streams, rebuilding read models, feeding late-arriving analytics consumers, reprocessing after a bug: any yes points at log semantics, where retention is a config knob (and with tiered storage, cheap object storage extends it to months). Traditional work queues usually need an additional archive for this use; some products also offer retained-stream modes.
 
 **Throughput and fan-out — honestly sized.** Throughput depends on payload size, durability, replication, storage, routing and consumer behavior; benchmark the intended configuration — the sizing dishonesty usually runs in Kafka's favor ("we might need scale" funding a cluster whose three-node minimum outweighs the workload's needs for years). Fan-out to many heterogeneous readers is a log's home game; competing-consumer scaling of task processing is a queue's.
 
-**Delivery-time features — the queue side's quiet superpowers.** Per-message delays and scheduled delivery, priority queues, sophisticated routing (RabbitMQ's exchange/binding model remains genuinely elegant for content-based dispatch), per-message TTL, native dead-lettering with redelivery counts: task workflows lean on these constantly, and classic log-consumer designs may need additional mechanisms for them with extra topics and consumer gymnastics. If your architecture diagram is full of retry-with-backoff and route-by-type, weight this heavily.
+**Delivery-time features — the queue side's quiet superpowers.** Per-message delays and scheduled delivery, priority queues, sophisticated routing (RabbitMQ's exchange/binding model remains genuinely elegant for content-based dispatch), per-message TTL, native dead-lettering with redelivery counts: task workflows lean on these constantly, and classic log-consumer designs may need extra topics and consumer gymnastics to imitate them. If your architecture diagram is full of retry-with-backoff and route-by-type, weight this heavily.
 
 **Operational appetite — the question that overrides the others.** Self-managed Kafka is a real operational commitment (even post-ZooKeeper: partition rebalancing, broker upgrades, capacity management, the consumer-group pathologies) that deserves either a dedicated platform team or a managed service (MSK/Confluent-class), and the managed-service bill deserves honest comparison against **SQS/SNS-class serverless messaging** — which, for teams on that cloud with moderate needs, is the pragmatic default: less broker infrastructure to operate, managed scaling subject to service quotas and workload constraints, per-message pricing that's a bargain until very high volumes, and well-understood limits (visibility timeouts, FIFO throughput, 14-day retention) that most workloads never meet. The unfashionable truth: a large fraction of enterprise messaging needs are fully served by the boring managed queue plus a topic-fan-out service, at a fraction of the operational surface.
 
@@ -46,15 +46,15 @@ Real processing time is variable, messages may retry, and the downstream databas
 
 ## Describe the semantics in a comparison worksheet
 
-For each candidate, record the acknowledgement boundary. A publisher confirmation can establish that the broker accepted a message according to its configured policy. It is not confirmation that a consumer completed the business action. A consumer acknowledgement or deletion usually advances the delivery lifecycle, but it cannot retroactively make an uncommitted database update durable. Write down what happens if the worker crashes immediately before and immediately after each boundary.
+For each candidate, record the acknowledgment boundary. A publisher confirmation can establish that the broker accepted a message according to its configured policy. It is not confirmation that a consumer completed the business action. A consumer acknowledgment or deletion usually advances the delivery lifecycle, but it cannot retroactively make an uncommitted database update durable. Write down what happens if the worker crashes immediately before and immediately after each boundary.
 
-Then record the ordering scope. A Kafka partition provides a log order, but producers, retries, key mapping changes and consumer concurrency still need a compatible design. A FIFO message group expresses a different scope from an entire queue. RabbitMQ ordering depends on queue type, consumer arrangement and redelivery behavior. Avoid a single yes/no cell labelled ordered. Use a concrete example such as two updates for the same order, and state whether application completion must preserve their sequence.
+Then record the ordering scope. A Kafka partition provides a log order, but producers, retries, key mapping changes and consumer concurrency still need a compatible design. A FIFO message group expresses a different scope from an entire queue. RabbitMQ ordering depends on queue type, consumer arrangement and redelivery behavior. Avoid a single yes/no cell labeled ordered. Use a concrete example such as two updates for the same order, and state whether application completion must preserve their sequence.
 
 Retention is equally specific. A traditional acknowledged work queue usually removes a completed message from its active delivery lifecycle, while a retained log can support independent consumer positions. Products increasingly support several models: RabbitMQ has streams, and Kafka has capabilities beyond classic consumer groups. Evaluate the documented feature and version in use instead of making a permanent queue-versus-log classification of the vendor. A replay requirement also needs enough retention, compatible schemas and safe replay behavior at the destination.
 
 ## Test the failure windows that determine the design
 
-Use a fake side-effect service and uniquely identified messages. In the first trial, publish a message but drop the confirmation response. Retry with the same logical message identifier and inspect whether the broker or consumer sees a duplicate. In the second, let the consumer commit its business update, then terminate it before acknowledgement. After redelivery, verify that the update is not applied twice. In the third, acknowledge before deliberately failing the update and demonstrate why that ordering can lose work.
+Use a fake side-effect service and uniquely identified messages. In the first trial, publish a message but drop the confirmation response. Retry with the same logical message identifier and inspect whether the broker or consumer sees a duplicate. In the second, let the consumer commit its business update, then terminate it before acknowledgment. After redelivery, verify that the update is not applied twice. In the third, acknowledge before deliberately failing the update and demonstrate why that ordering can lose work.
 
 Store deduplication state and the business mutation in one local transaction where the destination supports it. If the effect is external, use the external system's documented idempotency protocol or reconciliation endpoint. A deduplication record written before an external call can suppress a necessary retry after a crash; one written afterwards can permit a duplicate. The existence of an inbox table is not enough unless its atomic boundary matches the promised effect.
 
@@ -70,7 +70,7 @@ Security and tenancy belong in the same decision. Specify who can publish, consu
 
 ## A decision record that survives a future migration
 
-Write a short acceptance test suite around the semantics rather than the product API alone. It should cover duplicate publication, consumer restart, ambiguous acknowledgement, ordered entity updates, poison-message handling, backlog recovery and retention expiry. Run it against a small realistic workload before committing to a service. Keep the generated message identifiers and expected final state so the result is reproducible.
+Write a short acceptance test suite around the semantics rather than the product API alone. It should cover duplicate publication, consumer restart, ambiguous acknowledgment, ordered entity updates, poison-message handling, backlog recovery and retention expiry. Run it against a small realistic workload before committing to a service. Keep the generated message identifiers and expected final state so the result is reproducible.
 
 Choose the candidate that satisfies the required behavior with an operational burden the team can sustain. Document which attractive features were unnecessary and which limitations the application must handle. Revisit the decision when retention, fan-out, ordering or processing latency changes, rather than when a different broker becomes fashionable. The durable output is an explicit contract for producers and consumers; the infrastructure choice is one implementation of that contract.
 
@@ -87,5 +87,5 @@ Synthetic arrivals are 200 messages/s. A 600-second processing outage creates 12
 ## Primary references and further study
 
 - [Apache Kafka: design and delivery semantics](https://kafka.apache.org/44/design/design/)
-- [RabbitMQ: consumer acknowledgements and publisher confirms](https://www.rabbitmq.com/docs/confirms)
+- [RabbitMQ: consumer acknowledgments and publisher confirms](https://www.rabbitmq.com/docs/confirms)
 - [Amazon SQS: standard-queue at-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html)

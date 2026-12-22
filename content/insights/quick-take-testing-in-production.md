@@ -43,7 +43,7 @@ Write the decision rule before launch: the eligible population, observation wind
 
 A shadow request must not send a second email, charge a card, publish an event or mutate authoritative data merely because its response is hidden. Use isolated destinations, read-only operations or explicit side-effect suppression, and verify that suppression with test cases. Protect copied production data using the same access and retention rules as the original.
 
-For an exercise, deploy a harmless endpoint that returns a deterministic result. Introduce a controlled error in the canary, confirm that the stop condition fires and verify that routing actually returns to the baseline. Then test an incompatible schema change in a disposable environment to demonstrate why binary rollback may not undo data changes. Record cleanup and residual state.
+For an exercise, deploy a harmless endpoint that returns a deterministic result. Introduce a controlled error in the canary, confirm that the stop condition fires and verify that routing returns to the baseline. Then test an incompatible schema change in a disposable environment to demonstrate why binary rollback may not undo data changes. Record cleanup and residual state.
 
 Chaos experiments need an explicit hypothesis, a known steady state, abort controls and a scope appropriate to the system's criticality. Begin with a simulation or staging drill when the recovery path is unproven. The useful outcome is evidence about a named uncertainty, including what remains untested, rather than a general claim that all production experimentation is safer than avoiding it.
 

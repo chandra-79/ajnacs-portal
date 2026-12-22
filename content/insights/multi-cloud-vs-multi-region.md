@@ -17,7 +17,7 @@ Multi-cloud and multi-region solve different problems. Confusing them means your
 
 These are not interchangeable terms. An organization that says "we're multi-cloud" but runs everything on AWS in three regions is not multi-cloud — it's multi-region, which is a perfectly valid and often more practical choice.
 
-The confusion becomes expensive when architecture decisions are made on the wrong premise. If you're multi-region and think you're multi-cloud, you won't invest in the provider-abstraction layer that multi-cloud actually requires. When the provider-level incident eventually happens, you'll discover the gap at the worst possible moment.
+The confusion becomes expensive when architecture decisions are made on the wrong premise. If you're multi-region and think you're multi-cloud, you won't invest in the provider-abstraction layer that multi-cloud requires. When the provider-level incident eventually happens, you'll discover the gap at the worst possible moment.
 
 Be precise about what you're building and why. The right label leads to the right engineering investment.
 

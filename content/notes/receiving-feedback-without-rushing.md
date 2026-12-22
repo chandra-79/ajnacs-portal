@@ -38,7 +38,7 @@ A response may be to revise, investigate, clarify the existing choice, or declin
 
 If the feedback is important and you need time, name the next step and when you will return. This keeps a pause from becoming disappearance. The other person does not need access to every part of your reflection, but they should know whether the concern remains active. A clear follow-up is part of receiving feedback responsibly.
 
-For an exercise, choose one recent comment and write three short entries. First, record the comment as accurately as you can. Second, write your initial interpretation. Third, write the evidence you would need to decide what to do. Notice whether the interpretation added claims that the person did not actually make. The exercise is not about suppressing a reaction; it is about distinguishing it from the feedback itself.
+For an exercise, choose one recent comment and write three short entries. First, record the comment as accurately as you can. Second, write your initial interpretation. Third, write the evidence you would need to decide what to do. Notice whether the interpretation added claims that the person did not make. The exercise is not about suppressing a reaction; it is about distinguishing it from the feedback itself.
 
 Then choose one concrete response and explain its reason. If you revise, identify what changed. If you do not revise, explain the constraint or purpose that supports the existing choice. If you need more information, ask a narrow question. This gives the conversation a usable outcome without pretending that every comment must produce agreement.
 

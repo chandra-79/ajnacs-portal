@@ -6,7 +6,7 @@ tags: ["Cloud Architecture", "Storage", "Data Engineering", "FinOps", "Architect
 format: article
 ---
 
-Object storage entered enterprise architecture as "the place to put files" and became, almost without anyone declaring it, the load-bearing substrate of modern data infrastructure: the data lake *is* buckets, backup and DR strategies terminate in buckets, static web delivery originates from buckets, the lakehouse table formats live on buckets, and — the recent turn — databases themselves (the diskless Kafka variants, serverless OLTP engines, some architectures that separate storage from compute) increasingly use object storage as their actual persistence layer, keeping only caches locally. When one primitive underlies your analytics, your recovery story, and your databases, it deserves architectural attention rather than default settings. Here's what that attention looks like.
+Object storage entered enterprise architecture as "the place to put files" and became, almost without anyone declaring it, the load-bearing substrate of modern data infrastructure: the data lake *is* buckets, backup and DR strategies terminate in buckets, static web delivery originates from buckets, the lakehouse table formats live on buckets, and, the recent turn, databases themselves (the diskless Kafka variants, serverless OLTP engines, some architectures that separate storage from compute) increasingly use object storage as their actual persistence layer, keeping only caches locally. When one primitive underlies your analytics, your recovery story, and your databases, it deserves architectural attention rather than default settings. Here's what that attention looks like.
 
 ## The mechanics that shape design
 
@@ -58,7 +58,7 @@ Then lose the acknowledgment after a successful upload and retry. Use a stable o
 
 Versioning can help recover from an accidental overwrite, but deletion behavior, noncurrent versions, and retention policies need explicit testing. Restore a known version in the disposable environment and verify its checksum and application readability. A retained file that requires a lost encryption key is not a usable backup. Include access to keys, manifests, catalogs, and compatible software in the recovery dependency list.
 
-Cross-account copies can reduce shared administrative exposure only when trust and deletion rights are actually separated. Review who can change replication, retention, and key policies. Cross-region replication has lag and may propagate some unwanted changes depending on configuration. Define a recovery point objective from observed and documented behavior, then test a restoration rather than equating a second bucket with disaster recovery.
+Cross-account copies can reduce shared administrative exposure only when trust and deletion rights are separated. Review who can change replication, retention, and key policies. Cross-region replication has lag and may propagate some unwanted changes depending on configuration. Define a recovery point objective from observed and documented behavior, then test a restoration rather than equating a second bucket with disaster recovery.
 
 Object Lock protects versions according to its mode, retention, and legal-hold rules. Governance and compliance behavior differ, and permissions can matter. It does not prevent every form of loss of availability, including a disabled encryption key or an inaccessible account. Use a short, deliberate retention period in an isolated test; a real immutable retention setting may be intentionally difficult or impossible to shorten.
 

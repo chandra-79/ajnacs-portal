@@ -6,7 +6,7 @@ tags: ["Programming", "Security", "Cloud Architecture", "Storage", "API Design"]
 format: article
 ---
 
-File upload is the feature with the widest gap between how casually it's added ("just accept a multipart POST") and how much surface it actually opens: it's the one place your system ingests *arbitrary attacker-controlled bytes by design*, it couples your request path to the slowest clients on the worst networks, and its outputs get served back to other users' browsers — which makes a naive upload feature simultaneously a DoS vector, a malware distribution channel, and a stored-XSS factory. The mature architecture is well-converged and worth having in your head *before* the sprint that adds it.
+File upload is the feature with the widest gap between how casually it's added ("just accept a multipart POST") and how much surface it actually opens: it's the one place your system ingests *arbitrary attacker-controlled bytes by design*, it couples your request path to the slowest clients on the worst networks, and its outputs get served back to other users' browsers, which makes a naive upload feature simultaneously a DoS vector, a malware distribution channel, and a stored-XSS factory. The mature architecture is well-converged and worth having in your head *before* the sprint that adds it.
 
 ## The transfer architecture: get out of the data path
 
@@ -48,7 +48,7 @@ Use an isolated development bucket with no public access and a test tenant with 
 
 For each upload, verify that the pending object cannot be fetched through the public application route. Complete the upload, enqueue validation, and record the exact object identity. Check declared type, allowed extension where relevant, parser behavior, dimensions, decoded resource requirements, and checksum according to the product's policy. A magic-byte match is one signal, not proof that a file is harmless or fully conforms to its format.
 
-Kill the worker between processing and database acknowledgement. Retry the event and verify that it does not create duplicate derivatives or release a partially processed object. Then delay the scanner until the processing deadline passes. The user should see a comprehensible pending or failed state with a recovery option, not an indefinite spinner or a false success message.
+Kill the worker between processing and database acknowledgment. Retry the event and verify that it does not create duplicate derivatives or release a partially processed object. Then delay the scanner until the processing deadline passes. The user should see a comprehensible pending or failed state with a recovery option, not an indefinite spinner or a false success message.
 
 Exercise duplicate completion events and an event for a nonexistent or unauthorized key. Validate the event source, then compare it with the stored intent and tenant. Test an expired upload intent whose object arrives late. Define whether it is discarded or reauthorized; do not silently attach it to a different request because the filenames happen to match.
 

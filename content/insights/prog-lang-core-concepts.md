@@ -83,7 +83,7 @@ while retries < 3:
 
 ## Functions: Named, Reusable Computation
 
-A function takes input, does something, and optionally returns output. It is the primary tool for reducing duplication and organising code.
+A function takes input, does something, and optionally returns output. It is the primary tool for reducing duplication and organizing code.
 
 ```python
 def calculate_monthly_cost(daily_rate: float, days: int, discount: float = 0.0) -> float:
@@ -131,11 +131,11 @@ print(f"Total: ${bill['total']:.2f}")
 
 This small program uses all four concepts: variables (`total`, `breakdown`, `cost`), types (float, list, dict, str), control flow (a for loop), and a function (`calculate_cloud_bill`). These concepts provide a foundation for understanding the example; real systems also require models for effects, concurrency, and external state.
 
-The next lesson covers data structures — the containers that organise values at scale — and why choosing the right one determines whether your program runs in milliseconds or minutes.
+The next lesson covers data structures, the containers that organize values at scale, and why choosing the right one determines whether your program runs in milliseconds or minutes.
 
 ## Make the calculator's contract explicit
 
-The earlier cost calculator is a learning example, not a billing system. Its inputs need rules: are days whole numbers, may a service appear twice, what currency applies, and what should happen to a negative amount? Those choices determine correct behaviour more directly than the programming language does.
+The earlier cost calculator is a learning example, not a billing system. Its inputs need rules: are days whole numbers, may a service appear twice, what currency applies, and what should happen to a negative amount? Those choices determine correct behavior more directly than the programming language does.
 
 Using the fictional rates already shown, compute costs are 45.00 multiplied by 31, or 1,395.00 currency units. Storage is 8.50 multiplied by 31, or 263.50. Egress is 3.20 multiplied by 31, or 99.20. The total is 1,757.70. The chart displays those three components; it is not a provider price comparison or a customer bill. Days and rates are chosen teaching inputs.
 
@@ -147,7 +147,7 @@ Create a worksheet with one row per iteration and columns for service name, prio
 
 Now add a second record named `compute`. The original dictionary assignment overwrites the earlier entry in `breakdown`, while `total` still includes both records. The output no longer has the implied property that the breakdown sums to the total. This is a logical bug even though every operation is permitted by the language's type rules.
 
-Decide which contract you want. Reject duplicate service names if each service must appear once, or add each cost into the existing breakdown entry if multiple records are legitimate. Test the chosen behaviour explicitly. Avoid silently changing the contract just to make a test pass; the caller needs to know what duplicate input means.
+Decide which contract you want. Reject duplicate service names if each service must appear once, or add each cost into the existing breakdown entry if multiple records are legitimate. Test the chosen behavior explicitly. Avoid silently changing the contract just to make a test pass; the caller needs to know what duplicate input means.
 
 ## Use precise representations when the domain requires them
 

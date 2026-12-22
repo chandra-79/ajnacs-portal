@@ -26,7 +26,7 @@ An action item that can be tracked and completed has four properties:
 
 **Time-bounded.** A deadline. Not a vague commitment to do it "soon." A sprint or a date.
 
-**Prioritised.** This is where most post-mortem action items die — they are created, assigned, and deprioritized when the next sprint planning happens. The team lead needs to hold the line on post-mortem actions having space in the queue.
+**Prioritized.** This is where most post-mortem action items die — they are created, assigned, and deprioritized when the next sprint planning happens. The team lead needs to hold the line on post-mortem actions having space in the queue.
 
 ## The review mechanism
 
@@ -44,7 +44,7 @@ Blameless identification of system problems plus named ownership of system impro
 
 A useful follow-up describes the mechanism it intends to change. Adding an alert is appropriate only if a responder has an action to take and enough time to take it. A threshold such as 80% connection utilization is an example configuration, not a generally safe paging rule. Inspect saturation duration, queueing, rejection and user impact before selecting a condition. Test the alert against known healthy peaks as well as a failure scenario.
 
-Write three distinct fields: the observed contributing condition, the proposed change and the evidence that will show whether the change worked. For a connection leak, the condition might be connections remaining checked out after a cancelled request. The change could ensure cleanup on cancellation. The test should cancel requests under load and verify that checked-out connections return to the expected range. A ticket saying the patch was merged is weaker evidence than that test.
+Write three distinct fields: the observed contributing condition, the proposed change and the evidence that will show whether the change worked. For a connection leak, the condition might be connections remaining checked out after a canceled request. The change could ensure cleanup on cancellation. The test should cancel requests under load and verify that checked-out connections return to the expected range. A ticket saying the patch was merged is weaker evidence than that test.
 
 ## Follow the action through verification
 

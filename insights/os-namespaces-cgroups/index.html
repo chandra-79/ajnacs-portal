@@ -14,7 +14,7 @@
 <meta property="og:title" content="Linux Namespaces and cgroups: The Foundation of Containers">
 <meta property="og:description" content="How Linux namespaces isolate processes, filesystems, networks, and users — and how cgroups enforce resource limits. The primitives that Docker, Kubernetes…">
 <meta property="og:url" content="https://ajnacs.com/insights/os-namespaces-cgroups/">
-<meta property="og:image" content="https://ajnacs.com/assets/og/articles/os-namespaces-cgroups.png?v=618145d8bda3">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/os-namespaces-cgroups.png?v=5a4684a42714">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Namespaces separate a process’s view of its system, while cgroups govern what CPU time and memory it can consume.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linux Namespaces and cgroups: The Foundation of Containers">
 <meta name="twitter:description" content="How Linux namespaces isolate processes, filesystems, networks, and users — and how cgroups enforce resource limits. The primitives that Docker, Kubernetes…">
-<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/os-namespaces-cgroups.png?v=618145d8bda3">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/os-namespaces-cgroups.png?v=5a4684a42714">
 <meta name="twitter:image:alt" content="Namespaces separate a process’s view of its system, while cgroups govern what CPU time and memory it can consume.">
 
 <link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
@@ -57,7 +57,7 @@ d.setAttribute('data-theme',t);
 
 }catch(e){}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux Namespaces and cgroups: The Foundation of Containers","description":"How Linux namespaces isolate processes, filesystems, networks, and users — and how cgroups enforce resource limits. The primitives that Docker, Kubernetes, and every container runtime are built on.","datePublished":"2026-06-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/os-namespaces-cgroups/","image":"https://ajnacs.com/assets/og/articles/os-namespaces-cgroups.png?v=618145d8bda3","keywords":"Programming, Fundamentals","articleSection":"Software Engineering","wordCount":2238}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux Namespaces and cgroups: The Foundation of Containers","description":"How Linux namespaces isolate processes, filesystems, networks, and users — and how cgroups enforce resource limits. The primitives that Docker, Kubernetes, and every container runtime are built on.","datePublished":"2026-06-02","dateModified":"2026-11-23","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/os-namespaces-cgroups/","image":"https://ajnacs.com/assets/og/articles/os-namespaces-cgroups.png?v=5a4684a42714","keywords":"Programming, Fundamentals","articleSection":"Software Engineering","wordCount":2238}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Software Engineering","item":"https://ajnacs.com/learn/software-engineering/"},{"@type":"ListItem","position":4,"name":"Linux Namespaces and cgroups: The Foundation of Containers"}]}</script>
 </head>
 <body class="article-frame" data-topic="Programming">
@@ -108,7 +108,7 @@ d.setAttribute('data-theme',t);
       </div>
     </header>
 
-    <div class="article-hero" data-topic="Programming"><img data-article-art="os-namespaces-cgroups" src="/assets/covers/os-namespaces-cgroups.svg?v=381e6b4d68a1" width="1280" height="720" alt="Namespaces separate a process’s view of its system, while cgroups govern what CPU time and memory it can consume." decoding="async" fetchpriority="high"></div>
+    <div class="article-hero" data-topic="Programming"><img data-article-art="os-namespaces-cgroups" src="/assets/covers/os-namespaces-cgroups.svg?v=bfb5042f9f65" width="1280" height="720" alt="Namespaces separate a process’s view of its system, while cgroups govern what CPU time and memory it can consume." decoding="async" fetchpriority="high"></div>
 <div class="reader-aside"><nav class="toc" aria-label="On this page">
   <p class="toc-title">On this page</p>
   <ol><li><a href="#what-to-measure">What to measure</a></li><li><a href="#namespaces">Namespaces</a></li><li><a href="#cgroups-v2">cgroups v2</a></li><li><a href="#systemd-and-cgroups">systemd and cgroups</a></li><li><a href="#how-container-runtimes-use-these-primitives">How Container Runtimes Use These Primitives</a></li><li><a href="#seccomp-syscall-filtering">Seccomp — syscall filtering</a></li><li><a href="#container-escape-via-cgroup-and-namespace-abuse">Container Escape via cgroup and Namespace Abuse</a></li><li><a href="#start-by-identifying-the-kernel-view-that-differs">Start by identifying the kernel view that differs</a></li><li><a href="#read-resource-limits-across-the-cgroup-hierarchy">Read resource limits across the cgroup hierarchy</a></li><li><a href="#diagnose-memory-pressure-before-a-kill">Diagnose memory pressure before a kill</a></li><li><a href="#verify-the-policy-the-runtime-actually-applied">Verify the policy the runtime actually applied</a></li><li><a href="#measure-task-headroom-during-deployment-and-recovery">Measure task headroom during deployment and recovery</a></li></ol>
@@ -119,7 +119,7 @@ d.setAttribute('data-theme',t);
     <div class="article-copy">
       <div class="prose">
 <p class="article-opening">Namespaces isolate what a process can see. Control groups account for and constrain how it uses resources.</p>
-<p>Containers are not a Linux feature. There is no <code>container</code> system call. What containers are is a combination of two existing kernel primitives — namespaces and cgroups — wrapped in a user-space runtime. Understanding these primitives explains why containers work, what their security boundaries actually are, and what happens when they fail.</p>
+<p>Containers are not a Linux feature. There is no <code>container</code> system call. What containers are is a combination of two existing kernel primitives (namespaces and cgroups) wrapped in a user-space runtime. Understanding these primitives explains why containers work, what their security boundaries are, and what happens when they fail.</p>
 <h2 id="what-to-measure"><a class="h-anchor" href="#what-to-measure" aria-hidden="true" tabindex="-1">#</a>What to measure</h2>
 <p><strong>Throttling and memory pressure by workload.</strong> If cgroup CPU metrics show 250 throttled periods out of 1,000, throttling occurred in 25% of observed periods. Keep this distinct from the fraction of CPU time lost; inspect throttled duration and request latency under the same traffic.</p>
 <p><em>Illustrative measurement. Any numbers in this example are hypothetical.</em></p>
@@ -367,7 +367,7 @@ ls /proc | wc -l
 
 
 
-      <section class="lane-reading" data-lane-continuation="software-engineering" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#50764b"><h2 id="lane-reading-title" class="h3">Continue in Software Engineering</h2><a class="lane-reading-next" data-lane-next href="/insights/java-legacy-modernization-roadmap/"><strong>Modernizing Legacy Java: A Roadmap from Java 8 to 21+ Without Stopping the Business</strong><span class="lane-reading-reason">Explore another approach in Software Engineering.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/tech-debt-triage/"><strong>Technical Debt Triage: A Framework for Prioritising What to Actually Fix</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li><li><a data-lane-related href="/insights/children-of-the-jvm/"><strong>Children of the JVM: How New Languages Burst Out of Java</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/software-engineering/">All Software Engineering articles</a></section>
+      <section class="lane-reading" data-lane-continuation="software-engineering" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#50764b"><h2 id="lane-reading-title" class="h3">Continue in Software Engineering</h2><a class="lane-reading-next" data-lane-next href="/insights/java-legacy-modernization-roadmap/"><strong>Modernizing Legacy Java: A Roadmap from Java 8 to 21+ Without Stopping the Business</strong><span class="lane-reading-reason">Explore another approach in Software Engineering.</span><span class="lane-reading-meta">10 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/tech-debt-triage/"><strong>Technical Debt Triage: A Framework for Prioritizing What to Actually Fix</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li><li><a data-lane-related href="/insights/children-of-the-jvm/"><strong>Children of the JVM: How New Languages Burst Out of Java</strong><span class="lane-reading-reason">Another perspective on programming.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/software-engineering/">All Software Engineering articles</a></section>
       <footer class="article-foot">
         <div class="row" style="gap:.4rem">
           <a class="chip" href="/topics/programming/">Programming</a><a class="chip" href="/topics/fundamentals/">Fundamentals</a>
@@ -461,7 +461,7 @@ ls /proc | wc -l
           <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
         </a>
         <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
-          Specialised engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
         </p>
         <div class="social" style="margin-top:1.1rem">
           <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>

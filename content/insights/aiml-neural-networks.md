@@ -8,11 +8,11 @@ seriesOrder: 2
 format: article
 ---
 
-Neural networks have produced most of the significant AI results of the last decade: image recognition that surpasses human accuracy, protein structure prediction that eluded biology for fifty years, and language models that can write, reason, and code. Understanding the basic mechanics — why neural networks are capable of learning complex functions — is foundational for any engineer working with modern AI systems.
+Neural networks have produced most of the significant AI results of the last decade: image recognition that surpasses human accuracy, protein structure prediction that eluded biology for fifty years, and language models that can write, reason, and code. Understanding the basic mechanics (why neural networks are capable of learning complex functions) is foundational for any engineer working with modern AI systems.
 
 ## What to measure
 
-**Generalisation gap.** Use disjoint training and validation sets. An accuracy of 96% on training data and 84% on validation data gives a 12-percentage-point gap. Compare both against a simple baseline and inspect class-level errors before changing the network.
+**Generalization gap.** Use disjoint training and validation sets. An accuracy of 96% on training data and 84% on validation data gives a 12-percentage-point gap. Compare both against a simple baseline and inspect class-level errors before changing the network.
 
 *Illustrative measurement. Any numbers in this example are hypothetical.*
 
@@ -40,13 +40,13 @@ A stack composed only of affine layers, each with weights and a bias, still comp
 
 **Sigmoid**: `f(x) = 1 / (1 + e^(-x))`. Squashes output to (0, 1). Used in binary classification output layers.
 
-**Softmax**: normalises a vector of values to probabilities that sum to 1. Used in multi-class classification output layers.
+**Softmax**: normalizes a vector of values to probabilities that sum to 1. Used in multi-class classification output layers.
 
 **GELU** (Gaussian Error Linear Unit): used in transformer models (GPT, BERT). Smoother than ReLU; empirically performs better for language tasks.
 
-## Layers: Organising Neurons into Networks
+## Layers: Organizing Neurons into Networks
 
-Neurons are organised into layers:
+Neurons are organized into layers:
 
 - **Input layer**: one node per input feature (or per pixel for image input)
 - **Hidden layers**: intermediate computation layers — the "deep" in deep learning
@@ -76,7 +76,7 @@ class SimpleNetwork(nn.Module):
 
 ## How Learning Works: Loss, Gradient Descent, Backpropagation
 
-Training adjusts the weights and biases to minimise prediction error. The process:
+Training adjusts the weights and biases to minimize prediction error. The process:
 
 **1. Forward pass**: run the input through the network, get a prediction.
 
@@ -92,7 +92,7 @@ Training adjusts the weights and biases to minimise prediction error. The proces
 new_weight = old_weight - learning_rate × gradient
 ```
 
-**5. Repeat**: for many examples, many times (multiple epochs). The network gradually learns to minimise prediction error.
+**5. Repeat**: for many examples, many times (multiple epochs). The network gradually learns to minimize prediction error.
 
 ## What "Training" Looks Like Operationally
 
@@ -119,13 +119,13 @@ for epoch in range(num_epochs):
     print(f"Epoch {epoch}: loss = {loss.item():.4f}")
 ```
 
-## Why Neural Networks Generalise
+## Why Neural Networks Generalize
 
-The universal approximation theorem shows that a sufficiently large neural network can approximate any continuous function. But approximating the training data is easy — the interesting question is why neural networks often generalise well to new data.
+The universal approximation theorem shows that a sufficiently large neural network can approximate any continuous function. But approximating the training data is easy — the interesting question is why neural networks often generalize well to new data.
 
-The empirical answer: neural networks, when trained correctly with regularisation (dropout, weight decay), tend to learn compressed, generalisable representations of patterns rather than memorising specific examples. The large parameter count is offset by the regularisation pressure and the gradient descent dynamics that favour smooth, generalisable solutions over sharp, overfit ones.
+The empirical answer: neural networks, when trained correctly with regularization (dropout, weight decay), tend to learn compressed, generalizable representations of patterns rather than memorizing specific examples. The large parameter count is offset by the regularization pressure and the gradient descent dynamics that favor smooth, generalizable solutions over sharp, overfit ones.
 
-Understanding this tension — between fitting the training data and generalising to new data — is the central challenge of every supervised learning project. The next lesson applies these foundations to the architecture that produced the current generation of AI systems: the transformer.
+Understanding this tension (between fitting the training data and generalizing to new data) is the central challenge of every supervised learning project. The next lesson applies these foundations to the architecture that produced the current generation of AI systems: the transformer.
 
 ## Follow one training update all the way through
 

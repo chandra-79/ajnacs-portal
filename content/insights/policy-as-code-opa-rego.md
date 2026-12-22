@@ -6,7 +6,7 @@ tags: ["DevSecOps", "Policy-as-Code", "Cloud Architecture", "Governance"]
 format: article
 ---
 
-Open Policy Agent is one of the better things to happen to enterprise infrastructure in the last five years. The ability to express compliance, security, and governance policies as code — versionable, testable, auditable — solves a problem that organizations have historically addressed with spreadsheets and manual review processes.
+Open Policy Agent is one of the better things to happen to enterprise infrastructure in the last five years. The ability to express compliance, security, and governance policies as code (versionable, testable, auditable) solves a problem that organizations have historically addressed with spreadsheets and manual review processes.
 
 What the documentation doesn't cover is the organizational work required to make it stick.
 
@@ -18,15 +18,15 @@ For enterprise cloud infrastructure, this typically means:
 
 **Terraform/IaC validation**: OPA via Conftest evaluating infrastructure changes before they're applied. "No public S3 buckets", "all compute requires CMK encryption", "no security groups open to 0.0.0.0/0" — expressed as tests, run in CI.
 
-**Kubernetes admission control**: OPA/Gatekeeper or Kyverno enforcing pod security standards, resource limit requirements, mandatory label policies, image registry restrictions. Runs at configured admission points; coverage, exemptions and failure policy determine which requests are actually enforced.
+**Kubernetes admission control**: OPA/Gatekeeper or Kyverno enforcing pod security standards, resource limit requirements, mandatory label policies, image registry restrictions. Runs at configured admission points; coverage, exemptions and failure policy determine which requests are enforced.
 
-**CI/CD gate policies**: OPA evaluating pipeline decisions — which environments can receive which deployments, what approval gates are required for production, which artefacts meet compliance requirements.
+**CI/CD gate policies**: OPA evaluating pipeline decisions, which environments can receive which deployments, what approval gates are required for production, which artifacts meet compliance requirements.
 
 ## The Rego Learning Curve Is Real
 
 Rego, OPA's policy language, is not intuitive coming from general-purpose programming languages. It's a purpose-built logic language, and its evaluation model requires a different mental model than imperative code.
 
-The learning curve matters for adoption: if only your security team understands Rego, your policies become a centralised bottleneck. Engineers can't read, audit, or contribute to the policies that govern their work.
+The learning curve matters for adoption: if only your security team understands Rego, your policies become a centralized bottleneck. Engineers can't read, audit, or contribute to the policies that govern their work.
 
 A practical adoption approach is: a small investment in Rego training for senior engineers in each squad — not deep expertise, but enough to read policies, understand why a check is failing, and contribute simple additions. This distributes the cognitive load and builds organizational ownership.
 
@@ -34,7 +34,7 @@ A practical adoption approach is: a small investment in Rego training for senior
 
 Policy-as-code creates a new governance problem: who owns the policies? Who reviews changes? How do you manage policy drift as the architecture evolves?
 
-Organisations that implement OPA without answering these questions end up with:
+Organizations that implement OPA without answering these questions end up with:
 - Policies written for a previous architecture that now flag legitimate work as violations
 - A growing "exception" list that quietly undermines the enforcement model
 - Policy changes that go unreviewed because there's no ownership
@@ -59,9 +59,9 @@ The enforcement model is only as credible as the process for handling legitimate
 
 ## Where This Actually Saves Time
 
-One potential benefit to evaluate is automated evidence generation for the controls actually covered by the policy and its enforcement path.
+One potential benefit to evaluate is automated evidence generation for the controls covered by the policy and its enforcement path.
 
-A CI report can show that a specific input passed a policy version. Evidence about the deployed estate and a review period may also require inventory, runtime assessments and protected history. That changes the economics of compliance work significantly — and makes the annual security review a documentation exercise rather than an engineering emergency.
+A CI report can show that a specific input passed a policy version. Evidence about the deployed estate and a review period may also require inventory, runtime assessments and protected history. That changes the economics of compliance work significantly, and makes the annual security review a documentation exercise rather than an engineering emergency.
 
 That's the argument that gets budget. Build toward it explicitly.
 

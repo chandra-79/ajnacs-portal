@@ -2,7 +2,7 @@
 title: "Cloud Cost Anomaly Detection: Catching Runaway Spend Before It Becomes a Bill"
 description: "Cloud cost overruns that show up in the monthly invoice are already weeks old. Here's how to set up anomaly detection that catches cost spikes in hours, with enough context to diagnose the cause quickly."
 date: 2026-07-06
-tags: ["FinOps", "Cost Optimisation", "Cloud Architecture"]
+tags: ["FinOps", "Cost Optimization", "Cloud Architecture"]
 series: "FinOps from Zero to Production"
 seriesOrder: 4
 format: article
@@ -10,7 +10,7 @@ format: article
 
 One of the most common FinOps conversations goes: "Our cloud bill came in and it's 40% higher than last month. What happened?" By the time the monthly invoice arrives, the overspend is weeks old, the cause may have already been fixed (or may have been running unnoticed for the entire period), and the cost is already incurred.
 
-The alternative is catching anomalies when they happen — not when the invoice arrives.
+The alternative is catching anomalies when they happen, not when the invoice arrives.
 
 ## What to measure
 
@@ -110,7 +110,7 @@ From experience, the most common causes of significant cost anomalies in the ord
 
 ## Separate billing freshness from the event clock
 
-Store at least three timestamps for a detection. The usage timestamp describes when the activity happened. The first-seen export timestamp describes when the relevant row became observable to your pipeline. The alert timestamp describes when a rule made a decision. Record the owner acknowledgement time separately. You can reduce detector runtime and routing latency without changing the cloud provider's metering delay. [AWS Cost Explorer documentation](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-enable.html) describes updates, and its [anomaly detection guide](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) explains available monitor dimensions and impact fields.
+Store at least three timestamps for a detection. The usage timestamp describes when the activity happened. The first-seen export timestamp describes when the relevant row became observable to your pipeline. The alert timestamp describes when a rule made a decision. Record the owner acknowledgment time separately. You can reduce detector runtime and routing latency without changing the cloud provider's metering delay. [AWS Cost Explorer documentation](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-enable.html) describes updates, and its [anomaly detection guide](https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html) explains available monitor dimensions and impact fields.
 
 Treat an incomplete date differently from an inexpensive date. Set a provisional watermark based on observed arrival patterns, or compare windows with comparable age. If a source normally posts a material share of charges on the following day, comparing a just-finished day to a settled day biases the result. Use an infrastructure signal such as sudden node-hours or outbound traffic to warn early while cost data matures. Label an early warning as estimated and reconcile it to actual cost later.
 
@@ -120,7 +120,7 @@ Define the scope and cost field before tuning a threshold. A team that operates 
 
 For an illustrative weekday batch, the four comparable past days cost $480, $510, $490, and $520. Their mean is $500. A settled day at $690 is $190 above baseline, or 38%. An example alert rule requiring at least $150 and 25% deviation would fire. If the batch also completed 38% more accepted jobs, compare cost per accepted job before deciding which team should respond. If accepted volume did not change but retries doubled, the same spend number points closer to an efficiency issue. Do not classify the incident from percentage alone.
 
-Backtest by freezing what the detector would actually have seen at each decision time. Label test events as deliberate increases, corrected billing releases, known anomalies, or unresolved. Count actionable alerts and missed known events. Inspect lead time separately for anomalies with early operational indicators and costs that only become visible when the export arrives. Recalculate the result using a second comparison window to see whether the finding depends on one chosen baseline.
+Backtest by freezing what the detector would have seen at each decision time. Label test events as deliberate increases, corrected billing releases, known anomalies, or unresolved. Count actionable alerts and missed known events. Inspect lead time separately for anomalies with early operational indicators and costs that only become visible when the export arrives. Recalculate the result using a second comparison window to see whether the finding depends on one chosen baseline.
 
 ## Correct a common analytic-query mistake
 

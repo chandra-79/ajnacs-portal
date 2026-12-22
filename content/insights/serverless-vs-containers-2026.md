@@ -32,7 +32,7 @@ Further reading: [AWS Lambda pricing and billing dimensions](https://aws.amazon.
 
 **State and local storage.** Serverless functions are stateless by design. If your workload involves significant local I/O, in-memory caching, or long-lived connections (WebSockets, persistent database connections), containers handle it naturally. Serverless requires architectural workarounds.
 
-**Debugging and observability.** Distributed tracing across Lambda invocations is harder than it sounds. Container-based services are generally easier to observe, reproduce locally, and debug — especially for complex multi-service interactions.
+**Debugging and observability.** Distributed tracing across Lambda invocations is harder than it sounds. Container-based services are generally easier to observe, reproduce locally, and debug, especially for complex multi-service interactions.
 
 **Specific runtime requirements.** If you need a particular OS configuration, specific native libraries, custom runtimes, or GPU access — containers give you control that serverless doesn't.
 
@@ -44,7 +44,7 @@ Further reading: [AWS Lambda pricing and billing dimensions](https://aws.amazon.
 
 **Event-driven integrations.** Triggering logic from S3 uploads, SNS messages, DynamoDB streams, API Gateway requests — Lambda's event source integrations are mature and simple. Wiring up the same event-response pattern with containers requires more infrastructure plumbing.
 
-**Experimentation speed.** Getting a Lambda function running is fast. Getting a containerised service running in a Kubernetes cluster — with load balancer, ingress, service discovery, etc. — takes longer. For rapid prototyping and MVPs, serverless removes friction.
+**Experimentation speed.** Getting a Lambda function running is fast. Getting a containerized service running in a Kubernetes cluster — with load balancer, ingress, service discovery, etc. — takes longer. For rapid prototyping and MVPs, serverless removes friction.
 
 **Intermittent workloads.** Request-based billing can reduce idle compute charges for a nightly job or a webhook handler. Compare with a container platform that can scale to zero, and include cold starts, duration, storage, and networking. Explicitly cost any capacity kept warm to meet a latency target.
 
@@ -52,9 +52,9 @@ Further reading: [AWS Lambda pricing and billing dimensions](https://aws.amazon.
 
 Cold starts are the most common objection to serverless, and they're real but often overstated.
 
-A Lambda cold start includes initialising a new execution environment before processing the first request. Record initialisation time and end-to-end latency separately during idle recovery and burst scale-out. Runtime, dependency loading, initialization work, and platform configuration all affect the observed distribution.
+A Lambda cold start includes initializing a new execution environment before processing the first request. Record initialization time and end-to-end latency separately during idle recovery and burst scale-out. Runtime, dependency loading, initialization work, and platform configuration all affect the observed distribution.
 
-Compare provisioned concurrency and SnapStart where the function and runtime support them. Review billing, concurrency limits, and startup behavior for the selected configuration. Reducing application initialisation work can also improve latency and simplify deployment.
+Compare provisioned concurrency and SnapStart where the function and runtime support them. Review billing, concurrency limits, and startup behavior for the selected configuration. Reducing application initialization work can also improve latency and simplify deployment.
 
 If your workload has a strict p99 target, check how often cold requests occur and whether they breach it. Warm container capacity can absorb a burst within available headroom. New replicas still need time to become ready.
 

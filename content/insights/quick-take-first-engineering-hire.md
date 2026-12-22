@@ -14,7 +14,7 @@ The first engineer is not just a resource. They are a template. The way they wri
 
 First principles in culture are persistent. A team of five engineers has an established culture by the time the sixth joins. A team of twenty has a culture that is genuinely hard to change without significant leadership intention.
 
-The culture that a first engineering hire establishes — around quality, around ownership, around how disagreements are handled, around what level of production incidents is acceptable — propagates through every subsequent hire. The first engineer teaches the second. The second and third together establish the norms that the fourth, fifth, and sixth join.
+The culture that a first engineering hire establishes (around quality, around ownership, around how disagreements are handled, around what level of production incidents is acceptable) propagates through every subsequent hire. The first engineer teaches the second. The second and third together establish the norms that the fourth, fifth, and sixth join.
 
 This is why founding teams that compromise on the first engineering hire often spend years correcting for it.
 

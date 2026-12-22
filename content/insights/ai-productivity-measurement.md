@@ -1,10 +1,10 @@
 ---
 title: "Measure AI productivity across the whole change lifecycle"
-description: "The productivity claims for AI coding tools are plausible but routinely measured at the wrong scope."
+description: "Claims about AI coding tools are often measured at the wrong scope. Follow the whole change, from request to verified release."
 date: 2028-12-18
 tags: ["AI & MLOps", "Enterprise AI", "Engineering Leadership"]
 format: article
-derived: true
+derived: false
 ---
 
 A productivity claim needs a defined unit of work, a comparison, and a boundary around the effort being counted. An assistant can shorten implementation while increasing review, or improve exploration without changing deployment time. Those outcomes are compatible. The measurement problem is to identify which outcome matters for the team's decision.

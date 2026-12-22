@@ -6,7 +6,7 @@ tags: ["Cloud Architecture", "Architecture"]
 format: article
 ---
 
-Microsoft's Well-Architected Framework (WAF) is organized around five pillars: reliability, security, cost optimization, operational excellence, and performance efficiency. Every major cloud provider has a similar framework (AWS has the Well-Architected Framework, GCP has the Architecture Framework). The pillars are similar across all three — which reflects that the underlying engineering trade-offs are universal.
+Microsoft's Well-Architected Framework (WAF) is organized around five pillars: reliability, security, cost optimization, operational excellence, and performance efficiency. Every major cloud provider has a similar framework (AWS has the Well-Architected Framework, GCP has the Architecture Framework). The pillars are similar across all three, which reflects that the underlying engineering trade-offs are universal.
 
 What varies is the implementation: Azure's specific services, defaults, and constraints. This article focuses on what each pillar means when building on Azure specifically.
 
@@ -24,7 +24,7 @@ The Azure definition of reliability covers fault tolerance, recovery, and the ca
 
 **Availability Zones**: In supporting Azure regions, availability zones physically separate groups of datacenters. Check the relevant service and tier for zonal and zone-redundant options in the selected region. Zone-redundant configurations (placing resources across at least two zones) protect against single-datacenter failure. For production workloads, zone-redundancy on compute (VMSS with zone spreading), storage (ZRS storage accounts), and databases (zone-redundant SQL Managed Instance, zone-redundant Azure Cache for Redis) is the baseline.
 
-**Service-level targets drive architecture choices**: before choosing a reliability configuration, be explicit about the target availability. 99.9% availability tolerates roughly 9 hours of downtime per year. 99.99% tolerates 53 minutes. The architecture choices — and the cost premium — scale significantly between these targets. A workload's availability target informs redundancy choices alongside outage scenarios and recovery behavior. A particular percentage does not prescribe active-active deployment. Price the options that meet the workload's tested objectives.
+**Service-level targets drive architecture choices**: before choosing a reliability configuration, be explicit about the target availability. 99.9% availability tolerates roughly 9 hours of downtime per year. 99.99% tolerates 53 minutes. The architecture choices, and the cost premium, scale significantly between these targets. A workload's availability target informs redundancy choices alongside outage scenarios and recovery behavior. A particular percentage does not prescribe active-active deployment. Price the options that meet the workload's tested objectives.
 
 **Recovery targets need to be tested**: Recovery Time Objective (RTO) and Recovery Point Objective (RPO) are design parameters, not measurements. The actual recovery time under realistic failure conditions is only known after testing. Azure Chaos Studio provides controlled fault injection for testing recovery paths without production incidents.
 
@@ -36,7 +36,7 @@ The WAF security pillar covers identity, data protection, network security, and 
 
 **Key and secret management**: Azure Key Vault for certificates, connection strings, API keys, and application secrets. Applications reference vault references rather than storing credentials in configuration files or environment variables. Key rotation is automated where services support it.
 
-**Network segmentation**: Virtual Network service endpoints and Private Endpoints to keep traffic from Azure services (Storage, SQL, Service Bus) off the public internet. Network Security Groups (NSGs) with explicit allow rules — default deny, explicit allow — rather than permissive defaults.
+**Network segmentation**: Virtual Network service endpoints and Private Endpoints to keep traffic from Azure services (Storage, SQL, Service Bus) off the public internet. Network Security Groups (NSGs) with explicit allow rules (default deny, explicit allow) rather than permissive defaults.
 
 **Defender for Cloud**: Microsoft Defender for Cloud provides continuous security posture assessment with specific recommendations tied to the Azure Secure Score. Treating Secure Score as a tracked metric creates accountability for remediation.
 
@@ -50,7 +50,7 @@ The WAF security pillar covers identity, data protection, network security, and 
 
 ## Operational Excellence
 
-**Infrastructure as Code**: Azure Resource Manager templates, Bicep, or Terraform for all infrastructure provisioning. The anti-pattern of ClickOps — building through the portal — produces environments that are undocumented, hard to reproduce, and resistant to change management. Code review, version history, and automated deployment apply to infrastructure as much as application code.
+**Infrastructure as Code**: Azure Resource Manager templates, Bicep, or Terraform for all infrastructure provisioning. The anti-pattern of ClickOps (building through the portal) produces environments that are undocumented, hard to reproduce, and resistant to change management. Code review, version history, and automated deployment apply to infrastructure as much as application code.
 
 **Azure Monitor and Log Analytics**: centralized logging via Log Analytics workspaces with diagnostic settings on all resources. Application Insights for distributed tracing across microservices. Alert rules on key metrics with routing to appropriate on-call channels. Workbooks for operational dashboards.
 
@@ -104,4 +104,4 @@ For each change, specify the hypothesis, owner, test, rollback trigger and revis
 
 Run an end-to-end rehearsal on representative traffic, then inject a controlled interruption at the affected dependency in the test environment. Check customer success, timeouts, failover permissions, diagnostic visibility and whether rollback is safe. A reaching target percentage is meaningful only with the observed load, error budget window and failure scenarios attached. A pass on one dependency does not validate every unexpected combination. Include unsuccessful exercises and unresolved limitations in the decision record.
 
-Keep a small findings log with expected impact, observed result, owner and verified date. For a cross-pillar decision, such as geographic duplication, evaluate the tested recovery benefit against the cost of separate compute, replication and maintenance alongside workload constraints. Assign practical checks to the owning team and schedule another review after a major topology, identity or provider service change. This turns the review into an operating record for the engineers who will actually run the service. [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)
+Keep a small findings log with expected impact, observed result, owner and verified date. For a cross-pillar decision, such as geographic duplication, evaluate the tested recovery benefit against the cost of separate compute, replication and maintenance alongside workload constraints. Assign practical checks to the owning team and schedule another review after a major topology, identity or provider service change. This turns the review into an operating record for the engineers who will run the service. [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/)

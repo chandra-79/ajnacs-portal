@@ -8,7 +8,7 @@ format: article
 
 There is a particular temptation in technical teaching: the learner is stuck, the answer is visible, and the keyboard is within reach. A few quick actions could restore momentum. The instructor takes over, fixes the problem, explains what happened, and hands the keyboard back.
 
-Sometimes that is the right intervention. A dangerous action may need to be stopped. A broken environment may have nothing useful to teach in the moment. But when taking over becomes the ordinary response to difficulty, learners can complete many exercises while practising very little of the judgment the exercises were meant to develop.
+Sometimes that is the right intervention. A dangerous action may need to be stopped. A broken environment may have nothing useful to teach in the moment. But when taking over becomes the ordinary response to difficulty, learners can complete many exercises while practicing very little of the judgment the exercises were meant to develop.
 
 The question is not whether to help. It is what kind of help leaves the learner able to do more next time. Good assistance can reduce unnecessary frustration while preserving the prediction, choice, and interpretation that belong to the learner.
 
@@ -16,7 +16,7 @@ The question is not whether to help. It is what kind of help leaves the learner 
 
 “I don't understand” can describe several different problems. The learner may not know the goal, may lack a prerequisite, may be unable to interpret an error, or may understand the concept but struggle with the tool. These situations need different responses.
 
-Ask the learner to describe what they expected and what happened instead. This gives the teacher a view of the current model. It also gives the learner a way to organise the difficulty without having to diagnose it perfectly.
+Ask the learner to describe what they expected and what happened instead. This gives the teacher a view of the current model. It also gives the learner a way to organize the difficulty without having to diagnose it perfectly.
 
 Imagine a fictional exercise in which a web page fails to update. The learner believes changing a source file should immediately change the browser. The relevant issue might be an unsaved file, a stopped development server, or a build process that is not being rerun. A lecture on browser rendering would not necessarily address the missing step.
 
@@ -34,13 +34,13 @@ After a demonstration, return participation quickly. Ask the learner to predict 
 
 ## Separate successful execution from understanding
 
-A learner may reproduce a sequence without understanding why it works. That is not a moral failure; copying an example can be a legitimate beginning. The teacher's task is to recognise the difference between an introduction and independent use.
+A learner may reproduce a sequence without understanding why it works. That is not a moral failure; copying an example can be a legitimate beginning. The teacher's task is to recognize the difference between an introduction and independent use.
 
 Change one condition in the exercise. Ask what should happen if an input is empty, a dependency is unavailable, or a configuration value changes. The point is not to spring a trick. It is to see whether the learner can connect the procedure to its purpose.
 
 [Cornell's guidance on retrieval practice](https://lsc.cornell.edu/how-to-study/studying-for-and-taking-exams/effective-study-strategies/) describes recalling material without looking at it as a way to reveal gaps in understanding. A technical session can use a modest version: close the example and ask the learner to explain the sequence in their own words, then check and correct it together.
 
-Keep the exercise's scope visible. Being able to explain one example does not establish mastery of the entire subject. It provides evidence about a particular connection and helps decide what to practise next.
+Keep the exercise's scope visible. Being able to explain one example does not establish mastery of the entire subject. It provides evidence about a particular connection and helps decide what to practice next.
 
 ## Let mistakes stay ordinary
 
@@ -48,9 +48,9 @@ If every mistake triggers a long correction, learners may become careful about r
 
 Respond to an error by locating it. Was the prediction wrong, the command mistyped, the assumption unsupported, or the result misread? These distinctions give the learner something to repair. “You need to pay more attention” usually gives them much less.
 
-Also make successful recovery visible. A learner who notices an error, identifies its consequence, and corrects it has practised a valuable skill. The goal is not a flawless transcript. It is an increasingly reliable way to work through uncertainty.
+Also make successful recovery visible. A learner who notices an error, identifies its consequence, and corrects it has practiced a valuable skill. The goal is not a flawless transcript. It is an increasingly reliable way to work through uncertainty.
 
-This does not mean accepting unsafe behaviour without boundaries. In a production system, a classroom account, or a shared dataset, the teacher must establish which actions are permitted and how to stop. A safe practice environment makes it possible to explore without confusing exploration with authority to affect others.
+This does not mean accepting unsafe behavior without boundaries. In a production system, a classroom account, or a shared dataset, the teacher must establish which actions are permitted and how to stop. A safe practice environment makes it possible to explore without confusing exploration with authority to affect others.
 
 ## Plan the hand-back
 

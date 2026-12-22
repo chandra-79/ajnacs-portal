@@ -5,9 +5,9 @@
 @value IPv6 with 1,500 MTU | 1440
 @value IPv4 with 1,450 MTU | 1410
 @match mtu | packet | ethernet | tunnel | encapsulation | tcp | overlay
-@source RFC 894 · Transmission of IP datagrams over Ethernet | https://www.rfc-editor.org/rfc/rfc894
-@source RFC 9293 · Transmission Control Protocol | https://www.rfc-editor.org/rfc/rfc9293
-@source RFC 8200 · Internet Protocol Version 6 | https://www.rfc-editor.org/rfc/rfc8200
+@source RFC 894 · Transmission of IP datagrams over Ethernet | https://www.rfc-editor.org/rfc/rfc894.html
+@source RFC 9293 · Transmission Control Protocol | https://www.rfc-editor.org/rfc/rfc9293.html
+@source RFC 8200 · Internet Protocol Version 6 | https://www.rfc-editor.org/rfc/rfc8200.html
 
 ## Budget from the network layer
 

@@ -18,7 +18,7 @@ The right question is not "should we use events?" but "where do events help more
 
 **Fan-out to multiple consumers**: one event consumed by many independent systems. Adding a new consumer (a new analytics pipeline, a new notification channel) requires no change to the producer. Compare this to adding another synchronous call to the producer's code path — each new consumer adds latency and failure risk to the producer.
 
-**Audit trail and replayability**: a deliberately retained event log can preserve the events actually captured, subject to retention, durability and schema policies. If you need to rebuild a consumer's state (a new analytics system, a consumer that was down for maintenance), you replay events from the beginning. Synchronous systems typically do not have this capability without explicit audit logging.
+**Audit trail and replayability**: a deliberately retained event log can preserve the events captured, subject to retention, durability and schema policies. If you need to rebuild a consumer's state (a new analytics system, a consumer that was down for maintenance), you replay events from the beginning. Synchronous systems typically do not have this capability without explicit audit logging.
 
 **Handling workload spikes**: a message queue buffers traffic spikes. If your order service receives 10x normal traffic, the queue absorbs the surge and consumers process at their capacity. In a synchronous model, the spike hits every downstream service simultaneously.
 
@@ -26,7 +26,7 @@ The right question is not "should we use events?" but "where do events help more
 
 **Eventual consistency is harder to reason about than immediate consistency**: a successful local transaction gives guarantees within its transaction boundary; synchronous calls across services do not automatically create one global transaction. In an event-driven system, consumers may lag — the order is confirmed, but inventory is not yet decremented, and the notification is not yet sent. Code that assumes consistency across services is a common source of bugs.
 
-**Delivery and business effects have different boundaries**: broker behaviour depends on acknowledgements, persistence, retention and failure configuration. At-least-once processing permits redelivery, while some systems offer transactions within a defined boundary. Neither label alone proves an external payment or shipment happens once. Design duplicate handling, effect coordination and recovery explicitly; an unprotected repeated handler can repeat a business effect.
+**Delivery and business effects have different boundaries**: broker behavior depends on acknowledgments, persistence, retention and failure configuration. At-least-once processing permits redelivery, while some systems offer transactions within a defined boundary. Neither label alone proves an external payment or shipment happens once. Design duplicate handling, effect coordination and recovery explicitly; an unprotected repeated handler can repeat a business effect.
 
 **Debugging across event chains is significantly harder**: a synchronous call stack shows you what called what, in what order, with what arguments. An event chain has no call stack. When a downstream failure traces back to an upstream event with unexpected content, correlating the events, understanding the sequence, and finding the root cause requires good tooling and trace IDs threaded through every message.
 
@@ -69,7 +69,7 @@ If none of these apply, a direct API call is probably the right choice.
 
 An order-accepted event and an order-confirmed event can imply different business commitments. If stock must be reserved before confirmation, emitting an event does not remove that obligation. The user-visible state may need to remain pending until the reservation succeeds. Choose event names and API responses that communicate the actual state rather than making eventual work sound complete.
 
-For each workflow, identify the invariant, the owner of authoritative state, and the point at which a durable commitment is made. An event consumer may maintain a useful projection without becoming the authority for the underlying fact. A cached shipping address in analytics should not silently override the address accepted by fulfilment.
+For each workflow, identify the invariant, the owner of authoritative state, and the point at which a durable commitment is made. An event consumer may maintain a useful projection without becoming the authority for the underlying fact. A cached shipping address in analytics should not silently override the address accepted by fulfillment.
 
 The producer and consumer remain coupled through meaning even when they no longer call each other synchronously. Units, identifiers, timestamps, deletion rules, and enum values are part of the contract. A schema checker can detect some structural incompatibilities, but it cannot prove that a renamed business concept still means the same thing.
 
@@ -79,7 +79,7 @@ Consider a fictional stream receiving 120 events per second while consumers proc
 
 The chart shows backlog at the start, after the five-minute burst, and after the 150-second drain: 0, 6,000, and 0 events. This is a deterministic teaching model. Real processing times, partition skew, failures, batching, and quotas create variation. Queue storage and message retention must cover the intended recovery interval as well as the burst.
 
-Message count alone does not reveal user impact. Track oldest unprocessed age and the business deadline. Six thousand small analytics events may be acceptable; six thousand time-sensitive fulfilment operations may not. Define what happens when the deadline cannot be met: reject new work, degrade a feature, alert an owner, or move an order into an explicit exception state.
+Message count alone does not reveal user impact. Track oldest unprocessed age and the business deadline. Six thousand small analytics events may be acceptable; six thousand time-sensitive fulfillment operations may not. Define what happens when the deadline cannot be met: reject new work, degrade a feature, alert an owner, or move an order into an explicit exception state.
 
 ## Make duplicate handling transactional where it matters
 
@@ -87,7 +87,7 @@ A consumer can crash after applying an effect but before acknowledging the messa
 
 External effects require a different protocol. A payment provider or email service may support an idempotency key, but the caller must understand its scope and retention. If the key expires before a delayed replay, the same message can create a new effect. Keep event identity, consumer identity, and business-operation identity distinct where their lifetimes differ.
 
-The outbox pattern records the intent to publish alongside the local business transaction. It does not make the database commit and broker acknowledgement one atomic operation. The relay can publish successfully and crash before marking the row sent, producing a duplicate. Consumers still need the declared duplicate strategy, and operators need a way to detect a stalled relay.
+The outbox pattern records the intent to publish alongside the local business transaction. It does not make the database commit and broker acknowledgment one atomic operation. The relay can publish successfully and crash before marking the row sent, producing a duplicate. Consumers still need the declared duplicate strategy, and operators need a way to detect a stalled relay.
 
 ## Rehearse poison messages and ordering gaps
 

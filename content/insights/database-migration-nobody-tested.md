@@ -13,7 +13,7 @@ The specific failure mode that repeats: an ALTER TABLE statement that acquired a
 
 In this scenario, the rollback procedure has been written but not rehearsed, and a syntax error prevents it from running.
 
-Structural practices that prevent this: test migration performance on a production-scale data clone before release, not a scaled-down version. Measure lock acquisition and duration in the test environment. Validate rollback procedures by running them — not by reading them. For large table modifications, prefer online schema change tools (pt-online-schema-change, gh-ost) that avoid full table locks entirely.
+Structural practices that prevent this: test migration performance on a production-scale data clone before release, not a scaled-down version. Measure lock acquisition and duration in the test environment. Validate rollback procedures by running them, not by reading them. For large table modifications, prefer online schema change tools (pt-online-schema-change, gh-ost) that avoid full table locks entirely.
 
 The organizational practice that matters as much: create a channel for the engineer who knows a migration is risky to make that concern loud enough to delay a release. Most migration disasters had a person who had doubts and said nothing because the release was scheduled.
 

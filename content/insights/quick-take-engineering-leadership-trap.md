@@ -26,13 +26,13 @@ The manager who was micromanaged often either micromanages their own team (repli
 
 **Avoiding the difficult conversation.** A manager who was given indirect feedback (or no feedback) until a formal review replicates this by avoiding the real-time directness that allows people to course-correct while it still matters.
 
-**Solving problems rather than developing the person.** A manager who was never coached — just directed — directs rather than coaches. Problems get fixed faster in the short term. Engineers do not develop the judgment to fix them independently.
+**Solving problems rather than developing the person.** A manager who was never coached (just directed) directs rather than coaches. Problems get fixed faster in the short term. Engineers do not develop the judgment to fix them independently.
 
 ## Breaking the template
 
 Breaking the inherited template requires examining it explicitly. What was useful in how you were managed? What cost you? What patterns are you replicating unconsciously?
 
-A useful management practice is to answer those questions with concrete examples. Not perfectly — nobody manages perfectly — but with enough self-awareness to interrupt the patterns they did not choose.
+A useful management practice is to answer those questions with concrete examples. Not perfectly (nobody manages perfectly), but with enough self-awareness to interrupt the patterns they did not choose.
 
 ## Turn a management belief into a testable agreement
 

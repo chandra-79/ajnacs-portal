@@ -6,7 +6,7 @@ tags: ["DevSecOps", "Architecture"]
 format: article
 ---
 
-The SolarWinds and Log4Shell incidents changed how the industry thinks about software supply chain risk. Both showed the same vulnerability: organizations had extensive perimeter controls and almost no visibility into what software they were actually running and whether it contained known vulnerabilities.
+The SolarWinds and Log4Shell incidents changed how the industry thinks about software supply chain risk. Both showed the same vulnerability: organizations had extensive perimeter controls and almost no visibility into what software they were running and whether it contained known vulnerabilities.
 
 Software Bill of Materials (SBOM) and supply chain security practices exist to address this. The challenge is that the tooling is maturing, the standards are still evolving, and the gap between "we generate an SBOM" and "we have meaningful supply chain security" is significant.
 
@@ -18,11 +18,11 @@ Software Bill of Materials (SBOM) and supply chain security practices exist to a
 
 ## What an SBOM actually is
 
-A Software Bill of Materials is a formal, machine-readable list of the components in a piece of software — libraries, frameworks, and their transitive dependencies — with version information and license data. Think of it as the ingredient list for software.
+A Software Bill of Materials is a formal, machine-readable list of the components in a piece of software (libraries, frameworks, and their transitive dependencies) with version information and license data. Think of it as the ingredient list for software.
 
 SBOM formats:
 - **SPDX** (Software Package Data Exchange) — Linux Foundation standard, widely supported
-- **CycloneDX** — OWASP standard, focused on security use cases, strong tooling ecosystem
+- **CycloneDX**: OWASP standard, focused on security use cases, strong tooling ecosystem
 
 Most software today ships without a published SBOM. The US Executive Order on Cybersecurity (May 2021) created requirements for software sold to the US federal government; this has accelerated adoption in commercial software as well.
 
@@ -111,7 +111,7 @@ The supply chain security posture that matters: knowing what you're running, kno
 
 ## Bind inventory to the artifact you deploy
 
-Generate evidence for the artifact that actually leaves the release pipeline. A manifest describes intended dependencies. An inventory derived from the packaged artifact can observe libraries copied from another build stage and packages inherited from the base image. Those approaches answer different questions. If a build creates different outputs for different architectures, keep the applicable inventory and digest for each output. Preserve the link from the promoted artifact to the inventory, provenance statement, builder identity, and source revision. A registry tag is convenient for people, but a tag and a version string are insufficient to prove that the deployed bytes match the scanned artifact.
+Generate evidence for the artifact that leaves the release pipeline. A manifest describes intended dependencies. An inventory derived from the packaged artifact can observe libraries copied from another build stage and packages inherited from the base image. Those approaches answer different questions. If a build creates different outputs for different architectures, keep the applicable inventory and digest for each output. Preserve the link from the promoted artifact to the inventory, provenance statement, builder identity, and source revision. A registry tag is convenient for people, but a tag and a version string are insufficient to prove that the deployed bytes match the scanned artifact.
 
 Design verification to succeed outside the original CI job. Given just the deployed digest, an authorized responder should be able to identify the source revision and retrieve the applicable inventory. Try this with an older supported release. Verify that evidence remains accessible after a retention period or registry cleanup. If retained artifacts lose their evidence records, the team can be unable to investigate a newly published advisory even though the old release is still in use.
 
@@ -119,7 +119,7 @@ Design verification to succeed outside the original CI job. Given just the deplo
 
 An inventory that lists a dependency without a version or usable identifier creates extra work during response. Inspect a small set of artifacts for component identity, version, dependency relationships, the tool that generated the data, and known gaps. Distinguish a missing component from an incomplete version identifier. A dependency listed under one naming convention may be known under another in an advisory database. Preserve the raw inventory and the matching technique used by the assessment. The [CISA guidance on software component transparency](https://www.cisa.gov/sites/default/files/2024-10/SBOM%20Framing%20Software%20Component%20Transparency%202024.pdf) describes common baseline attributes and how they can map across formats.
 
-Suppose a fictional fleet runs 80 distinct digests. Evidence exists for 78, but six of those inventories cannot be authenticated or associated with the artifact digest. Verified digest coverage is 72 divided by 80, or 90%. If two unverifiable digests represent most running replicas, an inventory count by distinct digest understates the operational exposure. Record both views, together with owners for the gaps. Deduplicate artifact-level response work, then track deployment-level replacement work separately so that teams know where a new release actually needs to reach.
+Suppose a fictional fleet runs 80 distinct digests. Evidence exists for 78, but six of those inventories cannot be authenticated or associated with the artifact digest. Verified digest coverage is 72 divided by 80, or 90%. If two unverifiable digests represent most running replicas, an inventory count by distinct digest understates the operational exposure. Record both views, together with owners for the gaps. Deduplicate artifact-level response work, then track deployment-level replacement work separately so that teams know where a new release needs to reach.
 
 ## Distinguish signature verification from provenance evaluation
 
