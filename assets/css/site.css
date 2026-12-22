@@ -226,7 +226,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
   border-bottom:1px solid transparent;
   transition:border-color .25s var(--ease),background .25s var(--ease);
 }
-.site-header.is-stuck{border-bottom-color:var(--line);box-shadow:var(--shadow-1)}
+.site-header.is-stuck{background:color-mix(in srgb,var(--paper) 95%,transparent);border-bottom-color:var(--line);box-shadow:var(--shadow-1)}
 .header-inner{display:flex;align-items:center}
 .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--text);line-height:1}
 .brand svg{width:56px;height:56px;flex:none;display:block}
@@ -260,7 +260,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
 .nav a[aria-current]{color:var(--accent-ink);background:var(--accent-soft)}
 /* The nav CTA is a .btn, and .nav a (0-1-1) beats .btn-sm (0-1-0) on both
    colour and size — so the CTA has to restate both here. */
-.nav a.btn{color:var(--fg);background:var(--bg);font-size:.84rem;padding:0 1.1rem;height:40px}
+.nav a.btn{margin-left:.4rem;color:var(--fg);background:var(--bg);font-size:.84rem;padding:0 1.1rem;height:40px}
 .nav a.btn:hover{color:var(--fg);background:var(--accent-ink)}
 .nav a:not(.btn){display:inline-flex;align-items:center;height:40px}
 .nav-actions{display:flex;align-items:center;gap:.45rem;margin-left:.55rem}
@@ -271,6 +271,8 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
 }
 .icon-btn:hover{background:var(--paper-2);color:var(--text);border-color:var(--accent)}
 .nav-toggle{display:none}
+.nav-toggle .when-open,.nav-toggle[aria-expanded="true"] .when-closed{display:none}
+.nav-toggle[aria-expanded="true"] .when-open{display:inline}
 
 @media (max-width:79.99rem){
   .nav-actions{margin-left:auto}
@@ -283,6 +285,8 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
   }
   .nav.open{transform:none;opacity:1;visibility:visible}
   .nav a{padding:.8rem .6rem;font-size:1rem}
+  .nav a:not(.btn){height:44px}
+  .nav a.btn{margin:.6rem 0 0;height:46px;font-size:.95rem}
 }
 
 /* ---------- cards ---------- */
@@ -796,6 +800,12 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
 .reader-tools .icon-btn{
   background:var(--paper);box-shadow:var(--shadow-2);width:42px;height:42px;
 }
+/* On narrow screens the buttons sit over the text, so they step aside while the reader moves down. */
+@media (max-width:75rem){
+  .reader-tools{transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s}
+  .reader-tools.is-away:not(:focus-within){opacity:0;visibility:hidden;transform:translateY(12px)}
+}
+@media (prefers-reduced-motion:reduce){.reader-tools{transition:none}}
 .reader-panel{
   /* Sits above the two tool buttons rather than on top of them, so the
      control that opened it stays visible and clickable. */
@@ -840,7 +850,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
   position:fixed;left:0;right:0;bottom:0;z-index:88;
   display:flex;align-items:center;gap:1rem;
   padding:.55rem var(--gutter);padding-bottom:calc(.55rem + env(safe-area-inset-bottom,0px));
-  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  background:color-mix(in srgb,var(--paper) 96%,transparent);
   border-top:1px solid var(--line);backdrop-filter:blur(12px);
   transform:translateY(105%);visibility:hidden;pointer-events:none;transition:transform .22s var(--ease);
 }
@@ -1035,7 +1045,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
 /* ---- the header floats rather than merging with the hero ---- */
 [data-theme="dark"] .site-header{background:color-mix(in srgb,var(--page) 76%,transparent)}
 [data-theme="dark"] .site-header.is-stuck{
-  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  background:color-mix(in srgb,var(--paper) 95%,transparent);
   border-bottom-color:rgba(255,255,255,.09);
 }
 
@@ -1292,6 +1302,8 @@ a.chip:hover{text-decoration:underline}
 /* Reader actions are available on every article format. */
 .copy-control{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
 .article-meta .copy-control{margin-left:auto}
+/* Items wrap on phones, where a separator would be left hanging at a line end. */
+@media (max-width:40rem){.article-meta{column-gap:1rem}.article-meta .dot{display:none}}
 .article-head > .copy-control{margin-top:1rem}
 .copy-fallback{display:grid;gap:.35rem;flex-basis:100%;min-width:0;max-width:40rem;font-size:.875rem}
 .copy-fallback input{width:100%;min-width:0;padding:.6rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--text);font:inherit}
