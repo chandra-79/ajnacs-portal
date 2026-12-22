@@ -1,7 +1,7 @@
 ---
 title: "NoOps: The Future of IT Operations, or Just Somebody Else's Pager?"
 description: "Serverless and automation remove real toil. They don't remove operations. What a cloud provider takes over, what stays yours, and an uptime sum worth doing."
-date: 2025-03-07
+date: 2027-01-05
 tags: ["Platform Engineering", "Reliability", "Cloud Architecture"]
 format: article
 ---

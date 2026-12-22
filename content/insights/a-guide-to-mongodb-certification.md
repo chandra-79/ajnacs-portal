@@ -1,7 +1,7 @@
 ---
 title: "A Guide to MongoDB Certification: Pick One of Four Doors, Then Break Something"
 description: "Developer, DBA, Atlas Administrator or Data Modeler: what each MongoDB exam covers, how long you get per question, the 50% discount, and a four-week study plan."
-date: 2026-01-09
+date: 2026-12-28
 tags: ["Data Engineering", "MongoDB", "Certifications", "Career"]
 format: article
 ---

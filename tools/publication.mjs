@@ -24,6 +24,12 @@ export function isPublicationDay(date) {
   return validDate(date) && PUBLICATION_DAYS.includes(new Date(date + 'T00:00:00Z').getUTCDay());
 }
 
+// A pinned article keeps its chosen date, on any weekday, and leaves the
+// Monday/Wednesday/Friday queue slots alone.
+export function isPinned(record) {
+  return record.pinned === true && validDate(record.date);
+}
+
 export function isTimeBoundHeadline(record,today=publicationDate()) {
   const year=Number(today.slice(0,4));
   return record.timeSensitive===true || [...String(record.title||'').matchAll(/\b20\d{2}\b/g)].some(match=>Number(match[0])<=year);
@@ -42,6 +48,8 @@ export function distributeSchedule(input, { today = publicationDate(), ranking =
     paths.add(path);
     if (validDate(record.date) && record.date <= today) {
       record.status = 'published';
+    } else if (isPinned(record)) {
+      record.status = 'scheduled';
     } else if (isPublicationDay(record.date) && !occupied.has(record.date)) {
       occupied.add(record.date);
       record.status = 'scheduled';
@@ -62,7 +70,7 @@ export function distributeSchedule(input, { today = publicationDate(), ranking =
   // Dated snapshots must not wait behind years of evergreen material. Keep
   // the same reserved slot set and early timely anchors; exchange late
   // snapshots with evergreen occupants of the earliest available slots.
-  const future=records.filter(record=>record.date>today).sort((a,b)=>a.date.localeCompare(b.date));
+  const future=records.filter(record=>record.date>today && !isPinned(record)).sort((a,b)=>a.date.localeCompare(b.date));
   const priority=new Set(future.filter(record=>isTimeBoundHeadline(record,today)));
   for(const record of [...priority])if(record.series){
     for(const chapter of future)if(chapter.series===record.series && (chapter.seriesOrder||0)<=(record.seriesOrder||0))priority.add(chapter);
@@ -82,7 +90,7 @@ export function distributeSchedule(input, { today = publicationDate(), ranking =
   // reading order. Already-published chapters keep their historical dates.
   const series = new Map();
   for (const record of records) {
-    if (record.series && record.date > today) {
+    if (record.series && record.date > today && !isPinned(record)) {
       if (!series.has(record.series)) series.set(record.series, []);
       series.get(record.series).push(record);
     }

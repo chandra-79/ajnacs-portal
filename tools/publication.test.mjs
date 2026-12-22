@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { publicationDate, distributeSchedule, isPublicationDay, validDate, isTimeBoundHeadline } from './publication.mjs';
+import { publicationDate, distributeSchedule, isPublicationDay, isPinned, validDate, isTimeBoundHeadline } from './publication.mjs';
 import { readFileSync } from 'node:fs';
 import { importedSlug } from './source-id.mjs';
 
@@ -34,6 +34,17 @@ test('published dates and valid future assignments survive scheduling unchanged'
   assert.equal(records[2].date,undefined,'does not mutate input');
 });
 
+test('a pinned article keeps its date on any weekday and does not move the queue', () => {
+  const records = [
+    {slug:'queued',section:'insights',title:'Queued',date:'2026-11-13',status:'scheduled'},
+    {slug:'later',section:'insights',title:'Later',date:'2026-11-16',status:'scheduled'},
+    {slug:'same-day',section:'insights',title:'Same day',date:'2026-11-13',status:'scheduled',pinned:true},
+    {slug:'weekend',section:'notes',title:'A look back at 2025',date:'2026-11-15',status:'scheduled',pinned:true},
+  ];
+  assert.deepEqual(distributeSchedule(records,{today:'2026-11-12'}),records);
+  assert.equal(distributeSchedule(records,{today:'2026-11-15'})[3].status,'published');
+});
+
 test('a duplicate future date gets its own slot but duplicate URLs fail loudly', () => {
   const result = distributeSchedule([
     {slug:'a',section:'insights',date:'2026-11-13'},
@@ -57,7 +68,7 @@ test('future series chapters use their reserved slots in reading order without r
 
 test('scheduled Insights have distinct, valid Monday/Wednesday/Friday dates', () => {
   const manifest = JSON.parse(readFileSync(new URL('../content/manifest.json',import.meta.url),'utf8'));
-  const future = manifest.filter(record=>record.section === 'insights' && record.date > publicationDate());
+  const future = manifest.filter(record=>record.section === 'insights' && !isPinned(record) && record.date > publicationDate());
   assert.equal(new Set(future.map(record=>record.date)).size,future.length);
   assert.ok(future.every(record=>isPublicationDay(record.date)));
 });
@@ -103,7 +114,7 @@ test('a time-bound series chapter brings its unpublished prerequisites forward i
 
 test('the real future calendar does not bury dated snapshots behind years of evergreen posts',()=>{
  const today=publicationDate(),manifest=JSON.parse(readFileSync(new URL('../content/manifest.json',import.meta.url),'utf8'));
- const future=manifest.filter(r=>r.date>today).sort((a,b)=>a.date.localeCompare(b.date));
+ const future=manifest.filter(r=>r.date>today && !isPinned(r)).sort((a,b)=>a.date.localeCompare(b.date));
  const timely=future.filter(r=>isTimeBoundHeadline(r,today));
  const priority=new Set(timely);
  for(const r of timely)if(r.series)for(const chapter of future)if(chapter.series===r.series&&(chapter.seriesOrder||0)<=(r.seriesOrder||0))priority.add(chapter);

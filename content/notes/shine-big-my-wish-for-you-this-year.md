@@ -1,7 +1,7 @@
 ---
 title: "Shine Big: My Wish for You This Year"
 description: "A New Year note about sunsets, sunrises and the cup of coffee in front of you, with a poem, three tiny resolutions and official permission to skip the gym."
-date: 2026-01-01
+date: 2027-01-01
 tags: ["Personal", "Reflection"]
 format: article
 ---

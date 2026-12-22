@@ -1,7 +1,7 @@
 ---
 title: "Is Mastering Data Analytics Enough? The Discount That Worked and Still Lost Money"
 description: "Programming gets the data, mathematics tells you what it means, and business influence gets it used. One churn example shows what happens when a lever is missing."
-date: 2025-02-24
+date: 2026-12-27
 tags: ["Data Engineering", "Analytics", "Career", "Engineering Leadership"]
 format: article
 ---

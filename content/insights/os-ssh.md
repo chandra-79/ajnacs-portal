@@ -272,7 +272,7 @@ Certificate authentication still requires matching principals and server policy.
 
 Encryption does not establish that you connected to the intended server. SSH host-key verification binds the connection to a server identity. Obtain the expected fingerprint through a trusted channel, such as the infrastructure inventory or a verified console, before accepting a new host key. A key obtained from the same untrusted network path is useful for discovery but is not independent verification of identity.
 
-A changed host key can be legitimate after a rebuild or rotation, or it can indicate a wrong destination or interception. Investigate the change before deleting the old entry from known_hosts. Record the expected change and update the trust record through the approved process. Disabling strict checking globally makes convenient automation at the cost of losing a meaningful identity check.
+A changed host key can be legitimate after a rebuild or rotation, or it can indicate a wrong destination or interception. Investigate the change before deleting the old entry from known_hosts. Record the expected change and update the trust record through the approved process. Disabling strict checking globally makes automation convenient at the cost of losing a meaningful identity check.
 
 User keys and host keys have different purposes. A user key proves possession of an authorized credential to the server. A host key identifies the server to the client. A user certificate and a host certificate similarly belong to different trust decisions. Keep their certificate authorities and policies distinguishable so that trusting a user CA does not accidentally become a claim about server identity.
 

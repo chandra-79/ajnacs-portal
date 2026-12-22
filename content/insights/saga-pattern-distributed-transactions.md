@@ -6,41 +6,69 @@ tags: ["Distributed Systems", "Programming", "Architecture", "Reliability"]
 format: article
 ---
 
-Somewhere in every microservices migration there's a moment of quiet horror: the monolith's `@Transactional` method (reserve inventory, charge payment, create shipment, all-or-nothing, courtesy of the database) now spans three services and three databases, and the comfortable ACID guarantee has simply left the building. Two-phase commit across participating systems is possible, but its coordination and failure-recovery requirements may not suit a service boundary (blocking protocols, coordinator availability, locks held across network calls — the reasons XA never conquered the internet); what the industry converged on instead is the **saga**: a sequence of local transactions, each committed immediately, with **compensating actions** to semantically undo completed steps when a later step fails.
+Splitting a monolith into services often breaks a transaction nobody thought much about. One `@Transactional` method reserved inventory, charged a payment and created a shipment, all or nothing. Now that work spans three services and three databases, and no single database can guarantee it.
 
-That one sentence hides most of a design discipline. Here's the rest of it.
+Two-phase commit across the systems is possible, but it brings blocking protocols, dependence on a coordinator, and locks held across network calls. Those may not suit a service boundary. The common alternative is a **saga**: a sequence of local transactions, each committed immediately, with **compensating actions** that undo the meaning of completed steps when a later step fails.
 
-## The core trade: atomicity out, compensation in
+The definition is short, but the design work behind it is not. The rest of this article covers that work.
 
-A saga decomposes "reserve → charge → ship" into local transactions that each commit for real. If the charge fails after the reservation committed, nothing rolls back — instead the saga runs the reservation's *compensation* (release the hold). Three properties follow, and they're the ones teams must design for rather than discover:
+## What you give up and what you gain
 
-**Intermediate states are visible.** Between steps, the system is legitimately in "reserved but not yet charged" — other transactions can observe it. This isn't a bug to hide; it's a state to *model*: explicit statuses (PENDING_PAYMENT, not a boolean), and downstream consumers that understand them. The lost isolation of ACID is repaid with explicitness.
+A saga splits "reserve, charge, ship" into local transactions that each commit for real. If the charge fails after the reservation has committed, nothing rolls back. Instead the saga runs the reservation's *compensation* and releases the hold. Three properties follow, and teams should design for them rather than discover them:
 
-**Compensation is semantic undo, not rollback.** You can't un-send an email or un-charge without a refund record; compensation creates a *new* action that counteracts (refund, release, cancel), and the business, not just the engineers, must agree on what counteracting means (does cancellation after shipment mean return-label workflow? that's a product decision wearing an architecture costume). The design heuristic that saves the most pain: **order the steps so the hardest-to-compensate step goes last.** Charging money is easier to compensate than shipping goods; put shipment after payment, and generally sort by reversibility — the *pivot* step (the one after which there's no going back) should be as late as possible, and later steps need an explicit completion or exception strategy; permanent failures may require business intervention.
+**Intermediate states are visible.** Between steps the order really is "reserved but not yet charged," and other transactions can see it. Model that state: use an explicit status such as `PENDING_PAYMENT` rather than a boolean, and make sure downstream consumers understand it.
 
-**Every step and every compensation must be idempotent and retryable**: sagas live on at-least-once message delivery, so the whole idempotency discipline (keys, dedup, absolute-state updates) is a prerequisite, not an optional extra. A saga built on non-idempotent steps is a duplicate-payment generator with orchestration.
+**Compensation is a new action, not a rollback.** You cannot unsend an email, and undoing a charge leaves a refund record. Refunding, releasing and canceling all *counteract* the original step, and the business has to agree what that means. Does canceling after shipment start a return? That is a product decision.
 
-## Orchestration vs choreography: the real decision
+**Put the step that is hardest to undo last.** Refunding a charge is easier than recalling a parcel, so ship after payment. The *pivot* is the step after which there is no going back; place it as late as possible. Later steps need an explicit strategy for completion or exceptions, and a permanent failure may need a person to step in.
 
-**Choreography**: each service reacts to the previous service's events (OrderCreated → payment service charges → PaymentCompleted → shipping ships) — has no central process coordinator but retains coupling through event semantics, and reads beautifully at three steps. Its failure mode is emergent complexity: at six steps with two failure paths each, *no single place knows what the workflow is* — the process exists only as an implicit graph across event handlers, discovered by archaeology during incidents ("what happens if payment succeeds but the shipment event was never consumed?" — nobody knows, let's find out in production). Cyclic event dependencies and workflow changes that require coordinating deployments across four teams round out the pathology.
+**Every step and every compensation must be idempotent and safe to retry.** Sagas usually run on messages that can be delivered more than once, so idempotency keys, deduplication and updates that set an absolute state are prerequisites. Without them, a saga will eventually charge someone twice.
 
-**Orchestration**: a coordinator (the order service's saga component, or a workflow engine) explicitly commands each step and tracks state — makes the process *visible*: one place defines the sequence, the failure branches, the timeouts; one place answers "where is order 12345 stuck." The cost is the coordinator itself: a component to keep available, and a temptation toward the god-service that accumulates business logic that belongs in the steps.
+## Orchestration or choreography
 
-A practical selection heuristic: **choreography for short, stable, genuinely decoupled reactions (two-three steps, rarely changing); orchestration for anything with real failure branches, sequencing rules, or more than a handful of steps** — which in practice means most business-critical sagas. And in the current era, "orchestration" increasingly means a **durable-execution engine** (Temporal-class platforms, or the cloud workflow services): the saga written as ordinary-looking code whose state survives crashes, with retries, timers, and history built in. These engines absorbed the hardest incidental complexity of sagas (state persistence, replay, visibility) and can reduce orchestration work; a small explicit state machine can still be appropriate when its recovery and operational requirements are understood.
+**Choreography** has each service react to the previous one's events: `OrderCreated` triggers payment, `PaymentCompleted` triggers shipping. There is no central coordinator, although the services stay coupled through the meaning of those events. It reads well at three steps.
 
-## The failure-handling design (where sagas earn their keep)
+It gets hard to follow as it grows. At six steps with two failure paths each, *no single place knows what the workflow is*. Nobody can say what happens if payment succeeds but the shipment event is never consumed. Events can also form cycles, and changing the workflow can require four teams to deploy together.
 
-The happy path of any saga is trivial; the product is the failure matrix. For each step: *retryable failure* (network blip, 503 — retry with backoff and idempotency), *business rejection* (insufficient funds — trigger compensation chain backward), *timeout/unknown outcome* (the charge call timed out: did it happen? — query or reconcile before deciding; this is where the idempotency key becomes the saga's best friend), and *compensation failure* — the one that separates serious designs from diagrams, because a failed refund can't just log-and-forget.
+**Orchestration** has a coordinator command each step and track its state. That can be a component in the order service or a workflow engine. One place defines the sequence, the failure branches and the timeouts, and can answer "where is order 12345 stuck?" The cost is another component to keep available, and a temptation to move business logic into it that belongs in the steps.
 
-The standard answer: compensations use bounded automated retries and explicit unresolved states; they can fail permanently or need a business decision, and past a retry budget they escalate to a **human task queue with full context**, because at the bottom of every distributed transaction discipline is a small, honest operations workflow for the cases automation couldn't close. Budget for it existing; the estates that pretend it won't need staffing get the same queue anyway, in the form of support tickets.
+A practical rule:
 
-Cross-cutting requirements that make the matrix survivable: **saga state must be observable** (a queryable "where is this transaction, what's completed, what's pending" — durable-execution platforms provide history and visibility features that still need business-facing configuration; hand-rolled versions must build it), **every message carries the saga/correlation ID** end-to-end so tracing works, and **dashboards count stuck sagas by age and step** — a saga stuck 48 hours at "awaiting shipment confirmation" is an incident whether or not anything paged.
+- **Choreography** for two or three short, stable, independent reactions that rarely change.
+- **Orchestration** for anything with real failure branches, sequencing rules or more than a handful of steps. That covers most business-critical sagas.
 
-## When not to saga
+Orchestration often means a **durable-execution engine** such as Temporal, or a cloud workflow service. You write the saga as ordinary-looking code, and the engine keeps its state through crashes and supplies retries, timers and history. A small explicit state machine can still be appropriate when you understand its recovery and operational needs.
 
-The pattern has a gravitational pull that deserves resistance. Before reaching for it: **can the boundary move instead?** If two services transact together constantly, they may be one service wearing a network boundary — redrawing the boundary restores ACID and deletes the saga entirely, and it's the right answer more often than microservices pride admits. **Can the workflow tolerate eventual consistency without coordination?** Plenty of "transactions" are really pipelines where downstream steps just need to happen eventually (outbox + consumers, no compensation logic needed, because nothing ever "fails backward"). The saga is specifically for *multi-step processes whose acceptable eventual outcomes and compensations span genuine ownership boundaries* — where it's not optional, it's just the truth of the domain made explicit.
+## Design the failure handling
 
-Which is the closing reframe worth carrying into design reviews: sagas don't add complexity to distributed transactions — they *reveal* the complexity that was always there, hidden when a local transaction boundary is incorrectly assumed to include external money movement and fulfillment. The monolith let you not think about partial failure; the saga makes the thinking mandatory and visible. Done well (steps ordered by reversibility, everything idempotent, orchestrated where it's complex, observable always, with a human escape hatch) it's less a pattern than the honest shape of the business process itself.
+The happy path is easy. Most of the work is deciding what each kind of failure means for each step:
+
+- **Retryable failure**, such as a network error or a 503: retry with backoff and the same idempotency key.
+- **Business rejection**, such as insufficient funds: start compensating the earlier steps.
+- **Unknown outcome**, such as a charge call that timed out: it may have succeeded. Query or reconcile before deciding, using the idempotency key.
+- **Compensation failure**, such as a refund that is refused: this needs its own path. Writing it to a log is not enough.
+
+Give compensations a limited number of automated retries and an explicit unresolved state. They can fail permanently or need a business decision. When the retries run out, escalate to a **human task queue with full context**, and plan staffing for it. Without one, the same cases arrive as support tickets.
+
+Three requirements apply to every step:
+
+- **Saga state is observable.** Someone can query where a transaction is, what has completed and what is pending. Durable-execution platforms provide history, but the business-facing view still needs configuring.
+- **Every message carries the saga or correlation ID** from end to end, so tracing works.
+- **Dashboards count stuck sagas by age and step.** One stuck for 48 hours at "awaiting shipment confirmation" is an incident, whether or not anything paged.
+
+Write the unresolved cases down as a short runbook before launch. For each one, say what the operator should check at the payment or shipping provider, which actions are safe to repeat, and who can approve a refund or a write-off. Then close a test case with it from start to finish.
+
+## When not to use a saga
+
+Ask two questions before building one.
+
+**Can the boundary move instead?** If two services transact together constantly, they may really be one service. Merging them restores the database transaction and removes the saga.
+
+**Can the workflow tolerate eventual consistency without coordination?** Many "transactions" are pipelines whose later steps only need to happen eventually. An outbox and consumers are enough, with no compensation logic.
+
+A saga is for *multi-step processes whose acceptable outcomes and compensations cross genuine ownership boundaries*.
+
+Sagas make visible a complexity that was already there. A local transaction never covered the external payment or the parcel, even when the code looked as though it did. A good saga orders its steps by how hard they are to undo, makes each one idempotent, can be observed at any point, and gives a person a way to step in.
 
 ## Model the business state before drawing service arrows
 

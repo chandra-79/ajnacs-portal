@@ -6,45 +6,82 @@ tags: ["Cloud Architecture", "Security", "Architecture", "Compliance"]
 format: article
 ---
 
-Identity and excessive permissions recur in cloud security failures: the over-permissioned service role that turned an SSRF into a data lake exfiltration, the contractor credentials with standing admin, the CI system whose token could touch everything because scoping it was somebody's someday. The pattern isn't subtle — **identity is a major cloud trust boundary alongside network, application, and data controls**; the network controls everyone learned first are the moat around a castle whose keys are handed out at the API layer. An IAM estate can accumulate permissions when additions are easier than removal and periodic reviews miss effective access. Inspect its grant history, exceptions and observed usage instead of assuming that any particular review cadence proves least privilege.
+The same failures recur in cloud security incidents: the over-permissioned service role that turned a server-side request forgery into a data-lake leak, the contractor with standing admin rights, the CI system whose token could touch everything because nobody got around to scoping it.
 
-Least privilege fails as a policy statement because it's not a policy problem; it's an engineering problem — you get it by building systems that make narrow access the cheap path. Here's what those systems look like.
+**Identity is a major cloud trust boundary, alongside network, application and data controls.** Permissions pile up when adding them is easier than removing them and periodic reviews miss what access really allows. Inspect the grant history, exceptions and observed usage rather than assuming a review schedule proves least privilege.
 
-## The architecture: layers of "no" before any "yes"
+Writing least privilege into a policy does not produce it. It comes from systems that make narrow access the easy path, and this article describes what those systems look like.
+
+## Start with limits, then grant access
 
 Scalable cloud IAM is a hierarchy where broad guardrails bound what any individual grant can do:
 
-**Organization-level guardrails** (SCPs in AWS-speak; org policies elsewhere) encode the never-list (nobody disables audit logging, nobody creates internet-facing resources in data accounts, nobody acts outside approved regions) as constraints with provider-specific scope and exceptions that must be tested. This is where "a mistake in one policy" stops being "a hole in the whole estate."
+**Organization-level guardrails** (service control policies in AWS, organization policies elsewhere) state what nobody may do. Typical entries are:
 
-**Account/project segmentation as the coarse-grained control:** account boundaries can reduce blast radius, but cross-account trust and shared control planes can extend it, which is the enduring argument for many small accounts (per team, per environment) over few big ones. An over-broad role in a sandboxed dev account is a Tuesday; the same role in the shared-everything account is an incident.
+- Nobody disables audit logging.
+- Nobody creates internet-facing resources in data accounts.
+- Nobody acts outside approved regions.
 
-**Permission boundaries and conditions as the delegation mechanism:** platform teams can't review every role, so they bound them — boundaries that cap what self-service-created roles can grant, conditions that pin access to sources (network paths, tags, MFA, time). This is what makes *delegated* IAM administration survivable: teams move fast inside fences someone thought about once, carefully.
+Their scope and exceptions differ by provider and need testing. They keep a mistake in one policy from becoming a hole in the whole estate.
 
-**Then, and only then, the roles themselves**: which is where most estates start, and why most estates lose.
+**Account or project segmentation is the coarse control.** Account boundaries can reduce the damage a mistake does, though cross-account trust and shared control planes can extend it again. That is the main argument for many small accounts, per team and per environment, over a few big ones. An over-broad role in a sandboxed development account is a nuisance; the same role in a shared account is an incident.
+
+**Permission boundaries and conditions make delegation safe.** A platform team cannot review every role, so it caps what self-service roles can grant and adds conditions on network path, tags, MFA or time. Teams can then create their own roles inside limits that were thought through once.
+
+**Only then come the roles themselves.** Many estates start here, and without the layers above, every role mistake is fully exposed.
 
 ## Role design: identities for workloads, humans, and the paths between
 
-**Prefer workload identity over long-lived stored keys.** A useful modernization is replacing eligible static credentials with supported short-lived identity mechanisms: instance/pod identity (IRSA-style mechanisms, workload identity federation), OIDC federation for CI/CD (GitHub/GitLab runners assuming cloud roles per-job with no stored secrets), and short-lived credentials everywhere. A static access key in a config file is a breach with a fuse of unknown length; each removal reduces exposure to that stored credential. Inventory them (using the age and usage evidence available from each provider, including documented gaps), burn them down, and alert on new ones like the regressions they are.
+**Prefer workload identity over long-lived stored keys.** Replace static credentials with supported short-lived mechanisms wherever they are eligible:
 
-**Human access through roles, not attachments.** Humans get SSO into *roles* per purpose (read-only investigator, deployer, break-glass admin) with sessions that expire — never permissions attached to individual users, which is how you end up with 400 bespoke permission sets and no way to reason about any of them. Organize the role catalog by purpose and ownership so reviewers can reason about it; necessary size depends on the estate.
+- instance or pod identity, and workload identity federation
+- OIDC federation for CI/CD, where each GitHub or GitLab job assumes a cloud role with no stored secret
+- short-lived credentials for whatever is left
 
-**The privileged tier gets ceremony:** admin roles require MFA'd assumption with short sessions, alarms on use, and (increasingly the norm rather than the aspiration) **just-in-time elevation**: standing access is read-only; write/admin access is requested, justified, time-boxed, approved (automatically for routine tiers, humanly for crown-jewel tiers), and auto-revoked. JIT converts the audit conversation from "who *could* do this?" (everyone, apparently) to "who *did*, when, and approved by whom", which is the conversation you actually want to have, both with auditors and with incident responders.
+A static access key in a config file can leak at any time, and each one you remove ends that exposure. Inventory them with the age and usage evidence each provider offers, retire them, and alert when a new one appears.
 
-## The feedback loop: least privilege as a continuously computed property
+**Give people access through roles, not direct attachments.** People sign in through SSO and assume a role for a purpose, such as read-only investigator, deployer or break-glass admin, with sessions that expire. Attaching permissions to individual users is how an estate ends up with 400 bespoke permission sets nobody can reason about. Organize the role catalog by purpose and owner; its size depends on the estate.
 
-The reason permissions accrete is that granting is observable ("it works now") and excess is invisible. The fix is instrumentation that makes excess visible:
+**Protect the privileged tier more strictly.** Admin roles require MFA, short sessions and an alarm on use. Many organizations add **just-in-time elevation**:
 
-**Access analysis** (IAM Access Analyzer and its peers across clouds) answers two questions mechanically: what does this policy *actually* allow (including the resource-policy and cross-account interactions humans reason about badly), and (from CloudTrail-class usage data) which supported permissions show usage within the configured observation window. The difference identifies review candidates; rare legitimate workflows and telemetry gaps still need investigation.
+1. Standing access is read-only.
+2. Write or admin access is requested with a reason and a time limit.
+3. Routine requests are approved automatically, and the most sensitive ones by a person.
+4. Access is revoked automatically when the time is up.
 
-**Right-sizing as routine, not project:** unused-permission reports flow into the owning team's queue like any other finding; roles untouched for N days get flagged for removal; unjustified broad wildcards in new policies are flagged by review and policy checks (policy-as-code review — cfn-guard/OPA-style — belongs in IaC CI exactly like any other static analysis). The organizations that stay narrow do it with a ratchet that runs weekly, not an initiative that runs annually.
+The audit question then changes from "who could do this?" to "who did, when, and who approved it?" Auditors and incident responders both need the second answer.
 
-**Detection watches identity like it's the perimeter it is:** first-use of dormant permissions, privilege-escalation paths (the role that can modify the policy that grants it more — path analysis tools exist because humans can't see these), impossible-travel and anomalous-source assumption of sensitive roles, and any mutation of the IAM layer itself outside the pipeline. During incident response, "what could this identity reach?" must be a query, not an archaeology sprint, which is a data-model investment to make *before* the bad week.
+## Keep measuring what is granted and what is used
 
-## The operating model: paved roads or it doesn't happen
+Permissions pile up because granting is visible ("it works now") and excess is not. Instrumentation can make the excess visible.
 
-None of the above survives contact with delivery pressure unless the secure path is also the convenient one. That means **templates**: when a team requests "a role for a service that reads from this bucket and writes to that queue," the platform answer is a parameterized, boundary-constrained, linted module they consume in one PR, not a wiki page about policy JSON. It means **IAM changes ride the same GitOps rails as everything else**: reviewed and versioned, with tested recovery rather than an assumption that every effect is reversible, with the console locked to read-only outside break-glass. And it means the platform team measures itself on *time-to-narrow-access* — because whenever the paved road is slower than pasting `AdministratorAccess`, an engineer with a deadline will pave their own, and the ratchet resumes.
+**Access analysis** (IAM Access Analyzer and its equivalents) answers two questions:
 
-The strategic reframe for leadership: IAM is not a compliance artifact that security owns; it's a *product* the platform team ships to engineering, whose quality is measured in both directions — how little standing privilege exists, and how fast a legitimate need gets met. Estates that treat it that way find the two metrics improve together, which is the tell that you've stopped doing least privilege as theater and started doing it as engineering.
+- What does this policy allow, including the resource-policy and cross-account interactions people reason about badly?
+- Which supported permissions were used within the configured observation window?
+
+The difference between the two is a list of review candidates. Rare legitimate workflows and gaps in the logs still need investigation.
+
+**Make right-sizing routine.** Unused-permission reports go to the owning team like any other finding, and roles untouched for a set number of days are flagged for removal. Policy checks in the infrastructure pipeline catch unjustified wildcards before they merge. A small check every week works better than a large cleanup every year.
+
+**Watch identity as closely as the network.** Useful signals include:
+
+- first use of a permission that has been dormant
+- privilege-escalation paths, such as a role that can modify the policy granting its own access
+- sensitive roles assumed from an unusual place or source
+- any change to IAM made outside the pipeline
+
+During an incident, "what could this identity reach?" should be a query you can run. Build the data for it beforehand.
+
+## Make the narrow path the easy one
+
+None of this survives delivery pressure unless the secure path is also the convenient one. That takes three things:
+
+- **Templates.** A team that needs "a role for a service that reads this bucket and writes to that queue" gets a parameterized, bounded, linted module it can use in one pull request, not a wiki page about policy JSON.
+- **The same review path as other infrastructure.** IAM changes are reviewed, versioned and have tested recovery. The console is read-only outside break-glass use.
+- **A speed target.** The platform team measures how long it takes to get narrow access. If that is slower than pasting `AdministratorAccess`, an engineer with a deadline will paste it.
+
+Treat IAM as a product the platform team provides to engineering, and measure it in both directions: how little standing privilege exists, and how quickly a legitimate need is met. If one improves while the other gets worse, the platform still needs work.
 
 ## Model an access path, not just a role document
 

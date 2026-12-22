@@ -1,7 +1,7 @@
 ---
 title: "Grit, My Favorite Word: Advice From a Snail on a Mountain"
 description: "Growth, resilience, instinct and tenacity: four parts of grit, what the research really says, and why knowing when to turn back belongs on the list."
-date: 2025-02-24
+date: 2026-12-23
 tags: ["Personal", "Learning", "Reflection", "Career"]
 format: article
 ---

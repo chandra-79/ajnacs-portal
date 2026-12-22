@@ -1,7 +1,7 @@
 ---
 title: "A Tribute to Sun Microsystems, Who Really Did Make the Net Work"
 description: "Java, Solaris, SPARC, ZFS and a slogan decades ahead of its time: a fond, slightly overheated look at what Sun gave us and what still runs because of it."
-date: 2025-02-24
+date: 2027-01-03
 tags: ["Technology", "History", "Java", "Reflection"]
 format: article
 ---

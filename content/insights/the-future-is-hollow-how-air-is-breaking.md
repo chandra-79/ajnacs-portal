@@ -1,7 +1,7 @@
 ---
 title: "The Future Is Hollow: How Fiber Got Faster by Removing the Glass"
 description: "Hollow-core fiber sends light through air, cutting delay by about a third. How it traps light without a solid core, what it beats, and where it still struggles."
-date: 2026-01-05
+date: 2026-12-30
 tags: ["Infrastructure", "Performance", "Emerging Technology"]
 format: article
 ---

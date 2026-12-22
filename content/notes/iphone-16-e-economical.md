@@ -1,7 +1,7 @@
 ---
 title: "iPhone 16e: An Investigation Into the Letter E"
 description: "Apple launched a phone with a mysterious letter on the end. Economical? Ergonomic? The official answer, the specs that mattered, and what the 17e changed."
-date: 2025-02-19
+date: 2026-12-31
 tags: ["Technology", "Reflection"]
 format: article
 ---

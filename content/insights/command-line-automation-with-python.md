@@ -1,7 +1,7 @@
 ---
 title: "Command-Line Automation with Python, Taught by a Cow"
 description: "Learn subprocess properly with cowsay and lolcat: run a command, capture its output, pipe it onward, handle failure, and meet the two cows that never existed."
-date: 2025-02-26
+date: 2026-12-24
 tags: ["Python", "Programming", "Automation", "Developer Tools"]
 format: article
 ---

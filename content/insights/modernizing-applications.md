@@ -1,7 +1,7 @@
 ---
 title: "Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner"
 description: "Eight decisions that keep a legacy modernization from becoming the legacy system someone else has to modernize, with a strategy table and a cutover plan."
-date: 2025-02-20
+date: 2026-12-22
 tags: ["Architecture", "Modernization", "Cloud Architecture", "Technical Debt"]
 format: article
 ---

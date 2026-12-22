@@ -6,35 +6,80 @@ tags: ["Architecture", "Engineering Leadership", "Platform Engineering", "Engine
 format: article
 ---
 
-Enterprise architecture governance has spent two decades oscillating between failure modes. The classical one: the Architecture Review Board — a monthly committee through which all significant designs pass, staffed by architects distant from delivery, producing weeks of latency, rubber-stamp theater, and an engineering organization that learns to describe whatever it was already building in whatever vocabulary gets approval. The reactive one: autonomy absolutism ("teams decide everything") which reads as enlightenment for about two years, until the estate has eleven message brokers, five half-adopted frontend frameworks, no shareable security posture, and integration costs that compound with every hire. Both fail the same underlying test: **governance exists to make the estate's decisions coherent over time at the lowest possible tax on delivery** — the committee maximizes the tax; the vacuum abandons the coherence.
+Architecture governance tends to fail in one of two ways:
+
+- **The review board.** A monthly committee, staffed by architects far from delivery, must pass every significant design. It adds weeks of delay, and teams learn to describe what they were already building in whatever words get approved.
+- **Full autonomy.** Teams decide everything. A couple of years later the estate has eleven message brokers, five half-adopted frontend frameworks, no shared security posture, and integration costs that grow with every hire.
+
+**Governance exists to keep decisions coherent over time at the lowest cost to delivery.** The committee makes the cost too high, and full autonomy gives up on coherence.
 
 A practical approach can combine four mechanisms, with required review retained where the decision's consequences justify it.
 
-## Principles and decision records: legible intent
+## Principles and decision records
 
-Governance starts with *written, reasoned* intent: a **small set of architecture principles** with teeth — not "we value scalability" (a horoscope) but decision-shaped commitments ("services own their data; no shared databases across team boundaries," "buy context, build core," "everything deployable independently") — each with its rationale and its price admitted, because a principle whose cost is hidden gets discarded at first contact with that cost.
+Governance starts with intent that is written down and explained. Keep a **small set of architecture principles** that decide something. "We value scalability" does not. These do:
 
-Beneath principles sit **Architecture Decision Records** — the practice that carries most of the weight. An ADR captures one significant decision: context, options weighed, choice, consequences — a page, in the repo, next to the code it governs. The compounding value is institutional memory (the "why is it like this?" that otherwise costs an archaeology sprint per year, answered in two minutes), but the *governance* value is subtler: ADRs make decisions **reviewable without being gate-kept** — anyone can read, comment, and challenge asynchronously, and the discipline of writing the context forces the thinking the committee meeting only pretended to.
+- Services own their data; no shared databases across team boundaries.
+- Buy what is generic, build what sets us apart.
+- Everything can be deployed independently.
 
-The operating rules that keep ADRs alive: they're written *when the decision is made* (not archaeologically), they're immutable-plus-superseding (a reversed decision gets a new ADR pointing back — the history is the asset), and "significant" is defined by blast radius (hard to reverse, crosses team boundaries, or sets precedent — the two-pizza decision needs no record; the message-broker selection does).
+Give each principle its reason and admit its price. A principle with a hidden cost is dropped the first time someone meets that cost.
 
-## Paved roads and fitness functions: governance as infrastructure
+Beneath the principles sit **architecture decision records**, which do most of the work. An ADR captures one significant decision on about a page: the context, the options weighed, the choice and its consequences. It lives in the repository next to the code it governs.
 
-The mechanism that replaced the committee's *enforcement* function: make the preferred way the easy way. The **paved road** — the blessed stack with templates, CI, observability, security, and deployment pre-wired (the platform-engineering golden path) — governs more effectively than any mandate, because deviation stops being rebellion and becomes a visible, self-funded choice: you may leave the road, but you own what the road was providing. The governance conversation shifts from "is this allowed?" to "is departing worth it to you?", which is the right question, answered by the people who'll pay for it, with the ADR documenting their reasoning.
+ADRs help in two ways. They answer "why is it like this?" in minutes, long after the people involved have moved on. They also make decisions **reviewable without a gate**: anyone can read, comment and challenge in their own time, and writing the context forces the author to think it through.
 
-For the rules that genuinely must hold everywhere — security floors, data-protection obligations, the interoperability contracts — enforcement belongs in **machinery, not meetings**: policy-as-code in pipelines (the linter that rejects the unencrypted bucket, the unpinned dependency, the schema change that breaks N-1 compatibility), **fitness functions** (automated checks that architectural properties still hold: dependency-direction rules, service-boundary respect, latency budgets — executable architecture tests, run continuously, per the evolutionary-architecture playbook), and scorecards that make each service's conformance visible (production-readiness checklists as dashboards, not audits). Automated checks can evaluate declared properties frequently, while deployed behavior and unmodelled obligations still require other evidence.
+Three rules keep ADRs alive:
 
-## Advisory review: the humans, repositioned
+- **Write them when the decision is made**, not from memory a year later.
+- **Never rewrite them.** A reversed decision gets a new record that points back to the old one, so the history survives.
+- **Define "significant" by reach:** hard to reverse, crosses team boundaries, or sets a precedent. Choosing a message broker needs a record; choosing a local helper library does not.
 
-Human review survives — repositioned from gate to **service**. The working format: a standing architecture-advice forum (weekly, open, minuted) where teams *bring* designs early because it's genuinely useful — senior perspective, cross-team pattern-matching ("team B solved this; here's their ADR"), and the early catch of the collision course two teams are on. The rules that keep it advisory rather than creeping back to gatehood: attendance is invited-not-required for most decisions (mandatory only for the blast-radius tier the principles define), advice is recorded in the team's ADR but the *team decides* (the advice-process model — decision rights stay with the owners; accountability travels with the decision), and the architects staffing it are embedded practitioners on rotation, not a separate caste — the surest structural defense against governance drifting away from ground truth.
+A useful record can be this short:
 
-What this preserves from the old model is the one thing it did well (cross-estate pattern visibility) while deleting its latency, its theater, and its adversarial dynamic. The forum's health metric is voluntary demand: when teams queue up to present *early* drafts, governance is working; when they arrive with finished designs seeking blessing, it has quietly become the board again.
+- **Context:** two services need the same customer address, and one copies it nightly.
+- **Options:** keep the copy, call the owning service, or subscribe to its change events.
+- **Decision:** subscribe to change events.
+- **Consequences:** the copy can lag by a few seconds; the team now runs a consumer and must handle replays.
+- **Revisit when:** a feature needs the address to be exact at the moment of use.
 
-## Running it: the portfolio view and the honest metrics
+The last line is easy to leave out. It tells a future team when the decision no longer applies, so they do not have to guess whether it still holds.
 
-The remaining leadership work is portfolio-level: a **technology radar** (adopt/trial/hold, maintained honestly — including the *hold* entries that name the deprecated-but-present, with migration intent and dates, feeding the modernization roadmaps), **divergence review** as trend rather than incident (three teams leaving the paved road in the same direction is not three exceptions — it's the road needing a new lane, and the exception log is the platform team's best requirements source), and metrics that measure the governance itself: decision latency (idea to recorded decision — the tax), paved-road adoption (the coherence), exception rate and direction (the feedback), and the archaeology metric — how often "why is it like this?" has a findable answer. What's deliberately absent from the list: compliance percentages with mandated patterns, the metric that recreates the theater.
+## Paved roads and automated checks
 
-The through-line, matching every operational discipline in this series: governance modernized the same way testing, security, and deployment did — from gate to platform, from committee to code, from approval to legibility. Write the intent (principles, ADRs), pave the path (golden roads, policy-as-code), keep humans where judgment lives (advisory, embedded, on-demand), and measure the tax honestly. An estate governed this way doesn't feel governed at all (decisions flow, coherence accumulates, and important decisions have a retrievable rationale) which is precisely the point: the best architecture governance, like the best infrastructure, succeeds by disappearing.
+Enforcement works best when the preferred way is also the easy way. A **paved road** is a supported stack with templates, CI, observability, security and deployment already connected. Teams may leave it, but then they own what it was providing. The question shifts from "is this allowed?" to "is leaving worth it to you?" The people who will pay for the choice answer it, and an ADR records why.
+
+Some rules must hold everywhere: security floors, data-protection obligations, contracts between systems. Enforce those with **automation, not meetings**:
+
+- **Policy as code** in pipelines rejects the unencrypted bucket, the unpinned dependency, or the schema change that breaks the previous version.
+- **Fitness functions** check that architectural properties still hold, such as dependency direction, service boundaries and latency budgets.
+- **Scorecards** show each service's position on a dashboard its owners can see.
+
+Automated checks can evaluate declared properties often. Deployed behavior, and obligations nobody has modeled, still need other evidence.
+
+## Advisory review: people where judgment is needed
+
+Human review remains, as a service rather than a gate. A standing advice forum (weekly, open, with notes) is a place teams bring designs early because it helps them. They get senior perspective, a pointer to another team's ADR on the same problem, and early warning when two teams are on a collision course.
+
+Three rules keep it advisory:
+
+- **Attendance is invited, not required,** except for the high-reach decisions the principles define.
+- **Advice is recorded in the team's ADR, and the team decides.** Accountability stays with the owners.
+- **The architects are practitioners on rotation** from delivery teams, not a separate group.
+
+This keeps the one thing the old board did well, which was seeing patterns across the estate, without its delay. Watch voluntary demand. When teams bring early drafts, the forum is working. When they arrive with finished designs looking for a blessing, it has become the board again.
+
+## Running it: the portfolio view and useful metrics
+
+The remaining leadership work covers the whole portfolio:
+
+- **A technology radar** with adopt, trial and hold entries. Include the deprecated technologies still in use, with migration dates.
+- **A review of exceptions as a trend.** Three teams leaving the paved road in the same direction means the road needs a new lane. The exception log is one of the platform team's best sources of requirements.
+- **Measures of the governance itself:** time from idea to recorded decision, paved-road adoption, the number and direction of exceptions, and how often "why is it like this?" has an answer someone can find.
+
+Leave out compliance percentages for mandated patterns. They reward teams for looking compliant.
+
+In short: write down the intent, make the supported path easy, keep people where judgment is needed, and measure what it all costs. When this works, teams barely notice it. Decisions keep moving, and the important ones have a reason someone can look up.
 
 ## Distinguish a principle from a mandatory control
 

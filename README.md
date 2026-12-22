@@ -36,7 +36,7 @@ Articles are not all live. `content/manifest.json` gives every article a date,
 and the generator only emits articles whose date has arrived. Everything later
 stays in the repository as markdown and produces no page.
 
-A scheduled workflow (`.github/workflows/deploy.yml`) runs Mon/Wed/Fri at
+A scheduled workflow (`.github/workflows/deploy.yml`) runs daily at
 06:17 UTC. The site calendar is **America/New_York**, frozen once per run so
 scheduling, build and verification agree even across UTC midnight. It commits
 whatever has come due and explicitly requests the GitHub Pages build; a token
@@ -52,6 +52,8 @@ npm run build
 ```
 
 The scheduler preserves published dates and distinct future Mon/Wed/Fri slots.
+An article with `"pinned": true` keeps its own date, on any weekday, and does
+not take a queue slot.
 Future chapters use their series order within the series' reserved slots.
 New articles and future date collisions receive separate free slots. Running
 it twice on the same day is idempotent. `npm run schedule:check` verifies that

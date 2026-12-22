@@ -1,7 +1,7 @@
 ---
 title: "Bad Ideas Are Not the Enemy. Blind Execution Is."
 description: "Weak glue, a dead game and a square wheel walk into a review. How to take a failed idea apart, keep the useful pieces and stop paying for the same lesson twice."
-date: 2025-12-30
+date: 2026-12-26
 tags: ["Reflection", "Learning", "Leadership", "Decisions"]
 format: article
 ---

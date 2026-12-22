@@ -1,7 +1,7 @@
 ---
 title: "The Race for Quantum Supremacy: A Spectator's Guide to a Very Strange Horse Race"
 description: "Google, IBM, D-Wave, Microsoft, Amazon, PsiQuantum and Quantinuum are all winning, each at a different race. What the chips do, and how to read the headlines."
-date: 2025-02-28
+date: 2027-01-02
 tags: ["Quantum Computing", "Emerging Technology", "Technology Strategy"]
 format: article
 ---

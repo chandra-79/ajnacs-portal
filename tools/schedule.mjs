@@ -17,5 +17,5 @@ if (process.argv.includes('--check')) {
 const published = next.filter(article => article.date <= today);
 const future = next.filter(article => article.date > today).sort((a,b) => a.date.localeCompare(b.date));
 console.log(`As of ${today} (America/New_York): ${published.length} published; ${future.length} scheduled.`);
-console.log('Cadence: one article per Monday, Wednesday or Friday; published history and future slot set preserved, dated snapshots first, chapters ordered.');
+console.log('Cadence: one article per Monday, Wednesday or Friday; pinned articles on their own dates; published history and future slot set preserved, dated snapshots first, chapters ordered.');
 console.log(`Next: ${future[0]?.date || 'none'}; last: ${future.at(-1)?.date || 'none'}.`);
