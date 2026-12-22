@@ -48,4 +48,4 @@ Log the network test allocation and the training allocation separately so the ne
 - [NVIDIA NCCL collective reference](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html)
 - [NCCL Tests bandwidth definitions](https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md)
 - [PyTorch DistributedDataParallel design](https://docs.pytorch.org/docs/stable/notes/ddp)
-- [NVIDIA HGX system components](https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory-h100-h200-b200/latest/components.html)
+- [NVIDIA HGX system components](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components)

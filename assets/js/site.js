@@ -419,11 +419,12 @@
   var copyEl = document.querySelector(".article-copy");
   var proseEl = document.querySelector(".article .prose");
   var words = proseEl ? (proseEl.textContent || "").trim().split(/\s+/).length : 0;
+  var readerTools = document.querySelector(".reader-tools"), lastY = window.scrollY;
   var scrollQueued = false, lastStuck, lastProgress = -1, lastLeft = -1, lastChapter;
   function updateReading() {
     scrollQueued = false;
     // Read geometry before changing styles. A transform avoids resizing the bar.
-    var stuck = window.scrollY > 8;
+    var y = window.scrollY, stuck = y > 8;
     var box = copyEl && copyEl.getBoundingClientRect();
     var progress = box ? (box.height > window.innerHeight
       ? Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)))
@@ -432,6 +433,11 @@
     if (header && stuck !== lastStuck) {
       lastStuck = stuck;
       header.classList.toggle("is-stuck", stuck);
+    }
+    // Ignore small movements so the buttons do not flicker.
+    if (readerTools && Math.abs(y - lastY) > 12) {
+      readerTools.classList.toggle("is-away", y > lastY && y > 200 && (!readerPanel || readerPanel.hidden));
+      lastY = y;
     }
     if (bar && progress !== lastProgress) {
       lastProgress = progress;
