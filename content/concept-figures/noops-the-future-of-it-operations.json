@@ -1,0 +1,28 @@
+{
+  "slug": "noops-the-future-of-it-operations",
+  "kind": "bar",
+  "title": "Every dependency brings its own bad day",
+  "unit": "minutes a month",
+  "points": [
+    {
+      "label": "1 dependency",
+      "value": 21.9
+    },
+    {
+      "label": "5 dependencies",
+      "value": 109.4
+    },
+    {
+      "label": "10 dependencies",
+      "value": 218.5
+    }
+  ],
+  "steps": [],
+  "method": "Arithmetic example: services at 99.95% monthly availability, each required and failing independently, over 730 hours. Real failures often arrive together.",
+  "alt": "Expected minutes unavailable each month. One dependency: 21.9. Five: 109.4. Ten: 218.5.",
+  "dataOrigin": "synthetic",
+  "studyPaths": [
+    "reliability",
+    "platform"
+  ]
+}

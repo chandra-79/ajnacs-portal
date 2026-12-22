@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner | Ajna CS</title>
+<meta name="description" content="Eight decisions that keep a legacy modernization from becoming the legacy system someone else has to modernize, with a strategy table and a cutover plan.">
+<meta name="author" content="Chandra Lanka">
+<link rel="canonical" href="https://ajnacs.com/insights/modernizing-applications/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajna Consulting Services">
+<meta property="og:title" content="Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner">
+<meta property="og:description" content="Eight decisions that keep a legacy modernization from becoming the legacy system someone else has to modernize, with a strategy table and a cutover plan.">
+<meta property="og:url" content="https://ajnacs.com/insights/modernizing-applications/">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/modernizing-applications.png?v=78be7d39edc2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An old house on jacks is renovated floor by floor while a family eats dinner inside and a mainframe hums in the basement.">
+<meta property="article:published_time" content="2025-02-20">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner">
+<meta name="twitter:description" content="Eight decisions that keep a legacy modernization from becoming the legacy system someone else has to modernize, with a strategy table and a cutover plan.">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/modernizing-applications.png?v=78be7d39edc2">
+<meta name="twitter:image:alt" content="An old house on jacks is renovated floor by floor while a family eats dinner inside and a mainframe hums in the basement.">
+
+<link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
+<link rel="icon" href="/images/ajna-mark.svg?v=8affdbd5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=8affdbd5">
+<meta name="theme-color" content="#0a1020">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/portal.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/interact.css?v=b5aa4e45">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
+<script>
+/* Theme and reading preferences are applied before first paint, so the page
+   never flashes the wrong ground or resets someone's text size mid-read. */
+(function(){try{
+var d=document.documentElement,t=localStorage.getItem('acs-theme');
+if(t!=='dark'&&t!=='light'&&t!=='sepia')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);
+['rsize','rwidth','rface'].forEach(function(k){
+  var v=localStorage.getItem('acs-'+k);
+  if(v&&/^[a-z]{1,5}$/.test(v))d.setAttribute('data-'+k,v);
+});
+
+}catch(e){}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner","description":"Eight decisions that keep a legacy modernization from becoming the legacy system someone else has to modernize, with a strategy table and a cutover plan.","datePublished":"2025-02-20","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/modernizing-applications/","image":"https://ajnacs.com/assets/og/articles/modernizing-applications.png?v=78be7d39edc2","keywords":"Architecture, Modernization, Cloud Architecture, Technical Debt","articleSection":"Systems Architecture","wordCount":1317}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Systems Architecture","item":"https://ajnacs.com/learn/systems-architecture/"},{"@type":"ListItem","position":4,"name":"Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner"}]}</script>
+</head>
+<body class="article-frame" data-topic="Architecture">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell-inner header-inner">
+    <div class="brand">
+      <button class="brand-motion" type="button" data-ajna-motion data-arrival aria-label="Open Ajna logo" aria-pressed="false"><svg class="ajna-mark" viewBox="0 0 100 100" width="56" height="56" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-hdr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-hdr" d="M 50 4 L 96 50"/><path id="k-hdr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-hdr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-hdr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><path id="ll-hdr" d="M 50 50 C 34 30.26, 40.08 9.579999999999998, 50 3 C 59.92 9.579999999999998, 66 30.26, 50 50 Z"/><path id="ls-hdr" d="M 50 50 C 36 33.620000000000005, 41.32 16.46, 50 11 C 58.68 16.46, 64 33.620000000000005, 50 50 Z"/><clipPath id="clip-ll-hdr"><use href="#ll-hdr"/></clipPath><clipPath id="clip-ls-hdr"><use href="#ls-hdr"/></clipPath></defs><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(0) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(45) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(90) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(135) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(180) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(225) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(270) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(315) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-bud"><g class="am-petal" style="--a:0deg"><use href="#t-hdr" fill="#D95547"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.07"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:90deg"><use href="#t-hdr" fill="#E8A347"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.12"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:180deg"><use href="#t-hdr" fill="#348C72"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.05"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:270deg"><use href="#t-hdr" fill="#3B69C4"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.30"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-hdr)"/></g></svg></button>
+      <a class="brand-home" href="/" aria-label="Ajna Consulting Services — home"><span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/topics/" aria-current="location">Topics</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/services/">Services</a>
+      <a href="/notes/">Personal notes</a>
+      <a href="/insights/#article-search">Search</a>
+      <a class="btn btn-sm" href="/contact/">Engage engineering</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M3 6h18M3 12h18M3 18h18"/><path class="when-open" d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="reading-layout">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/systems-architecture/">Systems Architecture</a></nav>
+      <h1 class="h1">Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner</h1>
+      <p class="lede" style="margin-top:1rem">Eight decisions that keep a legacy modernization from becoming the legacy system someone else has to modernize, with a strategy table and a cutover plan.</p>
+      <div class="article-meta">
+        <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
+        <span class="dot" aria-hidden="true"></span><time datetime="2025-02-20">20 Feb 2025</time>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
+        <span class="dot"></span><span>6 min read</span>
+        <div class="copy-control">
+    <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
+    <span class="sr-only" id="copyStatus" role="status"></span>
+    <label class="copy-fallback" id="copyFallback" hidden>Page link
+      <input id="copyValue" type="text" readonly>
+      <span>Select and copy this link.</span>
+    </label>
+  </div>
+      </div>
+    </header>
+
+    <div class="article-hero" data-topic="Architecture"><img data-article-art="modernizing-applications" src="/assets/covers/modernizing-applications.svg?v=3724aeabfe7f" width="1280" height="720" alt="An old house on jacks is renovated floor by floor while a family eats dinner inside and a mainframe hums in the basement." decoding="async" fetchpriority="high"></div>
+<div class="reader-aside"><nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol><li><a href="#find-out-what-you-actually-own">Find out what you actually own</a></li><li><a href="#write-down-why-with-a-number-in-it">Write down why, with a number in it</a></li><li><a href="#choose-the-smallest-strategy-that-meets-the-goal">Choose the smallest strategy that meets the goal</a></li><li><a href="#replace-it-piece-by-piece">Replace it piece by piece</a></li><li><a href="#be-very-suspicious-of-the-database-advice">Be very suspicious of the database advice</a></li><li><a href="#buy-boring-delivery-before-you-buy-clever-architecture">Buy boring delivery before you buy clever architecture</a></li><li><a href="#treat-security-as-plumbing">Treat security as plumbing</a></li><li><a href="#make-every-step-reversible-then-finish">Make every step reversible, then finish</a></li><li><a href="#start-on-monday-with-this">Start on Monday with this</a></li><li><a href="#references">References</a></li></ol>
+</nav></div>
+    <div class="article-copy">
+      <div class="prose">
+
+<p>Modernizing an application is like renovating an old house. Nobody hands you an empty one. People are living in it, dinner is at seven, and the one wall you want to remove turns out to be holding up the roof, the plumbing and the payroll export.</p>
+<p>You also find things. Behind the drywall there is wiring from 1998, a note that says &quot;do not touch, ask Dave&quot;, and no Dave.</p>
+<p>So you don&#39;t start with a sledgehammer. You work out what is worth keeping, what is dangerous, and which room can be closed for a week without anyone going hungry. Here are the eight decisions I&#39;d make, in order.</p>
+<p><figure><img src="/images/techknowen-modernizing-layers.svg" alt="An old house on jacks with four labeled layers. The interface is painted first, the business rules are kept, the data is moved carefully and the foundation is replaced last." loading="lazy" decoding="async"><figcaption>The rooms people see are rarely the ones holding up the roof.</figcaption></figure></p>
+<h2 id="find-out-what-you-actually-own"><a class="h-anchor" href="#find-out-what-you-actually-own" aria-hidden="true" tabindex="-1">#</a>Find out what you actually own</h2>
+<p>Every old system has two sets of documentation: the wiki, and what really happens. Trust the second one.</p>
+<p>Before anyone says &quot;microservices&quot; out loud, collect the evidence:</p>
+<ul>
+<li><strong>Traffic.</strong> Which endpoints, screens and jobs were used in the last 90 days? The unused ones are the cheapest modernization you will ever do. You delete them.</li>
+<li><strong>Dependencies.</strong> Who calls this system, and who does it call? Include the nightly file drop that nobody admits to.</li>
+<li><strong>Pain.</strong> Where do incidents, slow releases and support tickets cluster?</li>
+<li><strong>Knowledge.</strong> Which parts does only one person understand, and when is their next vacation?</li>
+</ul>
+<p>If the application runs on an aging WebLogic server, profile it before you blame the server. A slow query stays slow in a container. It just gets a nicer logo.</p>
+<h2 id="write-down-why-with-a-number-in-it"><a class="h-anchor" href="#write-down-why-with-a-number-in-it" aria-hidden="true" tabindex="-1">#</a>Write down why, with a number in it</h2>
+<p>&quot;It&#39;s old&quot; is not a reason. Plenty of old things work. Bridges, for example.</p>
+<p>A useful goal can fail. &quot;Improve scalability&quot; can&#39;t fail, so it can&#39;t guide you either. &quot;Handle three times the current checkout peak with p95 under 400 ms&quot; can. So can &quot;release weekly instead of quarterly&quot; or &quot;leave the runtime before its support ends&quot;.</p>
+<p>Pick one primary reason. If a project claims to deliver speed, savings, security, scale and employee happiness, it is a horoscope.</p>
+<h2 id="choose-the-smallest-strategy-that-meets-the-goal"><a class="h-anchor" href="#choose-the-smallest-strategy-that-meets-the-goal" aria-hidden="true" tabindex="-1">#</a>Choose the smallest strategy that meets the goal</h2>
+<p>AWS describes <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html" rel="noopener" target="_blank">seven migration strategies</a>, known as the 7 Rs. In house terms:</p>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th><th>The house version</th><th>Choose it when</th></tr></thead><tbody><tr><td>Retire</td><td>Demolish the shed nobody enters</td><td>Usage data says it&#39;s a zombie</td></tr><tr><td>Retain</td><td>Leave the room alone for now</td><td>The risk or cost of moving beats the benefit</td></tr><tr><td>Rehost</td><td>Move the house to a new street</td><td>You need out of a data center quickly</td></tr><tr><td>Relocate</td><td>Move the whole street</td><td>You&#39;re shifting a platform&#39;s worth of servers together</td></tr><tr><td>Replatform</td><td>Same rooms, new plumbing</td><td>A managed database or runtime removes real work</td></tr><tr><td>Repurchase</td><td>Buy a finished house</td><td>The feature isn&#39;t what makes you special</td></tr><tr><td>Refactor</td><td>Rebuild the kitchen around how you cook</td><td>The design itself blocks the goal</td></tr></tbody></table></div>
+<p>Here is the part that surprises people: the same AWS guidance does <strong>not</strong> recommend refactoring during a large migration. Move first, improve after. Changing the address and the floor plan on the same weekend is how sofas get lost.</p>
+<h2 id="replace-it-piece-by-piece"><a class="h-anchor" href="#replace-it-piece-by-piece" aria-hidden="true" tabindex="-1">#</a>Replace it piece by piece</h2>
+<p>The big rewrite is seductive. A clean repository, no history, no compromises. Then month fourteen arrives and the new system does 80% of what the old one does, while the old one has quietly gained twelve new features.</p>
+<p>The calmer option is the <a href="https://martinfowler.com/bliki/StranglerFigApplication.html" rel="noopener" target="_blank">strangler fig</a>, which Martin Fowler named after plants he saw in Queensland. You put a routing layer in front of the old system, move one capability behind it, prove it, and repeat. The old system shrinks until switching it off is a formality with cake.</p>
+<p><figure><img src="/images/techknowen-modernizing-strangler.svg" alt="A router sends most traffic to the old application and one capability to a new service. A comparison step checks both answers before the old path is removed." loading="lazy" decoding="async"><figcaption>One slice at a time: route, compare, switch, delete. The fourth step is the one everybody forgets.</figcaption></figure></p>
+<p>Pick the first slice carefully. My original version of this article suggested starting with user authentication. I&#39;ve changed my mind. Login touches every user and every request, which makes it a terrible place to learn. Start with something real but survivable, such as a report, a notification or a read-only search.</p>
+<h2 id="be-very-suspicious-of-the-database-advice"><a class="h-anchor" href="#be-very-suspicious-of-the-database-advice" aria-hidden="true" tabindex="-1">#</a>Be very suspicious of the database advice</h2>
+<p>The first version of this article also said to move from SQL to NoSQL if you struggle with large reads and writes. That was too easy. Switching databases to fix a missing index is like moving to a new city because you lost your keys.</p>
+<p>Try these first, in this order:</p>
+<ol>
+<li>Read the query plan and fix the indexes.</li>
+<li>Cache what is read often and changes rarely.</li>
+<li>Add read replicas, if slightly stale reads are acceptable.</li>
+<li>Partition the biggest tables.</li>
+<li>Then consider a different data model, because the <strong>access pattern</strong> needs it. Raw size alone is a weak reason.</li>
+</ol>
+<p>Moving data is also the least reversible step in the whole project. Code rolls back in minutes. Three days of orders written in a new format do not. Plan the backfill, the dual-running period and the reconciliation query before you plan the launch party.</p>
+<h2 id="buy-boring-delivery-before-you-buy-clever-architecture"><a class="h-anchor" href="#buy-boring-delivery-before-you-buy-clever-architecture" aria-hidden="true" tabindex="-1">#</a>Buy boring delivery before you buy clever architecture</h2>
+<p>Splitting one application you can&#39;t deploy safely gives you eleven applications you can&#39;t deploy safely. So get these in place on the old system first:</p>
+<ul>
+<li>An automated build and a repeatable deployment.</li>
+<li>Infrastructure described in code, so that staging and production are at least cousins.</li>
+<li>Metrics, logs and traces that tell you what &quot;normal&quot; looked like <strong>before</strong> you touched anything.</li>
+<li>Feature flags, so that turning something off doesn&#39;t need a release.</li>
+</ul>
+<p>Containers and Kubernetes may come later. They answer &quot;how do I run many things consistently?&quot; If you run one thing, you may not have that question yet.</p>
+<h2 id="treat-security-as-plumbing"><a class="h-anchor" href="#treat-security-as-plumbing" aria-hidden="true" tabindex="-1">#</a>Treat security as plumbing</h2>
+<p>You only notice plumbing when it&#39;s missing, and by then you&#39;re standing in it. Modernization is the cheapest time to fix access rules, because you&#39;re opening the walls anyway.</p>
+<p>Encrypt data in transit and at rest, move secrets out of config files, patch or replace unsupported dependencies, and give each service only the permissions it uses. Then check the old exceptions. Every legacy system has an account called something like <code>temp_admin2</code>, created in a hurry, celebrating its ninth birthday.</p>
+<h2 id="make-every-step-reversible-then-finish"><a class="h-anchor" href="#make-every-step-reversible-then-finish" aria-hidden="true" tabindex="-1">#</a>Make every step reversible, then finish</h2>
+<p>For each slice, agree on four things before release day:</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Example answer</th></tr></thead><tbody><tr><td>What proves it works?</td><td>Old and new totals match for 14 days</td></tr><tr><td>What makes us stop?</td><td>Error rate above 0.5% for 10 minutes</td></tr><tr><td>How do we go back?</td><td>Flip the route; the old path still receives writes</td></tr><tr><td>When do we delete the old code?</td><td>30 days after the last fallback, with a name on the ticket</td></tr></tbody></table></div>
+<p>That last row matters most. A migration that never deletes anything has not modernized a system. It has adopted a second one.</p>
+<h2 id="start-on-monday-with-this"><a class="h-anchor" href="#start-on-monday-with-this" aria-hidden="true" tabindex="-1">#</a>Start on Monday with this</h2>
+<p>Pick one capability. Write down its usage, its owner, its worst incident and the number you want to change. If you can fill in that index card, you&#39;re ready to open a wall. If you can&#39;t, you&#39;ve just found your first task, and it&#39;s far cheaper than a sledgehammer.</p>
+<p><em>Staring at an old system and wondering which wall is load-bearing? <a href="/contact/">Happy to walk through it with you.</a></em></p>
+<p><em>First published on TechKnowen on 20 February 2025. Rewritten and rechecked in December 2026.</em></p>
+<h2 id="references"><a class="h-anchor" href="#references" aria-hidden="true" tabindex="-1">#</a>References</h2>
+<ul>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html" rel="noopener" target="_blank">About the migration strategies</a> (AWS Prescriptive Guidance)</li>
+<li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html" rel="noopener" target="_blank">Strangler Fig</a> (Martin Fowler)</li>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html" rel="noopener" target="_blank">Strangler fig pattern</a> (AWS Prescriptive Guidance)</li>
+</ul>
+
+      </div>
+
+<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">How to use the diagram</h2><p class="case-notice">Conceptual illustration. The sequence describes an approach, not measured customer results.</p><p>Conceptual flow of one strangler-style migration slice. Order matters more than speed, and a slice is finished only when its old path is gone.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="modernizing-applications" role="img" aria-label="A slice is routed, compared with the old answers, switched over and finally deleted from the old application."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">One slice, start to finish</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Conceptual model · Follow the reasoning</tspan></text><rect x="62" y="233" width="265.75" height="340" rx="18" fill="#fff" stroke="#dce4ed" stroke-width="2"/><rect x="62" y="233" width="265.75" height="8" rx="4" fill="#206c68"/><circle cx="95" cy="275" r="17" fill="#206c68"/><text x="95" y="282" font-size="19" font-weight="700" fill="#fff" text-anchor="middle"><tspan x="95" dy="0">1</tspan></text><text x="82" y="330" font-size="24" font-weight="700" fill="#243651" text-anchor="start"><tspan x="82" dy="0">Route</tspan></text><text x="82" y="415" font-size="21" font-weight="400" fill="#243651" text-anchor="start"><tspan x="82" dy="0">Put a router in</tspan><tspan x="82" dy="27.3">front and send one</tspan><tspan x="82" dy="27.3">capability through</tspan><tspan x="82" dy="27.3">it</tspan></text><path d="M331.75 367H351.75m-8 -7 8 7-8 7" fill="none" stroke="#7b899e" stroke-width="3"/><rect x="358.75" y="233" width="265.75" height="340" rx="18" fill="#fff" stroke="#dce4ed" stroke-width="2"/><rect x="358.75" y="233" width="265.75" height="8" rx="4" fill="#306cb3"/><circle cx="391.75" cy="275" r="17" fill="#306cb3"/><text x="391.75" y="282" font-size="19" font-weight="700" fill="#fff" text-anchor="middle"><tspan x="391.75" dy="0">2</tspan></text><text x="378.75" y="330" font-size="24" font-weight="700" fill="#243651" text-anchor="start"><tspan x="378.75" dy="0">Compare</tspan></text><text x="378.75" y="415" font-size="21" font-weight="400" fill="#243651" text-anchor="start"><tspan x="378.75" dy="0">Run old and new side</tspan><tspan x="378.75" dy="27.3">by side until the</tspan><tspan x="378.75" dy="27.3">answers agree</tspan></text><path d="M628.5 367H648.5m-8 -7 8 7-8 7" fill="none" stroke="#7b899e" stroke-width="3"/><rect x="655.5" y="233" width="265.75" height="340" rx="18" fill="#fff" stroke="#dce4ed" stroke-width="2"/><rect x="655.5" y="233" width="265.75" height="8" rx="4" fill="#986527"/><circle cx="688.5" cy="275" r="17" fill="#986527"/><text x="688.5" y="282" font-size="19" font-weight="700" fill="#fff" text-anchor="middle"><tspan x="688.5" dy="0">3</tspan></text><text x="675.5" y="330" font-size="24" font-weight="700" fill="#243651" text-anchor="start"><tspan x="675.5" dy="0">Switch</tspan></text><text x="675.5" y="415" font-size="21" font-weight="400" fill="#243651" text-anchor="start"><tspan x="675.5" dy="0">Move real traffic,</tspan><tspan x="675.5" dy="27.3">and keep the way</tspan><tspan x="675.5" dy="27.3">back open</tspan></text><path d="M925.25 367H945.25m-8 -7 8 7-8 7" fill="none" stroke="#7b899e" stroke-width="3"/><rect x="952.25" y="233" width="265.75" height="340" rx="18" fill="#fff" stroke="#dce4ed" stroke-width="2"/><rect x="952.25" y="233" width="265.75" height="8" rx="4" fill="#67529b"/><circle cx="985.25" cy="275" r="17" fill="#67529b"/><text x="985.25" y="282" font-size="19" font-weight="700" fill="#fff" text-anchor="middle"><tspan x="985.25" dy="0">4</tspan></text><text x="972.25" y="330" font-size="24" font-weight="700" fill="#243651" text-anchor="start"><tspan x="972.25" dy="0">Delete</tspan></text><text x="972.25" y="415" font-size="21" font-weight="400" fill="#243651" text-anchor="start"><tspan x="972.25" dy="0">Remove the old path,</tspan><tspan x="972.25" dy="27.3">then have the cake</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Ajna Consulting Services · Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Route&quot;,&quot;detail&quot;:&quot;Put a router in front and send one capability through it&quot;},{&quot;label&quot;:&quot;Compare&quot;,&quot;detail&quot;:&quot;Run old and new side by side until the answers agree&quot;},{&quot;label&quot;:&quot;Switch&quot;,&quot;detail&quot;:&quot;Move real traffic, and keep the way back open&quot;},{&quot;label&quot;:&quot;Delete&quot;,&quot;detail&quot;:&quot;Remove the old path, then have the cake&quot;}]}" hidden></div><details><summary>Read the steps</summary><ol><li><strong>Route.</strong> Put a router in front and send one capability through it</li><li><strong>Compare.</strong> Run old and new side by side until the answers agree</li><li><strong>Switch.</strong> Move real traffic, and keep the way back open</li><li><strong>Delete.</strong> Remove the old path, then have the cake</li></ol></details></section>
+
+
+<aside class="refs" aria-labelledby="refs-h">
+  <h2 id="refs-h" class="refs-title">References &amp; further reading</h2>
+  <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
+  <ul>
+    <li><a href="https://kubernetes.io/docs/" rel="noopener" target="_blank">Kubernetes documentation</a><span>Primary reference for the concepts used here.</span></li>
+    <li><a href="https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/" rel="noopener" target="_blank">Oracle WebLogic Server documentation</a><span>Work managers, pools and tuning.</span></li>
+  </ul>
+</aside>
+<nav class="series-box" aria-label="Study paths">
+    <h2 class="h3">Study this in more depth</h2>
+    <ul class="series-list"><li><a href="/deep-dives/migration/">Database migration and recovery <span>· Levels 2–4</span></a></li></ul>
+  </nav>
+
+
+
+      <section class="lane-reading" data-lane-continuation="systems-architecture" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#5f56a1"><h2 id="lane-reading-title" class="h3">Continue in Systems Architecture</h2><a class="lane-reading-next" data-lane-next href="/insights/redis-production-patterns/"><strong>Redis in Production: Patterns That Work and Anti-patterns That Will Break You</strong><span class="lane-reading-reason">Explore another approach in Systems Architecture.</span><span class="lane-reading-meta">11 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/grpc-vs-rest-api/"><strong>gRPC vs REST: Choosing the Right API Protocol for Microservices</strong><span class="lane-reading-reason">REST and gRPC serve different needs. REST&#39;s broad tooling and human-readability suit external APIs and browser clients. gRPC&#39;s efficiency and strong contracts suit high-throughput internal service communication.</span></a></li><li><a data-lane-related href="/insights/cost-of-technical-debt/"><strong>The Real Cost of Technical Debt: How to Measure It and When to Pay It Down</strong><span class="lane-reading-reason">Technical debt is real but often argued about in vague terms. The conversations that get debt prioritized are the ones that translate it into concrete cost: slower delivery, higher incident rates, longer onboarding time.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/systems-architecture/">All Systems Architecture articles</a></section>
+      <footer class="article-foot">
+        <div class="row" style="gap:.4rem">
+          <a class="chip" href="/topics/architecture/">Architecture</a><a class="chip" href="/topics/modernization/">Modernization</a><a class="chip" href="/topics/cloud-architecture/">Cloud Architecture</a><a class="chip" href="/topics/technical-debt/">Technical Debt</a>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="writing-promos" aria-label="Promotions" data-ad-slot="article-rail">
+  <p class="promo-label">From our projects</p>
+  <div class="promo-cards">
+    <section class="promo-card promo-techknowen" aria-label="TechKnowen">
+      <p class="promo-name">TechKnowen</p>
+      <p>Practical reading on software, architecture, and engineering.</p>
+      <a class="card-destination" href="https://www.techknowen.com/" rel="noopener">Explore TechKnowen</a>
+    </section>
+    <section class="promo-card promo-ziggle" aria-label="Ziggle">
+      <p class="promo-name">Ziggle</p>
+      <p>A new place to play brain teasers.</p>
+      <a class="card-destination" href="/projects/ziggle/">Ziggle preview</a> <span class="promo-status">Coming soon</span>
+    </section>
+  </div>
+</aside>
+  </div>
+
+  
+
+  <section class="section">
+    <div class="art-wrap"><div class="cta-panel">
+      <h2 class="h2">Working on this in production?</h2>
+      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/services/">See what we do</a>
+      </div>
+    </div></div>
+  </section>
+</article>
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
+<div class="reader-tools">
+  <button class="icon-btn" id="readerBtn" type="button" aria-expanded="false" aria-controls="readerPanel" title="Reading settings" aria-label="Reading settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode" aria-label="Enter focus mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+</div>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-label="Reading settings" hidden>
+  <fieldset><legend>Text size</legend>
+    <div class="seg" data-pref="rsize">
+      <button type="button" data-val="s" aria-pressed="false"><span class="sample s">Aa</span>Small</button><button type="button" data-val="m" aria-pressed="false"><span class="sample ">Aa</span>Default</button><button type="button" data-val="l" aria-pressed="false"><span class="sample l">Aa</span>Large</button><button type="button" data-val="xl" aria-pressed="false"><span class="sample l">Aa</span>Largest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Ground</legend>
+    <div class="seg" data-pref="theme">
+      <button type="button" data-val="light" aria-pressed="false"><span class="swatch light"></span>Light</button><button type="button" data-val="sepia" aria-pressed="false"><span class="swatch sepia"></span>Sepia</button><button type="button" data-val="dark" aria-pressed="false"><span class="swatch dark"></span>Dark</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Column width</legend>
+    <div class="seg" data-pref="rwidth">
+      <button type="button" data-val="s" aria-pressed="false">Narrow</button><button type="button" data-val="m" aria-pressed="false">Default</button><button type="button" data-val="l" aria-pressed="false">Wide</button><button type="button" data-val="xl" aria-pressed="false">Widest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Typeface</legend>
+    <div class="seg" data-pref="rface">
+      <button type="button" data-val="sans" aria-pressed="false"><span class="sample">Aa</span>Sans</button>
+      <button type="button" data-val="serif" aria-pressed="false"><span class="sample serif">Aa</span>Serif</button>
+    </div>
+  </fieldset>
+  <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
+  <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
+</div>
+<button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
+
+<div class="chapter-bar" id="chapterBar">
+  <div class="chapter-where">
+    <b>Modernizing Applications: Renovate the House While the Family Is Still Eating Dinner</b>
+    <span>Systems Architecture</span>
+  </div>
+  <span class="chapter-left" id="chapterLeft"></span>
+  <nav class="chapter-step" aria-label="Article navigation">
+    <a href="/insights/the-race-for-quantum-supremacy/" aria-label="Previous: The Race for Quantum Supremacy: A Spectator&#39;s Guide to a Very Strange Horse Race"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="/insights/redis-production-patterns/" aria-label="Next: Redis in Production: Patterns That Work and Anti-patterns That Will Break You"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell-inner">
+    <div class="grid g-4" style="gap:2rem">
+      <div>
+        <a class="brand" href="/" style="color:#fff;margin-bottom:.9rem" aria-label="Ajna Consulting Services — home">
+          <svg class="ajna-mark is-still" viewBox="0 0 100 100" width="52" height="52" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-ftr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-ftr" d="M 50 4 L 96 50"/><path id="k-ftr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-ftr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-ftr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><g class="am-bud"><g transform="rotate(0 50 50)"><use href="#t-ftr" fill="#D95547"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.07"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(90 50 50)"><use href="#t-ftr" fill="#E8A347"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.12"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(180 50 50)"><use href="#t-ftr" fill="#348C72"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.05"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(270 50 50)"><use href="#t-ftr" fill="#3B69C4"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.30"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-ftr)"/></g></svg>
+          <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
+        </a>
+        <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+        </p>
+        <div class="social" style="margin-top:1.1rem">
+          <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>
+          <a href="https://techknowen.com" rel="noopener" aria-label="TechKnowen blog"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v3H4zm0 5h16v13l-8-4-8 4z"/></svg></a>
+          <a href="/feed.xml" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3a6.6 6.6 0 0 1 6.6 6.6h3A9.6 9.6 0 0 0 4 10.2zM4 4v3c7.2 0 13 5.8 13 13h3C20 11.2 12.8 4 4 4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-title">Services</h2>
+        <ul>
+          <li><a href="/services/#architecture">Enterprise architecture</a></li>
+          <li><a href="/services/#ai">AI &amp; MLOps</a></li>
+          <li><a href="/services/#training">Technical enablement</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Insights</h2>
+        <ul>
+          <li><a href="/insights/">All articles</a></li>
+          <li><a href="/field-guides/">Field guides</a></li>
+          <li><a href="/deep-dives/">Deep dives</a></li>
+          <li><a href="/follow/">Follow new writing</a></li>
+          <li><a href="/series/">Series</a></li>
+          <li><a href="/topics/">Topics</a></li>
+          <li><a href="/notes/">Personal notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@ajnacs.com">info@ajnacs.com</a></li>
+          <li><a href="/contact/">Start an engagement</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> Ajna Consulting Services. All rights reserved.</span>
+      <span style="display:flex;gap:1.2rem"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=b5aa4e45" defer></script>
+<script src="/assets/js/interact.js?v=b5aa4e45" defer></script>
+
+<script type="module" src="/assets/js/brand-motion.mjs?v=b5aa4e45"></script>
+</body>
+</html>

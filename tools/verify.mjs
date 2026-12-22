@@ -673,7 +673,8 @@ console.log("\nAssets");
     let rules = 0;
     for (const sec of ["insights", "notes"]) {
       for (const f of await rd2(`content/${sec}`)) {
-        const body = (await readFile(`content/${sec}/${f}`, "utf8")).split(/^---$/m).slice(2).join("---");
+        const body = (await readFile(`content/${sec}/${f}`, "utf8")).split(/^---$/m).slice(2).join("---")
+          .replace(/^```[\s\S]*?^```/gm, ""); // dashes inside a code block are output, not a rule
         rules += (body.match(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/gm) || []).length;
       }
     }

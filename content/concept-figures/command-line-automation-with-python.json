@@ -1,0 +1,31 @@
+{
+  "slug": "command-line-automation-with-python",
+  "kind": "flow",
+  "title": "What the script does before the cow appears",
+  "unit": "",
+  "points": [],
+  "steps": [
+    {
+      "label": "Check",
+      "detail": "Confirm that cowsay and lolcat are installed"
+    },
+    {
+      "label": "List",
+      "detail": "Ask cowsay for its cows and skip the header line"
+    },
+    {
+      "label": "Draw",
+      "detail": "Pass the message as an argument list, never through a shell"
+    },
+    {
+      "label": "Color",
+      "detail": "Hand the finished text to lolcat"
+    }
+  ],
+  "method": "Conceptual flow of the script in this article. Each step can stop the run with a message instead of a mystery.",
+  "alt": "The script checks its tools, asks for the list of cows, draws one and colors it.",
+  "dataOrigin": "conceptual",
+  "studyPaths": [
+    "learning"
+  ]
+}

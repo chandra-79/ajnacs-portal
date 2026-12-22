@@ -1,0 +1,31 @@
+{
+  "slug": "modernizing-applications",
+  "kind": "flow",
+  "title": "One slice, start to finish",
+  "unit": "",
+  "points": [],
+  "steps": [
+    {
+      "label": "Route",
+      "detail": "Put a router in front and send one capability through it"
+    },
+    {
+      "label": "Compare",
+      "detail": "Run old and new side by side until the answers agree"
+    },
+    {
+      "label": "Switch",
+      "detail": "Move real traffic, and keep the way back open"
+    },
+    {
+      "label": "Delete",
+      "detail": "Remove the old path, then have the cake"
+    }
+  ],
+  "method": "Conceptual flow of one strangler-style migration slice. Order matters more than speed, and a slice is finished only when its old path is gone.",
+  "alt": "A slice is routed, compared with the old answers, switched over and finally deleted from the old application.",
+  "dataOrigin": "conceptual",
+  "studyPaths": [
+    "migration"
+  ]
+}

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoOps: The Future of IT Operations, or Just Somebody Else&#39;s Pager? | Ajna CS</title>
+<meta name="description" content="Serverless and automation remove real toil. They don&#39;t remove operations. What a cloud provider takes over, what stays yours, and an uptime sum worth doing.">
+<meta name="author" content="Chandra Lanka">
+<link rel="canonical" href="https://ajnacs.com/insights/noops-the-future-of-it-operations/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajna Consulting Services">
+<meta property="og:title" content="NoOps: The Future of IT Operations, or Just Somebody Else&#39;s Pager?">
+<meta property="og:description" content="Serverless and automation remove real toil. They don&#39;t remove operations. What a cloud provider takes over, what stays yours, and an uptime sum worth doing.">
+<meta property="og:url" content="https://ajnacs.com/insights/noops-the-future-of-it-operations/">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/noops-the-future-of-it-operations.png?v=de193f2bb4b9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An empty operations room at night with green dashboards, a thriving plant and vacant chairs, while one red telephone rings unanswered.">
+<meta property="article:published_time" content="2025-03-07">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NoOps: The Future of IT Operations, or Just Somebody Else&#39;s Pager?">
+<meta name="twitter:description" content="Serverless and automation remove real toil. They don&#39;t remove operations. What a cloud provider takes over, what stays yours, and an uptime sum worth doing.">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/noops-the-future-of-it-operations.png?v=de193f2bb4b9">
+<meta name="twitter:image:alt" content="An empty operations room at night with green dashboards, a thriving plant and vacant chairs, while one red telephone rings unanswered.">
+
+<link rel="icon" href="/favicon.ico?v=8affdbd5" sizes="any">
+<link rel="icon" href="/images/ajna-mark.svg?v=8affdbd5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=8affdbd5">
+<meta name="theme-color" content="#0a1020">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/portal.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=b5aa4e45">
+<link rel="stylesheet" href="/assets/css/interact.css?v=b5aa4e45">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
+<script>
+/* Theme and reading preferences are applied before first paint, so the page
+   never flashes the wrong ground or resets someone's text size mid-read. */
+(function(){try{
+var d=document.documentElement,t=localStorage.getItem('acs-theme');
+if(t!=='dark'&&t!=='light'&&t!=='sepia')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);
+['rsize','rwidth','rface'].forEach(function(k){
+  var v=localStorage.getItem('acs-'+k);
+  if(v&&/^[a-z]{1,5}$/.test(v))d.setAttribute('data-'+k,v);
+});
+
+}catch(e){}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NoOps: The Future of IT Operations, or Just Somebody Else's Pager?","description":"Serverless and automation remove real toil. They don't remove operations. What a cloud provider takes over, what stays yours, and an uptime sum worth doing.","datePublished":"2025-03-07","dateModified":"2026-12-22","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/noops-the-future-of-it-operations/","image":"https://ajnacs.com/assets/og/articles/noops-the-future-of-it-operations.png?v=de193f2bb4b9","keywords":"Platform Engineering, Reliability, Cloud Architecture","articleSection":"Platform & Delivery","wordCount":1140}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Platform & Delivery","item":"https://ajnacs.com/learn/platform-delivery/"},{"@type":"ListItem","position":4,"name":"NoOps: The Future of IT Operations, or Just Somebody Else's Pager?"}]}</script>
+</head>
+<body class="article-frame" data-topic="Platform Engineering">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell-inner header-inner">
+    <div class="brand">
+      <button class="brand-motion" type="button" data-ajna-motion data-arrival aria-label="Open Ajna logo" aria-pressed="false"><svg class="ajna-mark" viewBox="0 0 100 100" width="56" height="56" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-hdr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-hdr" d="M 50 4 L 96 50"/><path id="k-hdr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-hdr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-hdr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><path id="ll-hdr" d="M 50 50 C 34 30.26, 40.08 9.579999999999998, 50 3 C 59.92 9.579999999999998, 66 30.26, 50 50 Z"/><path id="ls-hdr" d="M 50 50 C 36 33.620000000000005, 41.32 16.46, 50 11 C 58.68 16.46, 64 33.620000000000005, 50 50 Z"/><clipPath id="clip-ll-hdr"><use href="#ll-hdr"/></clipPath><clipPath id="clip-ls-hdr"><use href="#ls-hdr"/></clipPath></defs><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(0) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(45) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#D95547"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(90) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(135) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#E8A347"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(180) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(225) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#348C72"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(270) scale(.38 .02) translate(-50 -50)"><use href="#ll-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ll-hdr)"/><path d="M50 50 L50 3" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(315) scale(.38 .02) translate(-50 -50)"><use href="#ls-hdr" fill="#3B69C4"/><path d="M50 0 H100 V100 H50Z" fill="#000" fill-opacity=".13" clip-path="url(#clip-ls-hdr)"/><path d="M50 50 L50 11" stroke="#fff" stroke-opacity=".2" stroke-width=".7"/></g><g class="am-bud"><g class="am-petal" style="--a:0deg"><use href="#t-hdr" fill="#D95547"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.07"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:90deg"><use href="#t-hdr" fill="#E8A347"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.12"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:180deg"><use href="#t-hdr" fill="#348C72"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#000" opacity="0.05"/><use href="#e-hdr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g class="am-petal" style="--a:270deg"><use href="#t-hdr" fill="#3B69C4"/><use href="#t-hdr" fill="url(#bev-hdr)"/><use href="#t-hdr" fill="#fff" opacity="0.30"/><use href="#e-hdr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-hdr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-hdr)"/></g></svg></button>
+      <a class="brand-home" href="/" aria-label="Ajna Consulting Services — home"><span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/topics/" aria-current="location">Topics</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/services/">Services</a>
+      <a href="/notes/">Personal notes</a>
+      <a href="/insights/#article-search">Search</a>
+      <a class="btn btn-sm" href="/contact/">Engage engineering</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M3 6h18M3 12h18M3 18h18"/><path class="when-open" d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="reading-layout">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/platform-delivery/">Platform &amp; Delivery</a></nav>
+      <h1 class="h1">NoOps: The Future of IT Operations, or Just Somebody Else&#39;s Pager?</h1>
+      <p class="lede" style="margin-top:1rem">Serverless and automation remove real toil. They don&#39;t remove operations. What a cloud provider takes over, what stays yours, and an uptime sum worth doing.</p>
+      <div class="article-meta">
+        <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
+        <span class="dot" aria-hidden="true"></span><time datetime="2025-03-07">7 Mar 2025</time>
+        <span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-22">22 Dec 2026</time></span>
+        <span class="dot"></span><span>5 min read</span>
+        <div class="copy-control">
+    <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
+    <span class="sr-only" id="copyStatus" role="status"></span>
+    <label class="copy-fallback" id="copyFallback" hidden>Page link
+      <input id="copyValue" type="text" readonly>
+      <span>Select and copy this link.</span>
+    </label>
+  </div>
+      </div>
+    </header>
+
+    <div class="article-hero" data-topic="Platform Engineering"><img data-article-art="noops-the-future-of-it-operations" src="/assets/covers/noops-the-future-of-it-operations.svg?v=74e6203dec20" width="1280" height="720" alt="An empty operations room at night with green dashboards, a thriving plant and vacant chairs, while one red telephone rings unanswered." decoding="async" fetchpriority="high"></div>
+<div class="reader-aside"><nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol><li><a href="#an-argument-with-excellent-insults">An argument with excellent insults</a></li><li><a href="#what-really-does-disappear">What really does disappear</a></li><li><a href="#what-stays-wearing-a-disguise">What stays, wearing a disguise</a></li><li><a href="#when-the-automation-needs-a-human">When the automation needs a human</a></li><li><a href="#five-green-lights-and-one-bad-afternoon">Five green lights and one bad afternoon</a></li><li><a href="#the-landlord-can-change-the-locks">The landlord can change the locks</a></li><li><a href="#so-who-should-go-noops">So who should go NoOps?</a></li><li><a href="#try-the-empty-room-test">Try the empty room test</a></li><li><a href="#references">References</a></li></ol>
+</nav></div>
+    <div class="article-copy">
+      <div class="prose">
+
+<p>Picture the perfect operations room. The lights are off. The chairs are empty. A plant thrives. Software deploys itself, heals itself and presumably congratulates itself.</p>
+<p>Then a phone rings, and everybody in the building looks at everybody else.</p>
+<p>That phone is the whole debate about <strong>NoOps</strong>: the idea that automation and cloud platforms can take over so much that you no longer need an operations team. Developers write code, the platform does the rest, and nobody is ever woken at 3 a.m.</p>
+<p>It&#39;s a lovely idea. Parts of it have come true. Let&#39;s find out who&#39;s holding the phone.</p>
+<h2 id="an-argument-with-excellent-insults"><a class="h-anchor" href="#an-argument-with-excellent-insults" aria-hidden="true" tabindex="-1">#</a>An argument with excellent insults</h2>
+<p>Forrester put the word on the map in 2011 with a report called &quot;Augment DevOps with NoOps&quot;. In 2012 Adrian Cockcroft, then at Netflix, <a href="https://www.infoq.com/news/2012/03/NoOps" rel="noopener" target="_blank">described his company</a> as running that way: developers there did the work, with no separate operations function for the product.</p>
+<p>John Allspaw, who ran operations at Etsy, was unmoved. He said the term beat &quot;cloud&quot; and &quot;agile&quot; as the dumbest marketing term ever coined in his field.</p>
+<p>They were closer than they sounded. Netflix hadn&#39;t abolished operations. It had moved the work to different people and a lot of software. The <em>team</em> was gone, and the <em>job</em> was still there. Nearly every NoOps discussion since has tripped over that distinction.</p>
+<h2 id="what-really-does-disappear"><a class="h-anchor" href="#what-really-does-disappear" aria-hidden="true" tabindex="-1">#</a>What really does disappear</h2>
+<p>Credit where it&#39;s due. If you use a function platform or a fully managed database, you can stop doing all this:</p>
+<ul>
+<li>Racking, patching and replacing servers.</li>
+<li>Guessing in March how much capacity you&#39;ll need in December.</li>
+<li>Writing your own failover scripts and hoping they work.</li>
+<li>Maintaining a spreadsheet called <code>servers_FINAL_v7</code>.</li>
+</ul>
+<p>That&#39;s a huge gift, and small teams should accept it gladly. If three people are building a product, nobody should spend Tuesday nursing a message broker.</p>
+<h2 id="what-stays-wearing-a-disguise"><a class="h-anchor" href="#what-stays-wearing-a-disguise" aria-hidden="true" tabindex="-1">#</a>What stays, wearing a disguise</h2>
+<p><figure><img src="/images/techknowen-noops-iceberg.svg" alt="An iceberg. Above the water are servers, patches and capacity, which the platform handles. Below it are access, cost, data, dependencies, alerts and incidents, which stay with you." loading="lazy" decoding="async"><figcaption>The provider took the pointy bit. It was the part you could see.</figcaption></figure></p>
+<div class="table-wrap"><table><thead><tr><th>The platform handles</th><th>You still handle</th></tr></thead><tbody><tr><td>Hardware and host patching</td><td>Your code&#39;s dependencies and their vulnerabilities</td></tr><tr><td>Scaling up when traffic arrives</td><td>The bill when traffic arrives by mistake</td></tr><tr><td>Restarting a failed instance</td><td>Noticing that the <em>successful</em> instance returns wrong answers</td></tr><tr><td>Storing your data durably</td><td>Restoring it after someone deletes it, durably</td></tr><tr><td>Published limits</td><td>Knowing them before a customer finds them</td></tr></tbody></table></div>
+<p>My original article listed Terraform and Pulumi as &quot;self-healing infrastructure&quot;. They aren&#39;t. They describe infrastructure and change it when you run them. If something breaks at midnight, Terraform is asleep like everyone else. Self-healing comes from a process that keeps watching, such as an autoscaling group replacing a dead machine or a Kubernetes controller restoring missing replicas.</p>
+<p>Even those only heal what they understand. They restart a crashed process. They won&#39;t notice that you&#39;ve been charging customers in the wrong currency since lunch.</p>
+<h2 id="when-the-automation-needs-a-human"><a class="h-anchor" href="#when-the-automation-needs-a-human" aria-hidden="true" tabindex="-1">#</a>When the automation needs a human</h2>
+<p>On 19 and 20 October 2025, a large part of the internet had a bad day. Amazon&#39;s DynamoDB became unreachable in the Northern Virginia region, and many services that depend on it followed.</p>
+<p>The cause, in <a href="https://aws.amazon.com/message/101925/" rel="noopener" target="_blank">Amazon&#39;s own account</a>, is almost poetic. Two copies of an automated system that manages DNS records got in each other&#39;s way. The result was an empty record for the service&#39;s address. The automation was designed for resilience, and it couldn&#39;t repair this. The fix &quot;required manual operator intervention&quot;.</p>
+<p>Read that again. One of the most automated operations on Earth was rescued by a person with a keyboard. I mean that as a compliment to both.</p>
+<h2 id="five-green-lights-and-one-bad-afternoon"><a class="h-anchor" href="#five-green-lights-and-one-bad-afternoon" aria-hidden="true" tabindex="-1">#</a>Five green lights and one bad afternoon</h2>
+<p>A NoOps design usually replaces one thing you run with several things you rent. Each has an excellent uptime number. Watch what happens when a request needs all of them.</p>
+<p>Suppose every service is available 99.95% of the time, and they fail independently. Over a 730-hour month:</p>
+<div class="table-wrap"><table><thead><tr><th>Services a request needs</th><th>Combined availability</th><th>Expected downtime a month</th></tr></thead><tbody><tr><td>1</td><td>99.95%</td><td>22 minutes</td></tr><tr><td>5</td><td>99.75%</td><td>1 hour 49 minutes</td></tr><tr><td>10</td><td>99.50%</td><td>3 hours 39 minutes</td></tr></tbody></table></div>
+<p>Nobody did anything wrong. Every provider met its number. Your customers still lost most of an afternoon, and none of those ten status pages will apologize to them. That part is your job, which is a good working definition of operations.</p>
+<h2 id="the-landlord-can-change-the-locks"><a class="h-anchor" href="#the-landlord-can-change-the-locks" aria-hidden="true" tabindex="-1">#</a>The landlord can change the locks</h2>
+<p>A managed platform is a relationship, so ask how it ends. In my first draft I named Heroku as a model NoOps platform. In February 2026 <a href="https://www.heroku.com/blog/an-update-on-heroku/" rel="noopener" target="_blank">Heroku announced</a> a &quot;sustaining engineering model&quot; focused on stability, security and support. Existing customers can carry on as before, and there&#39;s nothing scandalous about it. But if your operations plan was &quot;Heroku will keep getting better&quot;, your plan just got an update without you.</p>
+<p>You don&#39;t need to avoid lock-in at all costs. That has costs too. You need to know what leaving would involve and to have exported your data at least once.</p>
+<h2 id="so-who-should-go-noops"><a class="h-anchor" href="#so-who-should-go-noops" aria-hidden="true" tabindex="-1">#</a>So who should go NoOps?</h2>
+<ul>
+<li><strong>A small team with an ordinary web product:</strong> go as far as you can. Rent everything. Keep one person clearly responsible for alerts, cost and recovery.</li>
+<li><strong>A larger company:</strong> build a platform team. They give everyone else something close to NoOps by doing a great deal of ops, brilliantly, out of sight.</li>
+<li><strong>A regulated or unusual system:</strong> automate hard, but keep people who understand what happens underneath.</li>
+</ul>
+<h2 id="try-the-empty-room-test"><a class="h-anchor" href="#try-the-empty-room-test" aria-hidden="true" tabindex="-1">#</a>Try the empty room test</h2>
+<p>Pick your most automated service and ask four questions. Who gets the call? What can they do that the platform can&#39;t? When did you last restore the data for real? How much could it cost you overnight if it scaled for the wrong reason?</p>
+<p>If each question has a name or a number beside it, you&#39;re in good shape. If the answers are &quot;the cloud&quot;, &quot;the cloud&quot;, &quot;hmm&quot; and a long silence, you don&#39;t have NoOps. You have ops that hasn&#39;t introduced itself yet.</p>
+<p>My verdict hasn&#39;t changed much since 2025, only its wording. <strong>LessOps</strong> is real, worthwhile and available today. NoOps is a phone ringing in an empty room.</p>
+<p><em>Working out which operational work to hand over and which to keep? <a href="/contact/">Happy to draw that line with you.</a></em></p>
+<p><em>First published on TechKnowen on 7 March 2025. Rewritten and updated in December 2026.</em></p>
+<h2 id="references"><a class="h-anchor" href="#references" aria-hidden="true" tabindex="-1">#</a>References</h2>
+<ul>
+<li><a href="https://www.infoq.com/news/2012/03/NoOps" rel="noopener" target="_blank">Netflix, NoOps and the reaction to it</a> (InfoQ, 2012)</li>
+<li><a href="https://aws.amazon.com/message/101925/" rel="noopener" target="_blank">Summary of the Amazon DynamoDB service disruption in Northern Virginia</a> (AWS, October 2025)</li>
+<li><a href="https://www.heroku.com/blog/an-update-on-heroku/" rel="noopener" target="_blank">An update on Heroku</a> (Heroku, February 2026)</li>
+<li><a href="https://sre.google/sre-book/eliminating-toil/" rel="noopener" target="_blank">Eliminating toil</a> (Google SRE Book)</li>
+</ul>
+
+      </div>
+
+<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Arithmetic example: services at 99.95% monthly availability, each required and failing independently, over 730 hours. Real failures often arrive together.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="noops-the-future-of-it-operations" role="img" aria-label="Expected minutes unavailable each month. One dependency: 21.9. Five: 109.4. Ten: 218.5."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">Every dependency brings its own bad day</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Illustrative inputs · minutes a month</tspan></text><path d="M390 193V594" stroke="#dce4ed"/><text x="390" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="390" dy="0">0</tspan></text><path d="M521 193V594" stroke="#dce4ed"/><text x="521" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="521" dy="0">50</tspan></text><path d="M652 193V594" stroke="#dce4ed"/><text x="652" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="652" dy="0">100</tspan></text><path d="M783 193V594" stroke="#dce4ed"/><text x="783" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="783" dy="0">150</tspan></text><path d="M914 193V594" stroke="#dce4ed"/><text x="914" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="914" dy="0">200</tspan></text><path d="M1045 193V594" stroke="#dce4ed"/><text x="1045" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="1045" dy="0">250</tspan></text><text x="352" y="280.6666666666667" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">1 dependency</tspan></text><rect x="390" y="250.66666666666669" width="57.378" height="44" rx="7" fill="#206c68"/><text x="460.378" y="280.6666666666667" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="460.378" dy="0">21.9</tspan></text><text x="352" y="404" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">5 dependencies</tspan></text><rect x="390" y="374" width="286.62800000000004" height="44" rx="7" fill="#306cb3"/><text x="689.628" y="404" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="689.628" dy="0">109.4</tspan></text><text x="352" y="527.3333333333333" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">10 dependencies</tspan></text><rect x="390" y="497.33333333333326" width="572.47" height="44" rx="7" fill="#986527"/><text x="975.47" y="527.3333333333333" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="975.47" dy="0">218.5</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Ajna Consulting Services · Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;minutes a month&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;1 dependency&quot;,&quot;value&quot;:21.9},{&quot;label&quot;:&quot;5 dependencies&quot;,&quot;value&quot;:109.4},{&quot;label&quot;:&quot;10 dependencies&quot;,&quot;value&quot;:218.5}]}" hidden></div><details><summary>Read the chart values</summary><ul><li>1 dependency: <strong>21.9 minutes a month</strong></li><li>5 dependencies: <strong>109.4 minutes a month</strong></li><li>10 dependencies: <strong>218.5 minutes a month</strong></li></ul></details><p><a href="/field-guides/examples/noops-the-future-of-it-operations.csv" download>Download these example values (CSV)</a></p></section>
+
+
+<aside class="refs" aria-labelledby="refs-h">
+  <h2 id="refs-h" class="refs-title">References &amp; further reading</h2>
+  <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
+  <ul>
+    <li><a href="https://kubernetes.io/docs/" rel="noopener" target="_blank">Kubernetes documentation</a><span>Primary reference for the concepts used here.</span></li>
+    <li><a href="https://developer.hashicorp.com/terraform/docs" rel="noopener" target="_blank">Terraform documentation</a><span>Language and provider reference.</span></li>
+  </ul>
+</aside>
+<nav class="series-box" aria-label="Study paths">
+    <h2 class="h3">Study this in more depth</h2>
+    <ul class="series-list"><li><a href="/deep-dives/reliability/">Service reliability <span>· Levels 2–4</span></a></li><li><a href="/deep-dives/platform/">Platform onboarding <span>· Levels 2–4</span></a></li></ul>
+  </nav>
+
+
+
+      <section class="lane-reading" data-lane-continuation="platform-delivery" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#237a75"><h2 id="lane-reading-title" class="h3">Continue in Platform &amp; Delivery</h2><a class="lane-reading-next" data-lane-next href="/insights/kubernetes-operators-custom-resources/"><strong>Kubernetes Operators: When to Build One and When to Stop at CRDs</strong><span class="lane-reading-reason">Explore another approach in Platform &amp; Delivery.</span><span class="lane-reading-meta">9 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/deployment-strategies-blue-green-canary/"><strong>Deployment Strategies Compared: Rolling, Blue-Green, Canary, and When Each Actually Fits</strong><span class="lane-reading-reason">Another perspective on platform engineering.</span></a></li><li><a data-lane-related href="/insights/multipass-local-vm-development/"><strong>Multipass for Reproducible Ubuntu Development Labs</strong><span class="lane-reading-reason">Validate bootstrap scripts and service behavior in disposable Ubuntu VMs, with explicit limits on what local tests establish.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/platform-delivery/">All Platform &amp; Delivery articles</a></section>
+      <footer class="article-foot">
+        <div class="row" style="gap:.4rem">
+          <a class="chip" href="/topics/platform-engineering/">Platform Engineering</a><a class="chip" href="/topics/reliability/">Reliability</a><a class="chip" href="/topics/cloud-architecture/">Cloud Architecture</a>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="writing-promos" aria-label="Promotions" data-ad-slot="article-rail">
+  <p class="promo-label">From our projects</p>
+  <div class="promo-cards">
+    <section class="promo-card promo-techknowen" aria-label="TechKnowen">
+      <p class="promo-name">TechKnowen</p>
+      <p>Practical reading on software, architecture, and engineering.</p>
+      <a class="card-destination" href="https://www.techknowen.com/" rel="noopener">Explore TechKnowen</a>
+    </section>
+    <section class="promo-card promo-ziggle" aria-label="Ziggle">
+      <p class="promo-name">Ziggle</p>
+      <p>A new place to play brain teasers.</p>
+      <a class="card-destination" href="/projects/ziggle/">Ziggle preview</a> <span class="promo-status">Coming soon</span>
+    </section>
+  </div>
+</aside>
+  </div>
+
+  
+
+  <section class="section">
+    <div class="art-wrap"><div class="cta-panel">
+      <h2 class="h2">Working on this in production?</h2>
+      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/services/">See what we do</a>
+      </div>
+    </div></div>
+  </section>
+</article>
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
+<div class="reader-tools">
+  <button class="icon-btn" id="readerBtn" type="button" aria-expanded="false" aria-controls="readerPanel" title="Reading settings" aria-label="Reading settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode" aria-label="Enter focus mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+</div>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-label="Reading settings" hidden>
+  <fieldset><legend>Text size</legend>
+    <div class="seg" data-pref="rsize">
+      <button type="button" data-val="s" aria-pressed="false"><span class="sample s">Aa</span>Small</button><button type="button" data-val="m" aria-pressed="false"><span class="sample ">Aa</span>Default</button><button type="button" data-val="l" aria-pressed="false"><span class="sample l">Aa</span>Large</button><button type="button" data-val="xl" aria-pressed="false"><span class="sample l">Aa</span>Largest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Ground</legend>
+    <div class="seg" data-pref="theme">
+      <button type="button" data-val="light" aria-pressed="false"><span class="swatch light"></span>Light</button><button type="button" data-val="sepia" aria-pressed="false"><span class="swatch sepia"></span>Sepia</button><button type="button" data-val="dark" aria-pressed="false"><span class="swatch dark"></span>Dark</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Column width</legend>
+    <div class="seg" data-pref="rwidth">
+      <button type="button" data-val="s" aria-pressed="false">Narrow</button><button type="button" data-val="m" aria-pressed="false">Default</button><button type="button" data-val="l" aria-pressed="false">Wide</button><button type="button" data-val="xl" aria-pressed="false">Widest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Typeface</legend>
+    <div class="seg" data-pref="rface">
+      <button type="button" data-val="sans" aria-pressed="false"><span class="sample">Aa</span>Sans</button>
+      <button type="button" data-val="serif" aria-pressed="false"><span class="sample serif">Aa</span>Serif</button>
+    </div>
+  </fieldset>
+  <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
+  <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
+</div>
+<button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell-inner">
+    <div class="grid g-4" style="gap:2rem">
+      <div>
+        <a class="brand" href="/" style="color:#fff;margin-bottom:.9rem" aria-label="Ajna Consulting Services — home">
+          <svg class="ajna-mark is-still" viewBox="0 0 100 100" width="52" height="52" fill="none" aria-hidden="true" focusable="false"><defs><path id="t-ftr" d="M 50 4 L 96 50 L 50 50 Z"/><path id="e-ftr" d="M 50 4 L 96 50"/><path id="k-ftr" d="M 50 4 L 50 50 L 96 50"/><linearGradient id="bev-ftr" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient><radialGradient id="core-ftr" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs><g class="am-bud"><g transform="rotate(0 50 50)"><use href="#t-ftr" fill="#D95547"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.07"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.27" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(90 50 50)"><use href="#t-ftr" fill="#E8A347"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.12"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(180 50 50)"><use href="#t-ftr" fill="#348C72"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#000" opacity="0.05"/><use href="#e-ftr" stroke="#000" stroke-opacity="0.1" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g><g transform="rotate(270 50 50)"><use href="#t-ftr" fill="#3B69C4"/><use href="#t-ftr" fill="url(#bev-ftr)"/><use href="#t-ftr" fill="#fff" opacity="0.30"/><use href="#e-ftr" stroke="#fff" stroke-opacity="0.37" stroke-width="1.6" stroke-linecap="round"/><use href="#k-ftr" stroke="#000" stroke-width=".9" opacity=".2"/></g></g><g class="am-core"><circle cx="50" cy="50" r="6" fill="currentColor"/><circle cx="50" cy="50" r="6" fill="url(#core-ftr)"/></g></svg>
+          <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
+        </a>
+        <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+        </p>
+        <div class="social" style="margin-top:1.1rem">
+          <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>
+          <a href="https://techknowen.com" rel="noopener" aria-label="TechKnowen blog"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v3H4zm0 5h16v13l-8-4-8 4z"/></svg></a>
+          <a href="/feed.xml" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3a6.6 6.6 0 0 1 6.6 6.6h3A9.6 9.6 0 0 0 4 10.2zM4 4v3c7.2 0 13 5.8 13 13h3C20 11.2 12.8 4 4 4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-title">Services</h2>
+        <ul>
+          <li><a href="/services/#architecture">Enterprise architecture</a></li>
+          <li><a href="/services/#ai">AI &amp; MLOps</a></li>
+          <li><a href="/services/#training">Technical enablement</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Insights</h2>
+        <ul>
+          <li><a href="/insights/">All articles</a></li>
+          <li><a href="/field-guides/">Field guides</a></li>
+          <li><a href="/deep-dives/">Deep dives</a></li>
+          <li><a href="/follow/">Follow new writing</a></li>
+          <li><a href="/series/">Series</a></li>
+          <li><a href="/topics/">Topics</a></li>
+          <li><a href="/notes/">Personal notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@ajnacs.com">info@ajnacs.com</a></li>
+          <li><a href="/contact/">Start an engagement</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> Ajna Consulting Services. All rights reserved.</span>
+      <span style="display:flex;gap:1.2rem"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=b5aa4e45" defer></script>
+<script src="/assets/js/interact.js?v=b5aa4e45" defer></script>
+
+<script type="module" src="/assets/js/brand-motion.mjs?v=b5aa4e45"></script>
+</body>
+</html>

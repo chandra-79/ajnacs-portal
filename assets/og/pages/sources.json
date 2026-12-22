@@ -1560,6 +1560,27 @@
       "description": "A production AI loop connects representative inputs, model or prompt evaluation, an explicit release gate, and monitoring of the served workload."
     }
   },
+  "/topics/analytics/": {
+    "file": "assets/og/pages/topics-analytics.png",
+    "hash": "80e8a8d770405e47b7986ff4e432b51a8dccb48e69b3a4d86c8c003d759b3713",
+    "title": "Analytics articles and guides",
+    "description": "Browse Analytics articles from Ajna Consulting Services, with production trade-offs, worked measurements and implementation guides.",
+    "topic": "Analytics",
+    "direction": {
+      "slug": "page-topics-analytics",
+      "title": "Analytics articles and guides",
+      "subject": "Analytics articles and guides",
+      "layout": "people",
+      "scene": "people",
+      "codeExcerpt": [],
+      "terms": [
+        "Work",
+        "Analytics"
+      ],
+      "section": "site",
+      "description": "Conceptual illustration for Analytics articles and guides: Work, Analytics."
+    }
+  },
   "/topics/architecture/": {
     "file": "assets/og/pages/topics-architecture.png",
     "hash": "6286b7cabb9796e95d088d7eb0fa852cf375c4fd73d03b81befb6cfc54225960",
@@ -1622,6 +1643,27 @@
       ],
       "section": "site",
       "description": "A bounded attention budget reserves time to understand, practice, and review one meaningful piece of work, with a deliberate stopping point."
+    }
+  },
+  "/topics/automation/": {
+    "file": "assets/og/pages/topics-automation.png",
+    "hash": "c72dc8609c122f66e46a243f99734664a4f738d7b140becc72bd9357dd5daa76",
+    "title": "Automation articles and guides",
+    "description": "Browse Automation articles from Ajna Consulting Services, with production trade-offs, worked measurements and implementation guides.",
+    "topic": "Automation",
+    "direction": {
+      "slug": "page-topics-automation",
+      "title": "Automation articles and guides",
+      "subject": "Automation articles and guides",
+      "layout": "people",
+      "scene": "people",
+      "codeExcerpt": [],
+      "terms": [
+        "Work",
+        "Automation"
+      ],
+      "section": "site",
+      "description": "Conceptual illustration for Automation articles and guides: Work, Automation."
     }
   },
   "/topics/books/": {
@@ -2336,6 +2378,27 @@
       "description": "A Java service is tested both as a familiar JVM deployment and as a GraalVM Native Image, checking cold startup and compatibility with dynamic features."
     }
   },
+  "/topics/history/": {
+    "file": "assets/og/pages/topics-history.png",
+    "hash": "c8602dc8202e8543dcbd1a9dcf14dbbaf1831b23bf9c4120c3e783c19347fc01",
+    "title": "History articles and guides",
+    "description": "Browse History articles from Ajna Consulting Services, with production trade-offs, worked measurements and implementation guides.",
+    "topic": "History",
+    "direction": {
+      "slug": "page-topics-history",
+      "title": "History articles and guides",
+      "subject": "History articles and guides",
+      "layout": "people",
+      "scene": "people",
+      "codeExcerpt": [],
+      "terms": [
+        "Work",
+        "History"
+      ],
+      "section": "site",
+      "description": "Conceptual illustration for History articles and guides: Work, History."
+    }
+  },
   "/topics/hpc/": {
     "file": "assets/og/pages/topics-hpc.png",
     "hash": "b544d2277327f4a8dc5940decaff26115f945b8e78e1a0a9f899e199ff20563f",
@@ -2664,6 +2727,26 @@
       ],
       "section": "site",
       "description": "A Java modernization roadmap inventories runtime and dependency constraints, tests a bounded migration step and verifies compatibility before expanding it."
+    }
+  },
+  "/topics/mongodb/": {
+    "file": "assets/og/pages/topics-mongodb.png",
+    "hash": "39d99b377f360ba60e41a88909b7aee1241b10d7e93a5c64c501d2cfd8fc5aff",
+    "title": "MongoDB articles and guides",
+    "description": "Browse MongoDB articles from Ajna Consulting Services, with production trade-offs, worked measurements and implementation guides.",
+    "topic": "MongoDB",
+    "direction": {
+      "slug": "page-topics-mongodb",
+      "title": "MongoDB articles and guides",
+      "subject": "MongoDB articles and guides",
+      "layout": "database",
+      "scene": "database",
+      "codeExcerpt": [],
+      "terms": [
+        "MongoDB"
+      ],
+      "section": "site",
+      "description": "Conceptual illustration for MongoDB articles and guides: MongoDB."
     }
   },
   "/topics/moving/": {
@@ -3271,6 +3354,48 @@
       ],
       "section": "site",
       "description": "Legacy modernization guides identify a seam, move behavior in small increments, and preserve the ability to recover while retiring old paths."
+    }
+  },
+  "/topics/technology-strategy/": {
+    "file": "assets/og/pages/topics-technology-strategy.png",
+    "hash": "58d1462eb780daa2f24361e934ec10762aaa6a1484a32477a854d9f86e317a49",
+    "title": "Technology Strategy articles and guides",
+    "description": "Browse Technology Strategy articles from Ajna Consulting Services, with production trade-offs, worked measurements and implementation guides.",
+    "topic": "Technology Strategy",
+    "direction": {
+      "slug": "page-topics-technology-strategy",
+      "title": "Technology Strategy articles and guides",
+      "subject": "Technology Strategy articles and guides",
+      "layout": "people",
+      "scene": "people",
+      "codeExcerpt": [],
+      "terms": [
+        "Work",
+        "Technology Strategy"
+      ],
+      "section": "site",
+      "description": "Conceptual illustration for Technology Strategy articles and guides: Work, Technology Strategy."
+    }
+  },
+  "/topics/technology/": {
+    "file": "assets/og/pages/topics-technology.png",
+    "hash": "27a6f06442d528c848b61f88e2b8bf8d986f78aa36efee5c83daa8c263362a97",
+    "title": "Technology articles and guides",
+    "description": "Browse Technology articles from Ajna Consulting Services, with production trade-offs, worked measurements and implementation guides.",
+    "topic": "Technology",
+    "direction": {
+      "slug": "page-topics-technology",
+      "title": "Technology articles and guides",
+      "subject": "Technology articles and guides",
+      "layout": "people",
+      "scene": "people",
+      "codeExcerpt": [],
+      "terms": [
+        "Work",
+        "Technology"
+      ],
+      "section": "site",
+      "description": "Conceptual illustration for Technology articles and guides: Work, Technology."
     }
   },
   "/topics/tools/": {
