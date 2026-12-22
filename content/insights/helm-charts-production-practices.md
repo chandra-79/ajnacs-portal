@@ -24,7 +24,11 @@ The charts that age well are designed like software libraries, not like YAML wit
 
 The chart is half the system; the other half is how values flow. A single service in a real estate has values from: chart defaults, platform-wide policy (registry mirrors, security contexts, label taxonomies), environment (replicas, resource tiers, endpoints), and service-specifics, and the failure mode is those layers living in a directory of `values-prod-final-v2.yaml` files whose merge order exists only in a pipeline script.
 
-The disciplines that keep it legible: **an explicit, documented layering order** (defaults → platform → environment → service, merged in exactly that sequence, ideally by the GitOps tool's native mechanisms — Argo CD multiple-sources / Flux HelmRelease valuesFrom); **no secrets in values, ever** (values files are the most-shared, most-logged, most-diffed artifacts in the pipeline; secrets ride External Secrets/SOPS as established elsewhere); and **diff-driven review** — the merge gate for a values change shows the *rendered manifest diff* (helm-diff, or Argo CD's built-in), because reviewing YAML-that-generates-YAML without rendering is how a one-line indentation slip removes every resource limit in production and passes review looking tidy.
+The disciplines that keep it legible:
+
+- **An explicit, documented layering order** (defaults → platform → environment → service, merged in exactly that sequence, ideally by the GitOps tool's native mechanisms — Argo CD multiple-sources / Flux HelmRelease valuesFrom).
+- **No secrets in values, ever** (values files are the most-shared, most-logged, most-diffed artifacts in the pipeline; secrets ride External Secrets/SOPS as established elsewhere).
+- **Diff-driven review** — the merge gate for a values change shows the *rendered manifest diff* (helm-diff, or Argo CD's built-in), because reviewing YAML-that-generates-YAML without rendering is how a one-line indentation slip removes every resource limit in production and passes review looking tidy.
 
 ## Life under GitOps: Helm as template engine, not deployer
 
@@ -36,7 +40,14 @@ The quiet architectural shift of the GitOps era: in Argo CD and Flux estates, **
 
 ## Third-party charts: adopt, but quarantine
 
-Community charts are enormous accelerators and unreviewed root access, simultaneously. The estate rules: **pin exact versions** (never track latest); **mirror into your own registry** (availability plus a scan/review checkpoint); **render and read** what a chart creates before first install — cluster roles, webhooks, and privileged DaemonSets hide in respectable charts; and **wrap, don't fork** — carry your policy (values overrides, added NetworkPolicies) in a thin internal wrapper chart or post-render step (kustomize-as-post-renderer covers the awkward gaps), so upstream upgrades stay cheap. The fork you made to change two labels is the unpatched CVE you'll own three years later.
+Community charts are enormous accelerators and unreviewed root access, simultaneously. The estate rules:
+
+- **Pin exact versions** (never track latest).
+- **Mirror into your own registry** (availability plus a scan/review checkpoint).
+- **Render and read** what a chart creates before first install — cluster roles, webhooks, and privileged DaemonSets hide in respectable charts.
+- **Wrap, don't fork** — carry your policy (values overrides, added NetworkPolicies) in a thin internal wrapper chart or post-render step (kustomize-as-post-renderer covers the awkward gaps), so upstream upgrades stay cheap.
+
+The fork you made to change two labels is the unpatched CVE you'll own three years later.
 
 The summary that fits on a sticky note: treat charts as versioned software with schemas and CI; treat values as a designed API with an explicit merge order; treat rendered-diff review as the merge gate; let the GitOps layer own ordering and rollback; and treat third-party charts like third-party code, because that's what they are. Helm's ergonomics will keep being argued about; estates that run it with this discipline stop noticing — the packaging layer goes quiet, which is all anyone ever wanted from it.
 

@@ -20,7 +20,13 @@ This is the production guide: where async genuinely pays, where it quietly hurts
 
 An asyncio service runs your entire application on (typically) one thread, interleaving thousands of tasks that take turns at every `await`, which means it excels precisely when tasks spend their time *waiting* on I/O, and fails precisely when any task *computes* or blocks without yielding.
 
-That gives you the adoption decision almost for free. **I/O-bound fan-out** (API gateways, service backends calling other services, websocket servers holding 50k idle connections, scrapers, chat/LLM proxies streaming tokens) async is a structural win: concurrency scales with memory, not threads. **CPU-bound or mixed workloads** (image processing, pandas transformations, ML inference) the event loop buys nothing and the GIL story doesn't change; use processes, job queues, or (watch this space) the free-threaded CPython builds maturing through 3.13/3.14. **Modest-concurrency CRUD** — a service doing 50 req/s against one database was never thread-starved; sync Flask/Django with a decent worker model remains a completely respectable choice, and the migration has to justify itself in something other than fashion.
+That gives you the adoption decision almost for free.
+
+**I/O-bound fan-out** (API gateways, service backends calling other services, websocket servers holding 50k idle connections, scrapers, chat/LLM proxies streaming tokens) async is a structural win: concurrency scales with memory, not threads.
+
+**CPU-bound or mixed workloads** (image processing, pandas transformations, ML inference) the event loop buys nothing and the GIL story doesn't change; use processes, job queues, or (watch this space) the free-threaded CPython builds maturing through 3.13/3.14.
+
+**Modest-concurrency CRUD** — a service doing 50 req/s against one database was never thread-starved; sync Flask/Django with a decent worker model remains a completely respectable choice, and the migration has to justify itself in something other than fashion.
 
 ## The trap that defines async operations: blocking the loop
 

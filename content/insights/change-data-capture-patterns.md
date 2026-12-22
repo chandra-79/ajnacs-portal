@@ -10,7 +10,12 @@ Every enterprise data architecture eventually faces the same shape of problem: t
 
 ## Why log-based CDC is the right trick
 
-A supported transaction-log decoding mechanism can expose captured persistent table changes; configuration, source capabilities and connector semantics define the scope and ordering. Examples include Postgres logical decoding, MySQL binlog-based capture, Oracle redo-mining and SQL Server CDC. Their implementation and feature limits differ. Evaluate them for: **completeness** (supported captured inserts, updates and deletes, subject to configuration and replica identity), **low latency** (changes stream in near-real-time, not at batch cadence), **reduced application instrumentation** (log-based capture can observe supported writes without modifying each writer, although permissions, source settings, replica identity or connector requirements may still require changes), and **measurable source overhead** (decoding, snapshots and retained logs consume resources even when polling queries are avoided).
+A supported transaction-log decoding mechanism can expose captured persistent table changes; configuration, source capabilities and connector semantics define the scope and ordering. Examples include Postgres logical decoding, MySQL binlog-based capture, Oracle redo-mining and SQL Server CDC. Their implementation and feature limits differ. Evaluate them for:
+
+- **Completeness:** Supported captured inserts, updates and deletes, subject to configuration and replica identity.
+- **Low latency:** Changes stream in near-real-time, not at batch cadence.
+- **Reduced application instrumentation:** Log-based capture can observe supported writes without modifying each writer, although permissions, source settings, replica identity or connector requirements may still require changes.
+- **Measurable source overhead:** Decoding, snapshots and retained logs consume resources even when polling queries are avoided.
 
 The canonical architecture is Debezium-shaped whether or not it's literally Debezium: a connector per source database reads the log and publishes change events (before/after images, operation type, transaction metadata) to Kafka-class topics (one topic per table, keyed by primary key) where any number of consumers independently build what they need: the Elasticsearch indexer maintaining the search projection, the cache invalidator, the warehouse loader (streaming into the lakehouse in minutes instead of nightly), the analytics enricher, the microservice keeping its local read model current. The source system remains blissfully unaware; consumers scale and evolve independently, which is exactly the log-semantics promise from messaging practice, with the database itself as the producer.
 

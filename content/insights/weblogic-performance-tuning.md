@@ -70,7 +70,11 @@ WebLogic inherits everything true of JVM tuning generally, with a few estate-spe
 
 ## Server-level settings worth checking once
 
-A handful of defaults deserve a deliberate decision per estate: **domain-wide administration port** enabled (separates admin traffic and enables admin-mode testing); HTTP **keep-alive and duration** aligned with your load balancer's idle timeout (mismatches produce sporadic 502s that get blamed on everything else); **logging** — rotate by size, cap retained files, and drop the default stdout verbosity, because synchronous logging to a slow disk shows up as mysterious latency; and **native I/O (muxer)** enabled, which it is by default on supported platforms — verify rather than assume, since falling back to Java muxer costs real throughput.
+A handful of defaults deserve a deliberate decision per estate:
+
+- **Domain-wide administration port** enabled (separates admin traffic and enables admin-mode testing); HTTP **keep-alive and duration** aligned with your load balancer's idle timeout (mismatches produce sporadic 502s that get blamed on everything else).
+- **Logging** — rotate by size, cap retained files, and drop the default stdout verbosity, because synchronous logging to a slow disk shows up as mysterious latency.
+- **Native I/O (muxer)** enabled, which it is by default on supported platforms — verify rather than assume, since falling back to Java muxer costs real throughput.
 
 ## The diagnostic loop
 

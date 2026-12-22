@@ -30,6 +30,8 @@ These ranges are illustrative; validate each service's current dedicated-subnet 
 
 Network Security Groups (NSGs) on subnets enforce traffic rules. Azure NSG defaults include virtual-network allowances. Implement explicit rules with appropriate priorities for the intended segmentation, then test allowed and denied paths; network rules alone do not eliminate all lateral-movement paths.
 
+Plan outbound access explicitly as well. Under API versions released after March 31, 2026, new virtual networks default to private subnets, so a virtual machine needs a NAT gateway, load balancer or firewall route before it can reach public endpoints.
+
 ## Hub-and-spoke topology
 
 For organizations with multiple workload VNets, hub-and-spoke is the standard enterprise topology:
@@ -54,8 +56,8 @@ For example, a private endpoint at `10.0.4.5` can provide a private connection t
 
 After creating a Private Endpoint:
 1. Configure appropriate DNS integration so intended clients resolve the service name to the private endpoint address
-2. Traffic never leaves the Azure backbone
-3. The service's public endpoint can be disabled, denying all public access
+2. Test name resolution and access from each client network that needs the service
+3. Disable public network access on the service once the private path is proven
 
 Evaluate Private Endpoints against the service threat model and connectivity requirements. They provide a private path, while public access settings, authentication, DNS and operational complexity require separate decisions; the feature alone does not establish compliance.
 
@@ -71,7 +73,7 @@ Evaluate Private Endpoints against the service threat model and connectivity req
 
 ## Network security monitoring
 
-Azure Network Watcher provides connectivity, capture and flow-visibility capabilities with feature-specific coverage. For new flow logging designs, use current virtual-network flow-log guidance; NSG flow logs have a published retirement path and no longer support new creation.
+Azure Network Watcher provides connectivity, capture and flow-visibility capabilities with feature-specific coverage. For new flow logging designs, use current virtual-network flow-log guidance; NSG flow logs can no longer be created and are scheduled to retire on September 30, 2027.
 
 Design flow-log collection, storage and analysis using the currently supported virtual-network logging path and verify its scope and retention. Alerts on anomalous patterns (unusual egress volume, unexpected port scanning, unauthorized cross-environment traffic) are built from this data.
 
@@ -93,7 +95,7 @@ Inspect effective routes and network-security rules. Azure's default NSG rules i
 
 ## Plan addresses around service requirements
 
-An IPv4 /24 contains 256 addresses before platform reservations. Capacity planning must account for Azure's reserved addresses and the selected service's additional requirements. Managed services, upgrades and scale-out can consume more addresses than the initial deployment. Assigning a /16 to every workload by habit can waste space or make future hybrid connectivity difficult.
+An IPv4 /24 contains 256 addresses before platform reservations. Capacity planning must account for the five addresses Azure reserves in every subnet and the selected service's additional requirements. Managed services, upgrades and scale-out can consume more addresses than the initial deployment. Assigning a /16 to every workload by habit can waste space or make future hybrid connectivity difficult.
 
 Create an allocation register that covers all connected networks, ownership and growth assumptions. For a disposable subnet, list each consumer and its expected maintenance and scaling needs before deploying. Check the current service-specific constraints, because some services require dedicated subnets or particular minimum sizes. Overlap prevents straightforward peering and routing; translation can support selected scenarios but is not an automatic remedy for every collision.
 

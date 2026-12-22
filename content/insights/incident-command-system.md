@@ -26,11 +26,25 @@ Severity frameworks fail when they're written as damage taxonomies ("SEV1: major
 
 ## The communication machine
 
-Incident communication is a *protocol*, and the protocol does the thinking so people don't have to: **one channel per incident** (named, discoverable, archived — the timeline's raw material), **updates on a stated cadence even when nothing changed** ("still investigating, next update 30 min" — silence is what breeds the executive channel-invasion), **decisions logged as decisions** ("14:32 — IC decision: failing over region B, rationale: X" — the postmortem's skeleton, written free), and **handoffs done formally** when incidents outlast humans (incoming IC gets the picture — believed cause, tried actions, active workstreams, pending decisions — because the handoff that's just "you're up" resets thirty minutes of shared context to zero; long incidents are marathons run as relays, and the baton is the summary). The tooling layer (incident bots that create channels, page roles, prompt for updates, and assemble timelines) is worth adopting early — not because tools run incidents, but because they make the protocol's right way the lazy way, which is the paved-road principle applied to emergencies.
+Incident communication is a *protocol*, and the protocol does the thinking so people don't have to:
+
+- **One channel per incident:** Named, discoverable, archived — the timeline's raw material.
+- **Updates on a stated cadence even when nothing changed:** "still investigating, next update 30 min" — silence is what breeds the executive channel-invasion.
+- **Decisions logged as decisions:** "14:32 — IC decision: failing over region B, rationale: X" — the postmortem's skeleton, written free.
+- **Handoffs done formally** when incidents outlast humans (incoming IC gets the picture — believed cause, tried actions, active workstreams, pending decisions — because the handoff that's just "you're up" resets thirty minutes of shared context to zero; long incidents are marathons run as relays, and the baton is the summary).
+
+The tooling layer (incident bots that create channels, page roles, prompt for updates, and assemble timelines) is worth adopting early — not because tools run incidents, but because they make the protocol's right way the lazy way, which is the paved-road principle applied to emergencies.
 
 ## Practice: the difference between having a process and having a capability
 
-Every part of the above decays without exercise, and real incidents are terrible practice (rare, high-stakes, unevenly distributed across the roster). The regimen that works: **game days** (the chaos-engineering scenarios run *with the full incident process* — the point is drilling coordination, not just failure modes), **IC shadowing and rotation** (every on-call engineer eventually takes the IC seat in a drill; the bench depth is what lets the best debugger debug), **the severity-declaration reflex tested** in drills ("at what point in this scenario would you have declared?" — calibrating the hesitation out), and **post-incident review of the *response itself*** alongside the technical mechanism (did the picture stay shared? did handoffs hold? was the cadence kept? — response quality is a system with its own failure modes and its own improvement backlog, and the blameless discipline applies to it identically). Organizations that drill quarterly report the compounding effect: incident coordination stops consuming cognition, which returns that cognition to the actual problem, which is the entire design goal of the structure.
+Every part of the above decays without exercise, and real incidents are terrible practice (rare, high-stakes, unevenly distributed across the roster). The regimen that works:
+
+- **Game days** (the chaos-engineering scenarios run *with the full incident process* — the point is drilling coordination, not just failure modes).
+- **IC shadowing and rotation** (every on-call engineer eventually takes the IC seat in a drill; the bench depth is what lets the best debugger debug).
+- **The severity-declaration reflex tested** in drills ("at what point in this scenario would you have declared?" — calibrating the hesitation out).
+- **Post-incident review of the *response itself*** alongside the technical mechanism (did the picture stay shared? did handoffs hold? was the cadence kept? — response quality is a system with its own failure modes and its own improvement backlog, and the blameless discipline applies to it identically).
+
+Organizations that drill quarterly report the compounding effect: incident coordination stops consuming cognition, which returns that cognition to the actual problem, which is the entire design goal of the structure.
 
 The strategic frame for leadership: incident response is one of the few engineering capabilities whose quality is *fully visible to customers* — they never see your architecture reviews, but they live through your SEV1s. The investment is modest (a role structure, a severity table, a comms protocol, a drill calendar); the return arrives on the worst day of the quarter, in the form of an incident that felt (to responders and customers alike) strangely, professionally calm. That calm is not temperament. It's rehearsal, wearing temperament's clothes.
 

@@ -16,7 +16,13 @@ OAuth has a documentation problem that became an architecture problem: a decade 
 
 ## The flows that matter now (and the graveyard)
 
-Current security guidance, including RFC 9700, has pruned the flow zoo to a short list. **Authorization Code + PKCE** is *the* flow for anything with a user present — web apps, SPAs, mobile, desktop. PKCE (a per-request dynamically generated proof, originally for mobile) is now recommended universally, mitigating authorization-code interception and related misuse when correctly implemented; confidential clients authenticate using a supported method, while public clients cannot rely on an embedded secret. **Client Credentials** is the flow for machine-to-machine — no user, the client acts as itself (the service account of the OAuth world). **Device Authorization** covers input-constrained devices (TVs, CLIs — "visit this URL, enter this code"). The graveyard, deprecated with cause: the **Implicit flow** (tokens in URL fragments — leaky by design; its SPA use case is fully served by Code+PKCE) and **Resource Owner Password Credentials** (the app collects the user's password — the anti-pattern OAuth exists to eliminate; its persistence in enterprise "API integration" guides is a standing security finding).
+Current security guidance, including RFC 9700, has pruned the flow zoo to a short list.
+
+**Authorization Code + PKCE** is *the* flow for anything with a user present — web apps, SPAs, mobile, desktop. PKCE (a per-request dynamically generated proof, originally for mobile) is now recommended universally, mitigating authorization-code interception and related misuse when correctly implemented; confidential clients authenticate using a supported method, while public clients cannot rely on an embedded secret.
+
+**Client Credentials** is the flow for machine-to-machine — no user, the client acts as itself (the service account of the OAuth world).
+
+**Device Authorization** covers input-constrained devices (TVs, CLIs — "visit this URL, enter this code"). The graveyard, deprecated with cause: the **Implicit flow** (tokens in URL fragments — leaky by design; its SPA use case is fully served by Code+PKCE) and **Resource Owner Password Credentials** (the app collects the user's password — the anti-pattern OAuth exists to eliminate; its persistence in enterprise "API integration" guides is a standing security finding).
 
 For enterprise SSO, choose a protocol supported by the application portfolio and federation partners. OIDC authorization-code flow is a common choice; SAML remains relevant where integrations require it.
 

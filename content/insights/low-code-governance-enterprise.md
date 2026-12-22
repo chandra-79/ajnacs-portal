@@ -10,7 +10,13 @@ Every enterprise already runs on more citizen-built software than its architectu
 
 ## The risk taxonomy: what actually goes wrong
 
-The incident patterns are consistent enough to design against: **the criticality drift** (the personal productivity tool that quietly became the team's system of record, then the department's, with no availability story, no backup verified, and a bus factor of one — the shadow-criticality problem, which is an *inventory* failure first), **the data-governance bypass** (the low-code app syncing customer PII to a personal-tier cloud base — every privacy-engineering discipline, evaded by drag-and-drop; the classification and residency rules don't know the app exists), **the credential sprawl** (service-account passwords in connector configs, API keys shared across apps, the citizen developer's own credentials powering a workflow that survives their departure and breaks on their offboarding — the identity-lifecycle disciplines, unapplied), **the integration spaghetti** (the automation chains — app A's trigger feeding app B's flow feeding a spreadsheet feeding app C — that reconstruct the untyped, unmonitored point-to-point integration architecture the ESB era died fixing, one convenient connector at a time), and **the platform bill** (per-seat and per-execution pricing that compounds invisibly until procurement asks why the low-code line item rivals the data warehouse — the FinOps blind spot, in a new aisle).
+The incident patterns are consistent enough to design against:
+
+- **The criticality drift:** The personal productivity tool that quietly became the team's system of record, then the department's, with no availability story, no backup verified, and a bus factor of one — the shadow-criticality problem, which is an *inventory* failure first.
+- **The data-governance bypass:** The low-code app syncing customer PII to a personal-tier cloud base — every privacy-engineering discipline, evaded by drag-and-drop; the classification and residency rules don't know the app exists.
+- **The credential sprawl:** Service-account passwords in connector configs, API keys shared across apps, the citizen developer's own credentials powering a workflow that survives their departure and breaks on their offboarding — the identity-lifecycle disciplines, unapplied.
+- **The integration spaghetti:** The automation chains — app A's trigger feeding app B's flow feeding a spreadsheet feeding app C — that reconstruct the untyped, unmonitored point-to-point integration architecture the ESB era died fixing, one convenient connector at a time.
+- **The platform bill:** Per-seat and per-execution pricing that compounds invisibly until procurement asks why the low-code line item rivals the data warehouse — the FinOps blind spot, in a new aisle.
 
 ## The governance model: tiers, guardrails, and a promotion path
 

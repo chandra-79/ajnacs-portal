@@ -24,7 +24,14 @@ HTTP defines idempotent method semantics that implementations must preserve — 
 
 ## The database side: natural idempotency beats bookkeeping
 
-The strongest implementations make the *operation itself* idempotent rather than wrapping bookkeeping around a fragile one. The toolkit: **unique constraints as the enforcement of "at most one"** (one payment row per idempotency key, one account per email — let the database's atomicity be the arbiter, and inspect the matching operation state and payload before deciding whether to replay, wait, or reject); **absolute state over relative mutation** (set a version-guarded state where appropriate, while preserving ledger and concurrency semantics; a stale absolute balance can overwrite newer work, which may be idempotent as a repeated assignment yet still incorrect because it overwrites newer state); **conditional updates as guards** (`UPDATE ... WHERE status = 'pending'` — zero affected rows can mean an absent row, a prior transition, or an unexpected state; inspect the contract before responding); and upserts (`INSERT ... ON CONFLICT DO NOTHING/UPDATE`) for the create-or-update shape. A useful heuristic for reviews: any SQL containing `+=`-style arithmetic or any handler whose effect depends on how many times it runs is a duplicate-sensitivity finding.
+The strongest implementations make the *operation itself* idempotent rather than wrapping bookkeeping around a fragile one. The toolkit:
+
+- **Unique constraints as the enforcement of "at most one"** (one payment row per idempotency key, one account per email — let the database's atomicity be the arbiter, and inspect the matching operation state and payload before deciding whether to replay, wait, or reject).
+- **Absolute state over relative mutation** (set a version-guarded state where appropriate, while preserving ledger and concurrency semantics; a stale absolute balance can overwrite newer work, which may be idempotent as a repeated assignment yet still incorrect because it overwrites newer state).
+- **Conditional updates as guards** (`UPDATE ... WHERE status = 'pending'` — zero affected rows can mean an absent row, a prior transition, or an unexpected state; inspect the contract before responding).
+- **Upserts** (`INSERT ... ON CONFLICT DO NOTHING/UPDATE`) for the create-or-update shape.
+
+A useful heuristic for reviews: any SQL containing `+=`-style arithmetic or any handler whose effect depends on how many times it runs is a duplicate-sensitivity finding.
 
 ## Queues and the outbox: idempotency's other half
 
@@ -34,7 +41,9 @@ The producer side has its own classic: the **dual-write problem** — service co
 
 ## Making it organizational
 
-Idempotency can fail at a boundary between teams — the service that added retries (client team, Tuesday) calling the endpoint that charges twice (platform team, unaware). The countermeasures are cheap and procedural: **retry policy and idempotency guarantees are documented per endpoint** as part of the API contract (if an endpoint isn't safe to retry, its docs must say so, and its client SDK must not); **duplicate-delivery tests belong in the standard suite** — fire every event twice at every consumer in CI and assert single effect, which catches regressions the happy path never will; and chaos-style **retry storms in load testing**, because the concurrent-duplicate race only shows up under contention. Teams that adopt "every handler assumes it will see every message at least twice" as a review norm can reduce duplicate-effect failures when the implementation and tests cover the relevant boundaries, and the payments-shaped ones they stop having are the expensive kind.
+Idempotency can fail at a boundary between teams — the service that added retries (client team, Tuesday) calling the endpoint that charges twice (platform team, unaware). The countermeasures are cheap and procedural: **retry policy and idempotency guarantees are documented per endpoint** as part of the API contract (if an endpoint isn't safe to retry, its docs must say so, and its client SDK must not); **duplicate-delivery tests belong in the standard suite** — fire every event twice at every consumer in CI and assert single effect, which catches regressions the happy path never will; and chaos-style **retry storms in load testing**, because the concurrent-duplicate race only shows up under contention.
+
+Teams that adopt "every handler assumes it will see every message at least twice" as a review norm can reduce duplicate-effect failures when the implementation and tests cover the relevant boundaries, and the payments-shaped ones they stop having are the expensive kind.
 
 A lost response creates uncertainty at the caller; it does not make the final operation state permanently unknowable. Safe repeated effects, durable status, and reconciliation provide complementary recovery mechanisms. Define which boundary each mechanism covers and test its crash windows. Retries still consume capacity, and retention expiry or an external side effect can change the guarantee. A documented design is more useful than a blanket promise that every repeated request is harmless.
 

@@ -27,10 +27,10 @@ Review the documented agent and extension network requirements and measure overh
 
 ```bash
 # Install Connected Machine agent on Linux (after downloading the install script)
-./install_linux_azcmagent.sh
+sudo bash ./install_linux_azcmagent.sh
 
 # Connect to Azure
-azcmagent connect \
+sudo azcmagent connect \
   --subscription-id "<sub-id>" \
   --resource-group "my-hybrid-rg" \
   --location "eastus" \
@@ -49,7 +49,7 @@ The strongest current use case for Arc is governance at scale across hybrid envi
 
 Azure Policy applied through Arc can assess configuration compliance across your entire estate (Azure VMs, on-premises servers, other cloud providers) from a single policy assignment. Compliance reports show which resources are compliant across all environments.
 
-Defender for Cloud security score extends to Arc-enrolled machines. You get a unified security posture view that includes your data center alongside your cloud environments.
+The Defender for Cloud secure score extends to Arc-enrolled machines. You get a unified security posture view that includes your data center alongside your cloud environments.
 
 For organizations subject to regulatory compliance requirements (ISO 27001, SOC 2, NIST), maintaining consistent security controls across hybrid environments is a significant audit requirement. Arc provides a technical mechanism for enforcing and evidencing those controls.
 
@@ -101,7 +101,7 @@ Maintain an agent and extension lifecycle plan: supported versions, pilot rings,
 
 Choose a small estate representing the environments that matter. Compare inventory reconciliation, evidence retrieval and one maintenance task before and after onboarding. Record hands-on effort, incomplete operations, investigation time and the support required for disconnected hosts. A consolidated dashboard is useful only if its information is trustworthy and operators can act on it.
 
-For Kubernetes and data services, review the support matrix separately from Arc-enabled servers. Azure's data-services overview during this review lists SQL Managed Instance; older descriptions of PostgreSQL offerings should not be carried forward as current capability. Local data placement also requires review of telemetry, metadata, backups and support access before drawing conclusions about residency.
+For Kubernetes and data services, review the support matrix separately from Arc-enabled servers. Microsoft's data-services overview lists SQL Managed Instance; older descriptions of PostgreSQL offerings should not be carried forward as current capability. Local data placement also requires review of telemetry, metadata, backups and support access before drawing conclusions about residency.
 
 Do not claim that policy, monitoring or related services are universally free with enrollment. Validate current pricing and entitlement for the exact feature set and region, including ingestion and retention. Cost attribution tags identify the resource's context; they do not automatically account for every on-premises operating cost.
 

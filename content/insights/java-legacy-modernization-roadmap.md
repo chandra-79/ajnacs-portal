@@ -18,7 +18,13 @@ The gap between that and current Java (21 LTS, 25 LTS) is not cosmetic. It's a s
 
 ## Why this became urgent rather than nice-to-have
 
-Four forces changed the calculus. **Dependencies moved:** Spring Framework 6 and Spring Boot 3 require Java 17 or later, open source support for Spring Boot 3 ended with [3.5.16 in June 2026](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/), and a growing set of libraries now baseline against 17 or 21 — staying on 8 means running increasingly unpatched transitive dependencies, which is where CVEs live. **Security economics moved:** commercial support for old JDKs exists but its price rises annually, and auditors have learned to ask for JDK versions. **Performance moved:** G1/ZGC improvements, compact strings, and startup work deliver double-digit percentage wins for a recompile — cloud bills notice. **People moved:** engineers learn records, virtual threads, and pattern matching now; estates frozen in 2014 idiom repel the hires they need most.
+Four forces changed the calculus.
+
+**Dependencies moved:** Spring Framework 6 and Spring Boot 3 require Java 17 or later, open source support for Spring Boot 3 ended with [3.5.16 in June 2026](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/), and a growing set of libraries now baseline against 17 or 21 — staying on 8 means running increasingly unpatched transitive dependencies, which is where CVEs live.
+
+**Security economics moved:** commercial support for old JDKs exists but its price rises annually, and auditors have learned to ask for JDK versions. **Performance moved:** G1/ZGC improvements, compact strings, and startup work deliver double-digit percentage wins for a recompile — cloud bills notice.
+
+**People moved:** engineers learn records, virtual threads, and pattern matching now; estates frozen in 2014 idiom repel the hires they need most.
 
 ## The staged path: runtime first, then language, then frameworks
 
@@ -50,7 +56,13 @@ Track and publish three numbers weekly: services on a supported JDK (%), service
 
 ## The traps
 
-**The parallel-rewrite mirage:** "while we're at it, let's rewrite it properly" converts a bounded migration into an unbounded project; migrations succeed by being boring. **The 95%-done plateau:** the last services are the ones with no tests, no owner, and a hard dependency on something removed — assign them owners and dates at program start, not end. **Reflection-heavy magic:** old AOP, old serialization frameworks, and hand-rolled classloader tricks are where the non-mechanical week-long debugging lives; inventory them early via `jdeps` and JFR. **Certifying vendors:** that third-party JAR from a supplier who "supports Java 8 only" needs a commercial conversation started in month one, because their timeline is now on your critical path.
+**The parallel-rewrite mirage:** "while we're at it, let's rewrite it properly" converts a bounded migration into an unbounded project; migrations succeed by being boring.
+
+**The 95%-done plateau:** the last services are the ones with no tests, no owner, and a hard dependency on something removed — assign them owners and dates at program start, not end.
+
+**Reflection-heavy magic:** old AOP, old serialization frameworks, and hand-rolled classloader tricks are where the non-mechanical week-long debugging lives; inventory them early via `jdeps` and JFR.
+
+**Certifying vendors:** that third-party JAR from a supplier who "supports Java 8 only" needs a commercial conversation started in month one, because their timeline is now on your critical path.
 
 The end state worth aiming at isn't "we're on 21." It's *upgrade fluency*: a fleet on a managed BOM, CI that proves runtime compatibility continuously, and the organizational muscle to adopt 25 LTS as a routine quarter's chore rather than a named program with a steering committee. The first migration is expensive precisely because that muscle atrophied. Its lasting deliverable is making sure the next one is boring.
 

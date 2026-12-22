@@ -59,7 +59,7 @@ Pick the biggest pain point and fix it properly. Not with a ticket, not with a C
 
 The teams that build successful internal platforms are almost always the ones that started small and credible, not the ones that started with a grand unified vision.
 
-*Building an internal developer platform or evaluating where to start? [Happy to think through the approach.](/about)*
+*Building an internal developer platform or evaluating where to start? [Happy to think through the approach.](/contact/)*
 
 ## Define the platform's product boundary
 

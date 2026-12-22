@@ -82,7 +82,7 @@ Start with the platform your team already knows. If you're on Azure, use Azure M
 
 The framework matters less than the discipline: versioned data, tracked experiments, a model registry, deployment gates, and production monitoring. Get these five things working before worrying about anything else.
 
-*Building or reviewing an MLOps setup? [Happy to think through specific design questions.](/about/)*
+*Building or reviewing an MLOps setup? [Happy to think through specific design questions.](/contact/)*
 
 ## Define a candidate that can be audited and rebuilt
 

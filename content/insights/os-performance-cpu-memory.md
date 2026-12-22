@@ -311,6 +311,5 @@ A useful handover includes the suspected limiting resource, the evidence that su
 
 - [Linux kernel: Pressure Stall Information](https://docs.kernel.org/accounting/psi.html)
 - [Linux kernel: cgroup v2 interfaces](https://docs.kernel.org/admin-guide/cgroup-v2.html)
-
 - [Linux manual: CPU accounting and steal time](https://www.man7.org/linux/man-pages/man5/proc_stat.5.html)
 - [Linux manual: estimated available memory](https://www.man7.org/linux/man-pages/man5/proc_meminfo.5.html)

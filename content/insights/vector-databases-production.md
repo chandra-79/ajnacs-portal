@@ -50,13 +50,13 @@ The operational consideration: it's a relatively young project. The community is
 
 **Weaviate**
 
-Strong hybrid search (BM25 + vector) built in as a first-class feature. Schema-first design with GraphQL API. Good module ecosystem for auto-vectorization (embed text at write time using a configured model). Native multi-tenancy support.
+Strong hybrid search (BM25 + vector) built in as a first-class feature. Schema-first design. Good module ecosystem for auto-vectorization (embed text at write time using a configured model). Native multi-tenancy support.
 
-The GraphQL API is opinionated — developers who prefer REST or gRPC find it adds friction. The schema definition is more verbose than alternatives. The multi-tenancy implementation (each tenant gets isolated storage) is well-suited for SaaS applications with data isolation requirements.
+Queries run over GraphQL or gRPC, and the current client libraries use gRPC for search. The schema definition is more verbose than alternatives. The multi-tenancy implementation (each tenant gets isolated storage) is well-suited for SaaS applications with data isolation requirements.
 
 **Pinecone**
 
-Managed infrastructure, with application governance and service operations still required. Performance and availability are handled by the vendor. The serverless tier (pay per query, no idle cost) is cost-effective for variable-traffic workloads.
+Managed infrastructure, with application governance and service operations still required. Performance and availability are handled by the vendor. Serverless pricing follows usage, which can suit variable traffic; check the current plan minimums before assuming an idle index costs nothing.
 
 The constraints: data leaves your infrastructure (a consideration for regulated industries), the query language is limited compared to self-hosted alternatives, and the cost model at high sustained throughput can be significant. Vendor lock-in is real — migration requires a tested export/import path; re-embedding is needed only if the representation changes or existing vectors cannot be recovered.
 
@@ -100,7 +100,7 @@ ANN recall and semantic relevance are different metrics. Recall@k asks how many 
 
 ### A hypothetical recall comparison
 
-Take five fixed queries, each with ten exact eligible nearest neighbors. There are fifty reference neighbor positions across the query set. Configuration A recovers thirty-five, giving micro-averaged recall@10 of 35/50=70 percent. Configuration B recovers forty-five, giving 90 percent; configuration C recovers forty-eight, giving 96 percent. The chart shows these invented recall values.
+Take five fixed queries, each with ten exact eligible nearest neighbors. There are fifty reference neighbor positions across the query set. Configuration A recovers thirty-five, giving micro-averaged recall@10 of 35/50 = 70 percent. Configuration B recovers forty-five, giving 90 percent; configuration C recovers forty-eight, giving 96 percent. The chart shows these invented recall values.
 
 These are not vendor benchmark results and do not imply a latency ordering. Record latency, memory, build time and update throughput separately for a real experiment. Preserve the query set, corpus snapshot, embedding model, distance metric, filters and index parameters. If some queries have fewer than ten eligible records, define the denominator consistently rather than silently treating them as full ten-neighbor cases.
 
@@ -114,7 +114,7 @@ Metadata schema matters too. A nested filter requiring two conditions on the sam
 
 ## Estimate storage before comparing instance sizes
 
-For a simple raw-vector estimate, one million vectors with 768 float32 components require 1,000,000×768×4=3,072,000,000 bytes, approximately 2.86 GiB before row overhead, metadata, index structures, replicas and backups. HNSW adds graph structures and runtime memory requirements; compression changes precision and resource use. Use actual stored and resident sizes rather than equating raw vector bytes with the complete deployment footprint.
+For a simple raw-vector estimate, one million vectors with 768 float32 components require 1,000,000 × 768 × 4 = 3,072,000,000 bytes, approximately 2.86 GiB before row overhead, metadata, index structures, replicas and backups. HNSW adds graph structures and runtime memory requirements; compression changes precision and resource use. Use actual stored and resident sizes rather than equating raw vector bytes with the complete deployment footprint.
 
 Measure build and rebuild time with the corpus size and insertion order documented. A system that meets search latency only after a long offline build needs a workable update and recovery plan. Test deletes, replacement embeddings and sustained ingestion while queries run. Tombstones or fragmentation can affect performance, so include a maintenance interval in longer tests.
 
@@ -146,7 +146,7 @@ Publish the methodology and limitations with any performance chart. Distinguish 
 
 ### Figure methodology
 
-Synthetic five-query set has ten exact eligible neighbors per query,50 total reference positions. Configurations recover 35, 45 and 48, giving 70%,90%,96% micro-averaged recall@10. Same corpus, filters and distance are assumed; no latency or vendor ranking is claimed.
+Synthetic five-query set has ten exact eligible neighbors per query, 50 total reference positions. Configurations recover 35, 45 and 48, giving 70%, 90% and 96% micro-averaged recall@10. Same corpus, filters and distance are assumed; no latency or vendor ranking is claimed.
 
 | Worked observation | percent recall at 10 |
 | --- | ---: |

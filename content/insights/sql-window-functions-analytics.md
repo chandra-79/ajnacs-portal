@@ -10,7 +10,13 @@ There's a reliable tell that separates engineers who learned SQL as "SELECT-WHER
 
 ## The model: aggregate context without collapsing rows
 
-`GROUP BY` answers questions by *collapsing* rows — you get the sum per customer, but you lose the orders. Window functions answer the other family of questions: **every row stays, and each row gains context computed over a related set of rows** (its "window"). `SUM(amount) OVER (PARTITION BY customer_id)` gives every order row the customer's total *alongside* the order's own details — the collapse-free aggregate. Three clauses define the window: **PARTITION BY** (which rows belong to the same partition; peers specifically tie on the window ORDER BY values), **ORDER BY** (their sequence, which unlocks everything positional), and the **frame** (which subset of partition rows contributes to frame-sensitive functions: everything so far for running totals, a sliding range for moving averages, the whole partition for shares-of-total). Once the model clicks — *each row asks a question about its neighborhood* — the patterns write themselves.
+`GROUP BY` answers questions by *collapsing* rows — you get the sum per customer, but you lose the orders. Window functions answer the other family of questions: **every row stays, and each row gains context computed over a related set of rows** (its "window"). `SUM(amount) OVER (PARTITION BY customer_id)` gives every order row the customer's total *alongside* the order's own details — the collapse-free aggregate. Three clauses define the window:
+
+- **PARTITION BY:** Which rows belong to the same partition; peers specifically tie on the window ORDER BY values.
+- **ORDER BY:** Their sequence, which unlocks everything positional.
+- **Frame:** Which subset of partition rows contributes to frame-sensitive functions: everything so far for running totals, a sliding range for moving averages, the whole partition for shares-of-total.
+
+Once the model clicks — *each row asks a question about its neighborhood* — the patterns write themselves.
 
 ## The workhorse patterns
 
@@ -26,7 +32,13 @@ There's a reliable tell that separates engineers who learned SQL as "SELECT-WHER
 
 ## Performance and placement
 
-Ordered windows commonly require sorting or exploit existing order; algorithms vary by function and engine: each distinct `PARTITION BY / ORDER BY` combination in a query is potentially its own sort of the input, so the performance disciplines follow directly — **align windows with each other** where possible (several functions sharing one window spec share one sort; different specifications may require additional sorting or other processing), **filter before windowing** (windows compute over their full input; a WHERE that runs first can shrink the input, but it also changes the population over which the window is computed. Preserve earlier rows when they are needed for a running balance or lag — and remember you *can't* filter on a window result in the same query level, hence the ubiquitous subquery/CTE wrapper, and note `QUALIFY` — the dedicated post-window filter clause that warehouses and DuckDB-class engines support — which cleans up the idiom where available), and **feed them with indexes** (an index matching the partition/order columns may allow the planner to avoid a sort — the composite-index design rules, serving analytics). For the big-data tier: window functions are first-class across the warehouse engines and their execution strategies vary: the engine may repartition, sort or use specialized parallel operators, while a window over *one giant partition* can limit parallelism or concentrate memory and processing, depending on the engine, which is the skew diagnosis when the "simple ranking query" runs forever.
+Ordered windows commonly require sorting or exploit existing order; algorithms vary by function and engine: each distinct `PARTITION BY / ORDER BY` combination in a query is potentially its own sort of the input, so the performance disciplines follow directly:
+
+- **Align windows with each other** where possible (several functions sharing one window spec share one sort; different specifications may require additional sorting or other processing).
+- **Filter before windowing** (windows compute over their full input; a WHERE that runs first can shrink the input, but it also changes the population over which the window is computed. Preserve earlier rows when they are needed for a running balance or lag — and remember you *can't* filter on a window result in the same query level, hence the ubiquitous subquery/CTE wrapper, and note `QUALIFY` — the dedicated post-window filter clause that warehouses and DuckDB-class engines support — which cleans up the idiom where available).
+- **Feed them with indexes** (an index matching the partition/order columns may allow the planner to avoid a sort — the composite-index design rules, serving analytics).
+
+For the big-data tier: window functions are first-class across the warehouse engines and their execution strategies vary: the engine may repartition, sort or use specialized parallel operators, while a window over *one giant partition* can limit parallelism or concentrate memory and processing, depending on the engine, which is the skew diagnosis when the "simple ranking query" runs forever.
 
 The placement judgment — SQL versus dataframe versus application code — has shifted decisively toward SQL as the engines converged on full window support: computing near the stored data can avoid transfer and simplify shared metric definitions, the query optimizer sees your whole intent, and the logic lives where every consumer — pipeline, dashboard, notebook, the AI assistant writing next quarter's variant — can read one canonical definition. The pandas escape hatch remains legitimate for the genuinely procedural; the running total never was.
 

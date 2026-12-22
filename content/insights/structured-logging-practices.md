@@ -18,7 +18,12 @@ Logging is the telemetry everyone has and almost nobody designs. Metrics get das
 
 The foundational shift: a log line is a **JSON event with a schema**, not a sentence with variables interpolated into it. `"Payment failed for order 12345 after 3 retries"` is a sentence — grep-able if you remember the phrasing, aggregatable never. The event version carries `event: payment_failed`, `order_id`, `retry_count`, `failure_reason`, `duration_ms` — and now "failure rate by reason over time" is a query instead of a regex safari.
 
-The schema disciplines that make event streams queryable at estate scale: **a small set of standard fields on every event** (timestamp, severity, service, version, environment, plus the correlation set below) — adopt an existing convention (OpenTelemetry's semantic conventions or the ECS-class schemas) rather than inventing one, because the payoff of shared field names compounds across every service and every dashboard; **stable event names** treated like API surface (renaming `payment_failed` breaks every alert and saved query downstream — version and deprecate, don't mutate); **consistent types per field** (an `order_id` that's a string here and a number there breaks indexing in ways discovered at query time); and **one event per logical occurrence**, not a narrative of five lines that must be mentally reassembled — the request-summary event (one rich line per request with outcome, duration, and key attributes — the classic "canonical log line" pattern) is worth more than fifty step-by-step murmurs, and costs less.
+The schema disciplines that make event streams queryable at estate scale:
+
+- **A small set of standard fields on every event** (timestamp, severity, service, version, environment, plus the correlation set below) — adopt an existing convention (OpenTelemetry's semantic conventions or the ECS-class schemas) rather than inventing one, because the payoff of shared field names compounds across every service and every dashboard.
+- **Stable event names** treated like API surface (renaming `payment_failed` breaks every alert and saved query downstream — version and deprecate, don't mutate).
+- **Consistent types per field** (an `order_id` that's a string here and a number there breaks indexing in ways discovered at query time).
+- **One event per logical occurrence**, not a narrative of five lines that must be mentally reassembled — the request-summary event (one rich line per request with outcome, duration, and key attributes — the classic "canonical log line" pattern) is worth more than fifty step-by-step murmurs, and costs less.
 
 ## Context is what makes logs debuggable
 
@@ -28,7 +33,12 @@ The counterpart discipline is **what must never be in logs**: secrets, tokens, p
 
 ## Levels, sampling, and the cost model
 
-Level discipline, stripped of folklore: **ERROR** means something requiring action failed (and should be alarm-worthy in aggregate — an ERROR that's routine is mislabeled); **WARN** means degraded-but-handled (retries that succeeded, fallbacks taken — the early-warning band); **INFO** carries the business-and-request events that tell the system's story (the canonical lines); **DEBUG** exists for humans actively investigating and is *off* in production by default — with the crucial modern amendment that it should be **dynamically enable-able** (per service, per tenant, per request-percentage, at runtime, without deploys) because "redeploy with debug logging" is a 45-minute incident tax that runtime toggles reduce to seconds.
+Level discipline, stripped of folklore:
+
+- **ERROR** means something requiring action failed (and should be alarm-worthy in aggregate — an ERROR that's routine is mislabeled).
+- **WARN** means degraded-but-handled (retries that succeeded, fallbacks taken — the early-warning band).
+- **INFO** carries the business-and-request events that tell the system's story (the canonical lines).
+- **DEBUG** exists for humans actively investigating and is *off* in production by default — with the crucial modern amendment that it should be **dynamically enable-able** (per service, per tenant, per request-percentage, at runtime, without deploys) because "redeploy with debug logging" is a 45-minute incident tax that runtime toggles reduce to seconds.
 
 Then the economics, because logging is priced per byte and emitted per request: **not every event deserves 100% capture.** The sane defaults — keep all ERROR/WARN, keep 100% of request summaries for errored/slow requests, *sample* the happy-path INFO stream (1–10% preserves statistical visibility at a tenth of the bill), always-keep anything tied to a sampled trace (consistency with your tracing decisions, or the join breaks), and let high-volume DEBUG-adjacent events earn their retention explicitly. Add **tiered retention** (hot searchable days, warm queryable weeks, cold object-storage archive for the compliance horizon), and the bill drops from "growth-limiting" to "proportionate," which is the actual goal: the organizations that log everything forever at full index eventually respond by logging *nothing* useful, and the pendulum's both ends lose.
 

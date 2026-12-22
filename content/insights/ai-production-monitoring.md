@@ -73,7 +73,7 @@ The teams that handle model drift well are the ones where these questions were a
 
 Monitoring AI models in production is not glamorous work. Nobody talks about it the way they talk about model architectures or training techniques. But it's what determines whether your model is delivering value three months after deployment or quietly becoming a liability.
 
-*Building monitoring for a production model? [Reach out — happy to help think through the design.](/about)*
+*Building monitoring for a production model? [Reach out — happy to help think through the design.](/contact/)*
 
 ## Separate service health from decision quality
 

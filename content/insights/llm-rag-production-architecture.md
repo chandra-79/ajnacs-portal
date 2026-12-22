@@ -136,5 +136,4 @@ The production architecture is successful when its behavior can be inspected and
 - [Lewis et al. — Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 - [Karpukhin et al. — Dense Passage Retrieval](https://arxiv.org/abs/2004.04906)
 - [Liu et al. — Lost in the Middle](https://arxiv.org/abs/2307.03172)
-
 - [Kusupati et al.: Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147)

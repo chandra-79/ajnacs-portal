@@ -28,7 +28,11 @@ Real-time features (live dashboards, collaborative editing, chat, notifications,
 
 ## The state problem: who's connected where, and who gets what
 
-At one server, "broadcast to room X" is a loop. At N servers, connection state is *sharded by accident of connection*, and message routing becomes the defining problem: user A on server 3 sends to a room whose members sit on servers 1, 4, and 9. The standard answer is a **pub/sub backplane** (Redis pub/sub tier for modest scale, Kafka-class or purpose-built brokers beyond) with servers subscribing to the channels their connections care about and fanning out locally. The design points that determine whether it scales: **subscription granularity** (per-user channels multiply broker load; per-room aggregates it; hierarchical topics balance), **presence** ("who's online" is distributed state with TTL-heartbeat semantics — a lease-based, eventually consistent design is often appropriate, while stronger coordination may be justified for particular semantics), and **fan-out amplification** (one message to a 50k-subscriber channel is 50k sends — big-room broadcast wants dedicated paths and batching, not the same machinery as 1:1 chat).
+At one server, "broadcast to room X" is a loop. At N servers, connection state is *sharded by accident of connection*, and message routing becomes the defining problem: user A on server 3 sends to a room whose members sit on servers 1, 4, and 9. The standard answer is a **pub/sub backplane** (Redis pub/sub tier for modest scale, Kafka-class or purpose-built brokers beyond) with servers subscribing to the channels their connections care about and fanning out locally. The design points that determine whether it scales:
+
+- **Subscription granularity:** Per-user channels multiply broker load; per-room aggregates it; hierarchical topics balance.
+- **Presence:** "who's online" is distributed state with TTL-heartbeat semantics — a lease-based, eventually consistent design is often appropriate, while stronger coordination may be justified for particular semantics.
+- **Fan-out amplification:** One message to a 50k-subscriber channel is 50k sends — big-room broadcast wants dedicated paths and batching, not the same machinery as 1:1 chat.
 
 Above it all, the delivery semantics selected for the application: dedupe by message ID client-side, make handlers idempotent, and design ordering per-channel (sequence numbers again) rather than globally.
 
@@ -88,6 +92,5 @@ The resulting architecture record should name the stream boundary, ordering scop
 
 - [WebSocket protocol specification](https://www.rfc-editor.org/rfc/rfc6455.html)
 - [HTML Server-Sent Events standard](https://html.spec.whatwg.org/multipage/server-sent-events.html)
-
 - [WebSockets over HTTP/2, RFC 8441](https://www.rfc-editor.org/rfc/rfc8441.html)
 - [WebSockets over HTTP/3, RFC 9220](https://www.rfc-editor.org/rfc/rfc9220.html)

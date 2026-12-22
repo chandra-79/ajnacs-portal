@@ -37,7 +37,7 @@ This is where the majority of security scanning happens.
 
 **On deployment (CD stage):**
 
-- **DAST** (dynamic application security testing) — tools like OWASP ZAP or Burp Suite running against a deployed instance in a staging environment. DAST finds runtime vulnerabilities that SAST can't: reflected XSS, authentication bypasses, insecure headers. It requires a running application, so it can't run earlier.
+- **DAST** (dynamic application security testing) — tools like ZAP or Burp Suite running against a deployed instance in a staging environment. DAST finds runtime vulnerabilities that SAST can't: reflected XSS, authentication bypasses, insecure headers. It requires a running application, so it can't run earlier.
 - **Infrastructure compliance checks**: Azure Policy, AWS Config, or OPA Gatekeeper verifying that deployed infrastructure matches your security baseline. These are detective controls, not preventive ones, but they catch drift.
 
 ## The failure mode that makes pipelines useless
@@ -59,7 +59,7 @@ A Java microservice with a reasonable security pipeline:
 Pre-commit:      gitleaks (< 3s)
 PR:              Semgrep + Snyk + Checkov (parallel, ~4 min)
 Build:           Trivy image scan + SBOM (~ 2 min)
-Deploy to staging: OWASP ZAP baseline scan (~ 5 min)
+Deploy to staging: ZAP baseline scan (~ 5 min)
 ```
 
 Total: about 11 minutes on the critical path, with most running in parallel. Findings that block are actionable and owned. Findings that warn are visible but don't stop delivery.
