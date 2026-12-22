@@ -25,7 +25,7 @@ Define the beginning with equal care. An idea first mentioned in a meeting is di
 
 ## A fictional timeline makes the hidden intervals visible
 
-Suppose a request spends eight days in discovery,12 days awaiting prioritization, five days in implementation and review, one day in deployment and rollout, and four days before the team can verify the intended outcome. Total elapsed time is 30 days. The chart compares the 20 days before implementation with the ten days from implementation through verification. It does not imply that all discovery or waiting time is waste.
+Suppose a request spends eight days in discovery, 12 days awaiting prioritization, five days in implementation and review, one day in deployment and rollout, and four days before the team can verify the intended outcome. Total elapsed time is 30 days. The chart compares the 20 days before implementation with the ten days from implementation through verification. It does not imply that all discovery or waiting time is waste.
 
 Some waiting may be deliberate: another dependency must be ready, a customer cohort is not yet available, or the decision requires evidence from a full business cycle. Label the reason rather than simply demanding a shorter total. The useful intervention is the one that reduces avoidable delay without weakening the decision or the service.
 

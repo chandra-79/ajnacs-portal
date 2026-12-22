@@ -83,7 +83,7 @@ sub vcl_backend_response {
     }
     
     // Extend TTL for slow-changing content from backend
-    if (bereq.url ~ "^/api/product-catalogue") {
+    if (bereq.url ~ "^/api/product-catalog") {
         set beresp.ttl = 600s;
         set beresp.grace = 120s;  // serve stale for 2 minutes if backend is down
     }

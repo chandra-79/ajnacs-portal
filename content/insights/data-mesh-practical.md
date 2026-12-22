@@ -102,8 +102,6 @@ Track time to first valid use, recurring support effort, freshness failures, unr
 
 At a review, compare the pilot with its documented baseline and ask what improved, what became more expensive and which responsibilities remain ambiguous. Expand only when the operating model can be repeated by another domain. A credible adoption path produces a small number of dependable interfaces first, then grows from evidence that producers and consumers can sustain them.
 
-*Evaluating data mesh adoption or working through how to restructure data ownership in a growing organization? The organizational decisions are usually more consequential than the technology choices. [Happy to compare notes.](/contact/)*
-
 ### Figure methodology
 
 Synthetic baseline stages are 2+3+4+1 = 10 business days for discovery, access, semantics and validation. Proposed stages are 1+1+2+1 = 5; difference = 5. These are planning assumptions, not observed results or a causal claim about data mesh.
@@ -113,6 +111,8 @@ Synthetic baseline stages are 2+3+4+1 = 10 business days for discovery, access, 
 | Baseline workflow | 10 |
 | Proposed pilot | 5 |
 | Modeled reduction | 5 |
+
+*Evaluating data mesh adoption or working through how to restructure data ownership in a growing organization? The organizational decisions are usually more consequential than the technology choices. [Happy to compare notes.](/contact/)*
 
 ## Primary references and further study
 

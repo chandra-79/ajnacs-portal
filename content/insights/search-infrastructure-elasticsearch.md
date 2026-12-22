@@ -94,7 +94,7 @@ A production review should connect ingestion completeness, search freshness, rel
 
 ### Figure methodology
 
-Synthetic 600 GiB primary dataset divided by 50,30 or 10 GiB yields 12,20 or 60 primaries. One replica doubles copies to 24,40,120. Excludes merge/translog overhead, skew and headroom; not a performance recommendation.
+Synthetic 600 GiB primary dataset divided by 50, 30 or 10 GiB yields 12, 20 or 60 primaries. One replica doubles copies to 24, 40, 120. Excludes merge/translog overhead, skew and headroom; not a performance recommendation.
 
 | Worked observation | shard copies |
 | --- | ---: |

@@ -10,7 +10,12 @@ Load testing has a credibility problem it earned honestly: the test said 5,000 r
 
 ## Model the workload, not the number
 
-The first failure is testing a *rate* instead of a *workload*. Production traffic has structure that dominates system behavior: a **mix** (for an invented planning example, 70% reads, 20% searches and 10% writes; the cost of each operation must be measured rather than assumed), a **distribution** (entity popularity and working-set size affect cache behavior; use measured skew when it exists rather than assuming a universal popularity law), **sessions** (users log in, browse, act, leave — with think times and state), and **data scale** (query plans, cache hit rates, and GC behavior all change with table size; a small database cannot establish the query behavior of a much larger production population).
+The first failure is testing a *rate* instead of a *workload*. Production traffic has structure that dominates system behavior:
+
+- **Mix:** for an invented planning example, 70% reads, 20% searches and 10% writes. The cost of each operation must be measured rather than assumed.
+- **Distribution:** entity popularity and working-set size affect cache behavior. Use measured skew when it exists rather than assuming a universal popularity law.
+- **Sessions:** users log in, browse, act and leave, with think times and state.
+- **Data scale:** query plans, cache hit rates and GC behavior all change with table size. A small database cannot establish the query behavior of a much larger production population.
 
 The honest source for all of it is production telemetry: build the workload model from real traffic distributions (top endpoints by rate and by total time, payload size percentiles, entity popularity curves), and refresh it periodically, because the model rots as the product evolves.
 
@@ -48,9 +53,17 @@ The staging-vs-production gap admits three honest postures. **Full-scale replica
 
 Wherever it runs, make it *continuous*: a performance test that runs quarterly is an event that produces a report; one that runs per-release (with automated pass/fail against latency-and-throughput budgets — the pipeline-gate pattern from benchmark-in-CI practice) is an instrument that prevents regressions from shipping. The single most common performance-incident retro line ("this got slow three releases ago and nobody noticed") is precisely the line continuous baselines delete.
 
-## The program in one paragraph
+## The program in seven steps
 
-Model the workload from production telemetry (mix, skew, sessions, data scale) and refresh it; pick test shapes to match questions, and run all five over a program's life; choose an arrival model that matches the question and preserve scheduled waiting time when evaluating independent demand; report percentile spectra with the system's own metrics alongside; distrust ceilings until the injector and the environment are proven honest; extrapolate scaled environments with measured curves only; graduate to guarded production testing as maturity grows; and wire baseline runs into the release pipeline with budgets, so performance is a *tested property* rather than a hoped-for one. Load testing done this way can reduce performance surprises, and starts producing something rarer and more valuable: capacity decisions, scaling architectures, and launch approvals grounded in measured reality rather than institutional optimism.
+1. Model the workload from production telemetry (mix, skew, sessions, data scale) and refresh it.
+2. Pick test shapes to match questions, and run all five over a program's life.
+3. Choose an arrival model that matches the question, and preserve scheduled waiting time when evaluating independent demand.
+4. Report percentile spectra with the system's own metrics alongside.
+5. Distrust ceilings until the injector and the environment are proven honest, and extrapolate scaled environments with measured curves only.
+6. Graduate to guarded production testing as maturity grows.
+7. Wire baseline runs into the release pipeline with budgets, so performance is a *tested property* rather than a hoped-for one.
+
+Load testing done this way reduces performance surprises. It also grounds capacity decisions, scaling architectures and launch approvals in measured reality rather than institutional optimism.
 
 ## Write a falsifiable performance question
 

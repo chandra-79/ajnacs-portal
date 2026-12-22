@@ -243,11 +243,9 @@ For each stage, write the semantic purpose, expected cardinality, maximum docume
 
 If materializing results, define the refresh interval, source position, idempotency rule and correction process for late changes. Readers should know the result's freshness. Rebuilding a summary must not expose a half-written collection; use a supported publication mechanism and verify the transition. The pipeline becomes a maintainable data product when its correctness contract and operating envelope are documented together.
 
-*Optimizing a slow aggregation pipeline or designing a new data processing workflow in MongoDB? [Happy to look at the specifics.](/contact/)*
-
 ### Figure methodology
 
-Synthetic fixture has 1,000 orders,100 qualifying orders, exactly 4 line items per qualifying order, and 20 distinct product identifiers. Stage counts are 1,000 → 100 → 400 → 20. This illustrates cardinality, not latency or resource consumption.
+Synthetic fixture has 1,000 orders, 100 qualifying orders, exactly 4 line items per qualifying order, and 20 distinct product identifiers. Stage counts are 1,000 → 100 → 400 → 20. This illustrates cardinality, not latency or resource consumption.
 
 | Worked observation | documents |
 | --- | ---: |
@@ -255,6 +253,8 @@ Synthetic fixture has 1,000 orders,100 qualifying orders, exactly 4 line items p
 | Matched orders | 100 |
 | Unwound items | 400 |
 | Product groups | 20 |
+
+*Optimizing a slow aggregation pipeline or designing a new data processing workflow in MongoDB? [Happy to look at the specifics.](/contact/)*
 
 ## Primary references and further study
 

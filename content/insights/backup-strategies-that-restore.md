@@ -6,37 +6,61 @@ tags: ["Reliability", "Disaster Recovery", "Security", "Data Engineering", "Clou
 format: article
 ---
 
-Every organization answers "do you have backups?" with yes, and the question that actually determines survival goes unasked: *have you restored, recently, at production scale, under time pressure, and did the result pass integrity checks?* The distance between those two questions is the most dangerous gap in operational engineering — populated by backup jobs that succeeded while backing up the wrong things, snapshots of corrupted data faithfully preserved, archives whose restore takes four days against a four-hour RTO, and — the modern headline case — backups that shared fate with production when the ransomware arrived with admin credentials. Backup is not a checkbox control; it's a **recovery capability** with its own architecture, and the architecture is testable.
+Every organization answers "do you have backups?" with yes, and the question that actually determines survival goes unasked: *have you restored, recently, at production scale, under time pressure, and did the result pass integrity checks?*
+
+The gap between those two questions holds backup jobs that succeeded while copying the wrong things, faithful snapshots of corrupted data, archives whose restore takes four days against a four-hour RTO, and backups that were lost along with production when ransomware arrived with admin credentials.
+
+Backup is not a checkbox control; it's a **recovery capability** with its own architecture, and the architecture is testable.
 
 ## The modernized 3-2-1: independence is the point
 
 The classic rule (three copies, two media, one offsite) survives translation to cloud with its *intent* sharpened: the copies must fail **independently**, and the failure modes that matter have changed. The modern additions:
 
-- **One copy logically air-gapped or immutable:** The ransomware update — object-lock/WORM retention on the backup tier, per the storage disciplines, so that the attacker holding your admin credentials — the scenario, not the edge case, in modern incident reports — can encrypt production and *cannot* purge the backups; immutability windows sized to detection lag, because ransomware dwells before it detonates.
-- **One copy in a separate trust domain:** The cross-*account* replication rule from object-storage practice — a compromised production account must not reach the backup copy; separate credentials, separate administrators, deletion requiring separate compromise.
-- **Zero copies whose restore path depends on the thing being restored:** The circular-dependency audit from DR practice: the backup catalog inside the database it backs up, the KMS key for backup encryption managed by the account that's on fire, the runbook wiki on the cluster being recovered — each a genuine incident pattern, each findable by tracing the restore path on paper before tracing it in anger.
+- **One copy logically air-gapped or immutable:** This is the ransomware update. Use object-lock (WORM) retention on the backup tier, so an attacker holding your admin credentials can encrypt production but *cannot* purge the backups. Size the immutability window to detection lag, because attackers often dwell before they strike.
+- **One copy in a separate trust domain:** Replicate across *accounts*: a compromised production account must not reach the backup copy; separate credentials, separate administrators, deletion requiring separate compromise.
+- **Zero copies whose restore path depends on the thing being restored:** Look for circular dependencies: the backup catalog inside the database it backs up, the backup encryption key managed by the compromised account, the runbook wiki on the cluster being recovered. Each can be found by tracing the restore path on paper before you need it.
 
-**Snapshot isolation determines backup usefulness** deserves its own sentence: a snapshot can form part of a backup strategy. Evaluate its consistency, retention, account isolation and dependencies against the failure being protected against; a copy that shares the threatened failure domain is insufficient for that scenario.
+**A snapshot is only as useful as its isolation.** It can form part of a backup strategy. Evaluate its consistency, retention, account isolation and dependencies against the failure in question; a copy that shares the threatened failure domain is insufficient for that scenario.
 
 ## Point-in-time and the corruption problem
 
 Hardware loss is the easy case; the hard cases are **logical**: the bad deploy that wrote garbage for six hours, the fat-fingered DELETE, the application bug corrupting records slowly for weeks. Against these, the nightly full backup offers a brutal choice (lose the day, or restore the corruption), and the answer is **point-in-time recovery**: base backups plus continuous log archiving (WAL/binlog shipping, per the database-replication mechanics), restorable to *any* moment ("11:42, right before the deploy").
 
-The disciplines that make PITR real: log-archive continuity monitored like the vital sign it is (a gap in the WAL archive is a hole in your recovery timeline — the absence-alerting pattern), retention windows covering *detection lag* not just incident response (the slow-corruption case means "restore to three weeks ago" must be possible, which sizes the archive), and — the step everyone skips — **restore-to-point rehearsed**, because PITR's mechanics (recovery targets, timeline management) are exactly the kind of rarely-exercised procedure that fails its first live performance.
+Three disciplines make PITR real:
 
-The corruption case also mandates **verification beyond job-success**: backup jobs report that bytes moved, not that data is sound — the verification tier restores to an isolated environment on schedule and runs integrity checks (the database opens, the row counts reconcile, the application's smoke tests pass against it — the data-quality assertions pointed at the backup), which simultaneously proves the backup *and* keeps the restore procedure warm. Automated restore-verification is the single highest-value practice in this entire domain: it converts "we believe" into "we measured, Tuesday."
+- **Monitor log-archive continuity.** A gap in the WAL archive is a hole in your recovery timeline, so alert on missing segments.
+- **Size retention for detection lag.** Slow corruption means "restore to three weeks ago" must be possible.
+- **Rehearse a restore to a chosen point.** Recovery targets and timeline management are rarely exercised, and rarely exercised procedures fail the first time they are needed.
+
+The corruption case also mandates **verification beyond job-success**: backup jobs report that bytes moved, not that data is sound. A verification tier restores to an isolated environment on a schedule and checks that the database opens, the row counts reconcile and the application's smoke tests pass. That proves the backup *and* keeps the restore procedure practiced. Automated restore verification is one of the highest-value practices in this domain: it converts "we believe" into "we measured it on Tuesday."
 
 ## The restore-time math nobody does
 
-RTO promises are made in meetings; restores happen at physics speed, and the arithmetic is unforgiving: a 40TB database from cross-region object storage at a realistic aggregate restore throughput is *hours of transfer before recovery even begins* — plus log replay (PITR replay time scales with archive depth), index rebuilds, cache warmup (the restored database serving production cold is its own incident, per the capacity truths), and the human steps between.
+RTO promises are made in meetings; restores happen at physics speed. At a sustained 1 GB/s, a 40 TB database takes about 11 hours just to transfer from cross-region object storage. Then come log replay (which grows with the amount of log to apply), index rebuilds, cache warmup and the human steps between.
 
-The engineering responses: **tiered restore paths matched to scenarios** (local snapshots for the fast common cases — minutes; cross-account copies for the compromise cases — hours, accepted and documented; archive tier for compliance depth — days, and priced per the retrieval economics), **replicas as the first line for infrastructure failure** (the promotion play from replication practice handles the dead-primary case in minutes — backups exist for the cases replication *faithfully replicates*: corruption, deletion, ransomware), and **the parallelism and sizing of the restore path load-tested** like any capacity claim — because "restore throughput" is a number you can measure quarterly for the cost of one rehearsal, and it's the number your RTO actually rests on.
+The engineering responses:
+
+- **Tier restore paths by scenario.** Local snapshots cover the fast common cases, cross-account copies cover account compromise more slowly, and an archive tier covers compliance depth more slowly still. Document the expected time for each.
+- **Use replicas first for infrastructure failure.** Promoting a replica handles a dead primary quickly. Backups exist for the cases replication *faithfully replicates*: corruption, deletion and ransomware.
+- **Load-test the restore path.** Restore throughput is a number you can measure quarterly for the cost of one rehearsal, and it's the number your RTO rests on.
 
 ## The program: scope, ownership, rehearsal
 
-The remaining failures are inventory failures: the backup program covering the databases while the object storage, the message-queue state, the CI system, the IaC state files, the secrets manager, and the SaaS tier (the export-your-data question for every vendor, per the exit-cost diligence) went unbacked — the fix is the backup *scope review* against the same criticality inventory the capacity and DR programs use, with per-system RPO/RTO written down and a named owner per backup pipeline. And the proof, as everywhere in this series, is rehearsal: quarterly restore drills rotating through scenarios (single database to point-in-time, full-account compromise from the isolated copy, the regional case per multi-region practice), timed against the written RTO, with findings feeding fixes, because the drill that embarrasses you in an afternoon is the incident that would have ended you in a week.
+The remaining failures are inventory failures. The backup program covers the databases, while object storage, message-queue state, the CI system, IaC state files, the secrets manager and SaaS data go unprotected. The fix is a backup *scope review* against the same criticality inventory your DR program uses, with RPO and RTO written down per system and a named owner per backup pipeline.
 
-The maturity test compresses to one sentence: *the organization knows, from measurement within the last quarter, exactly how long its worst realistic restore takes* — and organizations that can say it, almost by construction, are the ones that will get to say anything at all afterward.
+The proof is rehearsal. Run quarterly restore drills that rotate through scenarios: a single database to a point in time, a full-account compromise from the isolated copy, and a regional loss. Time each drill against the written RTO and feed the findings into fixes.
+
+### Check what the backup leaves out
+
+A database backup is rarely the whole service. Before each drill, walk through the pieces a restore will need and confirm where each one comes from:
+
+- **Users, roles and settings:** a logical dump of one PostgreSQL database does not include cluster-wide roles. Capture them separately, for example with `pg_dumpall --globals-only`.
+- **Lifetime of automatic backups:** some managed services delete automated backups along with the instance unless you choose to retain them. Check the setting, and test it on a disposable instance.
+- **Software versions:** a physical backup usually needs the same major version of the database engine. Record it, along with extensions and collations.
+- **Data stored elsewhere:** files, search indexes and queues have their own recovery points. Decide which are restored, which are rebuilt, and in what order.
+- **Certificates and DNS:** a restored system may need new endpoints before any client can reach it.
+
+The maturity test compresses to one sentence: *the organization knows, from measurement within the last quarter, exactly how long its worst realistic restore takes*.
 
 ## Make the operating contract explicit
 

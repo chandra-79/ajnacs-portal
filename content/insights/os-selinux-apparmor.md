@@ -249,7 +249,7 @@ Do not assume the package's example policy exactly matches a customized deployme
 
 ## Worked example: review denials before granting access
 
-Imagine a hypothetical test produces twelve denial records. Eight concern a content directory with the wrong SELinux label, three concern an intended outbound database connection, and one concerns an unexpected attempt to read a private key. The chart shows 8,3, and 1 records by investigation category. The counts are synthetic and may include repeated events from the same underlying cause.
+Imagine a hypothetical test produces twelve denial records. Eight concern a content directory with the wrong SELinux label, three concern an intended outbound database connection, and one concerns an unexpected attempt to read a private key. The chart shows 8, 3, and 1 records by investigation category. The counts are synthetic and may include repeated events from the same underlying cause.
 
 The right response is not to convert all twelve records into allow rules. Correct the content label using the persistent mapping, evaluate the narrow database-connect policy supported by the distribution, and investigate the unexpected key access. The final category might be a configuration error, unnecessary feature, or suspicious behavior. Its presence is a reason to understand the application, not automatically grant the request.
 

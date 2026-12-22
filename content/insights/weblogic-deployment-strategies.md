@@ -63,15 +63,24 @@ The database is the real constraint in all of these. Zero-downtime application d
 
 Anything deployed through the admin console more than twice should be scripted. The options, in order of modernity:
 
-- **WLST**: the Jython scripting environment. Ancient, verbose, and still the most complete API. Every long-lived estate has a library of these scripts; treat them as production code with version control and review.
+- **WLST**: the Jython scripting environment. Old and verbose, but still the broadest interface. Every long-lived estate has a library of these scripts; treat them as production code with version control and review.
 - **REST management API** (12.2.1+) — supported management operations over HTTP. Choose REST or WLST according to the installed version, required operations, credential handling, and operational support.
 - **Maven/Gradle plugins** wrap the same operations for build-time convenience.
 
-The pipeline shape that works: build once with version in the manifest → publish to artifact repository → deploy to test via REST with the test plan → automated tests → same artifact to production with the production plan, in admin mode → smoke test over the admin channel → start for users. Every arrow scripted, every artifact immutable, humans approving rather than typing.
+The pipeline shape that works:
+
+1. Build once, with the version in the manifest, and publish to the artifact repository.
+2. Deploy to test with the test plan, through REST or WLST, and run the automated tests.
+3. Deploy the same artifact to production with the production plan, in admin mode.
+4. Smoke-test over the admin channel, then start the application for users.
+
+Every step is scripted, every artifact is immutable, and people approve rather than type.
 
 ## The failure modes to design against
 
-Deployment failures have several possible causes, including target health, distribution, dependencies, and application initialization. Inspect task progress and server evidence before choosing an intervention. If a completed deployment appears to serve old code, investigate target selection, active and retiring versions, artifact distribution and caches before attributing the symptom to a staging mode. Rollbacks that were never rehearsed fail when rehearsal would have been free: keep version N-1's artifact and plan in the repository and script the rollback path with the same care as the forward path. And any deployment procedure containing the phrase "then quickly restart everything" is a rolling restart that hasn't been automated yet.
+Deployment failures have several possible causes, including target health, distribution, dependencies, and application initialization. Inspect task progress and server evidence before choosing an intervention. If a completed deployment appears to serve old code, investigate target selection, active and retiring versions, artifact distribution and caches before attributing the symptom to a staging mode. Rollbacks that were never rehearsed fail when rehearsal would have been free: keep version N-1's artifact and plan in the repository and script the rollback path with the same care as the forward path.
+
+Any deployment procedure containing the phrase "then quickly restart everything" is a rolling restart that hasn't been automated yet.
 
 Deployment maturity on WebLogic isn't about exotic features. It's one artifact per release, plans for environment differences, admin-mode smoke tests, a rehearsed rollback, and no human hands on consoles. The versioned zero-downtime machinery is there when the application can use it, and a boring scripted rolling restart when it can't.
 

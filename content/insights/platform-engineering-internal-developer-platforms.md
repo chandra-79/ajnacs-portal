@@ -34,7 +34,7 @@ The platforms that work share a few consistent characteristics:
 
 **Building a platform team that becomes a bottleneck.** The whole point is self-service. If your platform team is still the one who runs Terraform for every new environment, or who has to approve every CI/CD change, you've just created a different queue. The test: can a new engineer provision a complete service environment without talking to the platform team?
 
-**Building the platform before understanding the users.** A hypothetical platform team could build a deployment system before discovering that developers most need better local environments. Validate that assumption with users before committing the roadmap. Talk to your developer users. Prioritize based on where they're losing time.
+**Building the platform before understanding the users.** A team can spend a year on a deployment system and then learn that developers most needed better local environments. Talk to your developers before committing the roadmap, and prioritize by where they lose time.
 
 **Over-engineering the abstraction.** There's a temptation to build a perfect, unified abstraction across every cloud provider, every runtime, every deployment pattern. The result is usually a lowest-common-denominator system that's good at nothing. Start narrower. Build excellent abstractions for the most common 80% of cases and let the 20% edge cases use lower-level tools directly.
 
@@ -55,11 +55,9 @@ The most useful starting point isn't a platform team — it's an honest audit of
 
 Common answers: local development environment setup, provisioning non-production environments, debugging CI/CD failures, managing secrets, understanding how to deploy something new.
 
-Pick the biggest pain point and fix it properly. Not with a ticket, not with a Confluence page — with tooling that makes it easy. Build the team's reputation on solving real problems, then expand from there.
+Pick the biggest pain point and fix it properly, with tooling that makes the task easy rather than another ticket or wiki page. Build the team's reputation on solving real problems, then expand from there.
 
 The teams that build successful internal platforms are almost always the ones that started small and credible, not the ones that started with a grand unified vision.
-
-*Building an internal developer platform or evaluating where to start? [Happy to think through the approach.](/contact/)*
 
 ## Define the platform's product boundary
 
@@ -99,7 +97,7 @@ Voluntary adoption is useful feedback, but mandated controls can be legitimate. 
 
 Review the roadmap with representative users and operations stakeholders. Prioritize repeated friction with meaningful impact, and compare building a feature with improving documentation, integrating an existing tool or removing an unnecessary approval. A platform earns trust through a dependable supported journey and a responsive operating team, not through the breadth of its interface.
 
-Keep the pilot’s support evidence with the roadmap decision.
+Keep the pilot’s support evidence with the roadmap decision, so the next prioritization starts from what teams actually needed.
 
 | Observation | Value (teams) |
 | --- | ---: |
@@ -108,6 +106,8 @@ Keep the pilot’s support evidence with the roadmap decision.
 | Three hours | 2 |
 
 **Figure method.** Synthetic twenty-team cohort: support = 6 × 1 + 2 × 3 = 12 hours versus prior 20 × 3 = 60; difference = 48 hours. Self-service = 12/20 = 60%. Build/maintenance cost and qualification checks remain separate.
+
+*Building an internal developer platform or evaluating where to start? [Happy to think through the approach.](/contact/)*
 
 ## Further reading
 

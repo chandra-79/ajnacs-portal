@@ -133,8 +133,6 @@ A useful acceptance sheet names the tested arrival profile, the peak sustained c
 
 Finally restore a backup to an independent instance and measure recovery. Read-replica health does not establish backup validity, and query throughput does not establish recovery time. Publish the workload fixture, configuration changes and remaining bottleneck with the result. This makes “at scale” a reproducible operational claim instead of a collection of borrowed tuning values.
 
-*Running PostgreSQL at scale or planning a migration? [Happy to discuss what you're working through.](/contact/)*
-
 ### Figure methodology
 
 Synthetic stable workload completes 400 transactions/second. Little’s Law L = λW gives 8, 20 and 40 average active transactions for mean service times 0.020, 0.050 and 0.100 seconds. Excludes pool wait and is not a pool-size recommendation.
@@ -144,6 +142,8 @@ Synthetic stable workload completes 400 transactions/second. Little’s Law L = 
 | 20 ms service time | 8 |
 | 50 ms service time | 20 |
 | 100 ms service time | 40 |
+
+*Running PostgreSQL at scale or planning a migration? [Happy to discuss what you're working through.](/contact/)*
 
 ## Primary references and further study
 

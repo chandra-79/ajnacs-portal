@@ -43,9 +43,9 @@ Event sourced:
 
 **The significant costs**:
 
-*Querying current state requires projection*: to answer "what is the current plan for user 1?", you must replay all events for user 1 (or maintain a projection that has done so). For every query. This requires either materialized projections (read-optimized views of current state) or a cache.
+*Querying current state requires projection*: to answer "what is the current plan for user 1?", you must replay all events for user 1 or maintain a projection that has already done so. In practice that means materialized projections (read-optimized views of current state) or a cache.
 
-*Schema evolution is harder*: a changed event schema must still work with historical events. Historical events are normally treated as immutable within the design; correction and retention policies still need explicit handling; new events must be compatible with the projection logic that reads old ones.
+*Schema evolution is harder*: a changed event schema must still work with historical events. Historical events are normally treated as immutable, so projection logic has to read both old and new versions, and correction and retention policies still need explicit handling.
 
 *Operational complexity*: the event store is infrastructure. Snapshots (periodic state snapshots to avoid replaying 10 years of events) are infrastructure. Multiple read model projections are infrastructure.
 

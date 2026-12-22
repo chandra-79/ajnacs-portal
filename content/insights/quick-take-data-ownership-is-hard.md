@@ -40,7 +40,7 @@ Governance that covers 20% of the data with genuine accountability is more valua
 
 A dataset owner needs authority over meaning and a route to coordinate changes. The person operating the storage platform may not be able to decide whether a canceled order counts toward a commercial metric. Separate business-definition ownership from technical operation, while making their collaboration explicit.
 
-In a fictional review of 25 critical datasets,15 have a named owner. Only nine have both an owner and a tested process for notifying consumers and correcting prior data. Name coverage is 60%; operational coverage is 36%. The gap is not an argument against catalogs. It shows which capability the catalog entry still needs to represent.
+In a fictional review of 25 critical datasets, 15 have a named owner. Only nine have both an owner and a tested process for notifying consumers and correcting prior data. Name coverage is 60%; operational coverage is 36%. The gap is not an argument against catalogs. It shows which capability the catalog entry still needs to represent.
 
 ## Exercise meaning, change and correction
 

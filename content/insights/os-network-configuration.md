@@ -8,9 +8,11 @@ seriesOrder: 13
 format: article
 ---
 
-Network configuration on Linux has evolved significantly. The `ifconfig` and `route` commands from the 1990s remain available in some distributions, while iproute2 is generally preferred for modern Linux networking. The modern tool is `ip`, part of the `iproute2` package. This lesson covers the `ip` command, interface configuration, routing tables, DNS, and how to make changes persistent. Run mutating examples in an isolated lab with the documented interface names substituted. Changing a host route, interface state or active network manager can sever the administrative connection; select one configuration owner and establish recovery access first.
+Network configuration on Linux has evolved significantly. The older `ifconfig` and `route` commands remain available in some distributions, but the modern tool is `ip`, part of the `iproute2` package. This lesson covers the `ip` command, interface configuration, routing tables, DNS, and how to make changes persistent.
 
-## The ip Command
+Run mutating examples in an isolated lab with the documented interface names substituted. Changing a host route, interface state or active network manager can sever the administrative connection; select one configuration owner and establish recovery access first.
+
+## The ip command
 
 `ip` has a consistent structure: `ip [object] [command]`
 
@@ -40,9 +42,9 @@ ip route add 10.0.0.0/8 via 10.0.0.1        # static route
 ip route del 10.0.0.0/8                      # remove route
 ip route get 8.8.8.8                         # which route would be used?
 
-# ARP cache
-ip neigh show                    # IPv4 ARP and IPv6 neighbour entries
-ip neigh show nud failed         # inspect failed neighbour resolution
+# Neighbor (ARP) table
+ip neigh show                    # IPv4 ARP and IPv6 neighbor entries
+ip neigh show nud failed         # inspect failed neighbor resolution
 
 # Statistics
 ip -s link show eth0             # packet/byte/error counts per interface
@@ -81,7 +83,7 @@ cat /sys/class/net/eth0/carrier  # 1=connected, 0=disconnected
 
 Changes made with `ip` are temporary — lost on reboot. Persistence depends on the network manager in use.
 
-### Netplan (Ubuntu 20.04+)
+### Netplan (Ubuntu)
 
 ```yaml
 # /etc/netplan/01-network.yaml
@@ -184,7 +186,7 @@ cat /etc/hosts
 cat /etc/resolv.conf
 # nameserver 8.8.8.8
 # nameserver 1.1.1.1
-# search internal.company.com    # appended to single-label hostnames
+# search internal.company.com    # tried for names with fewer dots than ndots (default 1)
 # options timeout:2 attempts:3
 
 # systemd-resolved (Ubuntu/modern systems)
@@ -226,13 +228,15 @@ tracepath 8.8.8.8             # no root required; shows MTU at each hop
 
 ## Network bonding and bridging
 
-```bash
-# Bonding (link aggregation): two physical interfaces as one logical interface
-# Modes: active-backup, balance-rr, 802.3ad (LACP), etc.
+**Bonding** (link aggregation) presents two physical interfaces as one logical interface. Common modes are `active-backup`, `balance-rr` and `802.3ad` (LACP). In Netplan, the member interfaces must also be defined:
 
-# With netplan:
+```yaml
 # /etc/netplan/01-bond.yaml
 network:
+  version: 2
+  ethernets:
+    eth0: {}
+    eth1: {}
   bonds:
     bond0:
       interfaces: [eth0, eth1]
@@ -240,10 +244,16 @@ network:
         mode: active-backup
         primary: eth0
       dhcp4: true
+```
 
-# Bridging (required for KVM/VM networking)
+**Bridging** connects interfaces at layer 2. It is the usual way to put KVM guests directly on the physical network:
+
+```yaml
 # /etc/netplan/01-bridge.yaml
 network:
+  version: 2
+  ethernets:
+    eth0: {}
   bridges:
     br0:
       interfaces: [eth0]

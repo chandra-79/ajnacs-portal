@@ -73,8 +73,6 @@ The teams that handle model drift well are the ones where these questions were a
 
 Monitoring AI models in production is not glamorous work. Nobody talks about it the way they talk about model architectures or training techniques. But it's what determines whether your model is delivering value three months after deployment or quietly becoming a liability.
 
-*Building monitoring for a production model? [Reach out — happy to help think through the design.](/contact/)*
-
 ## Separate service health from decision quality
 
 Infrastructure telemetry remains essential. A model endpoint that times out cannot deliver a useful prediction, and an overloaded feature service can change the data supplied to the model. The additional requirement is a quality-observation path that connects requests to outcomes and identifies the population represented by each metric. Standard monitoring tools can display these metrics once the application produces them.
@@ -124,6 +122,8 @@ When quality drops, first check whether the evaluation data, feature pipeline or
 Rollback also has limits. A previous model may perform poorly on a genuinely changed population. Keep a non-model fallback where the product permits one and test how pending work is handled. A monitoring system should guide an operational choice, not automatically turn every drift alert into a training job.
 
 Finally, review alert usefulness. Track whether alerts lead to a confirmed issue, how long investigation takes and which failures users discover first. Adjust thresholds and coverage based on those findings. The goal is a dependable evidence path from observed behavior to a corrective action, with enough context to avoid mistaking ordinary variation or missing labels for model deterioration.
+
+*Building monitoring for a production model? [Reach out — happy to help think through the design.](/contact/)*
 
 ## Sources and further study
 

@@ -80,8 +80,6 @@ If the answer is "I don't know yet" → start with serverless, migrate if cost o
 
 The last answer is more common than people admit, and it's a perfectly reasonable starting point. Serverless is easier to evacuate than a Kubernetes workload.
 
-*What's your current mix, and what's driving the decisions? [Curious to hear.](/contact/)*
-
 ## Compare the deployment and billing dimensions independently
 
 A container image describes packaging. A runtime describes what starts the application, how long it can run, and what capacity remains when traffic stops. AWS Lambda supports container images. Cloud Run services can scale to zero, including under instance-based billing, subject to their configuration and scaling behavior. Define the two concrete candidates before comparing them. A function with configured warm capacity and a managed container service with zero minimum instances have a different cost shape from an on-demand function and an always-on worker fleet. [Lambda container images](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html) · [Cloud Run autoscaling](https://docs.cloud.google.com/run/docs/about-instance-autoscaling)
@@ -113,3 +111,5 @@ Write an architecture record with the workload envelope, tested configuration, s
 Repeat the same fixture after the first production cycle and compare the observed bill to the forecast. Reconcile differences from utilization, actual request shape, commitments and shared services. Check whether an operational requirement appears only after release, such as a partner callback that outlives gateway timeout. Change the decision record when new constraints invalidate the test envelope and make the updated cost or reliability assumption visible to the people operating the service.
 
 Use a small migration slice as a portability check. Move its configuration, event schema, and trace identifiers to the alternative platform. Record which interfaces map directly and which features require an adapter or a redesign. Repeat one recovery drill there before assigning a date or effort estimate to a broader migration.
+
+*What's your current mix, and what's driving the decisions? [Curious to hear.](/contact/)*

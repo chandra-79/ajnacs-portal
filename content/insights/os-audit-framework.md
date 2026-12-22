@@ -91,7 +91,7 @@ Rules tell the kernel what to log. They are defined in `/etc/audit/rules.d/` (pe
 -a always,exit -F arch=b64 -S open -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access-denied
 -a always,exit -F arch=b64 -S open -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access-denied
 
-# Mount and unmount (detecting unauthorised storage)
+# Mount and unmount (detecting unauthorized storage)
 -a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k mounts
 -a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=unset -k mounts
 

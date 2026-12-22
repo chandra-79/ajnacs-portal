@@ -6,13 +6,13 @@ tags: ["AI & MLOps", "Enterprise AI", "Governance"]
 format: article
 ---
 
-GenAI project proposals tend to fall into two categories. Ones where you can articulate the before-and-after in a sentence ("currently this task takes an analyst 4 hours; with this tool it takes 20 minutes and the analyst reviews the output") and ones where the value is vague ("it will surface insights and help teams move faster").
+GenAI project proposals tend to fall into two categories. In the first, you can state the before-and-after in a sentence: "currently this task takes an analyst 4 hours; with this tool it takes 20 minutes and the analyst reviews the output." In the second, the value is vague: "it will surface insights and help teams move faster."
 
 The first category tends to succeed. The second tends to produce demos that don't make it to production, or projects that ship but don't get adopted.
 
 ## Patterns with concrete evaluation opportunities
 
-**Document processing and extraction.** Taking unstructured documents (contracts, reports, invoices, emails), and extracting structured information offers a concrete opportunity to measure value. The task is well-defined, the output is verifiable, and the alternative (manual extraction) is slow and error-prone. This pattern works: a human still reviews the output, but the volume they can handle in a day increases significantly.
+**Document processing and extraction.** Taking unstructured documents (contracts, reports, invoices, emails) and extracting structured information offers a concrete opportunity to measure value. The task is well-defined, the output is verifiable, and the alternative (manual extraction) is slow and error-prone. This pattern works: a human still reviews the output, but the volume they can handle in a day increases significantly.
 
 **First-draft generation with human review.** Using an LLM to generate a first draft of reports, summaries, emails, or documentation — with a human reviewing, editing, and approving before it goes anywhere. The key phrase is "first draft." This pattern works because it removes the blank-page problem and the repetitive formatting work, while keeping a human responsible for accuracy. It fails when the review step is removed or treated as a formality.
 
@@ -46,13 +46,15 @@ GenAI projects that succeed have defined success criteria before they start. Thi
 
 A practical enablement program answers governance questions early — not by building a bureaucracy, but by answering five practical questions before the first production deployment:
 
-What data can touch which tools? Who owns the approved tool list? What gets validated before leaving the organization? What gets logged for audit? Who do you call when something goes wrong?
+- What data can touch which tools?
+- Who owns the approved tool list?
+- What gets validated before leaving the organization?
+- What gets logged for audit?
+- Who do you call when something goes wrong?
 
 Teams that have answers to those five questions can approve new AI projects faster, not slower. They don't spend six weeks on a compliance review for each one because the framework already exists.
 
 The teams that skipped governance to move fast tend to have the incident that forces the retroactive governance conversation anyway — under worse conditions, with a broken thing in production.
-
-*What GenAI pattern is your team currently evaluating? [Discuss a measurable pilot.](/contact/)*
 
 ## Define the unit of value before the prototype
 
@@ -99,6 +101,8 @@ Include one adverse scenario. A source is outdated, a user supplies incomplete i
 Users need an easy way to correct a result, inspect sources and resume the ordinary workflow. Feedback should identify the task and error category without requiring users to write a technical incident report. Keep complaint-driven examples for diagnosis and a separate representative sample for estimating routine quality.
 
 Operators need the configuration, source versions and final disposition. Product teams need evidence of repeated use and accepted outcomes. Bringing those views together helps distinguish a technically functioning feature from one that people find useful. A strong enterprise pattern is one whose value survives this full accounting, including the human work that remains after the model finishes generating.
+
+*What GenAI pattern is your team currently evaluating? [Discuss a measurable pilot.](/contact/)*
 
 ## Sources and further study
 

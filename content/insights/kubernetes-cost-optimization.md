@@ -65,7 +65,7 @@ labels:
   app: service-name
   team: owning-squad
   env: production
-  cost-centre: business-unit
+  cost-center: business-unit
 ```
 
 Enforce label requirements at admission time using OPA/Gatekeeper or Kyverno. Without this discipline, namespace-level attribution is the best you'll achieve.

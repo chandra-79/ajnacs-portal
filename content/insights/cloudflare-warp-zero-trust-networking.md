@@ -72,7 +72,7 @@ A completed rollout includes monitoring for enrollment failures, profile drift, 
 
 ### Figure methodology
 
-Synthetic medians are 80,70,95 ms for one fixed endpoint and payload. Relative to 80 ms,70 is 12.5% lower and 95 is 18.75% higher. These are explanatory values, not measured Cloudflare performance or a promise across networks.
+Synthetic medians are 80, 70, 95 ms for one fixed endpoint and payload. Relative to 80 ms, 70 is 12.5% lower and 95 is 18.75% higher. These are explanatory values, not measured Cloudflare performance or a promise across networks.
 
 | Worked observation | milliseconds |
 | --- | ---: |

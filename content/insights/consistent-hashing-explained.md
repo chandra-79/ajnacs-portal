@@ -6,7 +6,7 @@ tags: ["Distributed Systems", "Algorithms", "Programming", "Caching", "Architect
 format: article
 ---
 
-Some algorithms earn their place in the engineering canon by being clever; consistent hashing earned its place by being *load-bearing* — it sits under Cassandra and the original Dynamo design, memcached and Redis clients' sharding, CDN request routing, load balancers' affinity modes, and selected partition and request-placement designs. Its core purpose is **distributing keys across a changing set of nodes without reshuffling the world every time the set changes.** Understanding it repays the hour twice over — once for the systems you design, and once for finally understanding the rebalancing behavior of the systems you operate.
+Some algorithms earn their place in the engineering canon by being clever; consistent hashing earned its place by being *load-bearing* — it sits under Cassandra and the original Dynamo design, memcached and Redis clients' sharding, CDN request routing, load balancers' affinity modes, and selected partition and request-placement designs. Its core purpose is **distributing keys across a changing set of nodes without reshuffling the world every time the set changes.** Understanding it pays off twice: in the systems you design, and in the rebalancing behavior of the systems you operate.
 
 ## The problem: modulo hashing fails exactly when you need it
 
@@ -22,7 +22,10 @@ Two refinements turn the elegant idea into the production algorithm.
 
 **Bounded-load variants** add a capacity bound to the assignment model and move overflow to another eligible node. The bound applies to the modeled load, such as the number of assigned clients or items; it does not by itself bound CPU use, bytes or requests from a single extremely popular key. Some routers adapt these ideas to measured load, with their own admission and affinity tradeoffs. State what is being counted and how overflow is coordinated before claiming a traffic guarantee.
 
-Worth knowing by name alongside the ring: **rendezvous (highest-random-weight) hashing** — for each key, score every node with `hash(key, node)` and pick the max — simpler to implement, no ring or vnode bookkeeping, same minimal-disruption property, and the better choice when node counts are modest (its per-key cost scales with node count, which is why the ring wins at large N); and **jump consistent hashing** — a few lines of arithmetic mapping keys to numbered buckets with strong statistical balance and minimal disruption under its bucket model, ideal when nodes are an ordered, grow-only sequence (shard counts) rather than an arbitrary churning set.
+Two alternatives are worth knowing by name alongside the ring:
+
+- **Rendezvous (highest-random-weight) hashing:** for each key, score every node with `hash(key, node)` and pick the highest. It is simpler to implement, needs no ring or vnode bookkeeping, and has the same minimal-disruption property. It suits modest node counts, because its per-key cost scales with the number of nodes.
+- **Jump consistent hashing:** a few lines of arithmetic map keys to numbered buckets, with strong statistical balance and minimal disruption under its bucket model. It suits an ordered sequence that grows or shrinks at the end (shard counts) rather than an arbitrary churning set.
 
 ## Where you're already running it (and the operational reading skills)
 
@@ -40,7 +43,7 @@ The operational lessons the algorithm teaches its operators:
 - **Skew is a key-design problem before it's an algorithm problem** — no hashing scheme saves you from one tenant being 40% of traffic (the multi-tenant fairness disciplines apply *above* the ring: salt hot keys, split hot partitions, isolate the whale).
 - **The hash function and node-identity scheme are forever contracts** — changing either reshuffles everything, so version them like the schema they are (the same lesson every persistent-format decision teaches eventually).
 
-The meta-lesson is the one worth carrying to design reviews: consistent hashing is the canonical example of a *coordination-free* answer to a distributed-systems question — ownership computed locally from shared knowledge, no per-key coordination is needed to compute the mapping once membership is agreed (the contrast with the coordination machinery from locking practice is the point: the best coordination is the kind you didn't need). When a design requires "clients with the same membership compute the same assignment under churn," the ring is the prior art — its core idea is compact, while membership and migration still require engineering. The industry's most durable ideas usually are.
+The meta-lesson is the one worth carrying to design reviews: consistent hashing is the canonical example of a *coordination-free* answer to a distributed-systems question — ownership computed locally from shared knowledge, no per-key coordination is needed to compute the mapping once membership is agreed (the contrast with the coordination machinery from locking practice is the point: the best coordination is the kind you didn't need). When a design requires "clients with the same membership compute the same assignment under churn," the ring is the prior art — its core idea is compact, while membership and migration still require engineering.
 
 ## Separate assignment from membership and data movement
 

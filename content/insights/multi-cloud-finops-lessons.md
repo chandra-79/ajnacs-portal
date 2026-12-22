@@ -8,6 +8,8 @@ format: article
 
 
 
+Running workloads on more than one cloud raises a simple question that is surprisingly hard to answer: what does the same unit of useful work cost in each place? Invoices alone won't tell you, because each provider bills, discounts and labels usage differently. This article covers how to put costs on a common basis, assign shared spend, and decide when a commitment or an architecture change is worth it.
+
 ## A multi-cloud cost model begins with comparable definitions
 
 Multi-cloud reporting becomes misleading when providers use different currencies, billing periods, discount treatments and allocation structures. Establish a common period and accounting basis before comparing workloads. Preserve original invoice currency and provider line items, then publish the conversion method separately. A report using amortized commitments for one provider and cash payments for another does not support an honest architectural comparison.

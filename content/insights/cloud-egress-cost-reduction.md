@@ -84,8 +84,6 @@ Create one row per charged route with source, destination, service owner, period
 
 Recompute the baseline with the same rules used for the proposed design. Have another engineer reproduce a small sample from the raw export and traffic observations. Then run a bounded trial, compare byte volume and service outcomes, and record deviations from the model. Keep the route when its reliability or product value justifies the cost; the purpose of attribution is a defensible decision, not an automatic demand to eliminate every transfer.
 
-*Investigating egress costs or designing an architecture to minimize data transfer charges? The specific opportunities depend on your current architecture and traffic patterns. [Happy to work through the analysis.](/contact/)*
-
 ### Figure methodology
 
 Synthetic decimal-volume model: 50,000 × 20 MB = 1,000 GB and 50,000 × 2 MB = 100 GB. At assumed $0.08/GB costs are $80 and $8. Adding $40 of query capability leaves $32 net modeled reduction. Rates are illustrative, not provider prices.
@@ -95,6 +93,8 @@ Synthetic decimal-volume model: 50,000 × 20 MB = 1,000 GB and 50,000 × 2 MB = 
 | Original transfer | 80 |
 | Selective transfer | 8 |
 | Added query capability | 40 |
+
+*Investigating egress costs or designing an architecture to minimize data transfer charges? The specific opportunities depend on your current architecture and traffic patterns. [Happy to work through the analysis.](/contact/)*
 
 ## Primary references and further study
 

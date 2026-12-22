@@ -149,8 +149,6 @@ Select three workloads and record their deadline, concurrency, scan profile and 
 
 Keep the chosen settings, edition assumptions, measured query IDs and rollback in a short decision record. Revisit after a material workload change rather than automatically doubling warehouse size when a dashboard slows. The operating goal is a platform whose cost, freshness and performance can be explained from evidence.
 
-*Designing a Snowflake data platform architecture or optimizing an existing one for cost and performance? [Happy to compare approaches.](/contact/)*
-
 ### Figure methodology
 
 Synthetic rates and runtimes: 4 credits/hour × 0.5 hours = 2; 8 × 0.3 = 2.4; 4 × 0.2 = 0.8. Runs exceed minimum billing intervals; idle time, other services and caching are excluded. Not a vendor benchmark or currency quotation.
@@ -160,6 +158,8 @@ Synthetic rates and runtimes: 4 credits/hour × 0.5 hours = 2; 8 × 0.3 = 2.4; 4
 | Original configuration | 2 |
 | Larger configuration | 2.4 |
 | Rewritten query | 0.8 |
+
+*Designing a Snowflake data platform architecture or optimizing an existing one for cost and performance? [Happy to compare approaches.](/contact/)*
 
 ## Primary references and further study
 

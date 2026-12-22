@@ -42,7 +42,7 @@ Ownership changes behavior. Name the owner.
 
 A named cost owner should coordinate decisions, but cannot replace service-level knowledge. Finance reconciles the bill, service teams explain demand and configuration, platform teams explain shared capacity, and procurement explains commitments. Make the handoff between those responsibilities explicit.
 
-In a synthetic review of 40 unexpected cost changes,24 receive a service-owner explanation within two working days. Ten require shared-platform analysis and six have no identified owner. The chart records the triage state at that cutoff. It does not classify every unexplained change as waste. The useful question is why the six items cannot enter a decision process and who will resolve that gap.
+In a synthetic review of 40 unexpected cost changes, 24 receive a service-owner explanation within two working days. Ten require shared-platform analysis and six have no identified owner. The chart records the triage state at that cutoff. It does not classify every unexplained change as waste. The useful question is why the six items cannot enter a decision process and who will resolve that gap.
 
 ## Make the review packet reproducible
 

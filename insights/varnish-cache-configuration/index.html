@@ -172,7 +172,7 @@ d.setAttribute('data-theme',t);
     }
     
     // Extend TTL for slow-changing content from backend
-    if (bereq.url ~ &quot;^/api/product-catalogue&quot;) {
+    if (bereq.url ~ &quot;^/api/product-catalog&quot;) {
         set beresp.ttl = 600s;
         set beresp.grace = 120s;  // serve stale for 2 minutes if backend is down
     }

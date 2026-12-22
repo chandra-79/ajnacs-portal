@@ -81,7 +81,7 @@ Standard label strategy:
 environment: production | staging | development
 team: backend | data | platform | ml
 application: order-service | recommendation-engine
-cost-centre: engineering | data-science
+cost-center: engineering | data-science
 ```
 
 Enforce label policies via Organization Policies: require specific labels on resources, deny creation of resources without required labels. Without enforcement, labels drift over time and attribution becomes incomplete.

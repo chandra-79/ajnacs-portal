@@ -20,17 +20,33 @@ NIST publishes transition guidance and US federal systems have specific migratio
 
 ## Core standards and integration work
 
-NIST finalized the core suite in 2024, with additions since. **ML-KEM** (Kyber — FIPS 203) is the workhorse for key exchange, replacing what RSA/ECDH do in TLS. **ML-DSA** (Dilithium — FIPS 204) is the general-purpose signature. **SLH-DSA** (SPHINCS+ — FIPS 205) is the conservative, hash-based signature backstop — slower and bigger, but resting on minimal assumptions.
+NIST finalized the core suite in August 2024 and is still adding to it. **ML-KEM** (Kyber — FIPS 203) is the workhorse for key exchange, replacing what RSA/ECDH do in TLS. **ML-DSA** (Dilithium — FIPS 204) is the general-purpose signature. **SLH-DSA** (SPHINCS+ — FIPS 205) is the conservative, hash-based signature backstop — slower and bigger, but resting on minimal assumptions.
 
-**HQC** was selected in 2025 as a backup KEM on different mathematical foundations, insurance against a lattice cryptanalysis surprise; Falcon and HQC were selected for additional standardization; check their current publication status before procurement.
+**HQC** was selected in 2025 as a backup KEM on different mathematical foundations, insurance against a lattice cryptanalysis surprise; Falcon (to be published as FN-DSA, FIPS 206) and HQC were selected for additional standardization. In December 2026 neither had a published draft standard, so check their status before procurement.
 
 Two practical characteristics shape deployments. First, **sizes**: PQC keys and signatures are bigger (kilobytes where ECC used dozens of bytes) which stresses certificate chains, constrained devices, UDP-based protocols, and anything with hardcoded buffer assumptions. Second, **hybrid mode**: current practice pairs a classical and post-quantum algorithm together (X25519+ML-KEM in TLS), with security properties determined by the specified hybrid construction and implementation. Hybrid key exchange is already live at scale (major browsers, CDNs, and cloud providers ship it by default) which means your public TLS edges may be partially migrated already without you deciding anything. The signature/PKI side (certificates signed with PQC algorithms) is the slower half: standards bodies and CAs are mid-transition, and this is where enterprise timelines are set.
 
 ## The playbook: inventory, agility, sequence
 
-**Step 1 — Cryptographic inventory (the real work).** You cannot migrate what you can't find, and many inventories need reconciliation across applications and infrastructure. Build a **cryptographic bill of materials**: every TLS endpoint and its negotiated suites, every certificate and CA chain, code-signing infrastructure, VPN/SSH configurations, encrypted-at-rest schemes and their key wrapping, HSMs and their firmware capabilities, and, the long tail that dominates the timeline, cryptography *embedded* in vendor products, appliances, mainframe subsystems, and IoT/OT devices with 15-year lifecycles. Discovery tooling (network scanning for TLS parameters, code scanning for crypto API calls, CBOM generators) has matured into a real product category; use it, but budget separately for vendor evidence and dependencies that automated discovery cannot inspect. Prioritize by data lifetime: long confidentiality requirements and long replacement lead times increase priority.
+**Step 1 — Cryptographic inventory (the real work).** You cannot migrate what you can't find, and many inventories need reconciliation across applications and infrastructure. Build a **cryptographic bill of materials** (CBOM) covering:
 
-**Step 2 — Crypto-agility as the architectural deliverable.** The systems that migrate cheaply are the ones where algorithm choice is *configuration*, not code. Centralize TLS termination and policy (service mesh, load balancers, API gateways — a few control points instead of ten thousand services); route key management through a KMS/HSM layer you can upgrade; ban hardcoded algorithm identifiers, key sizes, and buffer lengths in code review; and make "swap the algorithm" a tested operation, not a theory. Crypto-agility is the lasting asset here — future algorithm transitions should have known owners, testable interfaces and recovery procedures rather than depend on an unsupported calendar estimate.
+- every TLS endpoint and its negotiated suites;
+- every certificate and CA chain;
+- code-signing infrastructure and VPN/SSH configurations;
+- encrypted-at-rest schemes and their key wrapping;
+- HSMs and their firmware capabilities; and
+- cryptography *embedded* in vendor products, appliances, mainframe subsystems and IoT/OT devices with long lifecycles, which often dominates the timeline.
+
+Discovery tooling (network scanning for TLS parameters, code scanning for crypto API calls, CBOM generators) has matured into a real product category; use it, but budget separately for vendor evidence and dependencies that automated discovery cannot inspect. Prioritize by data lifetime: long confidentiality requirements and long replacement lead times increase priority.
+
+**Step 2 — Crypto-agility as the architectural deliverable.** The systems that migrate cheaply are the ones where algorithm choice is *configuration*, not code:
+
+- Centralize TLS termination and policy in a few control points: service mesh, load balancers, API gateways.
+- Route key management through a KMS/HSM layer you can upgrade.
+- Ban hardcoded algorithm identifiers, key sizes and buffer lengths in code review.
+- Make "swap the algorithm" a tested operation, not a theory.
+
+Crypto-agility is the lasting asset here — future algorithm transitions should have known owners, testable interfaces and recovery procedures rather than depend on an unsupported calendar estimate.
 
 **Step 3 — Sequence the actual migration.** One possible sequence, subject to dependency and risk review, is **(1) external TLS** — evaluate supported hybrid key exchange at edges and load balancers. Client, server, protocol, appliance and termination-path compatibility must be tested; this is not necessarily a software-only change. **(2) Internal transport** (mesh mTLS, VPNs, SSH) as vendor support lands.
 

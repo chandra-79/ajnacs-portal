@@ -12,7 +12,13 @@ Database indexing occupies a strange knowledge niche: every backend engineer kno
 
 A B-tree index, the default nearly everywhere, is a balanced tree keeping entries **in sorted order by the indexed value(s)**, each entry pointing at its table row. Every capability and every limitation flows from "sorted": an index on `email` answers `email = ?` in a handful of page reads (tree descent, logarithmic), serves `email > ?` and `email BETWEEN` (walk the sorted range), serves `ORDER BY email` without sorting (it's *already* sorted), and can serve prefix patterns `LIKE 'smith%'` when the collation and operator class support that range search.
 
-A plain B-tree does not provide a selective suffix search for `LIKE '%smith'`, nothing for `lower(email) = ?` (the index stores `email`, not `lower(email)` — function-wrapped columns need *expression indexes* matching the exact expression), and may be less attractive for a predicate matching a large fraction of the table. There is no universal matching-percentage cutoff: covering, clustering, cache state and row width change the cost.
+The same structure sets the limits:
+
+- It offers no selective search for a suffix pattern such as `LIKE '%smith'`.
+- It does not help `lower(email) = ?`, because the index stores `email`, not `lower(email)`. Function-wrapped columns need *expression indexes* matching the exact expression.
+- It may be less attractive for a predicate matching a large fraction of the table.
+
+There is no universal matching-percentage cutoff: covering, clustering, cache state and row width change the cost.
 
 The second half of the model is the read path's cost structure: an index lookup finds *pointers*; fetching the actual rows costs additional random I/O per row. This one fact explains the two planner behaviors that most confuse people. **Why did it ignore my index?** Because for low-selectivity predicates (matching a big fraction of the table), thousands of random row-fetches cost more than one sequential scan — the planner is usually right, and the fix is a more selective predicate or a better index, not planner hints. **What's a covering index?** One that contains every column the query needs (via composite keys or INCLUDE columns), so some or all row fetches can be avoided when visibility and engine conditions permit — the query is answered entirely inside the index, which is why covering hot queries is one of the biggest single wins available.
 
@@ -47,7 +53,7 @@ Index work is empirical or it's guesswork. The loop: capture the workload's expe
 
 Keep statistics fresh (autovacuum/analyze health is index performance in Postgres), and remember the planner is a cost model — it's only as good as its statistics, and an unexpected plan can reflect stale statistics, unmodeled correlations, parameter-sensitive estimates, cost settings or a mismatch between the index and query shape.
 
-The compact takeaway: sorted-structure mental model, equality-then-range composite design, covering indexes for the hottest paths, partial/expression indexes for the predicates you write, write-cost accounting on every addition, and an empirical loop instead of superstition. That's the whole craft, and it remains, byte for byte, the highest-ROI performance discipline in ordinary backend systems: no rewrite, no infrastructure, a measured schema change with workload-dependent benefits, still slightly magical every time.
+The compact takeaway: sorted-structure mental model, equality-then-range composite design, covering indexes for the hottest paths, partial/expression indexes for the predicates you write, write-cost accounting on every addition, and an empirical loop instead of superstition. That's most of the craft, and it needs no rewrite and no new infrastructure: just a measured schema change with workload-dependent benefits.
 
 ## Build one index from a complete query
 
@@ -99,7 +105,7 @@ Review after the workload has run long enough to include normal reporting and ma
 
 ### Figure methodology
 
-Synthetic table contains 1,000,000 orders,10,000 in one tenant and 500 pending within that tenant. Counts describe logical predicate populations, not physical index visits or measured speedups. Actual work depends on the execution plan and data layout.
+Synthetic table contains 1,000,000 orders, 10,000 in one tenant and 500 pending within that tenant. Counts describe logical predicate populations, not physical index visits or measured speedups. Actual work depends on the execution plan and data layout.
 
 | Worked observation | rows |
 | --- | ---: |

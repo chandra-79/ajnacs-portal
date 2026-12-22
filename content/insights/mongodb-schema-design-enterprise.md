@@ -162,8 +162,6 @@ Take one workflow and write three alternatives: embed everything, reference inde
 
 Implement the smallest representative slice and measure latency, document size and write conflicts. Test schema evolution and recovery from a timeout after a possible commit. Document the choice with its rejected alternatives and the threshold that would trigger a redesign. A good schema is one whose boundaries continue to match the product's invariants as data grows, not one that avoids joins or transactions at any cost.
 
-*Reviewing a MongoDB schema design or migrating from relational to document? [Happy to walk through the trade-offs.](/contact/)*
-
 ### Figure methodology
 
 Synthetic size model: a 2 KiB fixed parent plus 0.5 KiB per child. Totals for 10, 100 and 1,000 children are 7, 52 and 502 KiB. Real BSON encoding and update cost must be measured; these estimates are not size-limit recommendations.
@@ -173,6 +171,8 @@ Synthetic size model: a 2 KiB fixed parent plus 0.5 KiB per child. Totals for 10
 | 10 children | 7 |
 | 100 children | 52 |
 | 1,000 children | 502 |
+
+*Reviewing a MongoDB schema design or migrating from relational to document? [Happy to walk through the trade-offs.](/contact/)*
 
 ## Primary references and further study
 
