@@ -131,4 +131,4 @@ Finally, validation at construction does not automatically protect later mutatio
 
 - [Python · Typing and runtime limitations](https://docs.python.org/3/library/typing.html)
 - [mypy · Using mypy with an existing codebase](https://mypy.readthedocs.io/en/stable/existing_code.html)
-- [Pydantic · Strict mode](https://docs.pydantic.dev/latest/concepts/strict_mode/)
+- [Pydantic · Strict mode](https://pydantic.dev/docs/validation/latest/concepts/strict_mode/)

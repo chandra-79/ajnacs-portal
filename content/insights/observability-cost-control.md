@@ -1,45 +1,71 @@
 ---
 title: "The Observability Bill: Controlling the Cost of Knowing What Your Systems Do"
-description: "Telemetry spend became a top-line infrastructure cost, sometimes rivaling compute — driven by cardinality, retention, and volume decisions nobody owns. The cost model of metrics-logs-traces, the cardinality trap, the pipeline-processing tier, and value-based retention."
+description: "Telemetry can cost as much as the systems it watches. How metrics, logs and traces are priced, why cardinality causes surprise bills, what a telemetry pipeline can cut, and how to decide what to keep."
 date: 2027-07-28
 tags: ["Observability", "FinOps", "Reliability", "Cloud Architecture", "Engineering Leadership"]
 format: article
 ---
 
-Observability crossed a threshold that reframed it from unalloyed good to budget line under scrutiny: for many organizations, telemetry spend now rivals (occasionally exceeds) the compute it observes, and the "instrument everything, keep it forever" reflex of the observability-culture era collided with vendor pricing models that meter exactly the dimensions that reflex maximizes. The correction isn't less observability (the flying-blind alternative costs far more, one prolonged incident at a time) — it's **observability as a managed cost**, with the same FinOps disciplines this series applies to compute and storage, pointed at the three signals whose economics differ sharply.
+For some organizations, the bill for telemetry now rivals the bill for the systems it watches. "Instrument everything and keep it forever" met pricing that charges for exactly those things.
 
-## The three cost models, because they're not the same
+Cutting visibility is a poor answer, because one long incident can cost more than it saves. A better one is to treat **observability as a managed cost**, starting with the fact that metrics, logs and traces are priced in very different ways.
 
-**Metrics** are cheap per data point and lethal by *cardinality* — the number of unique time series, which is the *product* of every label's distinct values. The metric `http_requests` labeled by `endpoint` (50) × `status` (10) × `region` (5) is 2,500 series (fine); add `user_id` or `request_id` or a raw `url` with query strings, and you've multiplied by millions — the **cardinality explosion** that is the single most common cause of a surprise observability bill and a melted metrics backend simultaneously (the labels-as-dimensions trap: high-cardinality identifiers belong in traces and logs, which are *built* to carry them, never in metric labels, which multiply against everything).
+## Metrics, logs and traces cost money in different ways
 
-The discipline: label taxonomy governed like a schema (bounded value sets, reviewed additions — the metric label PR that adds `customer_id` gets the same scrutiny as a database index), cardinality *monitored as its own metric* (the series-count dashboard alarmed before the bill arrives), and the recurring audit finding — the forgotten debug label, the unbounded enum — pruned on a cadence.
+**Metrics** are cheap per data point. What makes them expensive is *cardinality*, the number of unique time series. The upper bound is the product of every label's distinct values. `http_requests` labeled by 50 endpoints, 10 status codes and 5 regions gives up to 2,500 series, which is fine. Add `user_id`, `request_id` or a raw URL and it can reach millions. That **cardinality explosion** is a common cause of a surprise bill, and it can overload the metrics backend at the same time. Put identifiers in traces and logs, which are built to carry them.
 
-**Logs** are cheap to emit and expensive to *ingest and index*, priced by volume, and their cost discipline is the structured-logging chapter's economics: sampling the high-volume happy-path streams (keep all errors, sample the INFO firehose), tiered retention (hot-indexed days, warm-queryable weeks, cold-archive-in-object-storage for the compliance horizon — the log data that must be *kept* for audit needn't be *indexed* for search, and the pricing gap between those is often 10×), and the ruthless question per log line ("who queries this?") — because the top ten event types are reliably most of the volume, and half of them serve no query anyone runs.
+To keep it under control:
 
-**Traces** are priced by span volume and controlled by the sampling chapter's machinery: head-sampling the noise at the source, tail-sampling to keep the errors and outliers, and, the leverage move, deriving metrics from spans *before* sampling so the aggregate truth survives at metric prices while full traces are kept only where investigation starts (exemplars linking the two). The composition insight across all three: **much of what teams pay to store as expensive raw signal should be pre-aggregated into cheap signal at the pipeline tier** — which is the architecture that changed the economics.
+- Treat labels like a schema, with bounded values and reviewed additions. A pull request that adds `customer_id` deserves a second look.
+- Monitor the series count itself, and alert on it before the bill arrives.
+- Remove forgotten debug labels on a regular schedule.
 
-## The pipeline tier: process before you pay
+**Logs** are cheap to write and expensive to *ingest and index*. Three controls help:
 
-The structural shift that gave cost control real leverage: the **telemetry pipeline** (the OpenTelemetry Collector and its vendor-neutral kin) sitting between emission and the expensive backend, where the FinOps work happens *before* the meter runs:
+- **Sample routine traffic.** Keep every error and a fraction of the ordinary messages.
+- **Use retention tiers.** Index a few days for search, keep some weeks in slower storage, and archive the rest cheaply. Data kept for audit does not need to be searchable.
+- **Ask who queries each type of event.** A handful of types usually makes up most of the volume, and some of them serve no query at all.
 
-- **Dropping the known-useless** (the health-check spans, the debug logs that escaped to prod, the redundant labels).
-- **Aggregating at the edge** (span-to-metric conversion, log-to-metric extraction for the "just count these" cases that were being stored as full logs).
-- **Sampling** with the strategies above.
-- **Routing by value** (the audit logs to cheap compliant storage, the debug tier to short-retention, the SLO-critical metrics to the premium backend).
-- **Decoupling instrumentation from vendor**, the strategic dividend (OpenTelemetry as the emission standard means the backend becomes a swappable cost center, which is the negotiating leverage the observability-vendor lock-in previously denied — the portability-as-leverage argument from cloud practice, at the telemetry layer).
+**Traces** are priced by the number of spans and controlled by sampling. Head sampling drops routine requests at the source. Tail sampling decides after the request, so it can keep errors and slow outliers. Derive metrics from spans *before* sampling, so the totals stay accurate while full traces are kept only where an investigation would start.
 
-This tier converts observability cost from a property of how much you instrument (which should stay high) into a property of how much you *retain at full fidelity* (which should be deliberate) — the same instrument-freely-but-store-thoughtfully split that every data discipline arrives at.
+## Process telemetry before you pay for it
 
-## The governance: ownership, attribution, and value
+A **telemetry pipeline**, such as the OpenTelemetry Collector, sits between your services and the expensive backend. It lets you act before you pay:
 
-The organizational half, mirroring every cost discipline:
+- **Drop** what nobody needs: health-check spans, debug logs left on in production, redundant labels.
+- **Aggregate early.** If you only count certain log lines, turn them into a metric and discard the text.
+- **Sample** as described above.
+- **Route by value.** Send audit logs to cheap compliant storage, debug data to short retention, and critical service metrics to the premium backend.
+- **Separate instrumentation from the vendor.** With OpenTelemetry in your code, changing the backend is a much smaller project, which also helps when the contract comes up for renewal.
 
-- **Attribution:** Telemetry spend allocated per team/service — the tagging that makes the team generating 40% of the log volume *see* it; unattributed observability cost is the tragedy of the commons, and the pipeline's per-source metering is the meter.
-- **Budgets with the value question attached:** Not "minimize telemetry" — that's the flying-blind failure — but "is this signal earning its retention?": the metric no dashboard displays and no alert queries, the log tier no incident has consulted, the trace retention beyond any investigation's reach — the deletion-as-hygiene discipline, applied to signals.
-- **The incident-value defense:** The counter-pressure that keeps cost-cutting honest: every signal proposed for elimination gets the "would we have wanted this during the last three incidents?" test — some expensive telemetry is expensive *insurance*, and the discipline is distinguishing insurance from hoarding, not slashing both.
-- **The review cadence:** Quarterly: cardinality trends, cost per service, retention tiers versus actual query patterns — the same rhythm as capacity and cloud-spend review, because it's the same kind of review.
+The cost then depends less on how much you instrument and more on how much you *keep at full detail*, which you can decide deliberately.
 
-The closing calibration: observability's cost problem is a maturity symptom, not a reason to retreat — organizations only get a big telemetry bill by instrumenting enough to have one, which is progress that overshot its governance. The fix restores the balance the culture skipped: keep instrumenting everything (the emission is cheap and the blindness is expensive), process aggressively at the pipeline before the meter, retain at full fidelity only what earns it, attribute the cost to who generates it, and defend the incident-critical signals against the cost-cutting they'll periodically face. Knowing what your systems do is worth paying for — the discipline is paying for the *knowing*, not for the hoarding that accumulated while no one was watching the one bill observability itself couldn't see.
+## Give the cost an owner
+
+The rest is ownership:
+
+- **Attribute the cost.** Report telemetry spending per team and service. A team that produces 40% of the log volume usually does not know it.
+- **Ask what each signal earns.** Look for the metric no dashboard shows and no alert uses, and for traces kept longer than any investigation reaches back.
+- **Defend what incidents need.** Before removing a signal, ask whether you would have wanted it in the last three incidents. Some expensive telemetry is insurance.
+- **Review it every quarter,** alongside capacity and cloud spending: cardinality trends, cost per service, and retention compared with what people query.
+
+A large telemetry bill usually means the instrumentation got ahead of its governance. Keep instrumenting, process the data before you pay for it, store full detail only where it earns its place, and make sure each team can see what it spends.
+
+## Find the savings in one week
+
+You can usually make a first cut without a new tool or a migration:
+
+1. **List the largest sources.** Pull last month's bill or usage report and break it down by signal, then by service. A few services probably account for most of it.
+2. **Find the top ten log events.** Count volume by event type or message template. For each one, ask the owning team who reads it and when they last did.
+3. **Find the widest metrics.** Sort metric names by series count and inspect the labels on the top twenty. Look for user IDs, raw URLs, container IDs and version strings.
+4. **Compare retention with use.** Check how far back people searched during the last few incidents. If nobody looked past ten days, thirty days of indexed logs is hard to justify.
+5. **Change one thing at a time.** Drop or sample a single source, then watch the bill and the on-call feedback for a week before the next change.
+
+Keep a short record of what you removed and why. When someone later asks for a signal back, you can restore it quickly and note the question it answers, so the next review does not cut it again.
+
+Agree on two protections before you begin. Audit and security logs with a retention requirement are out of scope for cuts until their owner approves a change. Any signal that feeds an alert stays until the alert has a replacement, because removing the data can silence the alert without anyone noticing.
+
+Finish by setting a budget per team from the new baseline, with an alert at a modest margin above it. Growth is then discussed when it starts, while the cause is still easy to find.
 
 ## Make the operating contract explicit
 

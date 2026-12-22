@@ -8,17 +8,15 @@ seriesOrder: 1
 format: article
 ---
 
-Most application programs run on top of an operating system; bare-metal and some embedded programs are important exceptions. The OS is not a background concern — it is the environment that determines what your code can do, how fast it runs, and what happens when it fails. Engineers who understand their OS write faster code, design better systems, and diagnose production issues that are invisible to engineers who treat the OS as a black box.
+Most application programs run on top of an operating system; bare-metal and some embedded programs are important exceptions. The OS determines what your code can do, how fast it runs, and what happens when it fails. Knowing how it works helps you write faster code, design better systems, and diagnose production problems that make no sense from the application alone.
 
 ## What an OS manages
 
-An operating system has one job: manage shared resources so that multiple programs can use them simultaneously without conflict.
-
-The resources it manages:
+An operating system manages shared resources so that many programs can use them at the same time without conflict. There are five main ones.
 
 **CPU time**: Servers have widely varying core counts and resource limits. Hundreds of processes want to run. The OS scheduler decides which process runs on which core, for how long, and in what order — switching between them fast enough that each process appears to be running continuously.
 
-**Memory**: Physical RAM is finite. The OS manages how it is divided between processes, protects ordinary private mappings between processes, subject to explicit shared memory, privileged access and security limitations, and provides virtual address spaces. Some configurations also move eligible pages to swap; virtual memory does not require swapping.
+**Memory**: Physical RAM is finite. The OS divides it between processes and gives each one its own virtual address space, so an ordinary process cannot read another's private memory. Programs can still share memory on purpose, and a privileged process can look further. Some systems also move rarely used pages to swap, although virtual memory does not require it.
 
 **Storage**: Files and directories are an abstraction built by the OS on top of raw disk blocks. The file system manages where data is stored, how it is retrieved, and how multiple processes can access the same file safely.
 
@@ -58,7 +56,7 @@ The distinction drives architecture decisions:
 
 In a conventional CPython build, waiting I/O can release the Global Interpreter Lock. Appropriate concurrency can overlap those waits; achievable request capacity still depends on workload, limits, and implementation.
 
-## Linux is the production OS
+## Why this series uses Linux
 
 Linux is widely used in cloud systems. Windows and other operating systems also support production services; learn the resource model and diagnostic tools of your actual environment.
 

@@ -10,11 +10,11 @@ PostgreSQL runs well at large scale, but the defaults that suit a small database
 
 ## The VACUUM problem
 
-Understand VACUUM before anything else. PostgreSQL's MVCC model writes new row versions for updates and deletes rather than updating in place — dead tuples accumulate in heap files and must be reclaimed by VACUUM. Without sufficient vacuuming:
+Understand VACUUM before anything else. Under PostgreSQL's MVCC model an update writes a new row version, and a delete only marks the old one. These dead tuples stay in the table until VACUUM reclaims their space. Without sufficient vacuuming:
 
 - Tables bloat, increasing I/O for sequential scans
 - Index bloat accumulates alongside table bloat
-- Transaction ID wraparound approaches at very high transaction rates (this is a genuine data availability risk)
+- PostgreSQL eventually refuses new writes, to protect data from transaction ID wraparound
 
 Autovacuum works well for most workloads but has defaults that are conservative for high-write tables. For tables receiving thousands of writes per second, tune autovacuum aggressiveness per-table:
 
@@ -22,7 +22,7 @@ Autovacuum works well for most workloads but has defaults that are conservative 
 ALTER TABLE high_write_table SET (
     autovacuum_vacuum_scale_factor = 0.01,
     autovacuum_analyze_scale_factor = 0.005,
-    autovacuum_vacuum_cost_delay = 2
+    autovacuum_vacuum_cost_limit = 1000
 );
 ```
 
@@ -32,9 +32,9 @@ Monitor table and index bloat regularly. `pgstattuple` reports tuple and free-sp
 
 PostgreSQL creates a new OS process for every connection. The useful connection limit depends on query workload, memory and server resources; fixed connection-count thresholds are not portable.
 
-The solution is not to increase `max_connections` indefinitely — it's to put a connection pooler in front of PostgreSQL. PgBouncer in transaction-mode pooling is the standard answer: it maintains a small pool of actual database connections and multiplexes many application connections onto them.
+Rather than raising `max_connections` indefinitely, put a connection pooler in front of PostgreSQL. PgBouncer in transaction-mode pooling is the standard answer: it maintains a small pool of actual database connections and multiplexes many application connections onto them.
 
-Transaction pooling can reuse a server connection after each transaction. Session pooling retains a server connection for the client session and can be appropriate where session semantics are required.
+Transaction pooling can reuse a server connection after each transaction. Session pooling keeps one for the whole client session, which suits code that depends on session state. Current PgBouncer releases can track protocol-level prepared statements in transaction mode through `max_prepared_statements`, but not SQL-level `PREPARE`.
 
 ## Indexing: The parts that catch people out
 
@@ -67,7 +67,7 @@ For high-ingestion workloads (event streams, telemetry, audit logs), evaluate ev
 - Delaying index creation until the data is no longer being written
 - Using BRIN indexes for large, naturally-ordered tables (dramatically smaller than B-tree, with moderate query cost)
 
-## pg_stat_statements Is Non-Negotiable
+## Turn on pg_stat_statements
 
 `pg_stat_statements` is the Oracle AWR equivalent for PostgreSQL: per-query statistics on execution count, total and mean time, shared block hits and reads. Enable it in every production PostgreSQL instance.
 
@@ -88,11 +88,11 @@ ORDER BY total_exec_time DESC
 LIMIT 20;
 ```
 
-Everything in PostgreSQL performance tuning starts here.
+Start performance work with this list rather than with a guess.
 
 ## WAL configuration for write-heavy workloads
 
-- `checkpoint_completion_target = 0.9`: smooth checkpoint I/O spread over 90% of the checkpoint interval
+- `checkpoint_completion_target = 0.9` spreads checkpoint I/O over 90% of the interval. It has been the default since PostgreSQL 14, so check that an old configuration file does not override it
 - `max_wal_size` should be large enough to avoid frequent checkpoints
 
 Frequent checkpoints manifest as I/O spikes and elevated write latency. Monitor timed versus requested checkpoints using the deployed release's checkpoint statistics view — if `checkpoints_req` is significant, increase `max_wal_size`.

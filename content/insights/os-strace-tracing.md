@@ -8,11 +8,11 @@ seriesOrder: 19
 format: article
 ---
 
-When a process misbehaves and you cannot read its source code, or when documentation and logs give you nothing, strace lets you see exactly what the process is asking the kernel to do. Selected system calls and signals can be observed within the attached process scope and tracing permissions. Filters, attachment timing, child-process coverage and other limits affect what the capture establishes. This lesson covers strace, ltrace, and perf trace, and the practical patterns for diagnosing real production problems.
+When a process misbehaves and neither its logs nor its documentation explain why, strace shows what it is asking the kernel to do. You see the system calls and signals of the processes you attach to, from the moment you attach. This lesson covers strace, ltrace and perf trace, the patterns that solve common problems, and the limits of each tool.
 
 ## How system call tracing works
 
-Every interaction between a user-space process and the kernel happens via system calls. Reading a file calls `read()`. Creating a socket calls `socket()`. A runtime may obtain memory with calls such as `mmap()` or `brk()`, but many allocations are satisfied without a new syscall. strace intercepts these calls using the `ptrace` mechanism and logs them with arguments and return values.
+A program asks the kernel for work through system calls. Reading a file calls `read()`. Creating a socket calls `socket()`. A runtime may obtain memory with calls such as `mmap()` or `brk()`, but many allocations are satisfied without a new syscall. strace intercepts these calls using the `ptrace` mechanism and logs them with arguments and return values.
 
 Tracing can materially perturb a process. The overhead is workload- and configuration-dependent; summary mode is not automatically low-overhead. Prefer a representative test environment and bounded, targeted captures.
 
@@ -28,8 +28,9 @@ sudo strace -p 1234
 # Trace with timestamps (absolute time)
 strace -t ls /tmp
 
-# Trace with high-resolution timestamps (relative from start)
-strace -T ls /tmp    # -T: show time spent in each syscall
+# Trace with timing
+strace -r ls /tmp    # -r: time since the previous syscall started
+strace -T ls /tmp    # -T: time spent in each syscall
 
 # Summary statistics; interrupt after a short authorized observation
 strace -c -p 1234
@@ -48,7 +49,7 @@ Full strace output is overwhelming. Filter to what you need.
 
 ```bash
 # Trace only file operations
-strace -e trace=open,openat,read,write,close,stat,lstat ls /tmp
+strace -e trace=%file,read,write,close ls /tmp
 
 # Trace only network operations
 strace -e trace=%network curl --max-time 5 https://example.com
@@ -57,10 +58,11 @@ strace -e trace=%network curl --max-time 5 https://example.com
 strace -e trace=%process,%signal ls
 
 # Using categories (shorthand)
-strace -e trace=file   ls /tmp    # all file-related syscalls
-strace -e trace=network curl ...  # all network-related syscalls
-strace -e trace=process ls        # all process-related syscalls
-strace -e trace=ipc    ...        # IPC: pipe, socket, mq_*
+strace -e trace=%file    ls /tmp   # syscalls that take a file name
+strace -e trace=%desc    ls /tmp   # syscalls that use file descriptors
+strace -e trace=%network curl ...  # network syscalls
+strace -e trace=%process ls        # process syscalls
+strace -e trace=%ipc     ...       # System V IPC: shmget, semop, msgsnd
 
 # Trace with output to file (avoids mixing with application output)
 strace -o /tmp/trace.txt -p 1234
@@ -82,7 +84,9 @@ strace -e trace=openat,read -p 1234 2>&1 | grep '"/'
 
 **Why is the application failing to connect?**
 ```bash
-strace -e trace=network,socket curl http://internal-service:8080 2>&1 | grep -E "connect|ECONNREFUSED|ETIMEDOUT"
+strace -f -e trace=%network curl http://internal-service:8080 2>&1 | grep -E "connect|SO_ERROR"
+# A non-blocking connect() returns EINPROGRESS, which is normal.
+# The real result follows in getsockopt(..., SO_ERROR, [ECONNREFUSED], ...)
 ```
 
 **What is blocking this process?** (sleeping on a syscall)
@@ -124,7 +128,7 @@ Return values:
   - `ETIMEDOUT`: connection timed out (firewall drop, host unreachable)
   - `EAGAIN`: resource temporarily unavailable (non-blocking socket, try again)
 
-## ltrace — library call tracing
+## ltrace: library call tracing
 
 Where strace shows kernel calls, ltrace shows calls to shared libraries (libc, libssl, etc.).
 
@@ -144,7 +148,7 @@ ltrace -S ls /tmp
 
 ltrace is useful for diagnosing issues in applications where the problem is in a library rather than a syscall — for example, tracing OpenSSL function calls to debug TLS certificate validation problems.
 
-## perf trace — lightweight production tracing
+## perf trace: a lighter option
 
 Traditional strace tracing uses ptrace stops. perf trace uses performance-event facilities and can have different overhead. Validate the chosen mode, event rate and data exposure before production use.
 
@@ -175,15 +179,15 @@ cat /proc/<PID>/status | grep State
 # S = sleeping: blocked on a syscall
 
 # Step 3: what syscall is it blocked on?
-cat /proc/<PID>/syscall
+sudo cat /proc/<PID>/syscall
 # Output: syscall_number arg0 arg1 ... sp pc
 # First number is the syscall number
 
 # Look up the syscall number
-ausyscall --dump | grep "^<number>"
+ausyscall <number>   # from the audit package
 
 # Step 4: what is the call stack?
-cat /proc/<PID>/stack   # kernel stack
+sudo cat /proc/<PID>/stack   # kernel stack
 # Requires CONFIG_STACKTRACE=y in kernel
 
 # Step 5: if it is in a read() or write(), what fd?

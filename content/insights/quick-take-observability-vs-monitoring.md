@@ -18,7 +18,7 @@ An alert usually starts an investigation rather than proving a cause. The monito
 
 ## What observability does
 
-Observability is the property of a system that allows you to understand its internal state from its external outputs. A system is observable when you can answer questions about why it is behaving in a way you did not anticipate — without adding new instrumentation to answer each new question.
+Observability is how well you can understand a system's internal state from what it emits. A system is more observable when you can explain behavior you did not anticipate without first adding new instrumentation.
 
 Three useful forms of telemetry are:
 
@@ -28,11 +28,15 @@ Three useful forms of telemetry are:
 
 **Traces**: linked spans representing observed work across instrumented boundaries. Sampling, missing propagation and uninstrumented dependencies limit the request path they can reconstruct.
 
-The combination allows a specific question like "why is user ID 42 experiencing 8-second response times when the average is 300ms?" to be answered by following their requests through the trace, finding the slow component, looking at the logs from that component during their requests, and correlating with the metrics at that time.
+Together they can answer a specific question, such as "why does user 42 wait 8 seconds when the average is 300 ms?"
+
+1. Follow that user's requests through the traces to find the slow component.
+2. Read that component's logs for the same requests.
+3. Compare with its metrics at that time.
 
 That investigation may use a combination of monitoring data, structured events and sampled traces. The useful test is whether the evidence explains the affected journey without exposing personal identifiers unnecessarily or confusing correlation with a demonstrated cause.
 
-## The failure mode of monitoring-only
+## Where infrastructure monitoring falls short
 
 A narrow collection of infrastructure thresholds can miss an affected user cohort even when machines appear healthy. Broader service-level probes and latency distributions can detect symptoms of unfamiliar failures. Detection still depends on observation coverage and the chosen response criteria, rather than whether the precise mechanism was predicted.
 

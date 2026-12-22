@@ -6,9 +6,9 @@ tags: ["Cloud Architecture", "Engineering Leadership"]
 format: article
 ---
 
-The 6 Rs migration framework (originally Gartner's 5 Rs, extended by various practitioners) is one of those concepts that's genuinely useful as a thinking tool and genuinely misapplied in practice. The misapplication: applying it to individual workloads in isolation without a portfolio-level view, which produces a backlog with no coherent sequencing and no relationship between migration effort and business outcome.
+The 6 Rs framework, extended by practitioners from Gartner's original five, is a useful way to think about moving applications to the cloud. It goes wrong when teams apply it to one workload at a time with no view of the whole portfolio. The result is a backlog with no sensible order and no link between migration effort and business outcome.
 
-Here's how to make it work.
+This article covers what each R means in practice, how to sort a portfolio, how to plan waves, and which mistakes create extra work.
 
 ## The 6 Rs in practice
 
@@ -20,11 +20,11 @@ The common mistake: treating rehost as a permanent strategy rather than a tempor
 
 **Replatform (lift, tinker, and shift)**: make minor optimizations to take advantage of cloud without changing the core architecture. Move from self-managed MySQL to RDS, from on-premises load balancers to ALB/NLB, from a file service to an alternative with equivalent required semantics; object storage may require application redesign.
 
-Its effort-to-value ratio depends on compatibility, operating responsibilities and the selected managed services. You get managed services (reduced operational overhead, automatic failover, managed patches) with limited rework risk. The application may need limited changes for connectivity, authentication or service semantics while the infrastructure layer changes.
+A managed service can take over patching, backups and failover, which reduces your operational work. How much you gain for the effort depends on compatibility and on the services you choose. The application may still need limited changes for connectivity, authentication or service behavior.
 
 **Refactor (re-architect)**: change the application's architecture to take full advantage of cloud-native capabilities. Decompose a monolith into microservices, introduce event-driven patterns, adopt serverless for appropriate components.
 
-This can require substantial effort and deliver value when the architecture constrains a justified business capability; neither cost nor value is universally highest. It's appropriate for core business applications with long lifespans where the architectural constraints are actively limiting business capability. It requires product investment, not just engineering effort.
+This can take substantial effort, so it needs a business reason. It suits core applications with a long life ahead of them whose architecture is holding the business back. It also needs product investment, not just engineering time.
 
 **Repurchase (replace)**: move to a SaaS alternative. Replace a self-hosted CRM with Salesforce, a self-hosted email server with Google Workspace, a self-hosted ITSM tool with ServiceNow.
 
@@ -34,7 +34,7 @@ Often the right decision when the application is commodity functionality that is
 
 **Retain**: keep on-premises for now. Regulatory requirements, recent capital investment, applications with on-premises dependencies that can't migrate, or applications with a defined end-of-life that doesn't justify migration effort.
 
-## The portfolio view: why workload-by-workload decisions fail
+## Look at the whole portfolio
 
 Evaluating each application independently produces a backlog with no sequencing logic. The result: migrations start based on team availability and application complexity rather than business value, and the portfolio is partially migrated indefinitely as higher-priority initiatives compete for the same engineering capacity.
 
@@ -50,7 +50,7 @@ Plotting applications on a 2×2 (business value × migration complexity) creates
 - Low value, low complexity: retire or repurchase — don't spend migration effort on these
 - Low value, high complexity: strong retire/retain candidates; rarely worth the migration investment
 
-## Wave planning: sequencing that creates optionality
+## Plan the waves
 
 Migrations succeed when they're organized into waves that build on each other. The foundational wave is not the most visible applications — it's the shared infrastructure that everything else depends on:
 
@@ -66,9 +66,9 @@ Teams that skip Wave 0 and start migrating workloads directly spend months retro
 
 **Migrating without a target architecture**: "move it to the cloud" without a clear target state produces a series of ad-hoc decisions that create technical debt in the new environment. The target architecture doesn't need to be detailed for every application, but the pattern for each major application type (web application, batch job, data pipeline, messaging system) should be defined before migration starts.
 
-**Migrating test and production separately**: migrating the test environment and validating the migration approach, then migrating production using a different approach (because the test migration "taught us a better way"), produces unnecessary rework. Define the migration runbook on non-critical workloads; apply it to production.
+**Migrating test one way and production another**: if the test migration teaches you a better approach, update the runbook and rehearse the new version before production. Otherwise production becomes the first real test of an approach nobody has tried.
 
-**Rehosting applications that should be retired**: an application with 3 users and a clear sunset date doesn't need a cloud migration. The migration effort, plus the ongoing cloud costs, plus eventual decommissioning, is more total effort than just retiring it now. Be honest in the portfolio review about what should be retired.
+**Rehosting applications that should be retired**: an application with 3 users and a clear sunset date doesn't need a cloud migration. The migration effort, plus the ongoing cloud costs, plus eventual decommissioning, add up to more work than retiring it now. Say so in the portfolio review.
 
 **Treating cloud migration and application modernization as the same project**: these are different work with different timelines. Combining a refactor with migration can compound uncertainty and change the recovery path; no universal risk multiplier is established. Replatform first, stabilize in the cloud, then refactor with the improved operational capabilities available.
 

@@ -6,36 +6,55 @@ tags: ["Programming", "Developer Experience", "Product Engineering", "Architectu
 format: article
 ---
 
-Internationalization has a reputation as a translation task (swap the strings, ship the locale), and that reputation is why i18n retrofits rank among product engineering's most expensive projects. Strings are only the visible portion; beneath them, locale assumptions are *load-bearing* throughout any codebase that grew up monolingual: concatenated sentences that no grammar but English survives, layouts that assume text width and direction, date handling that assumes one calendar and timezone shape, sorting that assumes ASCII, name fields that assume first-and-last, and a database quietly storing formatted values that should have been canonical ones. The economic asymmetry is stark, the disciplines cost little adopted early and enormously retrofitted, which makes i18n-readiness a foundational-architecture decision even for products with no immediate international roadmap.
+Internationalization is often treated as a translation task: swap the strings and ship the locale. That is why adding it late is so expensive. The strings are only the visible part. A codebase that grew up in one language usually also has:
 
-## Strings: externalization is the easy part, grammar is the real part
+- sentences built from fragments that only work in English
+- layouts that assume a text width and a reading direction
+- dates that assume one calendar and one time zone
+- sorting that assumes the English alphabet
+- name fields that assume a first and a last name
+- a database holding formatted text where it should hold plain values
 
-Externalizing user-facing text into keyed resource files is table stakes; the engineering is in what the message format must express: **do not construct translatable sentences by concatenating grammatical fragments** — the sentence assembled from fragments ("You have " + count + " new " + itemType) encodes English word order and morphology structurally, and translators receive unfixable shards; messages are complete templates with named placeholders, and **ICU MessageFormat** (the ecosystem standard) exists because interpolation isn't enough: **plural rules vary radically** (English's two forms against Russian's several, Arabic's more, Japanese's one — `{count, plural, one {...} other {...}}` delegates to CLDR's per-locale rules, and every hand-rolled `count === 1 ?` is a bug in most of the world's languages), gender and select forms handle grammatical agreement, and nested formats handle the sentence containing a formatted date containing a plural.
+The habits that prevent this cost little at the start and a great deal later. They are worth adopting even when no second language is planned.
 
-The supporting disciplines: keys are stable identifiers (the API-surface treatment — renaming keys orphans translations), messages carry **translator context** (screenshots, usage notes — "Archive" the noun and "Archive" the verb are different translations, and context is the difference between localization and word-substitution), and *no user-visible string lives outside the resource layer* — enforced by lint (the hardcoded-string rule in CI, because vigilance decays), including the strings that hide in error messages, emails, push notifications, validation feedback, and API error bodies (the error-contract layer is user-facing surface too — the problem-details `detail` field needs the same localization path as the UI, or the polished product speaks English exactly when it fails).
+## Strings: the hard part is grammar
 
-## Locale-correctness: the formatting layer nobody owns
+Moving text into resource files is the easy part. The harder part is letting each message follow its own language's grammar. **Do not build sentences by joining fragments.** `"You have " + count + " new " + itemType` fixes English word order in code and gives translators pieces they cannot use. Write complete messages with named placeholders instead.
 
-The non-string surface is where retrofits bleed:
+Placeholders alone are not enough, because **plural rules vary widely**. English has two forms, Russian and Arabic have more, and Japanese has one. **ICU MessageFormat** handles this with `{count, plural, one {...} other {...}}`, which follows the plural rules published for each locale. A hand-written `count === 1` check is wrong in many languages. The format also covers grammatical gender and dates or numbers inside a sentence.
 
-- **Dates, numbers, and currency format per locale** (1.234,56 vs 1,234.56; the currency symbol's position; calendar systems beyond Gregorian) — the rule is *store canonical, format at the edge*: explicit instant, civil-date, and local-time representations appropriate to the domain (the time-handling disciplines), decimal values with currency codes (never pre-formatted strings — the database column holding "$1,234.56" is the retrofit's most painful discovery genre), formatted via the platform's CLDR-backed APIs (`Intl.*` in the JS world, ICU everywhere else — never hand-rolled).
-- **Collation and search** are locale functions (sorting ä, sorting Chinese by pinyin or stroke — the database's collation settings and the search engine's per-language analyzers from search practice are i18n decisions).
-- **Text processing must be Unicode-honest** (grapheme-aware truncation — slicing bytes or UTF-16 units mid-emoji is the classic corruption; a documented normalization and comparison policy appropriate to each field).
-- **Names and addresses deserve structural humility** (the falsehoods-programmers-believe canon: mononyms, name orders, address formats — the schema that mandates first/last with a five-digit ZIP has encoded one country as a constraint; looser structures plus per-locale display templates age dramatically better).
+Three habits support this:
 
-Layout completes it:
+- **Keep message keys stable.** Renaming a key orphans its translations.
+- **Give translators context.** "Archive" the noun and "Archive" the verb are translated differently, so attach a note or a screenshot.
+- **Keep every user-visible string in the resource files,** and enforce it with a lint rule in CI. Strings hide in error messages, emails, push notifications, validation feedback and API error bodies. If you miss those, the product speaks English exactly when it fails.
 
-- **RTL support** as a build-time property (logical CSS properties over left/right, direction-aware components — cheap in modern CSS if adopted as convention, a full audit if retrofitted).
-- **Text-expansion tolerance** (translated text can be substantially longer or shorter than the source; the pixel-perfect button that truncates in Finnish is a design-system rule, not a bug ticket).
-- **Pseudo-localization in CI** (the accented, expanded, bracketed fake locale that surfaces hardcoded strings, concatenation, and overflow *before* any translator is hired — the cheapest i18n test that exists, and the one that belongs in the pipeline from day one).
+## Formats, sorting and layout
 
-## The pipeline: translation as continuous delivery
+Several things besides text depend on the locale:
 
-Localization at scale is a content pipeline with the usual disciplines: resource files flow to a TMS (translation management system) on merge, translations flow back as reviewed PRs (versioned, diffable — the docs-as-code philosophy), **completeness is a release gate per locale** (the missing-translation policy — fallback to source language with telemetry, never blank strings or raw keys in production), translation memory amortizes cost across releases, and **machine translation with human review** has become the standard economic tier (the AI-era update: machine-assisted translation can change effort and cost, which should be measured with review quality included — with the quality-gate caveat from every generation discipline: fluent-but-wrong is the failure mode, and domain glossaries plus native review on the high-stakes surfaces — legal, billing, safety — are non-negotiable).
+- **Dates, numbers and currency.** 1.234,56 and 1,234.56 are the same amount, and the currency symbol moves too. *Store plain values and format them on display.* Keep amounts as decimals with a currency code, never as text such as "$1,234.56". Format with the platform's own locale data: `Intl` in JavaScript, ICU elsewhere.
+- **Sorting and search.** Where "ä" belongs differs by language, and Chinese can be sorted by pinyin or by stroke. Database collation and search analyzers are locale decisions.
+- **Text handling.** Cutting a string by bytes or UTF-16 units can split an emoji or an accented character. Truncate by grapheme, and choose a normalization rule for each field.
+- **Names and addresses.** Some people have one name, and family names can come first. A form that insists on first name, last name and a five-digit ZIP code only works in one country. Use looser fields and a display template for each locale.
 
-Operationally, locale becomes a dimension everywhere the tenant context already flows: per-locale error rates and conversion funnels (the localization that's broken *only in Japanese* is invisible to aggregate dashboards — the segmentation discipline from web-vitals practice), and content-negotiation correctness at the caching layer (`Vary` and locale-keyed cache keys, per HTTP-caching practice, because serving cached German to French users is a one-header bug).
+Layout needs attention as well:
 
-The strategic frame: i18n is the textbook case of architecture-as-option-pricing — the externalized strings, canonical storage, ICU formatting, logical CSS, and pseudo-locale CI have costs that depend on the product and should be estimated explicitly, and they purchase the *option* to enter markets at translation cost rather than at re-engineering cost. The retrofit alternative prices the same option at its maximum: every locale assumption found by archaeology, every schema migration under load, every truncated string reported by a customer you were trying to impress. Build monolingual products on multilingual bones — the bones are the cheap part.
+- **Right-to-left text.** Use logical CSS properties (`margin-inline-start` rather than `margin-left`) from the beginning. Adding them later means auditing every component.
+- **Text length.** Translations can be much longer or shorter than the source, so buttons and labels must cope.
+- **Pseudo-localization in CI.** A fake locale with accented, lengthened, bracketed text reveals hard-coded strings, joined sentences and overflow before you hire a translator. It is one of the cheapest tests available.
+
+## Run translation like a delivery pipeline
+
+At scale, localization works like continuous delivery:
+
+- Resource files go to a translation management system when code merges, and translations come back as reviewed pull requests.
+- **Each locale has a completeness check at release.** A missing translation falls back to the source language and is recorded. Users never see a blank or a raw key.
+- **Machine translation gets human review.** Its typical failure is a sentence that reads well and says the wrong thing. Use a glossary for your domain, and a native reviewer for legal, billing and safety text. Measure the saving with review time included.
+
+Once live, track error rates and conversion by locale, because a flow that is broken only in Japanese disappears in an overall average. Check caching too. If the cache key ignores language, French users can be served German pages.
+
+Seen this way, internationalization buys an option: you can enter a market for the cost of translation instead of the cost of re-engineering. Estimate what the groundwork costs for your product, and compare it with finding each assumption later, one customer complaint at a time.
 
 ## Separate language, region, currency, and time zone
 
