@@ -14,7 +14,7 @@ Here's the full stack, layer by layer, and how to make them cooperate.
 
 The Horizontal Pod Autoscaler adjusts replica counts toward a target metric. The default (CPU utilization percentage) is also the most misleading default in Kubernetes, for two reasons. First, it's a percentage *of requests*, so wrong requests make the HPA hallucinate: a pod requesting 2 cores but using 0.2 at healthy load reads as 10% utilized, and that utilization signal may recommend fewer replicas, depending on its target, tolerance, other metrics, bounds and stabilization. Whether latency worsens must be tested. HPA correctness is downstream of request correctness — fix sizing (layer 2) before trusting the scaler. Second, many services don't saturate on CPU at all: an async API gateway melts on connection counts and downstream latency while CPU idles.
 
-The maturity path is moving the signal closer to the work: **requests-per-second or queue depth via custom metrics** (Prometheus Adapter or, **KEDA** — which scales on external event sources like Kafka lag, SQS depth, or Prometheus queries, and adds scale-to-zero for event-driven workloads, with behavior depending on metrics, configuration, and supported feature gates). Choose a scaling signal that predicts the resource constraint and the user objective; queue depth and CPU utilization each fit some workloads.
+The maturity path is moving the signal closer to the work: **requests-per-second or queue depth via custom metrics** (Prometheus Adapter, or **KEDA**, which scales on external event sources like Kafka lag, SQS depth, or Prometheus queries, and adds scale-to-zero for event-driven workloads, with behavior depending on metrics, configuration, and supported feature gates). Choose a scaling signal that predicts the resource constraint and the user objective; queue depth and CPU utilization each fit some workloads.
 
 Behavioral tuning matters as much as the signal: the `behavior` stanza (stabilization windows, scale-up/down rate policies) is where you encode "scale up fast, scale down slow" — the asymmetry nearly every service wants, since under-capacity costs users and over-capacity has a workload-dependent cost. And every HPA needs sane min/max bounds: minimum high enough to absorb a node failure and cover baseline burst, maximum low enough that a metrics bug can't scale you into your cloud quota.
 
@@ -91,5 +91,4 @@ The deployment is ready when the team can explain its scale-up signal, bounds, t
 - [Kubernetes HPA algorithm and behavior](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
 - [Kubernetes node autoscaling](https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/)
 - [Karpenter disruption semantics](https://karpenter.sh/docs/concepts/disruption/)
-
 - [Karpenter NodePool and pod requirements](https://karpenter.sh/docs/concepts/nodepools/)

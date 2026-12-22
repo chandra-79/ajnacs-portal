@@ -16,7 +16,15 @@ There's a moment in good design reviews that separates engineering from opinion:
 
 ## The numbers worth carrying
 
-The method needs a small mental almanac — order-of-magnitude values, not precision: **latency's ladder** (L1 cache ~1ns; RAM ~100ns; NVMe read ~100μs; same-zone network round trip ~0.5ms; cross-region ~50–150ms; disk-vs-memory is three orders of magnitude, and *cross-region-vs-same-zone is two* — the number underneath every data-locality and multi-region argument), **throughput's anchors** (a modern server pushes millions of simple ops/sec in memory, tens-of-thousands of database transactions/sec; a single Postgres comfortably serves thousands of mixed QPS before architecture is the answer; NICs are 10–100Gbps and rarely the bottleneck you think), **time's conversions** (1 day ≈ 86,400s — so 1M requests/day ≈ 12/sec, a number that has ended a thousand premature-scaling conversations; 1 month ≈ 2.6M seconds; a year of 1/sec ≈ 31M events), **storage's scale** (1KB per event × 1B events = 1TB — the "can this fit in one Postgres" arithmetic; RAM-per-node in the hundreds-of-GB means "just cache it all" is often literal), and **cost's handles** (object storage ~$0.02/GB-month; the egress multiple; a vCPU-hour's rough price; the 10–100× spread between hot-database and cold-object storage per GB — the tiering economics in one ratio). Precision is the enemy here: these move yearly, but their *ratios*, the orders of magnitude between tiers, are the stable furniture of judgment.
+The method needs a small mental almanac — order-of-magnitude values, not precision:
+
+- **Latency's ladder:** L1 cache ~1ns; RAM ~100ns; NVMe read ~100μs; same-zone network round trip ~0.5ms; cross-region ~50–150ms; disk-vs-memory is three orders of magnitude, and *cross-region-vs-same-zone is two* — the number underneath every data-locality and multi-region argument.
+- **Throughput's anchors:** A modern server pushes millions of simple ops/sec in memory, tens-of-thousands of database transactions/sec; a single Postgres comfortably serves thousands of mixed QPS before architecture is the answer; NICs are 10–100Gbps and rarely the bottleneck you think.
+- **Time's conversions:** 1 day ≈ 86,400s — so 1M requests/day ≈ 12/sec, a number that has ended a thousand premature-scaling conversations; 1 month ≈ 2.6M seconds; a year of 1/sec ≈ 31M events.
+- **Storage's scale:** 1KB per event × 1B events = 1TB — the "can this fit in one Postgres" arithmetic; RAM-per-node in the hundreds-of-GB means "just cache it all" is often literal.
+- **Cost's handles:** Object storage ~$0.02/GB-month; the egress multiple; a vCPU-hour's rough price; the 10–100× spread between hot-database and cold-object storage per GB — the tiering economics in one ratio.
+
+Precision is the enemy here: these move yearly, but their *ratios*, the orders of magnitude between tiers, are the stable furniture of judgment.
 
 ## The moves: a repeatable sequence
 
@@ -34,7 +42,13 @@ Then the two hygiene habits that make it engineering rather than numerology: **w
 
 ## Where it earns its keep
 
-The applications beyond the design review: **sanity-checking vendor claims and benchmarks** (does the promised throughput exceed what the instance's memory bandwidth could physically deliver? — marketing decks fail envelope math at an instructive rate), **incident triage** ("the queue is growing at 5k/sec and drains at 3k/sec — we have 40 minutes of buffer" is envelope math under adrenaline, and the responders who do it steer better), **capacity and headroom reasoning** (the time-to-wall trajectory from capacity planning is an envelope calculation maintained quarterly), **prioritization** ("this optimization saves 2ms on a path that runs 100 times/day" versus "0.2ms on one that runs 10k/sec" — total-time thinking, the profiler's lesson, computable before profiling), and — increasingly — **AI-era feasibility** (tokens × price × volume is the new storage-math; many an LLM feature has died or been re-scoped in one line of per-request cost arithmetic, exactly as it should).
+The applications beyond the design review:
+
+- **Sanity-checking vendor claims and benchmarks:** Does the promised throughput exceed what the instance's memory bandwidth could physically deliver? — marketing decks fail envelope math at an instructive rate.
+- **Incident triage:** "the queue is growing at 5k/sec and drains at 3k/sec — we have 40 minutes of buffer" is envelope math under adrenaline, and the responders who do it steer better.
+- **Capacity and headroom reasoning:** The time-to-wall trajectory from capacity planning is an envelope calculation maintained quarterly.
+- **Prioritization:** "this optimization saves 2ms on a path that runs 100 times/day" versus "0.2ms on one that runs 10k/sec" — total-time thinking, the profiler's lesson, computable before profiling.
+- **AI-era feasibility** (tokens × price × volume is the new storage-math; many an LLM feature has died or been re-scoped in one line of per-request cost arithmetic, exactly as it should).
 
 The deeper case for the habit is cultural: teams that estimate publicly develop a shared sense of *scale* (the collective instinct for what's big, what's cheap, what's absurd) which is the actual foundation under every judgment this series describes: choosing databases by working set, deployment strategies by blast radius, architectures by fan-out, tools by workload shape. None of those judgments require precision; all of them require knowing the orders of magnitude, and orders of magnitude are exactly what the envelope delivers. Thirty seconds of arithmetic before every consequential choice (assumptions written, ranges bracketed, dollars attached) is the highest-return ritual available to a technical organization. The prototype confirms; the envelope *decides*.
 

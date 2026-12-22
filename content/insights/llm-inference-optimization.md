@@ -16,7 +16,7 @@ Two user-facing metrics fall out: **time-to-first-token** (including queueing an
 
 ## The serving-layer levers (biggest first)
 
-**Continuous batching** is the foundational one, and it's why purpose-built servers (vLLM, TensorRT-LLM, TGI, SGLang) exist: decoding a batch together spreads the cost of reading the model weights across its requests, although cache traffic, compute and latency still grow. Naive batching waits for the batch to fill and finish together; continuous batching admits and retires requests *per decoding step*, keeping the GPU saturated with whatever's in flight. Measure the benefit against the actual concurrency and length distribution.
+**Continuous batching** is the foundational one, and it's why purpose-built servers (vLLM, SGLang, TensorRT-LLM) exist: decoding a batch together spreads the cost of reading the model weights across its requests, although cache traffic, compute and latency still grow. Naive batching waits for the batch to fill and finish together; continuous batching admits and retires requests *per decoding step*, keeping the GPU saturated with whatever's in flight. Measure the benefit against the actual concurrency and length distribution.
 
 **PagedAttention and KV-cache management**: vLLM's signature contribution — treats KV memory like an OS treats RAM: paged, non-contiguous, shared where possible (identical prompt prefixes across requests share pages). The practical yields: far less memory fragmentation (so bigger effective batches) and **prefix caching**, which is the sleeper win for enterprise workloads — an identical eligible prompt prefix can reuse cached state while its entry remains available, reducing repeated prefill work; eviction, routing, configuration and changed prefixes can remove the hit. Stable shared prefixes can improve cache reuse in compatible systems. Measure memory cost, hit behavior, tenant isolation and end-to-end latency; this does not remove decode work or make reuse free.
 
@@ -26,13 +26,25 @@ Two user-facing metrics fall out: **time-to-first-token** (including queueing an
 
 ## The fleet-level levers
 
-Above a single server, the levers change name. **Model routing**: not every request deserves the flagship — classifiers or heuristics steering traffic between a small/fast and large/smart tier can reduce cost when their routing errors and fallback overhead remain acceptable. **Disaggregated prefill/decode** (separating the compute-bound and bandwidth-bound phases onto different hardware pools, available in some serving architectures) smooths latency under mixed workloads (long-prompt requests stop stalling everyone's decode). **Autoscaling with honest cold-start math**: measure model readiness time and decide whether the product can tolerate cold starts. **And caching above the model entirely**: exact-match and semantic response caches, plus "did this need a model at all?" review — the cheapest token is the one never generated.
+Above a single server, the levers change name.
 
-For self-hosting decisions, the capacity arithmetic worth internalizing: a 70B-class model at 8-bit wants ~70+ GB for weights alone before KV — the batch size (thus the economics) lives in whatever memory remains, which is why quantization and cache paging translate directly into cost-per-token, and why long-context features must be priced as *memory products*, not marketing checkboxes.
+**Model routing**: not every request deserves the flagship — classifiers or heuristics steering traffic between a small/fast and large/smart tier can reduce cost when their routing errors and fallback overhead remain acceptable.
+
+**Disaggregated prefill/decode** (separating the compute-bound and bandwidth-bound phases onto different hardware pools, available in some serving architectures) smooths latency under mixed workloads (long-prompt requests stop stalling everyone's decode). **Autoscaling with honest cold-start math**: measure model readiness time and decide whether the product can tolerate cold starts.
+
+**Caching above the model entirely**: exact-match and semantic response caches, plus "did this need a model at all?" review — the cheapest token is the one never generated.
+
+For self-hosting decisions, the capacity arithmetic worth internalizing: a 70B-class model at 8-bit needs at least 70 GB for weights alone, before any KV cache. The batch size (thus the economics) lives in whatever memory remains, which is why quantization and cache paging translate directly into cost-per-token, and why long-context features must be priced as *memory products*, not marketing checkboxes.
 
 ## The operating discipline
 
-Three habits separate teams that optimize from teams that thrash. **Measure the product metric, not the benchmark**: tokens/sec on synthetic 128-token prompts may poorly predict your 6k-prompt, streaming, bursty reality — load-test with production-shaped traffic (prompt/output length distributions matter more than QPS). **Hold a quality-evaluation gate**: every serving change (quantization tier, speculative pairing, even server version bumps) runs the task-specific eval suite before rollout, because inference optimizations fail *silently*, as slightly worse answers rather than errors. **And publish cost-per-request by route**: the number that turns optimization from an infrastructure hobby into a product conversation — once product managers can see that each route has an explicit cost and measured quality result, the roadmap has a way of optimizing itself.
+Three habits separate teams that optimize from teams that thrash.
+
+**Measure the product metric, not the benchmark**: tokens/sec on synthetic 128-token prompts may poorly predict your 6k-prompt, streaming, bursty reality — load-test with production-shaped traffic (prompt/output length distributions matter more than QPS).
+
+**Hold a quality-evaluation gate**: every serving change (quantization tier, speculative pairing, even server version bumps) runs the task-specific eval suite before rollout, because inference optimizations fail *silently*, as slightly worse answers rather than errors.
+
+**Publish cost-per-request by route**: the number that turns optimization from an infrastructure hobby into a product conversation — once product managers can see that each route has an explicit cost and measured quality result, the roadmap has a way of optimizing itself.
 
 The meta-point for architecture leaders: inference is a systems discipline (batching, caching, memory management, routing) where the AI-specific parts are narrower than they look. The teams that serve models well are the ones that recognized the shape early: it's the same performance engineering craft the industry already knows, pointed at a workload whose constraint can shift between computation, memory and scheduling, and whose measurements must represent the deployment rather than a favorable demonstration.
 
@@ -87,5 +99,4 @@ Finally, report the unit that connects serving to value: accepted extraction, co
 - [vLLM — Paged attention design](https://docs.vllm.ai/en/latest/design/paged_attention/)
 - [Leviathan et al. — Fast inference via speculative decoding](https://arxiv.org/abs/2211.17192)
 - [NVIDIA — DCGM feature and profiling overview](https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/feature-overview.html)
-
 - [vLLM: automatic prefix caching and its limits](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)

@@ -14,7 +14,7 @@ Package management is how software gets onto Linux systems, and how it stays cur
 
 A package is an archive containing software binaries, configuration files, documentation, and metadata — the package name, version, maintainer, and most importantly, its dependencies (other packages it requires to function).
 
-A package manager resolves the full dependency tree automatically: installing `nginx` may pull in `libpcre3`, `zlib1g`, and `libssl3` because nginx requires them at runtime. Without a package manager, you would resolve and install each dependency manually.
+A package manager resolves the full dependency tree automatically: installing `nginx` may pull in `libpcre2-8-0`, `zlib1g`, and `libssl3` because nginx requires them at runtime. Without a package manager, you would resolve and install each dependency manually.
 
 The **package repository** is a server that hosts packages and their metadata. The package manager fetches the metadata (a package index), lets you search it, and downloads packages on demand.
 
@@ -57,29 +57,34 @@ apt-mark showhold                 # list held packages
 
 ```bash
 # View configured repos
-cat /etc/apt/sources.list
+cat /etc/apt/sources.list      # Ubuntu 24.04 and later use sources.list.d/ubuntu.sources
 ls /etc/apt/sources.list.d/
 
 # Add a PPA (Ubuntu-specific)
 sudo add-apt-repository ppa:ondrej/php
 sudo apt update
 
-# Add a third-party repo (modern way: signed-by)
-# Historical repository syntax illustration, not a current install recipe.
-# Check upstream instructions for the actual distribution and architecture.
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-    | sudo gpg --dearmor -o /usr/share/keyrings/docker.gpg
+# Add a third-party repo, with its signing key scoped to that repo.
+# Check upstream instructions for your distribution and architecture first.
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+    -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker.gpg] \
-    https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" \
-    | sudo tee /etc/apt/sources.list.d/docker.list
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
 
 sudo apt update
 sudo apt install docker-ce
 
 # Remove a repository
 sudo add-apt-repository --remove ppa:ondrej/php
-sudo rm /etc/apt/sources.list.d/docker.list
+sudo rm /etc/apt/sources.list.d/docker.sources
 ```
 
 ## RHEL/CentOS/Fedora: dnf (and the older yum)
@@ -98,7 +103,7 @@ sudo dnf autoremove
 # Search and inspect
 dnf search nginx
 dnf info nginx
-dnf list installed
+dnf list --installed
 dnf provides /usr/sbin/nginx      # which package provides a file
 rpm -ql nginx                     # files installed by package
 rpm -qf /usr/sbin/nginx           # which package owns a file
@@ -142,7 +147,7 @@ sudo dnf versionlock list
 sudo snap install code --classic   # VS Code
 sudo snap install kubectl --classic
 snap list                           # installed snaps
-snap refresh                        # update all snaps
+sudo snap refresh                   # update all snaps
 snap info code                      # package details
 
 # Snaps run confined by default
@@ -218,7 +223,7 @@ sudo rpm --verify nginx            # RHEL equivalent
 
 # List recently installed packages
 grep " install " /var/log/dpkg.log | tail -20
-rpm -qa --qf "%{installtime:date} %{name}\n" | sort | tail -20
+rpm -qa --last | head -20
 ```
 
 Understanding package management at this depth means you can maintain systems that are both current (security patches applied) and stable (critical services pinned), diagnose installation failures, and trace which package introduced a file that is causing a conflict.

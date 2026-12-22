@@ -102,12 +102,11 @@ chmod 4755 /path/to/binary      # 4 prefix sets setuid
 **Setgid (s)** on a directory: new files created inside inherit the directory's group, not the creator's group. Essential for shared project directories.
 
 ```bash
-chmod g+s /shared/project        # new files inherit group
-chmod 2775 /shared/project       # 2 prefix sets setgid
+sudo mkdir /shared/project
+sudo chown :engineers /shared/project
+sudo chmod 2775 /shared/project  # 2 prefix sets setgid: engineers can create files, group is preserved
 
-mkdir /shared/project
-chown :engineers /shared/project
-chmod 2775 /shared/project       # engineers can create files, group is preserved
+sudo chmod g+s /shared/project   # symbolic form, for a directory that already exists
 ```
 
 **Sticky bit (t)** on a directory restricts deletion and renaming to the file owner, directory owner, or a suitably privileged process, in addition to other access checks. Used on `/tmp`.
@@ -141,7 +140,7 @@ Key sudoers patterns:
 %engineers  ALL=(ALL:ALL) ALL
 
 # Allow chandra to restart nginx without password
-chandra  ALL=(root) NOPASSWD: /bin/systemctl restart nginx
+chandra  ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx
 
 # Allow deploy user to run deployment script only
 deploy  ALL=(root) NOPASSWD: /opt/scripts/deploy.sh

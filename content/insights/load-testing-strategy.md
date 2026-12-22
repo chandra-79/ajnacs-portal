@@ -10,13 +10,23 @@ Load testing has a credibility problem it earned honestly: the test said 5,000 r
 
 ## Model the workload, not the number
 
-The first failure is testing a *rate* instead of a *workload*. Production traffic has structure that dominates system behavior: a **mix** (for an invented planning example, 70% reads, 20% searches and 10% writes; the cost of each operation must be measured rather than assumed), a **distribution** (entity popularity and working-set size affect cache behavior; use measured skew when it exists rather than assuming a universal popularity law), **sessions** (users log in, browse, act, leave — with think times and state), and **data scale** (query plans, cache hit rates, and GC behavior all change with table size; a small database cannot establish the query behavior of a much larger production population). The honest source for all of it is production telemetry: build the workload model from real traffic distributions (top endpoints by rate and by total time, payload size percentiles, entity popularity curves), and refresh it periodically, because the model rots as the product evolves.
+The first failure is testing a *rate* instead of a *workload*. Production traffic has structure that dominates system behavior: a **mix** (for an invented planning example, 70% reads, 20% searches and 10% writes; the cost of each operation must be measured rather than assumed), a **distribution** (entity popularity and working-set size affect cache behavior; use measured skew when it exists rather than assuming a universal popularity law), **sessions** (users log in, browse, act, leave — with think times and state), and **data scale** (query plans, cache hit rates, and GC behavior all change with table size; a small database cannot establish the query behavior of a much larger production population).
+
+The honest source for all of it is production telemetry: build the workload model from real traffic distributions (top endpoints by rate and by total time, payload size percentiles, entity popularity curves), and refresh it periodically, because the model rots as the product evolves.
 
 Two corollaries. Test *through* the same path production traffic takes (load balancer, TLS, gateway — testing straight to the service skips the layers that fail first). And test with production-realistic *data shape* even where privacy forbids production data — synthetic generation should preserve the relevant cardinalities and skew and be validated against the intended workload.
 
 ## Choose the test shape for the question
 
-Different questions, different curves — and mislabeling them wastes runs: **baseline/regression tests** (moderate steady load, run continuously — the tripwire for "this release is 15% slower"); **stress tests** (ramp until failure — the question is not *whether* it breaks but *how*: gracefully with backpressure and clean 503s, or catastrophically with connection-pool collapse and cascading timeouts — the failure *mode* is the finding); **soak tests** (hours-to-days at realistic load — a useful test for leaks, fragmentation, log-disk exhaustion, and the slow degradations that define week-two production behavior); **spike tests** (instant load steps — what breaks when the marketing email lands: autoscaler lag, cold caches, connection storms); and **capacity tests** (the formal "what's our headroom at SLO" measurement that feeds planning). A team that only runs one shape is answering one question and assuming the other four.
+Different questions, different curves — and mislabeling them wastes runs:
+
+- **Baseline/regression tests:** Moderate steady load, run continuously — the tripwire for "this release is 15% slower".
+- **Stress tests:** Ramp until failure — the question is not *whether* it breaks but *how*: gracefully with backpressure and clean 503s, or catastrophically with connection-pool collapse and cascading timeouts — the failure *mode* is the finding.
+- **Soak tests:** Hours-to-days at realistic load — a useful test for leaks, fragmentation, log-disk exhaustion, and the slow degradations that define week-two production behavior.
+- **Spike tests:** Instant load steps — what breaks when the marketing email lands: autoscaler lag, cold caches, connection storms.
+- **Capacity tests:** The formal "what's our headroom at SLO" measurement that feeds planning.
+
+A team that only runs one shape is answering one question and assuming the other four.
 
 ## The measurement discipline: where tests lie
 
@@ -30,7 +40,11 @@ Different questions, different curves — and mislabeling them wastes runs: **ba
 
 ## Environment honesty and the production question
 
-The staging-vs-production gap admits three honest postures. **Full-scale replica** — potentially useful and expensive, with remaining differences in data, dependencies and traffic that must still be documented. **Scaled-down with modeled extrapolation** — the pragmatic norm, but scaling is *not linear* (a half-size cluster is not half the capacity: cache ratios, coordination costs, and per-node overheads all bend the curve), so extrapolate only with measured scaling curves, never arithmetic. **Testing in production** — an option for answering some workload-realism questions when the owner explicitly authorizes the risk, done with the safety rails the SRE literature has standardized: synthetic traffic tagged and excludable from business metrics, load added gradually under error-budget supervision, instant kill switches, and off-peak windows. The strongest programs combine the latter two: continuous baseline tests in staging catching regressions cheaply, periodic production capacity validation catching what staging cannot.
+The staging-vs-production gap admits three honest postures. **Full-scale replica** — potentially useful and expensive, with remaining differences in data, dependencies and traffic that must still be documented.
+
+**Scaled-down with modeled extrapolation** — the pragmatic norm, but scaling is *not linear* (a half-size cluster is not half the capacity: cache ratios, coordination costs, and per-node overheads all bend the curve), so extrapolate only with measured scaling curves, never arithmetic.
+
+**Testing in production** — an option for answering some workload-realism questions when the owner explicitly authorizes the risk, done with the safety rails the SRE literature has standardized: synthetic traffic tagged and excludable from business metrics, load added gradually under error-budget supervision, instant kill switches, and off-peak windows. The strongest programs combine the latter two: continuous baseline tests in staging catching regressions cheaply, periodic production capacity validation catching what staging cannot.
 
 Wherever it runs, make it *continuous*: a performance test that runs quarterly is an event that produces a report; one that runs per-release (with automated pass/fail against latency-and-throughput budgets — the pipeline-gate pattern from benchmark-in-CI practice) is an instrument that prevents regressions from shipping. The single most common performance-incident retro line ("this got slow three releases ago and nobody noticed") is precisely the line continuous baselines delete.
 

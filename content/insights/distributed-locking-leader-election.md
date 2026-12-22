@@ -20,7 +20,12 @@ The practical design distinction is the failure model and protected invariant: l
 
 Leader election is the continuous version — one node holds a lease and does the singleton work (scheduling, coordination, primary duties), renewing perpetually; on its failure the lease lapses and another candidate claims it. Everything above transfers: the deposed leader who doesn't know it yet is the central hazard, so real systems combine **lease-based election** (etcd/ZooKeeper primitives, or Kubernetes' own Lease-object machinery, which provides election machinery but does not itself guarantee fencing) with **fenced or idempotent actions** (conditional API updates can detect conflicting object versions, but resourceVersion alone is not a leadership-generation fence for every effect).
 
-Design rules that keep elections boring: **renewal margin** — renew at a fraction of lease duration (a third is customary), and *step down deliberately* if renewal fails before the lease actually lapses (better a brief leaderless gap than a split-brain second); **fast follower readiness** — the standby that takes 10 minutes to warm up converts failover into an outage, so leaders should continuously replicate whatever state a successor needs; **observable leadership** — a metric for "who leads, since when, renewals failing?" because silent election flapping (leadership bouncing every few seconds under load) is a classic slow-burn incident; and **do less as leader** — the leader should *coordinate* work, not *perform* it all, or the singleton becomes the throughput ceiling and the failure domain in one.
+Design rules that keep elections boring:
+
+- **Renewal margin** — renew at a fraction of lease duration (a third is customary), and *step down deliberately* if renewal fails before the lease actually lapses (better a brief leaderless gap than a split-brain second).
+- **Fast follower readiness** — the standby that takes 10 minutes to warm up converts failover into an outage, so leaders should continuously replicate whatever state a successor needs.
+- **Observable leadership** — a metric for "who leads, since when, renewals failing?" because silent election flapping (leadership bouncing every few seconds under load) is a classic slow-burn incident.
+- **Do less as leader** — the leader should *coordinate* work, not *perform* it all, or the singleton becomes the throughput ceiling and the failure domain in one.
 
 ## The redesign option (usually the right one)
 

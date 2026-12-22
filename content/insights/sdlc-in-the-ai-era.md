@@ -28,7 +28,13 @@ What the adapted shops do: **keep PRs small** (the discipline matters more, not 
 
 ## Verification: tests stop being optional-with-guilt
 
-The test suite inherits the load that reviewer intuition used to carry. Three upgrades matter most. **Behavioral coverage over line coverage** — generated code can trivially generate tests that exercise lines while asserting almost nothing; what you need are tests encoding *intended behavior*, written or at least specified by someone who holds the intent. **Property-based and contract testing** rise in value because they verify invariants rather than examples — exactly the failure surface of plausible-but-wrong code. **CI as the trust anchor**: when volume rises, the merge gate, not the author's diligence, is what "releasable" rests on, which makes pipeline speed and flake-freedom a first-order investment rather than a hygiene item. Teams that were already strong here absorbed AI velocity gracefully; teams that weren't just got their weakness amplified.
+The test suite inherits the load that reviewer intuition used to carry. Three upgrades matter most.
+
+**Behavioral coverage over line coverage** — generated code can trivially generate tests that exercise lines while asserting almost nothing; what you need are tests encoding *intended behavior*, written or at least specified by someone who holds the intent.
+
+**Property-based and contract testing** rise in value because they verify invariants rather than examples — exactly the failure surface of plausible-but-wrong code.
+
+**CI as the trust anchor**: when volume rises, the merge gate, not the author's diligence, is what "releasable" rests on, which makes pipeline speed and flake-freedom a first-order investment rather than a hygiene item. Teams that were already strong here absorbed AI velocity gracefully; teams that weren't just got their weakness amplified.
 
 Security-wise, the same story with higher stakes: generated code reproduces the training distribution's vulnerabilities at generation speed, supply-chain surface grows (hallucinated or typosquatted dependencies are a real attack class now), and the countermeasures are the boring ones executed consistently — SAST/dependency scanning as merge gates, secrets management that makes the insecure path hard, and provenance tracking for what entered the codebase from where.
 

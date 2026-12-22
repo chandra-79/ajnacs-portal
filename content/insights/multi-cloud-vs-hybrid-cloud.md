@@ -24,7 +24,7 @@ Reasons to examine against actual workload requirements:
 
 **Avoiding vendor lock-in.** This is the most common reason given and the least often the actual driver. Genuine avoidance of lock-in requires designing your applications to be portable — choosing portable data formats, avoiding managed services that don't have equivalents, investing in abstraction layers. Most organizations that say they want to avoid lock-in don't want to pay the engineering cost of achieving it.
 
-**Best-of-breed services.** Some cloud providers genuinely do specific things better. AWS's breadth of managed services, Azure's Active Directory integration and Microsoft ecosystem, GCP's data and AI capabilities, OCI's price-performance for Oracle workloads. Choosing the right cloud for the right workload is a legitimate reason.
+**Best-of-breed services.** Some cloud providers genuinely do specific things better. AWS's breadth of managed services, Azure's Microsoft Entra ID integration and Microsoft ecosystem, GCP's data and AI capabilities, OCI's price-performance for Oracle workloads. Choosing the right cloud for the right workload is a legitimate reason.
 
 **Regulatory and geographic requirements.** Some regions have data sovereignty requirements that make certain workloads unsuitable for specific cloud providers. Multi-cloud lets you choose the provider with the right regional footprint.
 
@@ -53,7 +53,7 @@ Hybrid cloud makes sense when:
 - **Existing on-prem investment** is significant enough that full migration isn't economically viable in the planning horizon
 - **Gradual migration**: hybrid is often the transitional state, not the destination
 
-The most common mistake with hybrid is treating it as the destination rather than the journey. A possible failure pattern is maintaining a hybrid architecture for years past the point where a full cloud migration would have been cheaper and simpler, because the decision to "finish the migration" never gets made.
+A common mistake with transitional hybrid is letting it become the destination by default. The pattern is maintaining a hybrid architecture for years past the point where a full cloud migration would have been cheaper and simpler, because the decision to "finish the migration" never gets made.
 
 ## Practical guidance
 
@@ -64,8 +64,6 @@ If you're evaluating an existing multi-cloud strategy: audit what's using each c
 If hybrid is your situation: define explicitly what's staying on-prem and why, what the exit criteria would be for each on-prem workload, and what the network connectivity strategy looks like as traffic patterns change.
 
 The architecture that sounds most sophisticated isn't always the one that serves the business best. Sometimes the right call is boring and concentrated.
-
-*What's driving your multi-cloud or hybrid strategy? [Happy to think through it.](/about)*
 
 ## Define the deployment model and the workload contract separately
 
@@ -114,6 +112,8 @@ Conclude with a placement decision, the boundary it serves, the evidence support
 | Volume avoided | 13500 |
 
 **Figure method.** Synthetic decimal GB: 600 × 30 = 18,000; 150 × 30 = 4,500; reduction = 13,500/18,000 = 75%. Excludes retransmission and protocol overhead; no price or bill estimate.
+
+*What's driving your multi-cloud or hybrid strategy? [Happy to think through it.](/contact/)*
 
 ## Further reading
 

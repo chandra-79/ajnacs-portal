@@ -22,7 +22,9 @@ Increment selection is the next craft: strangle along **business capability seam
 
 ## Data is the boss fight (again)
 
-Routing requests is easy; the schism is the data. While a capability straddles systems, its state needs a coherence strategy, and the options are the familiar distributed-data toolkit applied with migration-specific sequencing: **legacy-owns, new-reads** (the new system reads via CDC-fed projections or APIs while writes stay legacy — the safe starting posture, and CDC's killer use case: the legacy publishes changes without being modified); then **dual-write windows** managed with the same care as any expand/contract migration (idempotent writes, drift detection via reconciliation jobs — the discipline that catches the divergence *before* the cutover instead of after); then **ownership transfer** per data domain — the moment the new system becomes the writer and the legacy becomes the reader (or is severed) — which is the *real* migration milestone, the one worth ceremony. The strangler estates that stall almost always stalled here: traffic moved, data ownership didn't, and now every schema decision requires two teams and a treaty. Sequence data ownership transfer *into* each increment's definition of done, not into a mythical "phase 3."
+Routing requests is easy; the schism is the data. While a capability straddles systems, its state needs a coherence strategy, and the options are the familiar distributed-data toolkit applied with migration-specific sequencing: **legacy-owns, new-reads** (the new system reads via CDC-fed projections or APIs while writes stay legacy — the safe starting posture, and CDC's killer use case: the legacy publishes changes without being modified); then **dual-write windows** managed with the same care as any expand/contract migration (idempotent writes, drift detection via reconciliation jobs — the discipline that catches the divergence *before* the cutover instead of after); then **ownership transfer** per data domain — the moment the new system becomes the writer and the legacy becomes the reader (or is severed) — which is the *real* migration milestone, the one worth ceremony.
+
+The strangler estates that stall almost always stalled here: traffic moved, data ownership didn't, and now every schema decision requires two teams and a treaty. Sequence data ownership transfer *into* each increment's definition of done, not into a mythical "phase 3."
 
 Throughout: the reconciliation loop (compare, alarm, repair) runs continuously between the systems (treating divergence as a monitored SLO rather than an assumed impossibility), and shadow traffic (mirror to the new system, compare answers, serve from legacy) is the strangler's best verification tool, converting "we think the new implementation matches" into measured agreement rates before a single user depends on it.
 
@@ -40,7 +42,13 @@ The pattern's failure modes are mostly funding and incentive failures wearing te
 
 ## When the strangler is wrong
 
-Completeness demands the counter-cases: **small systems** (a bounded system rewritable in a quarter doesn't need a two-year incremental scaffold — the pattern's overhead only pays above a size threshold); **doomed capabilities** (don't strangle what should be retired outright or bought — the build-vs-buy question precedes the migration question); and **the un-seamable monolith** (systems whose internals resist capability boundaries — shared mutable state everywhere — sometimes need an internal decoupling investment *first*, or an honest acceptance that replacement will be chunkier than the pattern's ideal). The pattern is a strategy for *managing risk over a long replacement*, and where the replacement isn't long or the risk isn't high, simpler plans win.
+Completeness demands the counter-cases:
+
+- **Small systems:** A bounded system rewritable in a quarter doesn't need a two-year incremental scaffold — the pattern's overhead only pays above a size threshold.
+- **Doomed capabilities:** Don't strangle what should be retired outright or bought — the build-vs-buy question precedes the migration question.
+- **The un-seamable monolith:** Systems whose internals resist capability boundaries — shared mutable state everywhere — sometimes need an internal decoupling investment *first*, or an honest acceptance that replacement will be chunkier than the pattern's ideal.
+
+The pattern is a strategy for *managing risk over a long replacement*, and where the replacement isn't long or the risk isn't high, simpler plans win.
 
 The strangler fig's real lesson was never the routing trick — it's that **legacy replacement is a delivery program with all the disciplines that implies**: incremental value, measured progress, funded completion, and an explicit definition of done that includes the funeral. Estates that adopt the pattern's diagram without those disciplines get the pattern's namesake outcome in the wrong direction — two systems, intertwined, both alive, forever. Estates that adopt the disciplines finish, and finishing, in legacy modernization, is the entire point.
 

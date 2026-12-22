@@ -10,7 +10,15 @@ The Twelve-Factor App is that rare artifact: an opinionated 2011 manifesto (born
 
 ## The factors that became physics
 
-A cluster of factors won so thoroughly they're now platform defaults rather than developer disciplines: **codebase** (one repo per app, many deploys — refined but not overturned by the monorepo-vs-polyrepo calculus, whose real principle the factor anticipated: one *source of truth* per deployable), **build/release/run separation** (the immutable-artifact pipeline — now enforced by container images and GitOps promotion; nobody argues), **processes: stateless and share-nothing** (the factor that made horizontal scaling, autoscaling, and per-request billing possible — state pushed to backing services, the assumption underneath every deployment strategy and every consolidation-churning autoscaler), **disposability** (fast startup, graceful shutdown — now a survival requirement under Karpenter-class node churn and spot economics rather than a virtue; the SIGTERM-drain-exit discipline appears in every operational article for a reason), and **dev/prod parity** (containers collapsed the environment gap the factor complained about — the surviving gap is *data and scale* parity, which is where staging still lies to you, per the load-testing truths). These need no revision; they need only enforcement, and the platform mostly enforces them.
+A cluster of factors won so thoroughly they're now platform defaults rather than developer disciplines:
+
+- **Codebase:** One repo per app, many deploys — refined but not overturned by the monorepo-vs-polyrepo calculus, whose real principle the factor anticipated: one *source of truth* per deployable.
+- **Build/release/run separation:** The immutable-artifact pipeline — now enforced by container images and GitOps promotion; nobody argues.
+- **Processes: stateless and share-nothing:** The factor that made horizontal scaling, autoscaling, and per-request billing possible — state pushed to backing services, the assumption underneath every deployment strategy and every consolidation-churning autoscaler.
+- **Disposability:** Fast startup, graceful shutdown — now a survival requirement under Karpenter-class node churn and spot economics rather than a virtue; the SIGTERM-drain-exit discipline appears in every operational article for a reason.
+- **Dev/prod parity:** Containers collapsed the environment gap the factor complained about — the surviving gap is *data and scale* parity, which is where staging still lies to you, per the load-testing truths.
+
+These need no revision; they need only enforcement, and the platform mostly enforces them.
 
 ## The factors that need reinterpretation
 
@@ -24,7 +32,15 @@ A cluster of factors won so thoroughly they're now platform defaults rather than
 
 ## What a modern edition would add
 
-The gaps are where 2011's app-centric frame meets today's systems: **API contracts as first-class artifacts** (the manifesto governs *one* app; modern failure lives *between* apps — schema governance, compatibility rules, and the API-evolution disciplines deserve factor status), **security and identity by default** (workload identity, least privilege, supply-chain provenance — none appear in the original, all are now baseline; "backing services as attached resources" needs its modern corollary: *attached via short-lived, platform-issued identity, never via long-lived credentials in config*), **resilience as a designed property** (timeouts, retries with jitter, idempotency, backpressure — the manifesto's stateless processes crash cleanly, but the *interaction* disciplines that keep fleets stable under partial failure are absent and non-optional), **cost/capacity awareness** (the FinOps dimension — resource requests as honest declarations, per the autoscaling truths — didn't exist as a discipline then; it's a factor now), and **delivery telemetry** (the DORA-shaped feedback loop: an app isn't twelve-factor-done until its path to production is measured and boring). Various "beyond twelve factors" revisions have proposed exactly these directions — the convergence itself is the evidence.
+The gaps are where 2011's app-centric frame meets today's systems:
+
+- **API contracts as first-class artifacts:** The manifesto governs *one* app; modern failure lives *between* apps — schema governance, compatibility rules, and the API-evolution disciplines deserve factor status.
+- **Security and identity by default:** Workload identity, least privilege, supply-chain provenance — none appear in the original, all are now baseline; "backing services as attached resources" needs its modern corollary: *attached via short-lived, platform-issued identity, never via long-lived credentials in config*.
+- **Resilience as a designed property:** Timeouts, retries with jitter, idempotency, backpressure — the manifesto's stateless processes crash cleanly, but the *interaction* disciplines that keep fleets stable under partial failure are absent and non-optional.
+- **Cost/capacity awareness:** The FinOps dimension — resource requests as honest declarations, per the autoscaling truths — didn't exist as a discipline then; it's a factor now.
+- **Delivery telemetry:** The DORA-shaped feedback loop: an app isn't twelve-factor-done until its path to production is measured and boring.
+
+Various "beyond twelve factors" revisions have proposed exactly these directions — the convergence itself is the evidence.
 
 ## How to actually use it now
 

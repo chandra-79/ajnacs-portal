@@ -22,13 +22,25 @@ The trade is real and the trade-offs are sharp. Here's the honest map.
 
 At build time, Native Image performs **closed-world analysis**: starting from your main entry point, it walks every reachable method, class, and field; compiles that reachable set to machine code; runs your static initializers *at build time* where possible and snapshots the resulting heap into the image; and discards everything else, including, by default, the machinery for loading code it didn't see. The output is a single executable with no JVM to install, embedding a lightweight runtime (SubstrateVM) for GC and threading.
 
-The consequences flow directly from that design. **Startup**: tens of milliseconds to first request — the code is already compiled, the classes already "loaded," chunks of initialization already executed at build time. **Memory**: resident footprints commonly 3–5× smaller than the JVM equivalent, because there's no JIT compiler, no profiling machinery, no metadata for classes that were never reachable. **Peak throughput**: historically below JIT (the JIT optimizes against live production profiles, AOT can't) though profile-guided optimization (collect profiles from a training run, feed them to the native build) closes much of the gap in current GraalVM releases, at the cost of pipeline complexity. **Build time**: minutes per image, not seconds per jar — a real inner-loop tax, which is why teams develop on the JVM and compile natively in CI.
+The consequences flow directly from that design.
+
+**Startup**: tens of milliseconds to first request — the code is already compiled, the classes already "loaded," chunks of initialization already executed at build time.
+
+**Memory**: resident footprints commonly 3–5× smaller than the JVM equivalent, because there's no JIT compiler, no profiling machinery, no metadata for classes that were never reachable.
+
+**Peak throughput**: historically below JIT (the JIT optimizes against live production profiles, AOT can't) though profile-guided optimization (collect profiles from a training run, feed them to the native build) closes much of the gap in current GraalVM releases, at the cost of pipeline complexity.
+
+**Build time**: minutes per image, not seconds per jar — a real inner-loop tax, which is why teams develop on the JVM and compile natively in CI.
 
 ## What breaks: dynamism meets the closed world
 
 Everything that made Java frameworks magical is what Native Image can't see. **Reflection, dynamic proxies, JNI, resource loading, serialization** — any "load a class by name at runtime" behavior is invisible to reachability analysis and fails at runtime unless declared in configuration metadata at build time. Twenty years of enterprise Java — classic Spring's runtime bean wiring, Hibernate's proxies, every `Class.forName` in every library — sits on exactly this dynamism.
 
-The ecosystem's response is the actual story of Native Image's viability. **Framework redesign**: Quarkus and Micronaut were architected around build-time processing (DI resolved, annotations processed, configuration bound — all at compile time), making them native-first citizens; **Spring's AOT engine**, introduced with Spring Boot 3, transforms application context setup into generated code, bringing mainstream Spring into credible native territory. **Metadata infrastructure**: the shared reachability-metadata repository crowdsources the reflection/resource configs for popular libraries, and the tracing agent (run your test suite on the JVM with the agent attached; it records every dynamic access into config files) mechanizes the discovery for your own code. Between framework support, the metadata commons, and the agent, the "will my app even compile?" question has moved from "probably not" to "probably, if you're on a modern stack", but a legacy EAR full of reflective vintage libraries remains a poor candidate, and testing must happen *on the native binary*, because JVM-green tests prove nothing about closed-world behavior.
+The ecosystem's response is the actual story of Native Image's viability.
+
+**Framework redesign**: Quarkus and Micronaut were architected around build-time processing (DI resolved, annotations processed, configuration bound — all at compile time), making them native-first citizens; **Spring's AOT engine**, introduced with Spring Boot 3, transforms application context setup into generated code, bringing mainstream Spring into credible native territory.
+
+**Metadata infrastructure**: the shared reachability-metadata repository crowdsources the reflection/resource configs for popular libraries, and the tracing agent (run your test suite on the JVM with the agent attached; it records every dynamic access into config files) mechanizes the discovery for your own code. Between framework support, the metadata commons, and the agent, the "will my app even compile?" question has moved from "probably not" to "probably, if you're on a modern stack", but a legacy EAR full of reflective vintage libraries remains a poor candidate, and testing must happen *on the native binary*, because JVM-green tests prove nothing about closed-world behavior.
 
 One more subtlety that bites: **build-time initialization**. Classes initialized at image build have their static state frozen into the binary, including, if you're unlucky, timestamps, random seeds, or environment values captured from the *build machine*. The toolchain has gotten stricter about defaults here, but auditing what initializes when is part of native due diligence.
 

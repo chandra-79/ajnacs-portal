@@ -36,7 +36,12 @@ Naming these explicitly, because each keeps being sold as sufficient: **prompt-b
 
 ## The program view
 
-For security leadership, the checklist that matters: **inventory** every LLM integration against the trifecta (untrusted input? private data? outbound channel/actions?) and treat all-three as a finding requiring one leg severed or mediated; **require injection-focused adversarial testing** (red-teaming with indirect payloads in documents, emails, web content — not just jailbreak-prompt lists) before agentic launches; **instrument** model inputs/outputs and tool calls for the SOC, because "what did the agent do and why" must be answerable in an incident; and **govern by capability tier** — a chatbot, a RAG search, and an autonomous agent with send rights are three different risk classes deserving three different review depths, and flattening them either strangles the safe uses or waves through the dangerous ones.
+For security leadership, the checklist that matters:
+
+- **Inventory** every LLM integration against the trifecta (untrusted input? private data? outbound channel/actions?) and treat all-three as a finding requiring one leg severed or mediated.
+- **Require injection-focused adversarial testing** (red-teaming with indirect payloads in documents, emails, web content — not just jailbreak-prompt lists) before agentic launches.
+- **Instrument** model inputs/outputs and tool calls for the SOC, because "what did the agent do and why" must be answerable in an incident.
+- **Govern by capability tier** — a chatbot, a RAG search, and an autonomous agent with send rights are three different risk classes deserving three different review depths, and flattening them either strangles the safe uses or waves through the dangerous ones.
 
 The through-line for architects: stop trying to make the model un-fool-able (that program has no known completion), and start building systems that remain safe *when* the model is fooled. We know how to do that; it's the same discipline security has always practiced, applied to a component that processes untrusted material without supplying a dependable authorization boundary. Assume injection succeeds somewhere, and make sure that when it does, the story is an incident report about a blocked egress, not a breach notification.
 

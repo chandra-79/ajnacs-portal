@@ -112,7 +112,7 @@ The resilience patterns above matter. But in practice, when I've seen MTTR impro
 
 The patterns are the architecture. The operational discipline (the runbooks, the drills, the regular review cycles) is what makes them work under pressure.
 
-*What's your current MTTR, and what's the biggest contributor to it? [I'd like to hear.](/about/)*
+*What's your current MTTR, and what's the biggest contributor to it? [I'd like to hear.](/contact/)*
 
 ## Allocate the end-to-end deadline before adding retries
 

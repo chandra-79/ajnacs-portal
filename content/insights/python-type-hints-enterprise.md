@@ -26,13 +26,24 @@ This frame also settles the perennial "is it Pythonic?" grumble: nobody's asking
 
 ## The modern toolkit worth knowing
 
-The type system matured fast; a few features carry most of the enterprise weight. **Protocols** (structural typing) fix the "duck typing vs types" tension — define the interface you *use* (`class Closable(Protocol): def close(self) -> None: ...`) and any conforming class satisfies it, no inheritance required; this is how you type third-party objects and keep tests mock-friendly. **TypedDict** types the dict-shaped data that dominates real Python (API payloads, config) without class ceremony. **Literal + overload** encode the "returns different things based on a mode flag" APIs honestly. **Generics** (with PEP 695 syntax available from Python 3.12 where supported by the checker) keep containers and repositories precise. And **dataclasses where an explicit data object improves the model** — an explicit shape can clarify values crossing modules, but choose between dictionaries, TypedDicts, and objects according to semantics and maintenance needs.
+The type system matured fast; a few features carry most of the enterprise weight.
+
+**Protocols** (structural typing) fix the "duck typing vs types" tension — define the interface you *use* (`class Closable(Protocol): def close(self) -> None: ...`) and any conforming class satisfies it, no inheritance required; this is how you type third-party objects and keep tests mock-friendly. **TypedDict** types the dict-shaped data that dominates real Python (API payloads, config) without class ceremony. **Literal + overload** encode the "returns different things based on a mode flag" APIs honestly. **Generics** (with PEP 695 syntax available from Python 3.12 where supported by the checker) keep containers and repositories precise.
+
+**Dataclasses where an explicit data object improves the model** — an explicit shape can clarify values crossing modules, but choose between dictionaries, TypedDicts, and objects according to semantics and maintenance needs.
 
 **Static and runtime typing are complements, not rivals.** Static checkers analyze annotated contracts within their configuration and type-system limits; **Pydantic** (or msgspec/attrs+validators) enforces at the trust boundary what static analysis can't see — the JSON from outside, the message off the queue, the config file. The clean architecture: validate *once* at ingress into rich typed objects, then use static types to help maintain those contracts inside the checked code. Avoid redundant checks without a purpose, while retaining runtime validation at genuine trust boundaries and invariants that static analysis cannot establish.
 
 ## The legacy migration, concretely
 
-For a large estate, consider this staged sequence: **(1)** Wire the checker into CI as informational-only; fix the config, exclusions, and third-party stub gaps (`types-*` packages, or generated stubs for internal wheels) before making the check a release gate. **(2)** Flip to enforcing on *changed files* — the same ratchet logic as coverage floors, with a full-project check to detect effects on unchanged callers. **(3)** Type the seams deliberately: shared libraries, service clients, the data structures crossing team boundaries — where a shared contract can reduce coordination ambiguity. Consider automated annotation tools (MonkeyType and successors infer from runtime traces) as a *draft* generator for the long tail, always human-reviewed. **(4)** Strict-by-default for new code, per-module ratchet for old, and a standing rule that any module touched for a feature gets its signatures annotated on the way through. Boundary-first adoption can focus effort on shared contracts; measure the benefit locally rather than assuming a universal percentage.
+For a large estate, consider this staged sequence:
+
+1. Wire the checker into CI as informational-only; fix the config, exclusions, and third-party stub gaps (`types-*` packages, or generated stubs for internal wheels) before making the check a release gate.
+2. Flip to enforcing on *changed files* — the same ratchet logic as coverage floors, with a full-project check to detect effects on unchanged callers.
+3. Type the seams deliberately: shared libraries, service clients, the data structures crossing team boundaries — where a shared contract can reduce coordination ambiguity. Consider automated annotation tools (MonkeyType and successors infer from runtime traces) as a *draft* generator for the long tail, always human-reviewed.
+4. Strict-by-default for new code, per-module ratchet for old, and a standing rule that any module touched for a feature gets its signatures annotated on the way through.
+
+Boundary-first adoption can focus effort on shared contracts; measure the benefit locally rather than assuming a universal percentage.
 
 Budget honestly for the friction items: a handful of libraries with poor stubs will generate disproportionate noise (pin or write stubs); dynamic frameworks require version-specific typing support; prefer maintained native annotations or supported stubs and check the compatibility and deprecation status of any checker plugin; and the team will need one shared document of house conventions (when Protocol vs ABC, when TypedDict vs dataclass, what justifies `Any`) or five dialects will emerge.
 

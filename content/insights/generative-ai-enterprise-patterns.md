@@ -52,7 +52,7 @@ Teams that have answers to those five questions can approve new AI projects fast
 
 The teams that skipped governance to move fast tend to have the incident that forces the retroactive governance conversation anyway — under worse conditions, with a broken thing in production.
 
-*What GenAI pattern is your team currently evaluating? [Discuss a measurable pilot.](/about)*
+*What GenAI pattern is your team currently evaluating? [Discuss a measurable pilot.](/contact/)*
 
 ## Define the unit of value before the prototype
 

@@ -32,7 +32,13 @@ The working questions of context engineering, in the order they pay:
 
 ## Making it an engineering practice
 
-What separates context engineering from context vibes is the loop around it. **Observability**: log the *assembled context* (or its recipe and hashes — mind the sensitivity) per call, because "why did the model say that?" is unanswerable without knowing what it saw; trace token spend by section to find what's eating the budget for no lift. **Evaluation**: context changes are behavior changes — the same eval-gate discipline as model or serving changes; retrieval quality gets measured *separately* from generation quality (was the answer wrong because the context lacked the fact, or because the model missed it in context? — the diagnosis fork that directs all improvement effort). **And ablation as a habit**: the cheapest experiment in the field is removing a context section and measuring — teams are routinely surprised by how much of their carefully assembled context is inert, and removing unhelpful material can reduce processing work and cost, subject to caching, billing granularity and the effect on task quality.
+What separates context engineering from context vibes is the loop around it.
+
+**Observability**: log the *assembled context* (or its recipe and hashes — mind the sensitivity) per call, because "why did the model say that?" is unanswerable without knowing what it saw; trace token spend by section to find what's eating the budget for no lift.
+
+**Evaluation**: context changes are behavior changes — the same eval-gate discipline as model or serving changes; retrieval quality gets measured *separately* from generation quality (was the answer wrong because the context lacked the fact, or because the model missed it in context? — the diagnosis fork that directs all improvement effort).
+
+**Ablation as a habit**: the cheapest experiment in the field is removing a context section and measuring — teams are routinely surprised by how much of their carefully assembled context is inert, and removing unhelpful material can reduce processing work and cost, subject to caching, billing granularity and the effect on task quality.
 
 The strategic reframe for architects: the model is becoming the *commodity* layer in these systems, swapped as vendors leapfrog; the durable, differentiating asset is the context system — the retrieval quality, the memory architecture, the assembly pipeline, the evaluation harness around it all. That's where the engineering hours compound, and it's also (conveniently) the layer that transfers when the next model generation arrives. Prompt engineering asked "what should I say to the model?" Context engineering asks the systems question: "what should this component know, from where, in what form, at what cost, verified how?", which is to say, it asks the question software architecture has always asked, about the newest component in the stack.
 

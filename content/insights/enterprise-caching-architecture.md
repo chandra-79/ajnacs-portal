@@ -137,7 +137,7 @@ This is how you get from a 70% hit ratio to 92%+.
 
 The 95% database load reduction that caching enables isn't magic — it's the compound effect of designing the right layers, choosing the right strategies per workload type, and monitoring the hit ratio religiously. The architecture isn't complicated. The discipline is.
 
-*Questions about caching design for a specific workload? [Get in touch](/about/).*
+*Questions about caching design for a specific workload? [Get in touch](/contact/).*
 
 ## Allocate freshness across the entire request path
 

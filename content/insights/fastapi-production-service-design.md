@@ -34,7 +34,14 @@ Deployment shape: **uvicorn workers behind gunicorn (or uvicorn's own multiproce
 
 ## The operational rim
 
-The remaining production surface, briskly: **middleware order matters** (request-ID injection outermost, then logging, then auth — so every log line of every failure carries the correlation ID); **structured logging with contextvars** (task-safe request context; thread-locals lie under async); **OpenTelemetry instrumentation** for FastAPI/httpx/SQLAlchemy is mature — a service that fans out deserves traces from day one; **timeouts everywhere explicitly** (uvicorn's keep-alive, httpx client defaults, database statement timeouts — the async stack makes forgetting each of them easy and defaults differ by library and timeout category; HTTPX includes default timeout behavior); **rate limiting and body-size limits** at the gateway or middleware (an unauthenticated JSON endpoint accepting 100 MB bodies is a self-service DoS kit); and **error shape discipline** — exception handlers that map domain errors to a single documented problem-details format, because "sometimes a validation array, sometimes a bare string, depends which layer threw" is the API-consumer experience that erodes trust fastest.
+The remaining production surface, briskly:
+
+- **Middleware order matters** (request-ID injection outermost, then logging, then auth — so every log line of every failure carries the correlation ID).
+- **Structured logging with contextvars** (task-safe request context; thread-locals lie under async).
+- **OpenTelemetry instrumentation** for FastAPI/httpx/SQLAlchemy is mature — a service that fans out deserves traces from day one.
+- **Timeouts everywhere explicitly** (uvicorn's keep-alive, httpx client defaults, database statement timeouts — the async stack makes forgetting each of them easy and defaults differ by library and timeout category; HTTPX includes default timeout behavior).
+- **Rate limiting and body-size limits** at the gateway or middleware (an unauthenticated JSON endpoint accepting 100 MB bodies is a self-service DoS kit).
+- **Error shape discipline** — exception handlers that map domain errors to a single documented problem-details format, because "sometimes a validation array, sometimes a bare string, depends which layer threw" is the API-consumer experience that erodes trust fastest.
 
 The meta-lesson mirrors the framework's philosophy itself: FastAPI removed the boilerplate from the *interface* layer so teams could spend their attention on the layers that remain genuinely theirs — resource lifecycles, boundary contracts, background durability, operational visibility. Teams that take the hint ship Python services that hold up embarrassingly well. Teams that treat the tutorial as the architecture ship the tutorial, at scale, and meet its edge cases one incident at a time.
 

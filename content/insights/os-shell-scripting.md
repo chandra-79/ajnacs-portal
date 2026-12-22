@@ -157,7 +157,7 @@ check_service() {
 # To return a string: echo it and capture with $()
 get_container_ip() {
     local container="$1"
-    docker inspect --format '{{.NetworkSettings.IPAddress}}' "$container"
+    docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$container"
 }
 
 ip=$(get_container_ip "my-api")

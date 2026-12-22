@@ -80,7 +80,7 @@ If the answer is "I don't know yet" → start with serverless, migrate if cost o
 
 The last answer is more common than people admit, and it's a perfectly reasonable starting point. Serverless is easier to evacuate than a Kubernetes workload.
 
-*What's your current mix, and what's driving the decisions? [Curious to hear.](/about/)*
+*What's your current mix, and what's driving the decisions? [Curious to hear.](/contact/)*
 
 ## Compare the deployment and billing dimensions independently
 

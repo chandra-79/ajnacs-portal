@@ -24,9 +24,19 @@ Run both sides over the same horizon (choose a horizon suited to the commitment,
 
 ## The forgotten middle, and the modifiers
 
-The binary framing hides where the best answers usually live: **open source adopted with operational ownership** (build-grade control at buy-grade start speed — priced honestly: you're buying a codebase and committing to operate it, the "free" that costs an SRE); **open core with managed control planes** (the pattern that has eaten infrastructure: Kafka/Temporal/Elastic-class systems run by vendors — often the rational midpoint for the operate-vs-differentiate trade); **buy-then-extend** (vanilla product, differentiation built *at its extension points* — healthy exactly as long as the extensions respect the product's upgrade path; the graveyard is "customized beyond upgradability," the worst of both worlds); and **build-on-primitives** (composing cloud services with thin custom logic — most modern "build" is actually this, and it changes the maintenance math substantially versus build-from-scratch).
+The binary framing hides where the best answers usually live:
 
-Then the modifiers that legitimately bend the default: **data gravity and sovereignty** (capabilities entangled with your most sensitive data raise buy-side diligence and sometimes force build/self-host); **vendor viability** (buying context from a fragile startup imports their mortality into your stack — the acquisition-then-deprecation arc is common enough to price); **volume economics at scale** (per-usage pricing that's rational at your size and ruinous at 10× is a scheduled future build decision — better made deliberately now); and **the talent question asked both ways** (can we staff the build's *decade*? and: does the buy leave us competent enough to ever leave?).
+- **Open source adopted with operational ownership:** Build-grade control at buy-grade start speed — priced honestly: you're buying a codebase and committing to operate it, the "free" that costs an SRE.
+- **Open core with managed control planes:** The pattern that has eaten infrastructure: Kafka/Temporal/Elastic-class systems run by vendors — often the rational midpoint for the operate-vs-differentiate trade.
+- **Buy-then-extend:** Vanilla product, differentiation built *at its extension points* — healthy exactly as long as the extensions respect the product's upgrade path; the graveyard is "customized beyond upgradability," the worst of both worlds.
+- **Build-on-primitives:** Composing cloud services with thin custom logic — most modern "build" is actually this, and it changes the maintenance math substantially versus build-from-scratch.
+
+Then the modifiers that legitimately bend the default:
+
+- **Data gravity and sovereignty** (capabilities entangled with your most sensitive data raise buy-side diligence and sometimes force build/self-host).
+- **Vendor viability** (buying context from a fragile startup imports their mortality into your stack — the acquisition-then-deprecation arc is common enough to price).
+- **Volume economics at scale** (per-usage pricing that's rational at your size and ruinous at 10× is a scheduled future build decision — better made deliberately now).
+- **The talent question asked both ways** (can we staff the build's *decade*? and: does the buy leave us competent enough to ever leave?).
 
 ## The decision as a process, not an event
 

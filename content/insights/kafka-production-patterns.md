@@ -16,7 +16,7 @@ The rules of thumb that hold up:
 
 **Partition count determines maximum consumer parallelism.** A topic with 12 partitions can have at most 12 active consumers in a consumer group. If you have 20 consumers, 8 will be idle. Plan partition count around your desired consumer concurrency, not your current one.
 
-**Keys determine partition assignment.** With stable serialization, partitioner and partition count, records with the same key map to the same partition (and therefore on the same consumer, in order). If your ordering guarantee is "all events for a given customer must be processed in order," the key must be the customer ID. If you use an event ID as the key, ordering per customer is not guaranteed.
+**Keys determine partition assignment.** With stable serialization, partitioner and partition count, records with the same key map to the same partition (and therefore reach the same consumer, in order). If your ordering guarantee is "all events for a given customer must be processed in order," the key must be the customer ID. If you use an event ID as the key, ordering per customer is not guaranteed.
 
 ## Consumer group design
 
@@ -53,7 +53,7 @@ Enforce schema registration in your CI pipeline, not just at runtime. Catching s
 
 **Log compaction vs. retention**: Kafka can retain messages by time (delete records older than 7 days) or by key (keep only the latest record per key — log compaction). Compacted topics are useful for maintaining the latest state of an entity. Retention-based topics are for event streams. Mixing these up produces unexpected data loss.
 
-**Rebalancing impact**: when a consumer joins or leaves a group, Kafka reassigns partitions — a rebalance. Rebalance impact depends on the group protocol and assignment changes; some protocols pause more work than others. The cooperative rebalance protocol (available since Kafka 2.4) assigns only the partitions that need to move, significantly reducing pause duration.
+**Rebalancing impact**: when a consumer joins or leaves a group, Kafka reassigns partitions — a rebalance. Rebalance impact depends on the group protocol and assignment changes; some protocols pause more work than others. The cooperative rebalance protocol (available since Kafka 2.4) assigns only the partitions that need to move, significantly reducing pause duration. The newer consumer group protocol, generally available since Kafka 4.0, moves assignment to the broker and avoids a group-wide pause.
 
 **Measure the bottleneck**: Kafka can be limited by storage, networking, CPU, replication or client behavior. Undersized disks cause broker slowdowns that manifest as producer timeouts and consumer lag increases. Monitor broker disk utilization; reserve measured headroom for retention, replica recovery and operational changes.
 

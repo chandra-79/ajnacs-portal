@@ -12,7 +12,9 @@ Here are those parameters, and the settings that work.
 
 ## The load budget: on-call has an SLO too
 
-Start with the number almost nobody writes down: **how many pages per shift is acceptable?** The teams that run on-call well treat page load as a budgeted quantity with alarms on the budget — a locally agreed target might specify a small number of actionable pages and rare overnight interruptions; a shift that exceeds its agreed threshold triggers not sympathy but *work*: alert review, reliability investment, or staffing decisions. Two corollaries with teeth. First, **every page must be actionable by the person paged** — if the response to an alert is "watch it" or "forward to the team that owns it," it isn't a page; it's a notification wearing a siren, and it belongs in a ticket queue or someone else's rotation. The single highest-leverage on-call improvement in most organizations remains deleting and demoting alerts (the burn-rate migration covered under SLO practice does much of this mechanically). Second, **track and publish load per shift** (pages, hours of interrupted sleep, weekend interventions), because unmeasured load distributes invisibly and unevenly, and the person silently absorbing it is usually your most conscientious engineer, right up until their resignation surprises you.
+Start with the number almost nobody writes down: **how many pages per shift is acceptable?** The teams that run on-call well treat page load as a budgeted quantity with alarms on the budget — a locally agreed target might specify a small number of actionable pages and rare overnight interruptions; a shift that exceeds its agreed threshold triggers not sympathy but *work*: alert review, reliability investment, or staffing decisions. Two corollaries with teeth. First, **every page must be actionable by the person paged** — if the response to an alert is "watch it" or "forward to the team that owns it," it isn't a page; it's a notification wearing a siren, and it belongs in a ticket queue or someone else's rotation.
+
+The single highest-leverage on-call improvement in most organizations remains deleting and demoting alerts (the burn-rate migration covered under SLO practice does much of this mechanically). Second, **track and publish load per shift** (pages, hours of interrupted sleep, weekend interventions), because unmeasured load distributes invisibly and unevenly, and the person silently absorbing it is usually your most conscientious engineer, right up until their resignation surprises you.
 
 ## Structure: rotations, depth, and the ownership question
 
@@ -26,7 +28,13 @@ Start with the number almost nobody writes down: **how many pages per shift is a
 
 ## The humane mechanics
 
-The parts that determine whether people volunteer for or flee from the rotation: **compensation honesty** — on-call constrains a person's life whether or not pages fire (can't travel, can't drink, sleep with a phone), and organizations that pay for that constraint (stipends per shift, time-off-in-lieu after disrupted nights, page-load-triggered recovery days) are stating that they know it costs something; organizations that don't are pricing it at zero and paying in turnover instead. **Shift hygiene** — trade shifts freely with a visible calendar and no manager ceremony; never schedule someone's shift against their vacation re-entry week; and after a brutal overnight incident, the *default* (not the request) is that the responder's next morning is theirs. **Tooling floor** — a page must arrive with context (alert → runbook link → dashboard → recent deploys), because preparation can reduce avoidable delay during an incident: runbooks that exist and are tested, access that works from a phone/laptop without a VPN scavenger hunt, and a one-command way to declare an incident and summon help. Every friction in that path is paid at the worst possible hourly rate.
+The parts that determine whether people volunteer for or flee from the rotation:
+
+**Compensation honesty** — on-call constrains a person's life whether or not pages fire (can't travel, can't drink, sleep with a phone), and organizations that pay for that constraint (stipends per shift, time-off-in-lieu after disrupted nights, page-load-triggered recovery days) are stating that they know it costs something; organizations that don't are pricing it at zero and paying in turnover instead.
+
+**Shift hygiene** — trade shifts freely with a visible calendar and no manager ceremony; never schedule someone's shift against their vacation re-entry week; and after a brutal overnight incident, the *default* (not the request) is that the responder's next morning is theirs.
+
+**Tooling floor** — a page must arrive with context (alert → runbook link → dashboard → recent deploys), because preparation can reduce avoidable delay during an incident: runbooks that exist and are tested, access that works from a phone/laptop without a VPN scavenger hunt, and a one-command way to declare an incident and summon help. Every friction in that path is paid at the worst possible hourly rate.
 
 ## The feedback loop is the actual product
 

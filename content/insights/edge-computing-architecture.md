@@ -22,7 +22,13 @@ Different tiers, one recurring pattern: **the edge processes, the center consoli
 
 ## What actually belongs at the CDN-edge
 
-The proven residents of the request-path edge, in rough order of value density: **authentication and session validation** (verify the JWT, reject the unauthenticated, route the personalized — before paying the origin round trip); **routing and experimentation** (A/B assignment, canary steering, geo/compliance routing — decisions that are cheap, per-request, and latency-visible); **personalization of cached content** (the cache-plus-edge-assembly pattern: cache the expensive shared page, inject the user-specific fragment at the edge — recovering CDN economics for "personalized" pages); **API shaping** (header hygiene, bot filtering, rate limiting at the front door, response transformation for device classes); and increasingly **rendering** (edge-rendered frameworks executing the view layer close to users, with data fetched from regional backends).
+The proven residents of the request-path edge, in rough order of value density:
+
+- **Authentication and session validation:** Verify the JWT, reject the unauthenticated, route the personalized — before paying the origin round trip.
+- **Routing and experimentation:** A/B assignment, canary steering, geo/compliance routing — decisions that are cheap, per-request, and latency-visible.
+- **Personalization of cached content:** The cache-plus-edge-assembly pattern: cache the expensive shared page, inject the user-specific fragment at the edge — recovering CDN economics for "personalized" pages.
+- **API shaping:** Header hygiene, bot filtering, rate limiting at the front door, response transformation for device classes.
+- **Rendering** (edge-rendered frameworks executing the view layer close to users, with data fetched from regional backends).
 
 What keeps *not* belonging there, despite annual vendor pushes: heavy business logic that needs the database anyway (moving compute to the edge while the data stays in us-east-1 just relocates your latency from user→compute to compute→data — often a net loss), and transactions whose coordination remains remote (below). The test for any edge-function candidate: *does this decision depend only on the request plus small, replicable-to-everywhere state?* If yes, it's an edge natural. If it needs authoritative, mutable state, identify where that state is coordinated and measure the complete read/write path. Supported stateful edge services can be appropriate, but their placement, consistency and failure semantics must match the operation.
 
@@ -30,11 +36,21 @@ What keeps *not* belonging there, despite annual vendor pushes: heavy business l
 
 ## The industrial edge: a fleet problem, not a server problem
 
-The on-prem edge's defining challenge isn't the workload — it's **operating thousands of small sites with no on-site engineers**. The disciplines that decide success: **GitOps-style fleet management** (declared desired state per site-class, agents converging, drift visible centrally — the same reconciliation model as Kubernetes estates, and lightweight Kubernetes distributions are one possible substrate); **zero-touch provisioning and recovery** (a site must be installable by whoever signs for the box, and recoverable through tested remote or local procedures, with hardware service and site visits included in the operating model); **offline-first semantics** (queue-and-forward for upstream data with local buffering sized for realistic WAN outages, local operation continuing meanwhile — the store must sell things during the ISP's bad day); **physical-world security** (the box can be stolen: disk encryption, hardware-rooted identity, per-site credentials with tight blast radius, and the assumption that any single site may be hostile); and **observability designed for disconnection** (site-local dashboards for the on-site tech, compressed telemetry upward, and central alerting that distinguishes "site offline" from "site unhappy").
+The on-prem edge's defining challenge isn't the workload — it's **operating thousands of small sites with no on-site engineers**. The disciplines that decide success:
+
+- **GitOps-style fleet management:** Declared desired state per site-class, agents converging, drift visible centrally — the same reconciliation model as Kubernetes estates, and lightweight Kubernetes distributions are one possible substrate.
+- **Zero-touch provisioning and recovery:** A site must be installable by whoever signs for the box, and recoverable through tested remote or local procedures, with hardware service and site visits included in the operating model.
+- **Offline-first semantics:** Queue-and-forward for upstream data with local buffering sized for realistic WAN outages, local operation continuing meanwhile — the store must sell things during the ISP's bad day.
+- **Physical-world security:** The box can be stolen: disk encryption, hardware-rooted identity, per-site credentials with tight blast radius, and the assumption that any single site may be hostile.
+- **Observability designed for disconnection:** Site-local dashboards for the on-site tech, compressed telemetry upward, and central alerting that distinguishes "site offline" from "site unhappy".
 
 ## The placement framework
 
-For any workload, walk the four forces honestly: **Latency** — is there a user-experience or control-loop requirement that a regional round trip genuinely violates (measure it; test whether a claimed sub-ten-millisecond requirement applies to the complete operation)? **Bandwidth** — does moving the computation cost less than moving the data? **Autonomy** — what must keep working during a WAN partition, and what's the honest cost of it not? **Sovereignty** — does law or contract pin the data's location? If none of these requirements justifies distributed placement, use a regional deployment as the comparison baseline and assess its operating simplicity, cost and recovery behavior. Workloads scoring on one or more get placed at the *shallowest* tier that satisfies the requirement, with state design (reads distributed, writes homed, truth consolidated centrally) as the first architectural decision, not the last.
+For any workload, walk the four forces honestly:
+
+**Latency** — is there a user-experience or control-loop requirement that a regional round trip genuinely violates (measure it; test whether a claimed sub-ten-millisecond requirement applies to the complete operation)? **Bandwidth** — does moving the computation cost less than moving the data? **Autonomy** — what must keep working during a WAN partition, and what's the honest cost of it not?
+
+**Sovereignty** — does law or contract pin the data's location? If none of these requirements justifies distributed placement, use a regional deployment as the comparison baseline and assess its operating simplicity, cost and recovery behavior. Workloads scoring on one or more get placed at the *shallowest* tier that satisfies the requirement, with state design (reads distributed, writes homed, truth consolidated centrally) as the first architectural decision, not the last.
 
 The strategic through-line: the edge is not the new cloud — it's the cloud growing a latency-and-locality gradient, and the winning architectures treat it as exactly that: a placement spectrum with physics-driven rules, rather than a destination with a slogan. Put the request-path quick wins at the CDN-edge, the physics-mandated workloads at the industrial edge, keep authoritative state consolidated, operate the fleet declaratively, and let every other workload enjoy the regional cloud's boring, centralized comforts. The edge rewards necessity and punishes fashion, with interest.
 

@@ -124,7 +124,7 @@ The practical takeaway is a version-aware, tested management boundary with a mai
 
 ## Sources and further reading
 
-- [Oracle · Lock down WebLogic14.1.2](https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/14.1.2/lockd/secure.html)
+- [Oracle · Lock down WebLogic 14.1.2](https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/14.1.2/lockd/secure.html)
 - [Oracle · Security advisories](https://www.oracle.com/security-alerts/)
-- [Oracle · WebLogic14.1.2 management changes](https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/14.1.2/notes/whatsnew.html)
+- [Oracle · WebLogic 14.1.2 management changes](https://docs.oracle.com/en/middleware/fusion-middleware/weblogic-server/14.1.2/notes/whatsnew.html)
 - [NIST · Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final)

@@ -222,7 +222,7 @@ location /api/ { proxy_pass http://backend; }     # /api/users → /api/users
 
 NGINX rewards investment in understanding it. The configuration is declarative and logical once you have the mental model, and a well-configured NGINX is remarkably stable — it's one of those tools where you set it up correctly once and it quietly keeps working.
 
-*Running into a specific NGINX configuration issue? [Reach out](/about) — happy to help think through it.*
+*Running into a specific NGINX configuration issue? [Reach out](/contact/) — happy to help think through it.*
 
 ## Treat the proxy as a boundary with two connections
 
