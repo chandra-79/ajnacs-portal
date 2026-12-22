@@ -1,49 +1,75 @@
 ---
 title: "Architecture Diagrams That Communicate: The C4 Model and Diagrams-as-Code"
-description: "Most architecture diagrams fail as communication — mixed abstraction levels, undefined arrows, and instant staleness. C4's zoom-level discipline, the notation rules that carry the weight, diagrams-as-code for drift resistance, and what diagrams still can't do."
+description: "Most architecture diagrams fail as communication — mixed abstraction levels, undefined arrows, and instant staleness. How C4's zoom levels help, the notation rules that matter most, diagrams as code to limit drift, and what diagrams still can't do."
 date: 2027-06-14
 tags: ["Architecture", "Documentation", "Engineering Practice", "Developer Experience"]
 format: article
 ---
 
-Ask three engineers for "the architecture diagram" and you'll get the genre's chronic failures in triplicate: the everything-diagram (forty boxes spanning Kubernetes pods, business capabilities, and a payment vendor, at four abstraction levels simultaneously — legible to its author for one week), the marketecture (clouds and arrows that would survive any implementation being true), and the fossil (accurate in 2022, load-bearing in onboarding docs today). The failures share one root: **diagramming without an abstraction discipline** — no agreed answer to what level this picture speaks at, what a box means, and what an arrow claims. The C4 model's contribution is precisely that discipline, and it's worth adopting even if you never draw its exact diagrams.
+Ask three engineers for "the architecture diagram" and you will probably get three kinds of failure:
+
+- **The everything-diagram:** forty boxes covering Kubernetes pods, business capabilities and a payment vendor, at four levels of detail at once. Its author can read it for about a week.
+- **The marketing diagram:** clouds and arrows vague enough to be true of any implementation.
+- **The fossil:** accurate in 2022, and still handed to every new joiner today.
+
+They share one cause: nobody agreed what level the picture speaks at, what a box means, or what an arrow claims. The C4 model supplies those agreements, and they are worth adopting even if you never draw its exact diagrams.
 
 ## The core idea: maps at declared zoom levels
 
-C4's insight is cartographic: a country map and a street map serve different questions, and mixing their scales produces neither. Four levels, each answering one audience's question:
+A country map and a street map answer different questions, and mixing their scales helps nobody. C4 applies the same idea to software, with four levels that each serve one audience:
 
-**Context** (level 1) — your system as one box among the people and external systems it serves and depends on; the diagram for executives, new joiners, and every "what does this thing actually do?" conversation — and a useful starting artifact when readers do not yet share a clear view of the system boundary.
+- **Context (level 1):** your system as one box among the people and external systems it serves and depends on. It suits executives, new joiners and any conversation that starts with "what does this thing do?" Start here when readers do not yet share a clear view of the system boundary.
+- **Container (level 2):** the running pieces of the system and the protocols between them. In C4 a container is an application or data store, such as an API service, a single-page app or a database schema, and not specifically a Docker container. Use it for architecture reviews, threat modeling and onboarding engineers.
+- **Component (level 3):** the major structural pieces inside one container, and what each is responsible for.
+- **Code (level 4):** classes and interfaces. C4 itself advises skipping this level most of the time, because an IDE can generate it on demand and hand-drawn versions drift quickly.
 
-**Container** (level 2 — in C4's vocabulary, an application or data store, such as the API service, SPA or database schema — not specifically Docker) — the system decomposed into its running pieces and their interaction protocols; the diagram for architecture reviews, threat modeling (the trust-boundary overlay from security practice lands here), and onboarding engineers.
+Each diagram states its level, keeps to it, and links down to the next one. Readers can stop as soon as their question is answered.
 
-**Component** (level 3) — inside one container: the major structural pieces and their responsibilities (the hexagonal boundaries and bounded-context seams made visible).
+## The notation rules that matter most
 
-**Code** (level 4) — class-level zoom, which C4 itself advises mostly skipping: the IDE generates it on demand, and hand-maintained code diagrams can drift quickly unless their scope and maintenance are justified.
+C4 has few notation rules, and they are the ones whose absence breaks diagrams:
 
-The levels do the work the everything-diagram couldn't: each diagram declares its altitude, holds it, and links downward — the same progressive-disclosure logic as the documentation-quadrant discipline, applied to pictures.
-
-## The notation rules that carry the weight
-
-C4 is deliberately notation-light, and its few rules are exactly the ones whose absence breaks diagrams:
+- **Every box carries a name, a type and a one-line responsibility.** A box labeled only "Orders" forces every reader to guess. "Orders API, Java/Spring, owns order lifecycle and pricing" answers the question.
+- **Every arrow has one direction and a label for intent and protocol.** A bare line between Orders and Payments claims nothing. "Submits charge request, HTTPS/REST" is a statement someone can verify or dispute.
+- **There is always a legend.** Say what your colors and shapes mean, because a convention that is obvious to you is a puzzle to the reader.
+- **Boundaries are drawn explicitly.** Enclose each system, trust zone and team. If a boundary on the diagram does not match who really owns the parts, that is a finding to follow up.
 
 - **Every box carries name, type, and a one-line responsibility:** The box labeled only "Orders" forces every reader to guess; "Orders API — Java/Spring — owns order lifecycle and pricing" answers the question the diagram exists for.
 - **Every arrow is labeled with intent and protocol, and has one direction:** The naked line between Orders and Payments claims nothing — "submits charge request — HTTPS/REST" is an architectural statement someone can verify or dispute; unlabeled bidirectional arrows are the diagram equivalent of the undefined API.
 - **A legend, always:** Your colors and shapes mean something — say what, because conventions you consider obvious are the reader's ambiguity.
 - **Honest boundaries:** The system/trust/team boundaries drawn as explicit enclosures — which is where diagrams earn their architecture-governance keep: the boundary on the diagram that doesn't match the ownership reality from Conway practice is a finding, not a style choice.
 
-## Diagrams-as-code: the drift problem's partial answer
+## Diagrams as code: a partial answer to drift
 
-The fossil problem is a maintenance-economics problem, and the toolchain answer mirrors docs-as-code: **diagrams defined in text, versioned with the system they describe** — Structurizr's DSL (the C4-native option: define the *model* once — systems, containers, relationships — and derive all levels from it, so consistency across diagrams is structural), Mermaid's C4 syntax (check the repository host's supported Mermaid version and diagram types before relying on embedded rendering), and PlantUML's C4 library (the mature middle). Text-based diagrams get PR review (the architecture change and its diagram in one diff — the same-diff rule from documentation practice), meaningful history (`git blame` on an architectural decision's picture), and — the model-based tier's real dividend — *one source of truth for many views*.
+Diagrams go stale because updating them is a separate chore. One answer is to define them in text and version them with the system they describe. Three common tools:
 
-The honest limits: layout control is coarse (the aesthetic ceiling is real, and for the executive-facing context diagram, a hand-polished version may still earn its keep), and the deeper drift problem — the diagram claiming what the deployment no longer does — yields only to reconciliation: periodic review against reality (the drift-detection instinct from IaC practice; some estates generate container-level diagrams from deployment metadata and service catalogs, which is the fitness-function endgame — the diagram as *derived artifact* rather than aspiration).
+- **Structurizr DSL**, the C4-native option. You define the model once (systems, containers, relationships) and derive every level from it, so the views stay consistent with each other.
+- **Mermaid's C4 syntax**, which some repository hosts render in place. Check the host's Mermaid version and supported diagram types first.
+- **PlantUML's C4 library**, a mature option if you already use PlantUML.
+
+Text-based diagrams can be reviewed in the same pull request as the change they describe, and `git blame` shows when and why a picture changed.
+
+There are two limits:
+
+- **Layout control is coarse.** For an executive-facing context diagram, a hand-polished version may still be worth the effort.
+- **Text does not prevent drift.** A diagram can still claim something the deployment no longer does. Only comparing it with reality fixes that, through periodic review or by generating container-level views from deployment metadata and a service catalog.
 
 ## What diagrams can and cannot do
 
-Two calibrations keep the practice honest. First, **static structure is one lens** — the C4 levels show what exists and what talks to what, but the questions that dominate incident reviews and design debates are *dynamic* (what happens, in order, when a payment fails mid-saga?) and those want sequence diagrams and the runtime views (C4 has supplementary dynamic/deployment diagrams; use them for the critical flows — the saga choreography, the failover sequence — where order and timing are the content). Second, **the diagram is a view of the decisions, not their record** — the "why" lives in ADRs (per governance practice), and the healthiest artifact set links them: the container diagram's Payments box references the ADR that chose the provider and the split.
+**Static structure is only one view.** The C4 levels show what exists and what talks to what. Incident reviews and design debates often turn on sequence instead: what happens, in order, when a payment fails halfway through? Use sequence diagrams or C4's supplementary dynamic and deployment diagrams for the critical flows, such as a multi-step order or a failover.
 
-The AI-era note lands here as everywhere: assistants draft C4 DSL from codebases and descriptions competently (mechanical-transformation territory), which can reduce drafting effort but does not remove modeling and verification work and moves the human work to exactly where it belongs — verifying the model matches reality and curating what's worth depicting (the generation-vs-verification shift, in pictures).
+**A diagram shows decisions without explaining them.** The reasons belong in architecture decision records. Link the two, so that the Payments box points to the record that chose the provider.
 
-The adoption advice, sized honestly: start with one context diagram per system and container diagrams for the systems under active change; put them in the repo as text; review them in the PRs that change what they claim; and calendar a quarterly reconciliation. That modest kit (four rules, two levels, one toolchain) retires the everything-diagram, the marketecture, and most of the fossils, and gives every architecture conversation the thing it was always missing: a shared picture whose claims are specific enough to be wrong, which is the only kind that can also be right.
+AI assistants can draft C4 DSL from a codebase or a description, which saves typing. Someone still has to check that the model matches reality and decide what is worth showing.
+
+A sensible way to start:
+
+1. Draw one context diagram per system, and container diagrams for the systems under active change.
+2. Keep them in the repository as text.
+3. Review them in the pull requests that change what they claim.
+4. Schedule a quarterly comparison with the running system.
+
+That gives architecture conversations a shared picture whose claims are specific enough to be checked, and corrected when they are wrong.
 
 ## Begin with the decision the reader must make
 

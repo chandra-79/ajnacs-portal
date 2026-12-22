@@ -90,9 +90,7 @@ Review administrative authority over the policy system. Someone able to change t
 
 The pilot result should report both unwanted allows and unwanted denials. Eliminating every false denial by broadening access defeats the purpose; blocking every request also fails the service. Use the predeclared decision table to find the specific rule or signal responsible and repair that boundary without weakening unrelated cases.
 
-Document the access-denial experience as well. A legitimate user should receive a safe explanation and support route without learning protected resource details or being encouraged to bypass the control.
-
-Record the reviewer, test date and remaining uncertainty alongside the decision.
+Document the access-denial experience as well. A legitimate user should receive a safe explanation and support route without learning protected resource details or being encouraged to bypass the control. Ask one pilot user to follow it.
 
 ## Work through an illustrative scenario
 

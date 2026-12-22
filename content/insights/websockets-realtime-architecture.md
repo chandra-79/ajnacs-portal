@@ -6,43 +6,75 @@ tags: ["Programming", "Distributed Systems", "API Design", "Performance", "Archi
 format: article
 ---
 
-Real-time features (live dashboards, collaborative editing, chat, notifications, streaming AI responses) all begin with the same innocent-sounding decision ("WebSockets or something else?") and all eventually discover the same truth: the transport choice is the smallest part of the problem. **Long-lived connections invert the assumptions your entire HTTP infrastructure was built on** (statelessness, short requests, cheap retries, load balancing by request), and the real architecture work is managing that inversion. Here's the full picture, transport first, then the parts that fill the incident channel.
+Dashboards, collaborative editing, chat, notifications and streamed AI responses usually start with one question: "WebSockets or something else?" The transport turns out to be the smallest part of the problem.
 
-## The transport decision, briskly
+**Long-lived connections go against the assumptions most HTTP infrastructure is built on:** statelessness, short requests, cheap retries and balancing load by request. Most of the architecture work lies in handling that difference. This article covers the transport first, then the parts that cause incidents.
 
-**Server-Sent Events (SSE)**: one-directional server→client streaming over plain HTTP. The browser API supports reconnection and a last-event identifier; the server must implement retention and replay. Proxy buffering and idle timeouts still require testing. If your feature is *the server pushing updates* — feeds, notifications, dashboards, LLM token streaming (SSE is the de facto standard for AI streaming responses for exactly these reasons) — SSE does the job with a fraction of WebSockets' operational surface. It's the most underused tool in this space; the reflex that skips it costs teams real complexity.
+## Choose the transport
 
-**WebSockets**: full bidirectional messaging over a persistent connection. The right tool when clients genuinely *send* at interactive frequency: chat, collaborative editing, multiplayer state, terminal sessions. The cost: a distinct protocol lifecycle (an opening handshake, ping/pong keepalives, close semantics) that infrastructure must explicitly support — intermediaries must support the selected handshake and connection lifetime; HTTP/1.1 Upgrade and HTTP/2 or HTTP/3 extended CONNECT have different requirements, and it steps outside the HTTP toolbox (standard auth middleware, caching, per-request observability all need re-plumbing).
+**Server-Sent Events (SSE)** stream in one direction, from server to client, over plain HTTP. The browser API supports reconnection and a last-event identifier, while the server must implement retention and replay. Proxy buffering and idle timeouts still need testing.
 
-**Long polling** survives as the compatibility fallback under restrictive middleboxes, and **WebTransport** is the emerging HTTP/3-based option for the low-latency frontier, but a useful starting comparison is simpler than the option list suggests: *SSE for push, WebSockets for genuine bidirectionality, and a managed real-time service when you'd rather buy the following sections than build them.*
+If the server is only pushing updates (feeds, notifications, dashboards, AI responses arriving token by token), SSE does the job with much less to operate than WebSockets. It is often overlooked.
+
+**WebSockets** give full two-way messaging over a persistent connection. Use them when clients also *send* frequently: chat, collaborative editing, multiplayer state, terminal sessions. They cost more to run:
+
+- They have their own lifecycle: an opening handshake, ping and pong keepalives, and close codes.
+- Every intermediary must support the handshake you use and the connection lifetime. HTTP/1.1 Upgrade differs from extended CONNECT in HTTP/2 and HTTP/3.
+- Standard HTTP tools for authentication, caching and per-request observability no longer apply directly.
+
+**Long polling** remains a fallback where proxies block the alternatives. **WebTransport** is a newer option based on HTTP/3 for demanding low-latency uses. As a starting point: *SSE for push, WebSockets for true two-way traffic, and a managed service if you would rather buy the next sections than build them.*
 
 ## What long-lived connections break
 
-**Load balancing stops balancing.** Requests distribute per-arrival; connections distribute per-*connect* and then stay put, so a restarted server rejoins the pool empty while its former connections pile onto survivors, and a scale-up adds capacity that receives only *new* connections. Real-time fleets need a balancing policy tested against connection and message load; least-connections is one option, but can misrepresent unequal connection workloads, and more importantly **connection draining and rebalancing as designed behaviors**: servers that can tell clients "reconnect elsewhere" gracefully, and clients built to comply.
+**Load balancing stops balancing.** Requests are distributed as they arrive, but a connection is placed once and stays put. A restarted server comes back empty while its former clients crowd the others, and new capacity receives only *new* connections. Least-connections balancing can help, though it misjudges connections with unequal work, so test your policy against both connection count and message load. Plan for **draining and rebalancing** too: servers that can tell clients to reconnect elsewhere, and clients that do so.
 
-**Deployment becomes a disconnection event.** A replacement of a connection-holding process eventually ends its connections — at fleet scale, a rolling restart is a self-inflicted reconnection storm. The disciplines: graceful shutdown with generous drain windows (stop accepting, notify clients, drain over minutes), deploy waves sized against reconnect capacity, and (architecturally) **keeping connection-holding servers thin and rarely-deployed**: a gateway tier that holds sockets and forwards messages, with business logic behind it deploying freely, decouples release velocity from connection stability. This tier split can reduce routine reconnect work, at the cost of another service boundary and routing responsibility.
+**Every deployment disconnects people.** Replacing a process that holds connections ends them, and a rolling restart across a fleet causes a wave of reconnections. Three things help:
 
-**Reconnection is a stampede generator.** Any blip (a load balancer failover, a network hiccup, that deploy) sends thousands of clients reconnecting *simultaneously*, each performing a handshake and auth and state resync far more expensive than a steady-state message. Clients must reconnect with **exponential backoff and jitter** (the retry-storm discipline, now on the client side), and servers must treat resync as a first-class cheap path: which brings up the real boss fight.
+- Shut down gracefully: stop accepting, notify clients, and drain over minutes.
+- Size each deployment wave to what the rest of the fleet can absorb.
+- **Keep the servers that hold connections thin and rarely deployed.** A gateway tier holds sockets and forwards messages, while the business logic behind it deploys freely. You gain stability and take on another service boundary.
 
-**Message delivery during disconnection.** A client that was offline for 40 seconds missed messages; a client that reconnected to a *different server* missed whatever the old server had queued locally. Real-time systems need an answer to "what did I miss?", and the robust one is the same shape everywhere: **sequence numbers per stream/channel, server-side retention of a recent window (a log, a Redis stream, a ring buffer), and resume-from-cursor on reconnect**, with a fallback to full state resync when the gap exceeds retention. Systems that skip this ship a UI that silently loses messages, discovered one confused user at a time. (Notice the shape: it's the log-vs-queue insight again — real-time delivery is an optimization over a resumable stream, exactly as webhooks are an optimization over a reconcilable API.)
+**Reconnections arrive all at once.** A load-balancer failover or a brief network fault sends thousands of clients back at the same moment. Each needs a handshake, authentication and a state resync, which costs far more than an ordinary message. Clients must use **exponential backoff with jitter**, and servers need a cheap way to resync.
 
-## The state problem: who's connected where, and who gets what
+**Messages are missed during a disconnection.** A client that was offline for 40 seconds missed whatever was sent. A client that reconnects to a *different* server also misses anything the old one had queued. A robust answer to "what did I miss?" has four parts:
 
-At one server, "broadcast to room X" is a loop. At N servers, connection state is *sharded by accident of connection*, and message routing becomes the defining problem: user A on server 3 sends to a room whose members sit on servers 1, 4, and 9. The standard answer is a **pub/sub backplane** (Redis pub/sub tier for modest scale, Kafka-class or purpose-built brokers beyond) with servers subscribing to the channels their connections care about and fanning out locally. The design points that determine whether it scales:
+1. a sequence number for each stream or channel
+2. recent messages kept on the server, in a log, a Redis stream or a ring buffer
+3. resuming from the client's last position on reconnect
+4. a full state resync when the gap is longer than the retained history
 
-- **Subscription granularity:** Per-user channels multiply broker load; per-room aggregates it; hierarchical topics balance.
-- **Presence:** "who's online" is distributed state with TTL-heartbeat semantics — a lease-based, eventually consistent design is often appropriate, while stronger coordination may be justified for particular semantics.
-- **Fan-out amplification:** One message to a 50k-subscriber channel is 50k sends — big-room broadcast wants dedicated paths and batching, not the same machinery as 1:1 chat.
+Without this, the interface silently loses messages. Treat live delivery as a faster view of a stream the client can always resume.
 
-Above it all, the delivery semantics selected for the application: dedupe by message ID client-side, make handlers idempotent, and design ordering per-channel (sequence numbers again) rather than globally.
+## Who is connected where
 
-## The operational rim, and the buy option
+On one server, "broadcast to room X" is a loop. With several, each server knows only its own connections: a user on server 3 sends to a room whose members are on servers 1, 4 and 9. The usual answer is a **publish/subscribe backplane**, with Redis at modest scale and Kafka or a purpose-built broker beyond it. Each server subscribes to the channels its connections need and delivers locally. Three choices decide whether it scales:
 
-Run real-time tiers with their own vitals — concurrent connections per node, connect/disconnect rates (the stampede detector), message latency end-to-end (inject-to-deliver, not just server processing), backplane lag, and per-channel fan-out cost. Capacity-plan on *memory and file descriptors per connection* (the usual binding constraints — connection capacity depends on per-connection state, runtime, workload, and operating-system limits) and on *reconnect throughput* (the constraint that fails during incidents). Test the ugly paths deliberately: kill a node and watch the stampede, deploy under load, partition the backplane.
+- **Channel granularity.** A channel per user multiplies the load on the broker, while a channel per room groups it. Topic hierarchies sit between the two.
+- **Presence.** "Who is online" is distributed state with heartbeats and expiry. A lease-based, eventually consistent design is often appropriate, and some uses justify stronger coordination.
+- **Fan-out.** One message to a channel with 50,000 subscribers is 50,000 sends. Give very large rooms their own path and batching.
 
-And weigh the buy option honestly: managed real-time platforms (the Pusher/Ably tier, cloud pub/sub-over-WebSocket services) sell precisely the hard parts (global connection fleets, resume semantics, presence, fan-out), and compare their total cost with the staffing and operating cost of a custom implementation. The build case strengthens with scale, latency specificity, and data-locality constraints; just make it a case, not a reflex.
+Whatever you choose, deduplicate by message ID on the client, make handlers idempotent, and order messages within a channel rather than across all of them.
 
-The compact summary: pick SSE unless you need true bidirectionality; split the socket-holding gateway from the logic tier; make reconnection resumable with sequences and retention windows; route via a pub/sub backplane with deliberate channel granularity; treat presence as leased, eventually-consistent state; capacity-plan for the stampede, not the steady state, and remember throughout that a real-time system is just a distributed log with impatient subscribers, which means every discipline from the messaging world applies, plus a dial tone.
+## Operate it, or buy it
+
+Watch measurements that suit long-lived connections:
+
+- concurrent connections per node
+- connects and disconnects per second, which show a reconnection wave
+- latency from publishing to delivery, not just server processing time
+- backplane lag, and fan-out cost per channel
+
+Plan capacity on *memory and file descriptors per connection*, and on *how many reconnections per second* you can absorb, since that limit appears during incidents. Test the bad days on purpose: kill a node, deploy under load, and partition the backplane.
+
+Compare the cost of buying as well. Managed services such as Pusher, Ably and the cloud providers' WebSocket offerings sell the hard parts: connection fleets, resuming, presence and fan-out. Weigh their total cost against the staff and operations a custom build needs. Building makes more sense as scale, latency needs or data-location rules become more demanding.
+
+In short:
+
+- Choose SSE unless you need two-way traffic.
+- Separate the servers that hold connections from the business logic.
+- Make reconnection resumable, with sequence numbers and retained history.
+- Route through a backplane with channels sized on purpose.
+- Plan capacity for the reconnection wave, not just the steady state.
 
 ## Separate live delivery from the recoverable record
 
@@ -60,6 +92,8 @@ The cost grows with delivered copies, not just published events. A gateway servi
 
 Choose a slow-consumer policy by event meaning. Replace older cursor positions with the newest position when intermediate values are disposable. Disconnect and resume from a durable position when every event matters. Bound queue bytes as well as message count, because one large message can dominate memory. Explain when the client should show a stale-data indicator instead of a misleadingly live screen.
 
+Do the same arithmetic for the connections themselves. If each open connection needs 40 KB for buffers and session state, 50,000 of them need about 2 GB before the application does any work, and each one also uses a file descriptor. Measure your own per-connection figure with realistic subscriptions, then leave room for the clients that arrive when a neighboring node fails.
+
 ## Rehearse reconnect as a separate workload
 
 Imagine 6,000 clients disconnected by a failed gateway. Uniformly spreading their first retry over 30 seconds produces an expected 200 initial attempts per second, not a guarantee of exactly 200 in each second. Random clustering and repeated failures still create bursts. Each attempt may require authentication, subscription reconstruction, and replay. Benchmark that path separately from the cheap steady-state heartbeat.
@@ -74,7 +108,7 @@ Build a small service with one stream and a deterministic sequence of 20 events.
 
 Next expire the replay position before reconnecting. Confirm that the client receives an explicit resynchronization response and obtains a consistent snapshot. Test a snapshot arriving while new events continue. If order is per stream, do not assert global order across independent streams. If clients can send commands, include a command identifier and reconcile its result after the connection drops before the acknowledgment; sending it again blindly can repeat a side effect.
 
-Run the same tests through the actual reverse proxy. Check buffering, idle timeouts, maximum message size, maximum connection duration, and deployment behavior. A local localhost demonstration does not test an intermediary that buffers SSE until a threshold or closes an otherwise idle connection. Heartbeats can keep a path active, but overly frequent heartbeats across many clients become a workload of their own.
+Run the same tests through the actual reverse proxy. Check buffering, idle timeouts, maximum message size, maximum connection duration and deployment behavior. A test on localhost will not reveal an intermediary that buffers SSE up to a threshold or closes an idle connection. Heartbeats can keep a path active, but overly frequent heartbeats across many clients become a workload of their own.
 
 ## Security continues after the handshake
 

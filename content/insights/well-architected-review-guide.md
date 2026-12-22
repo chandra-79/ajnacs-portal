@@ -101,9 +101,7 @@ Schedule follow-up around the work rather than an arbitrary maturity score. The 
 
 Distinguish missing evidence from failed behavior. A control may work but lack a reproducible record, or it may have a polished record while failing in practice. These require different actions. The former needs a demonstration and sustainable evidence capture; the latter needs a design or implementation correction. The review should preserve that distinction so documentation work does not substitute for engineering work.
 
-Use the same review language when reporting progress. A completed document, a deployed control and an exercised control are three different states. Naming those states accurately helps leadership understand what risk has changed and prevents a closed ticket from being interpreted as stronger operational evidence than it contains.
-
-Record the reviewer, test date and remaining uncertainty alongside the decision.
+Use the same review language when reporting progress. A completed document, a deployed control and an exercised control are three different states. Naming those states accurately helps leadership understand what risk has changed and prevents a closed ticket from being interpreted as stronger operational evidence than it contains. Date each state and name who checked it, so an old result is easy to spot.
 
 ## Work through an illustrative scenario
 

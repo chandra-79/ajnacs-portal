@@ -78,6 +78,6 @@ Finally, give a failed workflow a terminal state. An assistant that retries fore
 
 ## Sources and further study
 
-- [Model Context Protocol — Tool specification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+- [Model Context Protocol — Tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - [OWASP — Prompt injection risks](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [Breck et al. — The ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/)
