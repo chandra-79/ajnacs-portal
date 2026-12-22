@@ -8,25 +8,26 @@ seriesOrder: 20
 format: article
 ---
 
-Security hardening is not a one-time event. It is a posture — a set of decisions made deliberately, documented, and maintained. This lesson covers a baseline review to adapt to the distribution, workload, and threat model. More specialized controls (SELinux, AppArmor, audit framework) are covered in subsequent lessons.
+Hardening a server means making a set of security decisions deliberately, writing them down, and keeping them current. This lesson gives you a baseline to adapt to your distribution, workload and threat model. Later lessons cover SELinux, AppArmor and the audit framework.
 
 ## Start with a minimal install
 
-Removing unused software can reduce the maintenance and attack surface. Every package is a potential vulnerability surface.
+Every installed package needs patching and may contain a vulnerability, so remove what the server does not use.
 
 ```bash
 # List installed packages and review
 dpkg -l | grep "^ii" | wc -l     # Debian/Ubuntu
 rpm -qa | wc -l                   # RHEL/Fedora
 
-# Find packages not needed for your workload
-apt list --installed | grep -v "automatic"
+# List packages someone installed on purpose, then question each one
+apt-mark showmanual              # Debian/Ubuntu
+dnf repoquery --userinstalled    # RHEL/Fedora
 
 # Remove unnecessary packages
-apt-get --simulate remove cups bluetooth avahi-daemon
+apt-get --simulate remove cups bluez avahi-daemon
 # Review dependencies and workload requirements before an approved removal.
 # cups = printing service; some server workloads legitimately need it
-# bluetooth = obvious
+# bluez = Bluetooth support
 # avahi-daemon = mDNS/Bonjour — usually not needed
 ```
 
@@ -60,9 +61,9 @@ useradd --system --shell /sbin/nologin --home /opt/myapp myapp
 visudo -c
 ```
 
-## SSH Hardening (recap)
+## SSH hardening (recap)
 
-Already covered in L15, but critical enough to list here as a checklist:
+The [SSH lesson](/insights/os-ssh/) explains these settings. They matter enough to repeat as a checklist:
 
 ```bash
 # Illustrative sshd policy; retain tested console access and validate account names.
@@ -77,7 +78,6 @@ AllowUsers your-username
 ClientAliveInterval 300
 ClientAliveCountMax 2
 X11Forwarding no
-
 ```
 
 Syntax validation is necessary but does not establish that the intended account can log in. Keep a recovery session, inspect effective Match rules, and test a new connection. The service unit may be named ssh rather than sshd.
@@ -147,7 +147,7 @@ fs.suid_dumpable = 0
 # Restrict ptrace according to Yama policy; verify debugger requirements
 kernel.yama.ptrace_scope = 1
 
-# Enable ASLR (address space layout randomisation)
+# Enable ASLR (address space layout randomization)
 kernel.randomize_va_space = 2
 
 # Restrict kernel logs to root
@@ -193,7 +193,7 @@ find / -path /proc -prune -o \( -perm -4000 -o -perm -2000 \) -type f -print
 # Prefer an approved package or policy change; blanket bit removal can break supported behavior.
 ```
 
-## fail2ban — automated intrusion prevention
+## fail2ban: ban repeated failures
 
 ```bash
 apt install fail2ban
@@ -246,8 +246,7 @@ Configuration fragment for `/etc/apt/apt.conf.d/50unattended-upgrades`:
 # /etc/apt/apt.conf.d/50unattended-upgrades
 // Example: handle required reboots through a separate approved process.
 Unattended-Upgrade::Automatic-Reboot "false";
-Unattended-Upgrade::Mail "ops@company.com";
-
+Unattended-Upgrade::Mail "ops@example.com";
 ```
 
 ```bash
@@ -303,8 +302,9 @@ systemctl is-active fail2ban
 systemctl list-timers --all | grep -E "apt-daily|dnf-automatic"
 # Also inspect allowed origins/update type and actual execution logs.
 
-# 8. Lynis score
-sudo lynis audit system --quiet | grep "Hardening index"
+# 8. Lynis score (written to the report file even in quiet mode)
+sudo lynis audit system --quiet
+sudo grep hardening_index /var/log/lynis-report.dat
 ```
 
 A scanner score depends on tool version, profile, and workload. It is not a probability of compromise or proof of coverage. Verify selected controls, retain justified exceptions, and rehearse recovery; no checklist guarantees that every attack or unexpected change will be detected.

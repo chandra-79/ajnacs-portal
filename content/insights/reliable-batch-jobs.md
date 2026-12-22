@@ -6,38 +6,44 @@ tags: ["Programming", "Reliability", "Data Engineering", "Architecture"]
 format: article
 ---
 
-Batch jobs are the estate's unsupervised workforce: the nightly reconciliation, the hourly export, the weekly report, the cleanup task from 2019 — running in the dark, watched by nobody, discovered to have failed only when their absence surfaces downstream ("why is the report empty?" is the batch world's most common alert, and it fires days late in the worst cases). The interactive stack gets SLOs, dashboards, and on-call attention; the batch tier gets a cron expression and hope. Yet batch failures have a distinctive severity profile — they *compound silently* (each missed run deepens the backlog, per the queueing math) and they *corrupt quietly* (the half-completed run that wrote partial state is worse than the run that never started). The disciplines that fix this are a compact set, and most are the series' recurring principles pointed at the workload everyone forgot to point them at.
+Nightly reconciliations, hourly exports, weekly reports and the cleanup task from 2019 all run with nobody watching. Failures are often noticed only when something downstream is missing: "why is the report empty?" The interactive systems get objectives, dashboards and on-call attention, while batch often gets a cron expression.
 
-## The prime directive: design for the rerun
+Batch failures also behave differently. They *build up silently*, since each missed run deepens the backlog. They *corrupt quietly*, since a job that stops halfway can leave worse data than one that never started. A small set of practices prevents most of this.
 
-Every batch job will someday be run twice for the same period (by retry automation, by a human fixing things, by a scheduler misfire), and the single most consequential design property is whether that's safe. The idempotency toolkit applies wholesale:
+## Design for the rerun
 
-- **Jobs keyed by their logical period, not their execution time:** "process orders for 2026-07-02" as an explicit parameter — never `now() - 1 day` computed inside the job, which is the design flaw that makes reruns process the *wrong* day and backfills impossible; the parameter-versus-clock rule is the batch world's most valuable single habit.
-- **Writes as replaces or upserts at the period grain:** Atomically replace a validated partition where supported, or merge by a stable key — so running twice converges instead of doubling; the fact-table partition-overwrite pattern from warehouse practice exists exactly for this.
-- **Side effects gated by dedup:** The job that sends emails or calls partner APIs needs the idempotency-key discipline on each effect, because "rerun the job" must not mean "re-invoice the customers" — the effects ledger, not the job wrapper, is what makes that true.
+Every batch job will one day run twice for the same period, because of a retry, a person fixing something, or a scheduler fault. Whether that is safe is the most important property of its design:
 
-**Checkpointing** extends the same thinking into the job's interior: long jobs that fail at hour three should resume, not restart — progress recorded at batch boundaries (the resumable-backfill discipline from migration practice), work decomposed into independent, individually-committable chunks (which also unlocks parallelism — the chunked design is the same design), and the failure-handling asymmetry made explicit: transient chunk failures retry; poison chunks need an explicit quarantine or stop policy with alerting and a documented effect on completeness — the messaging patterns, applied to iteration.
+- **Name the period; do not read the clock.** Pass "process orders for 2026-07-02" as a parameter. A job that computes `now() - 1 day` processes the *wrong* day when it is rerun, and cannot be backfilled.
+- **Replace or upsert, never append.** Atomically replace a validated partition where supported, or merge on a stable key. Running twice then gives the same result.
+- **Protect side effects.** A job that sends email or calls a partner needs an idempotency key for each effect. "Rerun the job" must not mean "invoice the customers again."
 
-## Scheduling: the missed-run problem and the dependency truth
+**Checkpointing** applies the same idea inside the job. A long job that fails in its third hour should resume, not restart. Split the work into independent chunks that commit separately and record progress at each boundary, which also makes it easier to run chunks in parallel.
 
-Cron answers "when to start" and nothing else, and the gaps define batch operations:
+Treat the two kinds of failure differently. Retry a chunk that failed for a temporary reason. For a chunk that will always fail, decide in advance whether to quarantine it or stop, raise an alert, and record what is missing from the output.
 
-**What happens to the run that didn't happen?** (the host was down at 02:00 — cron's answer is silence; real batch needs *catch-up semantics* decided per job: must-run-eventually jobs need backfill-on-recovery, run-if-current jobs should skip stale periods — and this decision, undeclared, is how estates accumulate silent gaps in "daily" data).
+## Scheduling: missed runs, overlap and order
 
-**What prevents the overlap?** (the slow run that's still going when the next fires — double-processing plus resource contention; overlap policy — skip, queue, or kill-and-supersede — is a per-job decision, and the distributed-lock-or-lease machinery from coordination practice is how multi-host schedulers enforce it, fencing included).
+Cron decides when to start a job. Three questions are left for you:
 
-**Who runs first?** — the deeper truth that most "batch problems" are *dependency* problems: the export that ran before the load finished, the report computed on yesterday's half-arrived data. Time-based sequencing ("load at 2, transform at 3, export at 4") is coupling by luck — the buffer either wastes hours or, on the slow night, silently inverts the order. The fix is the orchestration layer from workflow practice: dependencies declared as a graph, downstream triggered by upstream *completion* (or better, by data-availability sensors — the "partition exists and passes checks" gate that fuses scheduling with the data-quality tier), with the whole DAG visible, backfillable, and owned. The placement rule stands: the moment a cron job's correctness depends on another cron job's timing, you've outgrown cron.
+**What happens to a run that was missed?** If the host was down at 02:00, basic cron says nothing. Decide for each job. Some must run eventually and need a backfill when the host recovers. Others only matter if they are current and should skip old periods. When nobody decides, "daily" data ends up with gaps.
 
-## Monitoring for absence, and the operational rim
+**What prevents overlap?** A slow run may still be going when the next one starts, and both then process the same data. Choose to skip, queue, or stop the old run. Across several hosts this needs a lock or lease, with protection against an old worker that wakes up and writes late.
 
-Batch monitoring inverts the interactive default: the failure mode isn't error spikes — it's *silence*, and silence looks exactly like health to a metrics dashboard. The disciplines:
+**What has to run first?** Many batch problems are really dependency problems: the export ran before the load finished. A timetable such as "load at 2, transform at 3, export at 4" works until the night the load is slow.
 
-- **Freshness/heartbeat alerting as the primary signal:** "this job's success marker is older than its period plus tolerance" — the dead-man's-switch pattern; every batch job gets one, because it catches the crashed host, the disabled schedule, and the wedged run identically — the absence-detection that error-rate alerting structurally cannot provide.
-- **Duration tracking with trend alarms:** The run that took 20 minutes last year and takes 3 hours now is announcing its scaling cliff — the time-to-wall trajectory from capacity practice, and the early warning before it collides with its window.
-- **Per-run structured results:** Rows processed, rejected, skipped — the canonical-log-line discipline per run, feeding the reconciliation checks: a "successful" run that processes an unexpectedly low volume may indicate missing input or a legitimate change in demand that requires reconciliation, and volume and reconciliation checks can reveal it.
-- **An owner per job:** The estate audit that lists every scheduled job with owner, purpose, and last-review date reliably finds the 2019 cleanup task nobody can explain — the zombie tier, which is both waste and risk, per every inventory discipline; deletion, as ever, is celebrated.
+Use an orchestrator instead. It declares dependencies as a graph and starts each step when the previous one *completes*, or when the data it needs has arrived and passed its checks. Once one cron job's correctness depends on another's timing, you have outgrown cron.
 
-The closing calibration: the batch tier is where the estate's operational maturity is most honestly measured, precisely because nobody is watching — the interactive stack's discipline is enforced by users complaining in real time; the batch stack's discipline exists only if it was engineered in. Period-parameterized, rerun-safe, checkpointed, dependency-ordered, absence-monitored, and owned: six properties, none exotic, and the difference between the nightly jobs being infrastructure and being the estate's slowest-burning incident generator. The 02:00 workforce deserves the same engineering as the 14:00 one — it just can't ask for it.
+## Monitor for silence
+
+For batch, the worst failure is often *silence*, and silence looks like health on an ordinary dashboard. Four practices deal with it:
+
+- **Alert on freshness first.** Fire when a job's last success is older than its period plus a tolerance. The same alert catches a crashed host, a disabled schedule and a stuck run, which an error-rate alert would miss.
+- **Track duration over time.** A run that took 20 minutes last year and takes 3 hours now will eventually outgrow its window.
+- **Record the result of every run:** rows processed, rejected and skipped. A "successful" run with unusually low volume may mean missing input or a quiet day, and someone should check which.
+- **Give every job an owner.** List each scheduled job with its owner, purpose and last review. You will probably find one that nobody can explain. Investigate it, then retire it.
+
+Nobody complains in real time when a batch job fails, so its reliability has to be designed in. Aim for jobs that take their period as a parameter, are safe to rerun, resume from a checkpoint, wait for their dependencies, raise an alert when they go quiet, and have an owner.
 
 ## Separate the logical run from each execution attempt
 

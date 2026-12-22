@@ -1,52 +1,82 @@
 ---
-title: "Implementing SLOs and Error Budgets: From Reliability Theater to Working Contract"
+title: "Implementing SLOs and Error Budgets: From Dashboard to Decision"
 description: "Most SLO initiatives produce dashboards nobody consults and budgets nobody spends. How to pick SLIs that reflect users, set targets you can defend, wire burn-rate alerts that beat threshold paging, and make the error budget an actual decision instrument."
 date: 2027-08-16
 tags: ["Reliability", "Observability", "Platform Engineering", "Engineering Leadership"]
 format: article
 ---
 
-Service Level Objectives are the most adopted-in-name, least adopted-in-practice idea in modern operations. Some organizations have *something* called an SLO — usually a dashboard created during a past reliability push, displaying a number like 99.9% next to a graph nobody has consulted since. Meanwhile the on-call rotation still pages on CPU thresholds, and the release-versus-reliability argument is still settled by whoever escalates loudest.
+Many organizations have something called a service level objective (SLO). Often it is a dashboard from an old reliability project, showing 99.9% next to a graph nobody consults. Meanwhile the on-call rotation still pages on CPU, and arguments about releases versus reliability go to whoever is loudest.
 
-The gap isn't conceptual — the concept fits in a paragraph. It's that SLOs only produce value at the last step, when the error budget changes actual decisions, and most implementations stop three steps earlier. Here's the full path.
+The idea is simple. SLOs pay off only at the last step, when the error budget changes a real decision, and many implementations stop before that. This article covers the whole path.
 
-## The concept, in one paragraph
+## The terms
 
-An **SLI** is a measurement of user-experienced service health, expressed as a ratio of good events to total events (successful requests / all requests; fast-enough requests / all requests). An **SLO** is a target for that ratio over a window (99.9% over 28 days). The **error budget** is the complement — the 0.1%, the quantity of failure you're *allowed* — and it converts reliability from a virtue into a resource: something you can measure the consumption of, spend deliberately on risky changes, and defend when it runs low. Everything operationally interesting about SLOs happens because failure became a budget instead of a sin.
+- **SLI (indicator):** a measurement of service health as users experience it, given as good events divided by all events. For example, successful requests divided by all requests.
+- **SLO (objective):** a target for that ratio over a window, such as 99.9% over 28 days.
+- **Error budget:** the remainder, here 0.1%. It is the amount of failure you have agreed to accept.
 
-## Step one: SLIs that measure users, not servers
+The budget turns reliability into something you can measure, spend on risky changes, and protect when it runs low.
 
-The classic failure is instrumenting what's easy (host CPU, pod restarts, queue depth), and calling it an SLI. Users don't experience your CPU. The discipline: for each critical user journey (not each microservice — journeys), define good-versus-bad from the user's side of the interface. For a request-driven API, the workhorses are **availability** (successful eligible outcomes / eligible attempts, measured at a boundary that captures user-visible failure, with explicit treatment of client errors and timeouts) and **latency** ("requests faster than 400 ms / all requests" — as a good-event ratio, which composes with the budget math, rather than a p95 statistic, which doesn't). For pipelines: **freshness** (data younger than N minutes at consumption / all reads) and **completeness**. For anything with correctness stakes: a **quality** SLI, even a proxy one.
+## Step one: measure users, not servers
 
-Start with a small number of SLIs per journey that cover its distinct user needs. Ten SLIs per service is a metrics catalog, not an objective, and the surest sign a team skipped the "which failures do users actually feel?" conversation, which is the valuable part of the whole exercise.
+The usual mistake is to measure what is easy, such as host CPU, pod restarts or queue depth. Users do not experience your CPU. For each critical user journey, rather than each microservice, define good and bad from the user's side:
 
-## Step two: targets you can defend, windows that fit decisions
+- **Availability:** successful eligible outcomes divided by eligible attempts, measured where users would notice a failure. State how you treat client errors and timeouts.
+- **Latency:** requests faster than, say, 400 ms divided by all requests. A ratio works with the budget arithmetic; a p95 figure does not.
+- **Freshness**, for data pipelines: reads that saw data younger than N minutes divided by all reads. Add **completeness** if missing records matter.
+- **Quality:** where correctness matters, measure it, even with an approximation.
 
-The target-setting failure mode is aspiration: someone declares 99.99% because it sounds professional, without noticing that's four minutes of monthly unavailability — a bar their single-region architecture and 30-minute human response time cannot mathematically clear. Set targets from **measured baseline** (run the SLI for a month first; if reality is 99.5%, compare that baseline with user needs and fund any necessary gap rather than declaring a higher target without a plan) and from **user tolerance** (what does the journey require? Checkout and search have different stakes; internal batch tooling different again). Additional reliability can require substantial and uneven investment; there is no universal tenfold engineering-cost law (redundancy, automation, faster detection), and that cost should be a conscious purchase, not a slide-deck flourish.
+Start with a few indicators per journey. Ten per service is a metrics catalog. The most valuable part of the exercise is the conversation about which failures users really feel.
+
+## Step two: set a target you can defend
+
+Targets are often picked because they sound professional. 99.99% allows about four minutes of unavailability a month, which a single region and a 30-minute human response cannot meet. Set the target from two things:
+
+- **What you measure today.** Run the indicator for a month first. If reality is 99.5%, compare that with what users need, and fund the gap before promising more.
+- **What users need.** Checkout, search and an internal batch tool have different stakes.
+
+More reliability costs money in redundancy, automation and faster detection, and the cost rises unevenly. Decide to buy it knowingly.
 
 A **28-day rolling window** is one possible operating choice; calendar windows can also fit reporting or contractual needs. Define how the window affects decisions. In a simplified model requiring six independent successful calls, each with a 99.9% success probability, their product is about 99.4015%. That calculation is not a general prediction for a service graph: correlated failures, retries, optional dependencies and different populations change the relationship. Measure the user journey directly and use composition models only with stated assumptions.
 
-## Step three: burn-rate alerting — the operational payoff
+## Step three: alert on burn rate
 
-Here's where SLOs stop being reporting and start being operations. Naive threshold alerting ("page if error rate > 1%") is simultaneously too twitchy (a 90-second blip pages a human at 3 AM for something that consumed 0.1% of budget) and too slow (a 0.9% error rate sustained for a week quietly torches the whole budget without ever crossing the line). **Burn-rate alerting** fixes both by alerting on *budget consumption velocity*: a burn rate of 1 means you're consuming exactly your budget; 14.4 means approximately 1.94 days to consume a full 28-day budget under steady-rate assumptions.
+A simple threshold such as "page if the error rate is above 1%" fails in both directions. It wakes someone for a 90-second blip that used 0.1% of the budget. It also stays silent while a 0.9% error rate uses up the whole budget over a few days.
 
-The standard implementation (**multi-window, multi-burn-rate**) pages on fast burns over short windows (14.4× over 1 hour: something is on fire *and it matters*), tickets on slow burns over long windows (1–2× over three days: a leak worth fixing this week, not tonight), and requires both a long and short window to agree before firing, which can reduce transient alerts when the windows are chosen and tested carefully.
+**Burn-rate alerting** watches how fast the budget is being used. At a burn rate of 1 you use exactly your budget over the window. At 14.4 a full 28-day budget lasts about 1.94 days, if the rate stays steady.
 
-A migration to burn-rate alerts should test whether it produces **fewer irrelevant pages and clearer response actions** — because the alert definition now literally encodes "user-visible harm accumulating faster than agreed." That property is also the strongest weapon against alert fatigue, which is the actual reliability killer in most organizations.
+The usual design uses **several windows and burn rates**:
 
-## Step four: the budget as a decision instrument (or: the part everyone skips)
+- **Page** on a fast burn over a short period, such as 14.4 over one hour.
+- **Open a ticket** for a slow burn over a long period, such as 1 to 2 over three days.
+- **Require a long and a short window to agree** before firing. This can reduce alerts for problems that have already passed, if the windows are chosen and tested carefully.
 
-An error budget nobody consults is a graph. The implementations that work wire it into three standing decisions.
+Check that the change gives you **fewer irrelevant pages and clearer actions**. People who are paged for things that do not matter stop trusting the pager, and then miss the page that does.
 
-**Release posture:** budget healthy → ship at will, spend some on chaos experiments and risky migrations; budget burning → releases need more scrutiny; budget exhausted → feature releases pause in favor of reliability work — *by pre-agreed policy signed by product and engineering leadership before the first breach*, because negotiating it during the breach reliably produces the loudest-voice outcome the SLO was meant to replace.
+## Step four: let the budget decide
 
-**Prioritization:** recurring budget drains become the reliability backlog's ranking function — the SLO tells you which debt actually harms users, which is precisely the information "we should fix tech debt" arguments always lacked.
+The budget should feed three standing decisions.
 
-**Review cadence:** a monthly look at budget consumption, near-misses, and whether the SLO still matches user expectations — SLOs are living contracts; a consistently met or breached target should be reviewed against user needs, architecture, measurement quality, and funding.
+**Releases.** With a healthy budget, ship freely and use some of it for risky migrations or failure exercises. When it is burning, look harder at each release. When it is gone, pause feature releases in favor of reliability work. *Product and engineering leaders must agree this policy before the first breach*, because nobody negotiates well in the middle of one.
 
-Start small and concrete: **one critical user journey, two SLIs, a defensible target, burn-rate paging, and a signed budget policy** — run that loop for a quarter until the team trusts it, then expand. The anti-pattern is the org-wide SLO mandate that generates four hundred objectives in a quarter, none load-bearing.
+**Priorities.** Whatever repeatedly drains the budget goes to the top of the reliability backlog. The SLO shows which technical debt hurts users, which arguments about technical debt usually lack.
 
-The cultural shift underneath is the real product: reliability stops being an unbounded moral obligation ("never break") and becomes an engineered, negotiated quantity ("this reliable, at this cost, and here's the meter"). That reframe is what lets teams ship fast *and* sleep — not because the tension between velocity and stability disappeared, but because it finally has a currency, a meter, and a contract governing how it gets spent.
+**Review.** Once a month, look at how the budget was used, the near misses, and whether the target still matches what users expect. A target that is always met, or never met, needs another look.
+
+Start with **one critical journey, two indicators, a target you can defend, burn-rate paging and a signed budget policy**. Run it for a quarter, then expand. A company-wide mandate that creates four hundred objectives at once usually produces dashboards and no decisions.
+
+Reliability then stops being an open-ended promise never to break anything. It becomes an agreed amount at a known cost, with a way to see how much is left.
+
+A one-page budget policy is enough to begin with. Agree on these points in writing:
+
+- **Who decides.** Name the product lead and the engineering lead who can pause releases, and a deputy for each.
+- **What happens at each level.** For example: above 50% remaining, release normally. Between 50% and 10%, every risky change needs a rollback plan and a second reviewer. Below 10%, only fixes, security updates and reliability work go out.
+- **What counts as an exception,** and who may approve one.
+- **How the budget recovers.** In a rolling window it returns as old failures drop out, so say whether releases resume at once or after the cause is fixed.
+- **When the policy itself is reviewed.**
+
+The percentages are examples to argue about. What matters is that both leads agreed on them before they needed them.
 
 ## Write the denominator as carefully as the target
 

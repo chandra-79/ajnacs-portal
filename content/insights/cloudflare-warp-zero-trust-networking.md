@@ -6,8 +6,6 @@ tags: ["Systems", "Security", "DevSecOps"]
 format: article
 ---
 
-
-
 Cloudflare's managed device client uses encrypted tunneling and can provide VPN-like connectivity. Calling it “not a VPN” obscures the useful questions: which traffic enters the tunnel, where it exits, which identity and device signals apply, and how private applications are reached. A tunnel to a cloud security service differs operationally from a tunnel to a company gateway, but both can carry protected network traffic.
 
 As checked against Cloudflare's documentation in November 2026, the managed product is called the Cloudflare One Client, formerly WARP. Consumer WARP and an organization-enrolled client have different configuration and policy contexts. Product names and supported modes can change, so the deployment record should identify the client version, operating system, organization enrollment and effective profile. A connected icon alone does not establish policy coverage.

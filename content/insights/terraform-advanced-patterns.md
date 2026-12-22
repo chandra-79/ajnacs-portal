@@ -6,13 +6,13 @@ tags: ["DevSecOps", "Cloud Architecture", "Architecture"]
 format: article
 ---
 
-A single-file `main.tf` with a few resources is simple to manage. A multi-team Terraform codebase covering multiple cloud accounts, dozens of modules, and several hundred resources is a different kind of problem. The same tool; significantly different operational challenges.
-
-The patterns in this article address estates where state becomes complex, modules accumulate technical debt, and pipeline execution time starts to matter.
+A single `main.tf` with a few resources is easy to manage. A codebase shared by several teams, with many cloud accounts, dozens of modules and hundreds of resources, is much harder, even though the tool is the same. This article covers the patterns that help once state gets complicated, modules collect debt, and pipeline time starts to matter.
 
 ## State management
 
-State is where Terraform's scaling challenges concentrate. State stores your infrastructure inventory, maps resource configuration to actual cloud resources, and is used to compute diffs on every `plan` and `apply`. At small scale, a single state file in a shared S3 bucket works fine. At large scale, a single state file becomes a bottleneck and a blast radius.
+State is where Terraform's scaling challenges concentrate. State stores your infrastructure inventory, maps resource configuration to actual cloud resources, and is used to compute diffs on every `plan` and `apply`. At small scale, a single state file in a shared S3 bucket works fine. At large scale, a single state file makes everyone wait for the same lock, and one mistake can affect everything in it.
+
+**State locking**: two applies must never write the same state at once. The S3 backend can now lock with a file in the bucket itself, through `use_lockfile = true`. Locking through a DynamoDB table is deprecated, so plan to move older configurations.
 
 **State segmentation**: separate state by environment (dev, staging, production) and by domain (network, compute, database). The principle: resources that change together should share state; resources that change independently should not. A network layer that changes quarterly should not share state with application resources that deploy daily.
 
@@ -71,7 +71,7 @@ This surfaces misconfigurations during `terraform plan` rather than after a fail
 
 ## Pipeline considerations
 
-**`terraform plan` before `terraform apply`**: enforced in CI, plan output reviewed before apply is permitted. This is basic but surprisingly often skipped in favor of `apply` directly, which removes the human review step.
+**`terraform plan` before `terraform apply`**: enforced in CI, plan output reviewed before apply is permitted. Running `apply` directly removes that review.
 
 **Plan storage**: store plan files (`terraform plan -out=tfplan`) and use them for apply (`terraform apply tfplan`). This ensures the reviewed plan is the plan that executes, not a freshly computed plan that may differ due to changes between review and apply.
 
@@ -79,15 +79,17 @@ This surfaces misconfigurations during `terraform plan` rather than after a fail
 
 **Drift detection**: scheduled `terraform plan` runs outside of deployment pipelines to detect configuration drift — changes made outside of Terraform (through the console, via CLI, by other tools) that put actual state out of sync with desired state. Regular drift detection catches these discrepancies before they cause surprises.
 
-## The testing problem
+## Testing
 
-Terraform testing is less mature than application testing, but improving. The options:
+Infrastructure tests are slower and need more setup than application tests. The options, from fastest to slowest:
 
 **`terraform validate`**: syntax and internal consistency. Catches obvious errors, very fast.
 
 **`terraform plan` with mock inputs**: running a plan against a test configuration catches more structural errors without requiring cloud resources. Limited by the fact that plan validation depends on provider state.
 
-**Terratest (Go) or pytest-terraform (Python)**: integration tests that provision real infrastructure, validate outputs, and destroy. Slow and cost-incurring, but an important way to verify provider and runtime behavior that static checks cannot establish. Worth investing in for modules that are widely used across the organization.
+**`terraform test`**: the built-in framework. Tests are written in HCL and can run against a plan, against mocked providers, or against real infrastructure that is destroyed afterward. Start here for module tests.
+
+**Terratest (Go)**: integration tests that provision real infrastructure, validate outputs, and destroy. Slow and cost-incurring, but an important way to verify provider and runtime behavior that static checks cannot establish. Worth investing in for modules that are widely used across the organization.
 
 **Module contract testing**: testing that a module produces the expected outputs given specific inputs. Lightweight compared to full integration tests, faster than provisioning real resources.
 

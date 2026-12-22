@@ -8,13 +8,16 @@ seriesOrder: 2
 format: article
 ---
 
-The most common secrets management approach in production is environment variables set at deployment time, pulled from a CI/CD platform's secret store. This works. It's also fragile in specific ways that become clear at exactly the wrong moments.
+Many teams keep secrets in environment variables that are set at deployment from the CI/CD platform's secret store. This works, but it is fragile in ways that tend to show up during an incident:
 
-The variables are in process memory and readable by anything running in the same process. They can appear in debug logs if application or framework diagnostics expose environment state. They're often hard to rotate without a redeployment. In Kubernetes, literal environment values appear in the workload specification. A Secret reference exposes the Secret name and key rather than the secret value in that specification; permission to read the Secret, execute within the container or inspect the process is a separate concern.
+- Anything running in the same process can read them.
+- They can appear in debug logs if the application or framework prints its environment.
+- They are often hard to rotate without a redeployment.
+- In Kubernetes, a literal value is visible in the workload specification. A Secret reference shows only the name and key, but anyone who can read the Secret, run commands in the container or inspect the process may still get the value.
 
-Dedicated secrets management improves access, audit and rotation controls, while applications must still protect retrieved values and handle refresh safely. The path from "we use environment variables" to a proper secrets management posture is well-understood, and the tooling is mature.
+A dedicated secrets manager improves access control, audit and rotation. Applications must still protect the values they retrieve and refresh them safely.
 
-## The options and what they're actually for
+## The main options
 
 **AWS Secrets Manager**: stores versioned encrypted secret values, which may be strings or binary data; some integration conventions use JSON. Supported rotation paths update both the stored credential and its target service. Applications can retrieve values through an SDK or an integration, but must refresh their consumed value safely; automatic rotation alone does not guarantee deployment-free recovery.
 
@@ -42,7 +45,7 @@ The patterns that don't work:
 
 ## Rotation without downtime
 
-Credential rotation is where most secrets management implementations break down. The correct design:
+Rotation is where many implementations break down. A design that works:
 
 - Application retrieves secrets from the secrets manager at startup, not at build time
 - Application supports refreshing the credential without restart (or has a fast restart path)
@@ -63,7 +66,7 @@ For a cloud-native deployment:
 5. Audit logging enabled on the secrets manager (who accessed what, when)
 6. CI/CD secrets for pipeline steps stored in the CI platform's native secret store, not in the repository
 
-CI-platform encrypted secret storage is different from committing plaintext secrets to repository history. It remains a separate trust boundary with scoped access and lifecycle responsibilities. They work, but they're a different trust boundary than your production secrets manager. Treat them as a separate category with their own review cycle.
+The encrypted secret store in a CI platform is a reasonable place for pipeline credentials, and very different from committing plaintext to the repository. It is also a separate trust boundary from your production secrets manager, so give it its own scoped access and review cycle.
 
 ## Model the whole credential lifecycle
 
@@ -119,4 +122,4 @@ The final result should be a tested lifecycle for each credential class, with ex
 
 - [AWS secret rotation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html)
 - [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/)
-- [OWASP session lifecycle](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [OWASP secrets management cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)

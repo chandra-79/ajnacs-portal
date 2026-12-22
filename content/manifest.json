@@ -396,8 +396,8 @@
   {
     "slug": "cloud-repatriation-decision",
     "section": "insights",
-    "title": "Cloud Repatriation Without the Ideology: When Leaving (Partly) Makes Sense",
-    "description": "The repatriation headlines are real and the counter-examples are too — the decision was never cloud-vs-not but workload-by-workload economics. The cost shapes that favor owned infrastructure, the capabilities you must rebuild, the hybrid steady state, and the exit-readiness that pays either way.",
+    "title": "Cloud Repatriation: When Leaving, or Partly Leaving, Makes Sense",
+    "description": "Decide workload by workload. The cost patterns that favor owned infrastructure, the capabilities you would have to rebuild, why most organizations end up hybrid, and how portability helps even if nothing moves.",
     "derived": false,
     "date": "2027-07-21",
     "status": "scheduled",
@@ -1882,7 +1882,7 @@
     "slug": "observability-cost-control",
     "section": "insights",
     "title": "The Observability Bill: Controlling the Cost of Knowing What Your Systems Do",
-    "description": "Telemetry spend became a top-line infrastructure cost, sometimes rivaling compute — driven by cardinality, retention, and volume decisions nobody owns. The cost model of metrics-logs-traces, the cardinality trap, the pipeline-processing tier, and value-based retention.",
+    "description": "Telemetry can cost as much as the systems it watches. How metrics, logs and traces are priced, why cardinality causes surprise bills, what a telemetry pipeline can cut, and how to decide what to keep.",
     "derived": false,
     "date": "2027-07-28",
     "status": "scheduled",
@@ -2468,7 +2468,7 @@
   {
     "slug": "slo-error-budget-implementation",
     "section": "insights",
-    "title": "Implementing SLOs and Error Budgets: From Reliability Theater to Working Contract",
+    "title": "Implementing SLOs and Error Budgets: From Dashboard to Decision",
     "description": "Most SLO initiatives produce dashboards nobody consults and budgets nobody spends. How to pick SLIs that reflect users, set targets you can defend, wire burn-rate alerts that beat threshold paging, and make the error budget an actual decision instrument.",
     "derived": false,
     "date": "2027-08-16",

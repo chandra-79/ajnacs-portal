@@ -8,7 +8,7 @@ seriesOrder: 16
 format: article
 ---
 
-Performance analysis is not about running a tool and reading a number. It is about building a mental model of what the system is doing, then confirming or refuting that model with data. Linux exposes extensive host, process, and control-group instrumentation. The tools in this lesson expose complementary evidence (from CPU scheduling to kernel memory reclaim) with sampling and scope limits that the investigation must record.
+Good performance analysis starts with an idea of what the system is doing and then tests that idea with data. Linux offers plenty of data about hosts, processes and control groups. This lesson covers the main tools, from CPU scheduling to memory reclaim, and what each one can and cannot tell you.
 
 ## The USE method
 
@@ -20,7 +20,7 @@ Before opening any tool, know what you are measuring. Brendan Gregg's USE Method
 
 Interpret utilization together with runnable work, effective CPU entitlement, per-core balance, and service symptoms. A host-wide average can hide a busy core or a throttled container.
 
-## top — the starting point
+## top: the starting point
 
 ```bash
 top
@@ -57,7 +57,7 @@ MiB Swap:   2048.0 total,   1024.0 free,   1024.0 used.   6891.0 avail Mem
 
 **Memory**: Linux uses otherwise available memory for caches, so a small `free` value alone does not establish pressure. `avail Mem` estimates memory available for new applications without swapping; it is not an allocation guarantee. Correlate low availability with reclaim, active swapping, pressure signals and service latency. Previously used swap can remain allocated after pressure has subsided.
 
-## vmstat — the faster overview
+## vmstat: a faster overview
 
 ```bash
 vmstat 2 10
@@ -83,7 +83,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 
 Sustained runnable work above available CPU capacity suggests contention. Blocked tasks and swap activity require correlation with device behavior, pressure, and application latency; neither alone proves saturation or degradation.
 
-## htop — interactive and visual
+## htop: interactive and visual
 
 ```bash
 # Install if not present
@@ -100,16 +100,19 @@ htop
 
 htop adds: per-CPU bars, per-process memory details, tree view showing parent/child relationships, and cleaner display of CPU steal and IO wait. On a multi-core server, immediately press `1` in top or switch to htop to see whether load is concentrated on one core (usually means single-threaded code or IRQ affinity problems).
 
-## sar — historical performance data
+## sar: historical performance data
 
 `sar` (System Activity Reporter, part of the `sysstat` package) can sample and store system statistics on a distribution-configured schedule. It is how you investigate "what happened at 3am?"
 
 ```bash
 apt install sysstat   # Debian/Ubuntu
+sudo systemctl enable --now sysstat   # start collecting history
+# Some Debian/Ubuntu releases also need ENABLED="true" in /etc/default/sysstat
 
-# CPU utilization for today
-sar -u 1 10         # current, 1-second intervals, 10 samples
-sar -u -f /var/log/sysstat/sa$(date +%d)   # today's historical data
+# CPU utilization
+sar -u 1 10         # live: 1-second intervals, 10 samples
+sar -u -f /var/log/sysstat/sa$(date +%d)   # today's history (Debian/Ubuntu)
+sar -u -f /var/log/sa/sa$(date +%d)        # today's history (RHEL/Fedora)
 
 # Memory
 sar -r 1 10
@@ -127,7 +130,7 @@ sar -w 1 10
 sar -A -f /var/log/sysstat/sa$(date -d yesterday +%d)
 ```
 
-## perf — CPU profiling down to the instruction
+## perf: CPU profiling down to the instruction
 
 `perf` is a Linux kernel profiler. It records CPU counter data (cache misses, branch mispredictions, cycles) and can produce flame graphs.
 
@@ -172,8 +175,9 @@ top -H -p <PID>    # H = show threads
 # High %sy can involve syscalls or other kernel work; use a bounded profile to distinguish them
 # High %si includes softirq work; correlate network counters before attributing it to networking
 
-# Step 5: what CPU is it on? (NUMA, IRQ affinity issues)
-cat /proc/<PID>/status | grep Cpus_allowed
+# Step 5: which CPU is it on, and which may it use? (NUMA, IRQ affinity issues)
+ps -o pid,psr,comm -p <PID>                # psr = CPU it last ran on
+grep Cpus_allowed_list /proc/<PID>/status  # CPUs it is allowed to use
 ```
 
 ## Diagnosing memory pressure
@@ -204,7 +208,7 @@ slabtop -s c   # sort by cache size
 
 # Check swap activity
 vmstat -s | grep -i swap
-cat /proc/vmstat | grep pgpg   # pgpgin/pgpgout describe paging I/O; use pswpin/pswpout for swap-page counters
+grep pswp /proc/vmstat   # pswpin/pswpout count pages swapped in and out since boot
 ```
 
 ## Diagnosing OOM situations before they kill your process

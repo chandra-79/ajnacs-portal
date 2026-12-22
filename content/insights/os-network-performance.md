@@ -8,9 +8,9 @@ seriesOrder: 18
 format: article
 ---
 
-Network performance investigations can begin with symptoms such as throughput limits, connection growth, packet loss, retransmissions and latency. These categories overlap and do not identify a unique cause or remedy without measurements along the application path. Trying to diagnose them without understanding TCP state machines and the Linux networking stack leads to guesswork.
+Network problems show up as low throughput, growing connection counts, packet loss, retransmissions or latency. The symptoms overlap, and none of them points to a single cause. This lesson covers the Linux tools that help you measure along the application's path instead of guessing, and the TCP states you need to read their output.
 
-## ss — the socket statistics tool
+## ss: socket statistics
 
 `ss` replaced `netstat`. It provides detailed socket state and filtering through kernel interfaces.
 
@@ -18,6 +18,7 @@ Network performance investigations can begin with symptoms such as throughput li
 # All listening sockets
 ss -lntp
 # -l: listening, -n: numeric (no DNS), -t: TCP, -p: show process
+# Use sudo to see processes that belong to other users
 
 # All established connections
 ss -tnp state established
@@ -30,8 +31,8 @@ ss -tnp dst 10.0.1.50
 ss -tnp src 10.0.1.50
 
 # Connections on a specific port
-ss -tnp sport = 443
-ss -tnp dport = 5432
+ss -tnp 'sport = :443'
+ss -tnp 'dport = :5432'
 
 # Full output with timers (retransmission timers, keep-alive timers)
 ss -tnp -o
@@ -49,7 +50,7 @@ ss -tan | awk 'NR>1{counts[$1]++} END{for(s in counts) print counts[s], s}' | so
 
 High `TIME_WAIT` counts can be normal after short-lived connections. Investigate actual failures and connection reuse before changing kernel settings. `tcp_fin_timeout` controls orphaned FIN_WAIT_2 behavior, not TIME_WAIT duration; `tcp_tw_reuse` is not a universally safe tuning prescription.
 
-## tcpdump — packet capture
+## tcpdump: packet capture
 
 ```bash
 # Capture all traffic on an interface
@@ -71,6 +72,7 @@ sudo tcpdump -i eth0 port not 22   # exclude SSH noise
 # TCP traffic on common HTTP and HTTPS ports (TLS payload stays encrypted)
 sudo tcpdump -i eth0 -A 'tcp port 80 or tcp port 443'
 
+# The tcp[13] filters below match IPv4 only
 # Capture TCP RST packets; resets require context and are not all application failures
 sudo tcpdump -i eth0 'tcp[13] & 4 != 0'
 
@@ -96,7 +98,7 @@ Flags: `[S]` = SYN, `[S.]` = SYN-ACK, `[.]` = ACK, `[F]` = FIN, `[R]` = RST, `[P
 
 The three-way handshake above is normal. A reset following a SYN can indicate refusal, but a firewall or another intermediary can also generate it; inspect addresses and captures from the relevant endpoints before assigning the cause.
 
-## iperf3 — bandwidth testing
+## iperf3: bandwidth testing
 
 `iperf3` measures the actual TCP/UDP bandwidth between two endpoints. Use it to verify network capacity between servers, diagnose slow inter-region transfers, or baseline a new network path before deploying a workload.
 
@@ -133,7 +135,7 @@ iperf3 -c server-ip -J > /tmp/iperf-results.json
 
 `Retr` = TCP retransmissions. Retransmissions warrant investigation; they do not by themselves identify loss location or exclude spurious recovery. A result near 946 Mbits/sec can be plausible on a 1Gbps path, depending on framing and test conditions. If you are seeing 200 Mbits/sec on a path rated for 1Gbps, the bottleneck is elsewhere: TCP window size, CPU on one end, or intermediate network congestion.
 
-## nethogs — per-process bandwidth
+## nethogs: bandwidth per process
 
 ```bash
 apt install nethogs
@@ -158,8 +160,9 @@ nethogs answers "which process is using the most bandwidth right now." Use it al
 ## Diagnosing retransmissions and packet loss
 
 ```bash
-# Kernel TCP statistics — comprehensive counters
-netstat -s | grep -E "retransmit|reorder|out-of-order|failed|reset"
+# Kernel TCP counters since boot (nstat ships with iproute2, like ss)
+nstat -az | grep -Ei "retrans|reorder|ofo|timeouts"
+netstat -s | grep -E "retransmit|reorder|reset"   # older net-tools equivalent
 ss -s
 
 # Detailed TCP counters via /proc
@@ -170,8 +173,8 @@ cat /proc/net/snmp | grep Tcp
 # TCP loss counters are kernel-specific; inspect the installed kernel’s documented semantics
 # TCPTimeouts — TCP retransmission timeout events, not unique failed connections
 
-# Watch cumulative retransmission counters; compute deltas over measured intervals separately
-watch -n 5 'netstat -s | grep -i retransmit'
+# Show what changed: plain nstat reports the difference since its last run
+nstat >/dev/null; sleep 10; nstat | grep -i retrans
 
 # Per-connection retransmit info
 ss -tinp | grep retrans
