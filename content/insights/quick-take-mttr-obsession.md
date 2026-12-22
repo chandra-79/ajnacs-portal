@@ -57,7 +57,7 @@ Finally, track the action that removes the delay and repeat the same bounded sce
 | Authorization | 18 |
 | Action and validation | 8 |
 
-**Figure method.** Synthetic timeline from 10:00 to 10:40: 6+8+18+8=40 minutes. Boundaries must be recorded consistently; one exercise cannot predict all incident recovery times.
+**Figure method.** Synthetic timeline from 10:00 to 10:40: 6 + 8 + 18 + 8 = 40 minutes. Boundaries must be recorded consistently; one exercise cannot predict all incident recovery times.
 
 ## Further reading
 

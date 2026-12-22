@@ -63,7 +63,7 @@ Review the agreement after the exercise: are handoffs clear, are shared services
 | Application duties | 3 |
 | Platform duties | 3 |
 
-**Figure method.** Synthetic eight-responsibility inventory: 2+3+3=8. Counts describe ownership allocation, not staffing or maturity. Separate toil example: 10×18 minutes=3 hours/month; 12/(3−1)=6-month simple effort payback.
+**Figure method.** Synthetic eight-responsibility inventory: 2 + 3 + 3 = 8. Counts describe ownership allocation, not staffing or maturity. Separate toil example: 10 × 18 minutes = 3 hours/month; 12/(3 − 1) = 6-month simple effort payback.
 
 ## Further reading
 

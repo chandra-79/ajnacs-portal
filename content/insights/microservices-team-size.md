@@ -1,10 +1,9 @@
 ---
 title: "Microservices scale with teams. Monoliths scale with databases. Know which problem you have."
-description: "The microservices debate has produced more opinion than clarity, largely because the participants are arguing from different team sizes and different ownership models without…"
+description: "Microservices solve a coordination problem between teams. Look at ownership and release conflicts before splitting a system that one team can still run."
 date: 2028-12-27
 tags: ["Architecture", "Engineering Leadership"]
 format: article
-derived: true
 ---
 
 The microservices debate has produced more opinion than clarity, largely because the participants are arguing from different team sizes and different ownership models without acknowledging the difference.

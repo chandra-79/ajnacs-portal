@@ -54,7 +54,7 @@ Inject a slow dependency and an exhausted connection pool in an isolated environ
 | Representative p95 | 260 |
 | Revised query p95 | 150 |
 
-**Figure method.** Synthetic p95 values at a fixed 100 requests/s. Relative reduction = (260−150)/260 = 42.3%. Dataset ratio = 10,000,000/100,000 = 100; no linear latency relationship is assumed.
+**Figure method.** Synthetic p95 values at a fixed 100 requests/s. Relative reduction = (260 − 150)/260 = 42.3%. Dataset ratio = 10,000,000/100,000 = 100; no linear latency relationship is assumed.
 
 ## Further reading
 

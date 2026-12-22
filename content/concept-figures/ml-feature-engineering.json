@@ -17,7 +17,7 @@
       "value": 200
     }
   ],
-  "method": "Synthetic purchases:40USD at09:00 available09:01;60USD at11:00 available12:30;100USD at13:00. Noon decision may use only40. Event-time-only includes late60; end-of-day includes future100. Illustrates leakage, not model accuracy.",
+  "method": "Synthetic purchases: 40USD at 09:00 available 09:01; 60USD at 11:00 available 12:30; 100USD at 13:00. Noon decision may use only 40. Event-time-only includes late 60; end-of-day includes future 100. Illustrates leakage, not model accuracy.",
   "alt": "Feature values with different temporal joins. Available at noon: 40 USD, Event-time-only join: 100 USD, End-of-day aggregation: 200 USD. Illustrative data.",
   "dataOrigin": "synthetic",
   "steps": [],

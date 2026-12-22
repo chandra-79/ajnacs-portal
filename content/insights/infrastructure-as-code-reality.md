@@ -31,7 +31,7 @@ Build a worksheet containing resource ID, controlling system, business owner, dr
 | External controller | 20 |
 | Unassigned | 10 |
 
-**Figure method.** Synthetic inventory totals 120. Terraform coverage 90/120=75%; assigned ownership 110/120=91.7%. Inventory and policy completeness must be assessed separately.
+**Figure method.** Synthetic inventory totals 120. Terraform coverage 90/120 = 75%; assigned ownership 110/120 = 91.7%. Inventory and policy completeness must be assessed separately.
 
 ## Further reading
 

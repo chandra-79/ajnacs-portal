@@ -103,7 +103,7 @@ Measure decision latency, evaluation failures, unexpected denials and unresolved
 | Deliberate violations | 12 |
 | Incomplete inputs | 12 |
 
-**Figure method.** Synthetic suite totals 36 fixtures. Candidate handles 32/36=88.9%; four failed incomplete-input cases block release. Fixture coverage is not production threat coverage.
+**Figure method.** Synthetic suite totals 36 fixtures. Candidate handles 32/36 = 88.9%; four failed incomplete-input cases block release. Fixture coverage is not production threat coverage.
 
 ## Further reading
 

@@ -27,7 +27,7 @@ Then estimate the work a proposed portability layer actually removes. A common S
 | Metadata missing | 30 |
 | Unsupported fields | 10 |
 
-**Figure method.** Synthetic 1,000-record fixture: 960+30+10=1,000; full fidelity=96%; forty need remediation. Categories describe this export contract, not complete application portability.
+**Figure method.** Synthetic 1,000-record fixture: 960 + 30 + 10 = 1,000; full fidelity = 96%; forty need remediation. Categories describe this export contract, not complete application portability.
 
 ## Primary references
 

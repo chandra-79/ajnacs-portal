@@ -29,7 +29,7 @@ For a practical exercise, ask a responder who did not write the runbook to resto
 | Incident D | 25 |
 | Incident E | 130 |
 
-**Figure method.** Synthetic durations sum to 200 minutes; mean=200/5=40; median=20. Timing starts at customer impact and ends at verified recovery. Small illustrative sample, not a customer benchmark.
+**Figure method.** Synthetic durations sum to 200 minutes; mean = 200/5 = 40; median = 20. Timing starts at customer impact and ends at verified recovery. Small illustrative sample, not a customer benchmark.
 
 ## Primary references
 

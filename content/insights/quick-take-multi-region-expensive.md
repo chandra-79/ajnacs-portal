@@ -61,7 +61,7 @@ The decision worksheet should include the failure scenario, customer impact, cap
 | Redirect | 2 |
 | Validation | 6 |
 
-**Figure method.** Synthetic sequential recovery path: 3+4+2+6=15 minutes. Parallel tasks require critical-path analysis instead of this sum; customer-visible recovery must be verified.
+**Figure method.** Synthetic sequential recovery path: 3 + 4 + 2 + 6 = 15 minutes. Parallel tasks require critical-path analysis instead of this sum; customer-visible recovery must be verified.
 
 ## Further reading
 

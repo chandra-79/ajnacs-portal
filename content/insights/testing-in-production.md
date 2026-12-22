@@ -1,10 +1,9 @@
 ---
 title: "Testing in production is not reckless. Not testing in production is."
-description: "Every deployment is a production test."
+description: "Every deployment tests production. Decide whether yours has success criteria, limited exposure and a rollback trigger, or just waits for an error spike."
 date: 2029-01-31
 tags: ["DevSecOps", "Cloud Architecture"]
 format: note
-derived: true
 ---
 
 Every deployment is a production test. The question is whether it is a structured test with defined success criteria and rollback triggers, or an unstructured release where the first indicator of a problem is a spike in the error rate.
@@ -31,7 +30,7 @@ Record cleanup evidence.
 | Completed | 11 |
 | Timed out | 1 |
 
-**Figure method.** Synthetic hourly schedule: 60/5=12 probes; 11/12=91.7% observed success. Sparse probes do not estimate all-user availability without an appropriate sampling model.
+**Figure method.** Synthetic hourly schedule: 60/5 = 12 probes; 11/12 = 91.7% observed success. Sparse probes do not estimate all-user availability without an appropriate sampling model.
 
 ## Further reading
 

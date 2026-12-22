@@ -107,7 +107,7 @@ Keep the pilot’s support evidence with the roadmap decision.
 | One hour | 6 |
 | Three hours | 2 |
 
-**Figure method.** Synthetic twenty-team cohort: support=6×1+2×3=12 hours versus prior 20×3=60; difference=48 hours. Self-service=12/20=60%. Build/maintenance cost and qualification checks remain separate.
+**Figure method.** Synthetic twenty-team cohort: support = 6 × 1 + 2 × 3 = 12 hours versus prior 20 × 3 = 60; difference = 48 hours. Self-service = 12/20 = 60%. Build/maintenance cost and qualification checks remain separate.
 
 ## Further reading
 

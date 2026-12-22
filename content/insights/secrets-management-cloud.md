@@ -113,7 +113,7 @@ The final result should be a tested lifecycle for each credential class, with ex
 | By five minutes | 4 |
 | Still stale | 1 |
 
-**Figure method.** Synthetic twenty-instance rotation: 15+4+1=20; refreshed by five minutes=19/20=95%. Groups are mutually exclusive. Overlap duration and revocation urgency are service-specific.
+**Figure method.** Synthetic twenty-instance rotation: 15 + 4 + 1 = 20; refreshed by five minutes = 19/20 = 95%. Groups are mutually exclusive. Overlap duration and revocation urgency are service-specific.
 
 ## Further reading
 

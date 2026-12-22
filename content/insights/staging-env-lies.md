@@ -29,7 +29,7 @@ Try a worksheet with one row per behavior: expired token, wrong audience, revoke
 | Disposable tenant | 8 |
 | Controlled production | 2 |
 
-**Figure method.** Synthetic inventory of 40 checks: 30/40=75%, 8/40=20%, 2/40=5%. Counts describe test placement, not defect detection probability.
+**Figure method.** Synthetic inventory of 40 checks: 30/40 = 75%, 8/40 = 20%, 2/40 = 5%. Counts describe test placement, not defect detection probability.
 
 ## Further reading
 

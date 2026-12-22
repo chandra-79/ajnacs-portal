@@ -55,7 +55,7 @@ Measure time to classify and time to reconcile separately. If engineers bypass t
 | Unknown objects | 4 |
 | Normalized values | 3 |
 
-**Figure method.** Synthetic 18-item review: 6+5+4+3=18. Actionable items under this policy are 5+4=9; categories are illustrative and not universal risk rankings.
+**Figure method.** Synthetic 18-item review: 6 + 5 + 4 + 3 = 18. Actionable items under this policy are 5 + 4 = 9; categories are illustrative and not universal risk rankings.
 
 ## Further reading
 

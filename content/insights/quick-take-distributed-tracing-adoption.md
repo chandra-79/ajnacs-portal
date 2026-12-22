@@ -52,7 +52,7 @@ For a lab, run a fixed harmless workload with a planted slow dependency. Ask a c
 | Payment connected | 120 |
 | Receipt linked | 80 |
 
-**Figure method.** Synthetic cohort of 200 requests: 160/200=80%, 120/200=60%, 80/200=40%. Nested coverage counts, not additive; asynchronous work can use span links.
+**Figure method.** Synthetic cohort of 200 requests: 160/200 = 80%, 120/200 = 60%, 80/200 = 40%. Nested coverage counts, not additive; asynchronous work can use span links.
 
 ## Further reading
 

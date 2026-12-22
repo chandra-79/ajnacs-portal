@@ -1,10 +1,9 @@
 ---
 title: "AI governance starts with a decision someone owns"
-description: "AI governance starts with a decision someone owns"
+description: "AI governance is useful when it changes a concrete decision: which data is permitted, who reviews, what the system may do and how to shut it down."
 date: 2029-05-09
 tags: ["Enterprise AI", "Governance", "Engineering Leadership"]
 format: note
-derived: true
 ---
 
 AI governance becomes useful when it changes a concrete decision. A policy that says to use AI responsibly is difficult to execute. A service record that names the permitted data, the review owner, the action boundary, and the shutdown procedure gives engineers something they can implement and operators something they can verify.

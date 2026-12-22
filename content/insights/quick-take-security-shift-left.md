@@ -53,7 +53,7 @@ Retain runtime checks and specialist attention for high-impact changes. Early st
 | Actionable | 18 |
 | Needs analysis | 7 |
 
-**Figure method.** Synthetic 60-finding batch: 20+15+18+7=60; unresolved queue=18+7=25. Applicability decisions require evidence and may change with configuration.
+**Figure method.** Synthetic 60-finding batch: 20 + 15 + 18 + 7 = 60; unresolved queue = 18 + 7 = 25. Applicability decisions require evidence and may change with configuration.
 
 ## Further reading
 

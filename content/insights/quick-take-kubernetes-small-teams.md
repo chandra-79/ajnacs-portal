@@ -47,7 +47,7 @@ A fictional four-person team has 640 engineering hours in a four-week planning w
 | Recovery rehearsal | 16 |
 | Simpler option estimate | 40 |
 
-**Calculation and limits.** Synthetic four-week capacity of 640 hours. The first three categories are disjoint and total96 hours, or15%. The forty-hour alternative is a separate estimate, not another component of the Kubernetes total.
+**Calculation and limits.** Synthetic four-week capacity of 640 hours. The first three categories are disjoint and total 96 hours, or 15%. The forty-hour alternative is a separate estimate, not another component of the Kubernetes total.
 
 ## Build the evidence worksheet
 

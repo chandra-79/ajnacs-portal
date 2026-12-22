@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -71,7 +72,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/" aria-current="location">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -162,11 +163,17 @@ d.setAttribute('data-theme',t);
           <optgroup label="Tags"><option value="Programming">Programming (10)</option><option value="Java">Java (6)</option><option value="Cloud Architecture">Cloud Architecture (5)</option><option value="Performance">Performance (5)</option><option value="Fundamentals">Fundamentals (4)</option><option value="JVM">JVM (4)</option><option value="Architecture">Architecture (3)</option><option value="Python">Python (3)</option><option value="DevSecOps">DevSecOps (2)</option><option value="Engineering Practice">Engineering Practice (2)</option><option value="Async">Async (1)</option><option value="CI/CD">CI/CD (1)</option><option value="Concurrency">Concurrency (1)</option><option value="Data Engineering">Data Engineering (1)</option><option value="Developer Experience">Developer Experience (1)</option><option value="Engineering Leadership">Engineering Leadership (1)</option><option value="FinOps">FinOps (1)</option><option value="GraalVM">GraalVM (1)</option><option value="Modernization">Modernization (1)</option><option value="Platform Engineering">Platform Engineering (1)</option><option value="Supply Chain Security">Supply Chain Security (1)</option><option value="Technical Debt">Technical Debt (1)</option></optgroup>
         </select>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="postClear" hidden>Clear filters</button>
+      <div class="archive-tools">
+        <select id="postSort" class="topic-select" aria-label="Sort the list" aria-controls="postList" hidden>
+          <option value="">Newest first</option><option value="oldest">Oldest first</option><option value="short">Quickest reads</option><option value="long">Longest reads</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="postRandom" hidden>Surprise me</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="postClear" hidden>Clear filters</button>
+      </div>
     </div>
     <p class="small muted field-index-count" id="postCount" role="status" aria-live="polite">15 articles</p>
     <ul class="field-index-list" id="postList">
-      <li class="field-index-row" data-card data-topics="|Engineering Leadership|Architecture|Programming|" data-search="technical debt triage: a framework for prioritising what to actually fix all technical debt is not equal. the debt that&#39;s slowing down delivery is different from the debt that&#39;s creating risk, which is different from the debt that&#39;s just aesthetically unpleasant. here&#39;s how to categorise and prioritize it so that &#39;paying down tech debt&#39; becomes a concrete engineering investment with visible returns. engineering leadership architecture programming">
+      <li class="field-index-row" data-card data-topics="|Engineering Leadership|Architecture|Programming|" data-search="technical debt triage: a framework for prioritising what to actually fix all technical debt is not equal. the debt that&#39;s slowing down delivery is different from the debt that&#39;s creating risk, which is different from the debt that&#39;s just aesthetically unpleasant. here&#39;s how to categorise and prioritize it so that &#39;paying down tech debt&#39; becomes a concrete engineering investment with visible returns. engineering leadership architecture programming" data-date="2026-12-04" data-minutes="8">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="tech-debt-triage" src="/assets/covers/tech-debt-triage.svg?v=fcd66f345251" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -180,7 +187,7 @@ d.setAttribute('data-theme',t);
       <span>8 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|JVM|Programming|" data-search="children of the jvm: how new languages burst out of java groovy, scala, clojure and kotlin all grew inside the java virtual machine, broke out in their own shapes, and then taught java how to change. here is the family story, and where each language stands in late 2026. java jvm programming">
+    <li class="field-index-row" data-card data-topics="|Java|JVM|Programming|" data-search="children of the jvm: how new languages burst out of java groovy, scala, clojure and kotlin all grew inside the java virtual machine, broke out in their own shapes, and then taught java how to change. here is the family story, and where each language stands in late 2026. java jvm programming" data-date="2026-12-03" data-minutes="12">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="children-of-the-jvm" src="/assets/covers/children-of-the-jvm.svg?v=7c5d3749ff32" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -194,7 +201,7 @@ d.setAttribute('data-theme',t);
       <span>12 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Python|Platform Engineering|Engineering Practice|Supply Chain Security|Developer Experience|" data-search="python packaging and dependency management in 2026: from requirements.txt chaos to reproducible builds the python packaging story finally consolidated — pyproject.toml, lockfiles, and uv. what a modern, reproducible python dependency setup looks like for teams, and how to migrate an estate of requirements.txt files without drama. python platform engineering engineering practice supply chain security developer experience">
+    <li class="field-index-row" data-card data-topics="|Python|Platform Engineering|Engineering Practice|Supply Chain Security|Developer Experience|" data-search="python packaging and dependency management in 2026: from requirements.txt chaos to reproducible builds the python packaging story finally consolidated — pyproject.toml, lockfiles, and uv. what a modern, reproducible python dependency setup looks like for teams, and how to migrate an estate of requirements.txt files without drama. python platform engineering engineering practice supply chain security developer experience" data-date="2026-11-23" data-minutes="9">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="python-packaging-dependency-management" src="/assets/covers/python-packaging-dependency-management.svg?v=9aa566a20a08" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -208,7 +215,7 @@ d.setAttribute('data-theme',t);
       <span>9 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|JVM|GraalVM|Cloud Architecture|Performance|" data-search="graalvm native image for enterprise java: when compiling ahead of time pays native image turns java applications into instant-starting, memory-lean executables — at the cost of a closed-world assumption that fights two decades of java dynamism. where native compilation genuinely wins, what breaks, and a decision framework. java jvm graalvm cloud architecture performance">
+    <li class="field-index-row" data-card data-topics="|Java|JVM|GraalVM|Cloud Architecture|Performance|" data-search="graalvm native image for enterprise java: when compiling ahead of time pays native image turns java applications into instant-starting, memory-lean executables — at the cost of a closed-world assumption that fights two decades of java dynamism. where native compilation genuinely wins, what breaks, and a decision framework. java jvm graalvm cloud architecture performance" data-date="2026-10-26" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="java-graalvm-native-image" src="/assets/covers/java-graalvm-native-image.svg?v=a95fa90fbc60" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -222,7 +229,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Python|Cloud Architecture|DevSecOps|" data-search="python for cloud engineers: the parts that actually matter you don&#39;t need to be a data scientist to get serious value from python as a cloud practitioner. here&#39;s what actually matters — and what you can safely skip. programming python cloud architecture devsecops">
+    <li class="field-index-row" data-card data-topics="|Programming|Python|Cloud Architecture|DevSecOps|" data-search="python for cloud engineers: the parts that actually matter you don&#39;t need to be a data scientist to get serious value from python as a cloud practitioner. here&#39;s what actually matters — and what you can safely skip. programming python cloud architecture devsecops" data-date="2026-10-19" data-minutes="6">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="python-for-cloud-engineers" src="/assets/covers/python-for-cloud-engineers.svg?v=7237e1cc5b3e" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -236,7 +243,7 @@ d.setAttribute('data-theme',t);
       <span>6 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|JVM|Performance|Cloud Architecture|" data-search="jvm tuning for production: heap, gc, and the flags worth setting in 2026 a practical guide to tuning the jvm for production services — heap sizing, choosing between g1, zgc, and shenandoah, container awareness, and the observability flags every deployment should carry. java jvm performance cloud architecture">
+    <li class="field-index-row" data-card data-topics="|Java|JVM|Performance|Cloud Architecture|" data-search="jvm tuning for production: heap, gc, and the flags worth setting in 2026 a practical guide to tuning the jvm for production services — heap sizing, choosing between g1, zgc, and shenandoah, container awareness, and the observability flags every deployment should carry. java jvm performance cloud architecture" data-date="2026-10-14" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="java-jvm-tuning-production" src="/assets/covers/java-jvm-tuning-production.svg?v=1e01a5dc63b7" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -250,7 +257,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Performance|Programming|Cloud Architecture|Data Engineering|FinOps|" data-search="compression in production: choosing between gzip, zstd, lz4, and brotli like it matters compression is a three-way trade — ratio, speed, and cpu — that most systems set once by default and never revisit. the algorithm landscape, placement decisions across web, storage, and streaming, dictionary compression&#39;s quiet superpower, and the measurement discipline. performance programming cloud architecture data engineering finops">
+    <li class="field-index-row" data-card data-topics="|Performance|Programming|Cloud Architecture|Data Engineering|FinOps|" data-search="compression in production: choosing between gzip, zstd, lz4, and brotli like it matters compression is a three-way trade — ratio, speed, and cpu — that most systems set once by default and never revisit. the algorithm landscape, placement decisions across web, storage, and streaming, dictionary compression&#39;s quiet superpower, and the measurement discipline. performance programming cloud architecture data engineering finops" data-date="2026-10-12" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="compression-selection-guide" src="/assets/covers/compression-selection-guide.svg?v=de96c7203069" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -264,7 +271,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Python|Async|Performance|Programming|Cloud Architecture|" data-search="async python in production: what asyncio buys you, and what it costs a practitioner&#39;s guide to running asyncio-based services in production — when async actually helps, the blocking-call trap, structured concurrency with taskgroups, and the operational habits that keep event loops healthy. python async performance programming cloud architecture">
+    <li class="field-index-row" data-card data-topics="|Python|Async|Performance|Programming|Cloud Architecture|" data-search="async python in production: what asyncio buys you, and what it costs a practitioner&#39;s guide to running asyncio-based services in production — when async actually helps, the blocking-call trap, structured concurrency with taskgroups, and the operational habits that keep event loops healthy. python async performance programming cloud architecture" data-date="2026-10-07" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="python-async-production" src="/assets/covers/python-async-production.svg?v=7406c0fad85a" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -278,7 +285,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="kernel tuning with sysctl: memory, networking, and i/o the sysctl parameters that actually matter in production — vm reclaim tuning, tcp stack optimisation, file descriptor limits, and the settings that separate a well-tuned server from a default install. linux: a complete practical course programming fundamentals">
+    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="kernel tuning with sysctl: memory, networking, and i/o the sysctl parameters that actually matter in production — vm reclaim tuning, tcp stack optimisation, file descriptor limits, and the settings that separate a well-tuned server from a default install. linux: a complete practical course programming fundamentals" data-date="2026-09-30" data-minutes="9">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="os-kernel-tuning-sysctl" src="/assets/covers/os-kernel-tuning-sysctl.svg?v=6b8389da7fc3" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -292,7 +299,7 @@ d.setAttribute('data-theme',t);
       <span>9 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="linux namespaces and cgroups: the foundation of containers how linux namespaces isolate processes, filesystems, networks, and users — and how cgroups enforce resource limits. the primitives that docker, kubernetes, and every container runtime are built on. linux: a complete practical course programming fundamentals">
+    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="linux namespaces and cgroups: the foundation of containers how linux namespaces isolate processes, filesystems, networks, and users — and how cgroups enforce resource limits. the primitives that docker, kubernetes, and every container runtime are built on. linux: a complete practical course programming fundamentals" data-date="2026-06-02" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="os-namespaces-cgroups" src="/assets/covers/os-namespaces-cgroups.svg?v=381e6b4d68a1" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -306,7 +313,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|Modernization|Technical Debt|Architecture|Engineering Practice|" data-search="modernizing legacy java: a roadmap from java 8 to 21+ without stopping the business most enterprise java still runs on versions the ecosystem has left behind. a staged roadmap for moving java 8 estates to 21+ — what breaks, what to automate, how to sequence framework upgrades, and how to sell the work to the business. java modernization technical debt architecture engineering practice">
+    <li class="field-index-row" data-card data-topics="|Java|Modernization|Technical Debt|Architecture|Engineering Practice|" data-search="modernizing legacy java: a roadmap from java 8 to 21+ without stopping the business most enterprise java still runs on versions the ecosystem has left behind. a staged roadmap for moving java 8 estates to 21+ — what breaks, what to automate, how to sequence framework upgrades, and how to sell the work to the business. java modernization technical debt architecture engineering practice" data-date="2026-03-10" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="java-legacy-modernization-roadmap" src="/assets/covers/java-legacy-modernization-roadmap.svg?v=6e20dff86496" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -320,7 +327,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|JVM|Concurrency|Performance|Architecture|" data-search="virtual threads in the enterprise: what changes, what doesn&#39;t, and what breaks java 21&#39;s virtual threads promise massive concurrency without reactive complexity. here&#39;s what actually changes in enterprise services — thread pool math, pinning pitfalls, connection pools as the new bottleneck, and when reactive still wins. java jvm concurrency performance architecture">
+    <li class="field-index-row" data-card data-topics="|Java|JVM|Concurrency|Performance|Architecture|" data-search="virtual threads in the enterprise: what changes, what doesn&#39;t, and what breaks java 21&#39;s virtual threads promise massive concurrency without reactive complexity. here&#39;s what actually changes in enterprise services — thread pool math, pinning pitfalls, connection pools as the new bottleneck, and when reactive still wins. java jvm concurrency performance architecture" data-date="2026-02-24" data-minutes="9">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="java-virtual-threads-enterprise" src="/assets/covers/java-virtual-threads-enterprise.svg?v=d7aa02b1d353" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -334,7 +341,7 @@ d.setAttribute('data-theme',t);
       <span>9 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="disk i/o performance analysis on linux using iostat, iotop, and fio to measure disk throughput, latency, and queue depth — and diagnosing the i/o bottlenecks that silently degrade production databases. linux: a complete practical course programming fundamentals">
+    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="disk i/o performance analysis on linux using iostat, iotop, and fio to measure disk throughput, latency, and queue depth — and diagnosing the i/o bottlenecks that silently degrade production databases. linux: a complete practical course programming fundamentals" data-date="2025-04-30" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="os-disk-io-performance" src="/assets/covers/os-disk-io-performance.svg?v=2d6f53822d43" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -348,7 +355,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Java|DevSecOps|CI/CD|" data-search="java testing strategies for cloud microservices: what actually works in ci unit tests, integration tests, contract tests, end-to-end tests — the testing pyramid for java microservices, which layers pull weight, and how to structure tests so they catch real issues without making your ci pipeline unbearable. programming java devsecops ci/cd">
+    <li class="field-index-row" data-card data-topics="|Programming|Java|DevSecOps|CI/CD|" data-search="java testing strategies for cloud microservices: what actually works in ci unit tests, integration tests, contract tests, end-to-end tests — the testing pyramid for java microservices, which layers pull weight, and how to structure tests so they catch real issues without making your ci pipeline unbearable. programming java devsecops ci/cd" data-date="2024-11-25" data-minutes="8">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="java-testing-cloud-microservices" src="/assets/covers/java-testing-cloud-microservices.svg?v=22e05a9a77ba" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -362,7 +369,7 @@ d.setAttribute('data-theme',t);
       <span>8 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="linux storage management: disks, partitions, lvm, filesystems, and mounting how linux storage works from physical disk to mounted filesystem — block devices, partition tables, lvm for flexible volume management, filesystem creation and tuning, and nfs for network storage. linux: a complete practical course programming fundamentals">
+    <li class="field-index-row" data-card data-topics="|Programming|Fundamentals|" data-search="linux storage management: disks, partitions, lvm, filesystems, and mounting how linux storage works from physical disk to mounted filesystem — block devices, partition tables, lvm for flexible volume management, filesystem creation and tuning, and nfs for network storage. linux: a complete practical course programming fundamentals" data-date="2024-10-08" data-minutes="11">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="os-storage-management" src="/assets/covers/os-storage-management.svg?v=9ceda661fb47" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -436,8 +443,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

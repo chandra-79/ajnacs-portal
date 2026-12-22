@@ -26,7 +26,7 @@
 }
 
 .field-lane-tile-copy { padding: 0 .4rem .4rem; }
-.field-lane-tile-copy h3 { font-size: 1.08rem; }
+.field-lane-tile-copy :is(h2, h3) { font-size: 1.08rem; }
 .field-lane-tile-copy p {
   color: var(--text-2);
   margin-block: .35rem .5rem;

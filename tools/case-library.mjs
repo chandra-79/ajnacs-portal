@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { SITE, esc } from "./lib.mjs";
-import { page } from "./shell.mjs";
+import { page, crumbs } from "./shell.mjs";
 import { copyLinkControl, readerControls } from "./reader.mjs";
 import { headingAnchors, makeRenderer, tableOfContents } from "./render.mjs";
 import { csv, deliveryFlow, evidence, metricValue } from "./measurements.mjs";
@@ -53,14 +53,13 @@ export async function caseLibrary(out, promotions, studyPaths) {
       const { src, description, width, height } = covers.get(item.slug);
       return `<img src="${src}" alt="${esc(description)}" width="${width}" height="${height}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`;
     };
-    const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${base}">Case studies</a>`;
     await out(dir.slice(1), page({
       title: category.title + " case studies",
       description: "Hypothetical engineering scenarios. " + category.description,
       path: dir,
       topic: category.topic,
       body: `<section class="section mesh"><div class="publication-wrap">
-  ${crumbs}</nav>
+  ${crumbs([base, "Case studies"], [null, category.title])}
   <h1 class="h-display">${esc(category.title)}</h1>
   <p class="lede field-intro">${esc(category.description)}</p>
   <p class="case-notice">These ${cases.length} worked examples use simulated organisations, events and results.</p>
@@ -98,7 +97,7 @@ export async function caseLibrary(out, promotions, studyPaths) {
         body: `<article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      ${crumbs}<span aria-hidden="true">/</span><a href="${dir}">${esc(category.title)}</a></nav>
+      ${crumbs([base, "Case studies"], [dir, category.title])}
       <h1 class="h1">${esc(item.title)}</h1>
       <p class="lede field-intro">${esc(item.description)}</p>
       <p class="case-notice">${simulationNotice}</p>

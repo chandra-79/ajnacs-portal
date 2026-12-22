@@ -53,7 +53,7 @@ The useful conclusion may still be to adopt the managed service. Make that a pos
 | Portable export | 5 |
 | Net initial saving | 30 |
 
-**Figure method.** Synthetic initial effort: 45−10−5=30 engineer-days saved. Excludes subscription cost, future migration effort and equivalence of search relevance.
+**Figure method.** Synthetic initial effort: 45 − 10 − 5 = 30 engineer-days saved. Excludes subscription cost, future migration effort and equivalence of search relevance.
 
 ## Further reading
 

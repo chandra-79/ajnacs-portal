@@ -33,7 +33,7 @@ Build a worksheet with rule ID, resource, reason, owner, due date, exception exp
 | Temporary exception | 8 |
 | Still open | 7 |
 
-**Figure method.** Synthetic 40-finding month: 25+8+7=40; workflow closure=(25+8)/40=82.5%. Exceptions retain exposure and require expiry; closure is not remediation rate.
+**Figure method.** Synthetic 40-finding month: 25 + 8 + 7 = 40; workflow closure = (25 + 8)/40 = 82.5%. Exceptions retain exposure and require expiry; closure is not remediation rate.
 
 ## Further reading
 

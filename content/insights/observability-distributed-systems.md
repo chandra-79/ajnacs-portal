@@ -106,7 +106,7 @@ OpenTelemetry can reduce instrumentation coupling, but changing backends may sti
 | Worker execution | 200 |
 | Result publication | 100 |
 
-**Figure method.** Synthetic nonoverlapping timeline: 700+200+100=1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way.
+**Figure method.** Synthetic nonoverlapping timeline: 700 + 200 + 100 = 1,000 ms. Worker execution alone is 20% of total; nested or overlapping spans must not be summed the same way.
 
 ## Further reading
 

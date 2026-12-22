@@ -33,7 +33,7 @@ Keep the relocation gate focused on equivalent behavior, recoverability and the 
 | Correct outputs | 38 |
 | Timezone failures | 2 |
 
-**Figure method.** Synthetic rehearsal: 38 correct+2 failed=40 jobs; correctness rate=38/40=95%. Later redesign needs separate acceptance criteria.
+**Figure method.** Synthetic rehearsal: 38 correct + 2 failed = 40 jobs; correctness rate = 38/40 = 95%. Later redesign needs separate acceptance criteria.
 
 ## Further reading
 

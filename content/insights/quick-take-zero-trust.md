@@ -64,7 +64,7 @@ A useful adoption plan begins with this one resource and expands when its identi
 | Device denied | 10 |
 | Account denied | 5 |
 
-**Figure method.** Synthetic mutually exclusive 100-request fixture: 70+15+10+5=100; 30 expected denials. Counts validate selected cases, not threat-detection effectiveness.
+**Figure method.** Synthetic mutually exclusive 100-request fixture: 70 + 15 + 10 + 5 = 100; 30 expected denials. Counts validate selected cases, not threat-detection effectiveness.
 
 ## Further reading
 

@@ -11,7 +11,7 @@ generator that produces it is local tooling and never ships.
 ```
 content/          markdown source + manifest.json (the publishing queue)
 tools/            the generator — runs locally or in CI, output is committed
-assets/css|js     hand-authored stylesheet and a single progressive-enhancement script
+assets/css|js     hand-authored stylesheets and progressive-enhancement scripts
 insights/ notes/  generated article pages
 series/ topics/   generated index pages
 images/           logo and favicon
@@ -119,6 +119,18 @@ The contact form posts to Formspree over `fetch`, so the visitor stays on the
 page. It carries a honeypot field, uses `novalidate` so validation messages are
 ours rather than the browser's, and reports failure instead of showing a false
 success — which the previous `mailto:` version did.
+
+## Interactive reading
+
+`tools/explore.mjs` writes the authored figures, steps and metrics into each
+page as hidden `data-explore` hooks, and `assets/js/interact.js` turns them into
+exercises: a quick check, sliders to try other values, a step-by-step walk and
+an ordering test. A new post gets them from its concept figure, with nothing
+extra to write. Without JavaScript the hooks stay hidden and the page is
+complete. Measured lab data gets no sliders.
+
+Reading history (`acs-reading` in local storage) stays in the reader's browser.
+The privacy page describes it and has the button that clears it.
 
 ## Accessibility
 

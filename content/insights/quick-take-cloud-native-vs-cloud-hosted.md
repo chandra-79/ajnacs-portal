@@ -56,7 +56,7 @@ The decision worksheet should list each required capability, its implementation,
 | Four-worker ideal | 48 |
 | Shared DB limit | 36 |
 
-**Figure method.** Synthetic throughput: 4×12=48 ideal jobs/minute, limited to 36 by a shared database; 36/12=3× observed capacity. Assumes identical jobs and no other bottleneck.
+**Figure method.** Synthetic throughput: 4 × 12 = 48 ideal jobs/minute, limited to 36 by a shared database; 36/12 = 3× observed capacity. Assumes identical jobs and no other bottleneck.
 
 ## Further reading
 

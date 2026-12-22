@@ -64,7 +64,7 @@ Keep diagnostic evidence accessible to the responder while applying explicit pri
 | Slow cohort mean | 1100 |
 | Combined mean | 200 |
 
-**Figure method.** Synthetic 100-request population: 90×100 ms + 10×1,100 ms = 20,000 ms; divide by 100 for 200 ms. Cohort means do not establish root cause.
+**Figure method.** Synthetic 100-request population: 90 × 100 ms + 10 × 1,100 ms = 20,000 ms; divide by 100 for 200 ms. Cohort means do not establish root cause.
 
 ## Further reading
 

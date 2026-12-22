@@ -59,7 +59,7 @@ Finally, review whether users recognize the measured failure as meaningful. A pa
 | Already consumed | 650 |
 | Remaining | 350 |
 
-**Figure method.** Synthetic request SLO: (1−0.995)×200,000=1,000 allowed bad events; 1,000−650=350 remaining. A rolling window changes with future traffic; not a time-based downtime allowance.
+**Figure method.** Synthetic request SLO: (1 − 0.995) × 200,000 = 1,000 allowed bad events; 1,000 − 650 = 350 remaining. A rolling window changes with future traffic; not a time-based downtime allowance.
 
 ## Further reading
 

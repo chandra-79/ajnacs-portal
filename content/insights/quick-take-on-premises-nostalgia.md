@@ -51,7 +51,7 @@ The final decision can favor on-premises operation for latency, data location, s
 | Growth allowance | 20 |
 | Unallocated | 30 |
 
-**Figure method.** Synthetic 200-unit estate: 120+30+20+30=200. New demand of 45 exceeds unallocated headroom by 15; reserving capacity serves explicit maintenance and growth assumptions.
+**Figure method.** Synthetic 200-unit estate: 120 + 30 + 20 + 30 = 200. New demand of 45 exceeds unallocated headroom by 15; reserving capacity serves explicit maintenance and growth assumptions.
 
 ## Further reading
 

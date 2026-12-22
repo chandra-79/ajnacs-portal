@@ -54,7 +54,7 @@ Review decision logs for both unexpected denials and suspicious absence of denia
 | Denied cases | 10 |
 | Malformed input | 4 |
 
-**Figure method.** Synthetic suite has 24 fixtures; 22/24=91.7% pass in the example, but two failed negative cases block release. Category counts do not prove policy coverage.
+**Figure method.** Synthetic suite has 24 fixtures; 22/24 = 91.7% pass in the example, but two failed negative cases block release. Category counts do not prove policy coverage.
 
 ## Further reading
 

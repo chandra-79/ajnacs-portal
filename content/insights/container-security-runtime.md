@@ -107,7 +107,7 @@ Close the review with specific controls, tested exceptions and known gaps. Prior
 | Egress gap | 4 |
 | Needs investigation | 3 |
 
-**Figure method.** Synthetic 40-workload review: 28+5+4+3=40; selected baseline pass=28/40=70%. Categories use first findings and do not establish absence of other risks.
+**Figure method.** Synthetic 40-workload review: 28 + 5 + 4 + 3 = 40; selected baseline pass = 28/40 = 70%. Categories use first findings and do not establish absence of other risks.
 
 ## Further reading
 

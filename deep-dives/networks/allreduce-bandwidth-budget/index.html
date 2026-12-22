@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -71,7 +72,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -84,7 +85,7 @@ d.setAttribute('data-theme',t);
 
 <main id="main" tabindex="-1">
 <article class="article"><div class="reading-layout"><header class="article-head">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="/deep-dives/">Deep dives</a><span aria-hidden="true">/</span><a href="/deep-dives/networks/">Networks and workload isolation</a></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">Insights</a><span aria-hidden="true">/</span><a href="/deep-dives/">Deep dives</a><span aria-hidden="true">/</span><a href="/deep-dives/networks/">Networks and workload isolation</a></nav>
           <p class="eyebrow">Level 4 · Test the decision</p><h1 class="h1">Compare collective communication with the right bandwidth metric</h1><p class="lede field-intro">Calculate algorithm and bus bandwidth for AllReduce and test whether it explains end-to-end training time.</p>
           <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -101,7 +102,7 @@ d.setAttribute('data-theme',t);
           <div class="article-copy"><p class="case-notice">The chart uses illustrative inputs. It is a worked example.</p>
           <figure class="depth-chart"><img src="/assets/deep-dives/networks-allreduce-bandwidth-budget.png?v=3050f897f0ef" width="1000" height="370" alt="Two bandwidth views for the same run (GB/s). Algorithm bandwidth: 25; Bus bandwidth, 8 ranks: 43.75." loading="lazy" decoding="async"></figure>
           <details class="depth-chart-data"><summary>Chart values and units</summary><ul><li>Algorithm bandwidth · 25 GB/s</li><li>Bus bandwidth, 8 ranks · 43.75 GB/s</li></ul>
-          <a href="/deep-dives/networks/allreduce-bandwidth-budget/chart.csv" download>Download the chart data (CSV)</a></details>
+          <a href="/deep-dives/networks/allreduce-bandwidth-budget/chart.csv" download>Download the chart data (CSV)</a></details><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;GB/s&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Algorithm bandwidth&quot;,&quot;value&quot;:25},{&quot;label&quot;:&quot;Bus bandwidth, 8 ranks&quot;,&quot;value&quot;:43.75}]}" hidden></div>
           <div class="prose"><h2 id="separate-the-reported-rates"><a class="h-anchor" href="#separate-the-reported-rates" aria-hidden="true" tabindex="-1">#</a>Separate the reported rates</h2>
 <p>Suppose an AllReduce operates on a logical 2 GB tensor in 80 ms on eight ranks. Algorithm bandwidth is 2 ÷ 0.08 = 25 GB/s. NCCL Tests calculates AllReduce bus bandwidth by multiplying by 2 × (N − 1) ÷ N. With eight ranks that factor is 1.75, so the corresponding bus bandwidth is 43.75 GB/s. It represents a normalized view of the collective data movement. It is not a direct observation of bytes on a particular switch port.</p>
 <h2 id="test-whether-communication-is-the-limiter"><a class="h-anchor" href="#test-whether-communication-is-the-limiter" aria-hidden="true" tabindex="-1">#</a>Test whether communication is the limiter</h2>
@@ -144,7 +145,8 @@ d.setAttribute('data-theme',t);
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 </article>
@@ -203,8 +205,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

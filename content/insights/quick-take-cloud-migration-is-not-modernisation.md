@@ -64,7 +64,7 @@ Next introduce a duplicate event and a delayed retry. If the new managed queue c
 | Relocated service | 34000 |
 | After redesign | 27000 |
 
-**Figure method.** Synthetic monthly model: 34,000−5,000−2,000=27,000; relocation change 4,000/30,000=13.3%; final change −3,000/30,000=−10%. One-time project costs excluded.
+**Figure method.** Synthetic monthly model: 34,000 − 5,000 − 2,000 = 27,000; relocation change 4,000/30,000 = 13.3%; final change − 3,000/30,000 = −10%. One-time project costs excluded.
 
 ## Further reading
 

@@ -57,7 +57,7 @@ Voluntary adoption supplies useful feedback, while some controls legitimately re
 | Deployed | 18 |
 | Qualified | 15 |
 
-**Figure method.** Synthetic nested cohort: qualifying completion=15/30=50%; deployment-only=18/30=60%. Stages are not additive; include abandoned and assisted attempts.
+**Figure method.** Synthetic nested cohort: qualifying completion = 15/30 = 50%; deployment-only = 18/30 = 60%. Stages are not additive; include abandoned and assisted attempts.
 
 ## Further reading
 

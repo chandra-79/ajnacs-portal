@@ -117,7 +117,7 @@ Retain the tested support matrix and observation date alongside the decision so 
 | Missing extension | 12 |
 | Stale connectivity | 8 |
 
-**Figure method.** Synthetic enrolled estate: 80+12+8=100 servers; verified capability coverage=80%. Registration alone does not establish current control operation.
+**Figure method.** Synthetic enrolled estate: 80 + 12 + 8 = 100 servers; verified capability coverage = 80%. Registration alone does not establish current control operation.
 
 ## Further reading
 

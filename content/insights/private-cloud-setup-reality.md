@@ -107,7 +107,7 @@ Finish the pilot with a decision record: the workloads the platform supports, th
 | Usable storage | 75 |
 | Network | 50 |
 
-**Figure method.** Synthetic ratios: compute 240/400=60%; storage 60/80 TB=75%; network 20/40=50%. Different raw units are normalized; reserve convention must be stated and counted once.
+**Figure method.** Synthetic ratios: compute 240/400 = 60%; storage 60/80 TB = 75%; network 20/40 = 50%. Different raw units are normalized; reserve convention must be stated and counted once.
 
 ## Further reading
 

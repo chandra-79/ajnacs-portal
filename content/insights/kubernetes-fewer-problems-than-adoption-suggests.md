@@ -1,10 +1,9 @@
 ---
 title: "Kubernetes is the right answer for fewer problems than its adoption rate suggests"
-description: "Kubernetes is genuinely impressive engineering."
+description: "Kubernetes is impressive engineering and a poor default. Compare its operating cost with managed container services, and test the disruption you are accepting."
 date: 2029-04-27
 tags: ["Cloud Architecture", "Infrastructure", "DevSecOps"]
 format: note
-derived: true
 ---
 
 Kubernetes is genuinely impressive engineering. The abstractions it provides for container orchestration, service discovery, storage, and network policy are powerful and, at sufficient scale, essential. This is not an argument against Kubernetes.
@@ -33,7 +32,7 @@ The worksheet should name the required peak, per-replica tested capacity, reserv
 | After one removal | 80 |
 | Required demand | 90 |
 
-**Figure method.** Synthetic tested capacity=3×40=120 requests/s; after one replica removal=2×40=80, below 90 demand by 10. Assumes equal capacity and no other bottleneck.
+**Figure method.** Synthetic tested capacity = 3 × 40 = 120 requests/s; after one replica removal = 2 × 40 = 80, below 90 demand by 10. Assumes equal capacity and no other bottleneck.
 
 ## Further reading
 

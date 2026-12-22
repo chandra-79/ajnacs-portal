@@ -1,10 +1,9 @@
 ---
 title: "Zero trust is an architectural philosophy. You cannot buy it."
-description: "Zero trust is a security architecture principle: assume no implicit trust based on network location, authenticate and authorise every access request regardless of origin, and verify…"
+description: "A zero trust platform does not give you a zero trust architecture. Start from the access model, find the paths that still trust location, then choose tools for the gaps."
 date: 2029-07-04
 tags: ["DevSecOps", "Security", "Systems"]
 format: note
-derived: true
 ---
 
 Zero trust is a security architecture principle: assume no implicit trust based on network location, authenticate and authorise every access request regardless of origin, and verify continuously rather than once at the perimeter.
@@ -35,7 +34,7 @@ For the exercise, send the same non-destructive request through the approved pro
 | Location-only trust | 2 |
 | Unverified | 1 |
 
-**Figure method.** Synthetic twelve-route inventory: 9/12=75% verified. The unverified route is not assumed protected; counts depend on inventory completeness.
+**Figure method.** Synthetic twelve-route inventory: 9/12 = 75% verified. The unverified route is not assumed protected; counts depend on inventory completeness.
 
 ## Further reading
 

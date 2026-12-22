@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -71,7 +72,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/" aria-current="location">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -162,11 +163,17 @@ d.setAttribute('data-theme',t);
           <optgroup label="Tags"><option value="Architecture">Architecture (14)</option><option value="Cloud Architecture">Cloud Architecture (10)</option><option value="Data Engineering">Data Engineering (6)</option><option value="Infrastructure">Infrastructure (5)</option><option value="Engineering Leadership">Engineering Leadership (4)</option><option value="Performance">Performance (4)</option><option value="Programming">Programming (4)</option><option value="Systems">Systems (4)</option><option value="Emerging Technology">Emerging Technology (3)</option><option value="HPC">HPC (3)</option><option value="Java">Java (3)</option><option value="Middleware">Middleware (3)</option><option value="Quantum Computing">Quantum Computing (3)</option><option value="WebLogic">WebLogic (3)</option><option value="AI &amp; MLOps">AI &amp; MLOps (2)</option><option value="CDN &amp; Caching">CDN &amp; Caching (2)</option><option value="Distributed Systems">Distributed Systems (2)</option><option value="Enterprise AI">Enterprise AI (2)</option><option value="Capacity Planning">Capacity Planning (1)</option><option value="Disaster Recovery">Disaster Recovery (1)</option><option value="Engineering Practice">Engineering Practice (1)</option><option value="Fundamentals">Fundamentals (1)</option><option value="Legacy Modernization">Legacy Modernization (1)</option><option value="Messaging">Messaging (1)</option><option value="Oracle">Oracle (1)</option><option value="Redis">Redis (1)</option><option value="Reliability">Reliability (1)</option><option value="Technical Debt">Technical Debt (1)</option></optgroup>
         </select>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm" id="postClear" hidden>Clear filters</button>
+      <div class="archive-tools">
+        <select id="postSort" class="topic-select" aria-label="Sort the list" aria-controls="postList" hidden>
+          <option value="">Newest first</option><option value="oldest">Oldest first</option><option value="short">Quickest reads</option><option value="long">Longest reads</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="postRandom" hidden>Surprise me</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="postClear" hidden>Clear filters</button>
+      </div>
     </div>
     <p class="small muted field-index-count" id="postCount" role="status" aria-live="polite">26 articles</p>
     <ul class="field-index-list" id="postList">
-      <li class="field-index-row" data-card data-topics="|Architecture|Cloud Architecture|" data-search="grpc vs rest: choosing the right api protocol for microservices rest and grpc serve different needs. rest&#39;s broad tooling and human-readability suit external apis and browser clients. grpc&#39;s efficiency and strong contracts suit high-throughput internal service communication. architecture cloud architecture">
+      <li class="field-index-row" data-card data-topics="|Architecture|Cloud Architecture|" data-search="grpc vs rest: choosing the right api protocol for microservices rest and grpc serve different needs. rest&#39;s broad tooling and human-readability suit external apis and browser clients. grpc&#39;s efficiency and strong contracts suit high-throughput internal service communication. architecture cloud architecture" data-date="2026-12-16" data-minutes="6">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="grpc-vs-rest-api" src="/assets/covers/grpc-vs-rest-api.svg?v=37745e68e9df" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -180,7 +187,7 @@ d.setAttribute('data-theme',t);
       <span>6 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Engineering Leadership|Architecture|" data-search="the real cost of technical debt: how to measure it and when to pay it down technical debt is real but often argued about in vague terms. the conversations that get debt prioritized are the ones that translate it into concrete cost: slower delivery, higher incident rates, longer onboarding time. engineering leadership architecture">
+    <li class="field-index-row" data-card data-topics="|Engineering Leadership|Architecture|" data-search="the real cost of technical debt: how to measure it and when to pay it down technical debt is real but often argued about in vague terms. the conversations that get debt prioritized are the ones that translate it into concrete cost: slower delivery, higher incident rates, longer onboarding time. engineering leadership architecture" data-date="2026-12-11" data-minutes="7">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="cost-of-technical-debt" src="/assets/covers/cost-of-technical-debt.svg?v=3a9e22676088" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -194,7 +201,7 @@ d.setAttribute('data-theme',t);
       <span>7 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Infrastructure|Systems|Fundamentals|" data-search="nginx as a reverse proxy and load balancer: a practical introduction what nginx actually does, why it&#39;s everywhere, and how to configure it as a reverse proxy and load balancer — with practical config examples you can use. programming infrastructure systems fundamentals">
+    <li class="field-index-row" data-card data-topics="|Programming|Infrastructure|Systems|Fundamentals|" data-search="nginx as a reverse proxy and load balancer: a practical introduction what nginx actually does, why it&#39;s everywhere, and how to configure it as a reverse proxy and load balancer — with practical config examples you can use. programming infrastructure systems fundamentals" data-date="2026-12-09" data-minutes="11">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="nginx-reverse-proxy-load-balancing" src="/assets/covers/nginx-reverse-proxy-load-balancing.svg?v=f2bc6907acd9" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -208,7 +215,7 @@ d.setAttribute('data-theme',t);
       <span>11 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Engineering Leadership|Architecture|" data-search="technical roadmap planning: how to build one that gets used most technical roadmaps are either too abstract to act on or too granular to survive contact with reality. the version that actually works balances strategic intent with enough specificity to coordinate across teams. engineering leadership architecture">
+    <li class="field-index-row" data-card data-topics="|Engineering Leadership|Architecture|" data-search="technical roadmap planning: how to build one that gets used most technical roadmaps are either too abstract to act on or too granular to survive contact with reality. the version that actually works balances strategic intent with enough specificity to coordinate across teams. engineering leadership architecture" data-date="2026-12-07" data-minutes="7">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="technical-roadmap-planning" src="/assets/covers/technical-roadmap-planning.svg?v=704d204ce4fe" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -222,7 +229,7 @@ d.setAttribute('data-theme',t);
       <span>7 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Quantum Computing|Emerging Technology|" data-search="read quantum milestones carefully; inventory cryptography now distinguish experimental quantum milestones from the practical work of documenting cryptographic dependencies. quantum computing emerging technology">
+    <li class="field-index-row" data-card data-topics="|Quantum Computing|Emerging Technology|" data-search="read quantum milestones carefully; inventory cryptography now distinguish experimental quantum milestones from the practical work of documenting cryptographic dependencies. quantum computing emerging technology" data-date="2026-11-27" data-minutes="1">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="quantum-computing-reality-check" src="/assets/covers/quantum-computing-reality-check.svg?v=0e895647b5e1" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -236,7 +243,7 @@ d.setAttribute('data-theme',t);
       <span>1 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Quantum Computing|Emerging Technology|" data-search="how to read a quantum computing milestone separate component experiments, logical-qubit evidence, application advantage, and cryptographic migration work. quantum computing emerging technology">
+    <li class="field-index-row" data-card data-topics="|Quantum Computing|Emerging Technology|" data-search="how to read a quantum computing milestone separate component experiments, logical-qubit evidence, application advantage, and cryptographic migration work. quantum computing emerging technology" data-date="2026-11-25" data-minutes="4">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="quick-take-quantum-computing" src="/assets/covers/quick-take-quantum-computing.svg?v=b3917384bdb8" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -250,7 +257,7 @@ d.setAttribute('data-theme',t);
       <span>4 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Quantum Computing|Enterprise AI|Emerging Technology|" data-search="quantum computing milestones, 2019–2025: what the evidence shows distinguish demonstrations in random circuit sampling, quantum error correction, annealing, and experimental qubit architectures. quantum computing enterprise ai emerging technology">
+    <li class="field-index-row" data-card data-topics="|Quantum Computing|Enterprise AI|Emerging Technology|" data-search="quantum computing milestones, 2019–2025: what the evidence shows distinguish demonstrations in random circuit sampling, quantum error correction, annealing, and experimental qubit architectures. quantum computing enterprise ai emerging technology" data-date="2026-11-18" data-minutes="6">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="quantum-computing-race-2025" src="/assets/covers/quantum-computing-race-2025.svg?v=56cba330e9d8" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -264,7 +271,7 @@ d.setAttribute('data-theme',t);
       <span>6 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Architecture|Cloud Architecture|" data-search="api design for enterprise systems: the decisions that age well an api that&#39;s easy to build against is easy to build wrong. the decisions around versioning, error models, pagination, idempotency, and authentication compound over time — here&#39;s how to make the ones that don&#39;t cause regret. programming architecture cloud architecture">
+    <li class="field-index-row" data-card data-topics="|Programming|Architecture|Cloud Architecture|" data-search="api design for enterprise systems: the decisions that age well an api that&#39;s easy to build against is easy to build wrong. the decisions around versioning, error models, pagination, idempotency, and authentication compound over time — here&#39;s how to make the ones that don&#39;t cause regret. programming architecture cloud architecture" data-date="2026-11-06" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="api-design-enterprise" src="/assets/covers/api-design-enterprise.svg?v=b53a26980964" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -278,7 +285,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Systems|HPC|AI &amp; MLOps|" data-search="roce vs iwarp: choosing the right rdma technology for your workload both roce and iwarp provide rdma over ethernet, but they have different network requirements, loss behavior, and operational characteristics. here&#39;s how to choose between them for ai training, hpc, and storage workloads. systems hpc ai &amp; mlops">
+    <li class="field-index-row" data-card data-topics="|Systems|HPC|AI &amp; MLOps|" data-search="roce vs iwarp: choosing the right rdma technology for your workload both roce and iwarp provide rdma over ethernet, but they have different network requirements, loss behavior, and operational characteristics. here&#39;s how to choose between them for ai training, hpc, and storage workloads. systems hpc ai &amp; mlops" data-date="2026-11-02" data-minutes="3">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="roce-vs-iwarp-networking" src="/assets/covers/roce-vs-iwarp-networking.svg?v=f6d94872b25a" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -292,7 +299,7 @@ d.setAttribute('data-theme',t);
       <span>3 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Systems|HPC|AI &amp; MLOps|" data-search="hpc network topology patterns: fat-tree, torus, and dragonfly explained the network topology of an hpc or ai training cluster determines its bandwidth, latency, cost, and how well it scales. here&#39;s how fat-tree, torus, and dragonfly topologies work, their trade-offs, and which workloads each suits best. systems hpc ai &amp; mlops">
+    <li class="field-index-row" data-card data-topics="|Systems|HPC|AI &amp; MLOps|" data-search="hpc network topology patterns: fat-tree, torus, and dragonfly explained the network topology of an hpc or ai training cluster determines its bandwidth, latency, cost, and how well it scales. here&#39;s how fat-tree, torus, and dragonfly topologies work, their trade-offs, and which workloads each suits best. systems hpc ai &amp; mlops" data-date="2026-10-30" data-minutes="3">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="hpc-network-topology-patterns" src="/assets/covers/hpc-network-topology-patterns.svg?v=105203c1f175" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -306,7 +313,7 @@ d.setAttribute('data-theme',t);
       <span>3 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Programming|Architecture|Cloud Architecture|" data-search="system design patterns every backend engineer should know cqrs, event sourcing, saga pattern, outbox pattern — the patterns that solve specific distributed systems problems, what trade-offs they introduce, and when the simpler option is actually the right one. programming architecture cloud architecture">
+    <li class="field-index-row" data-card data-topics="|Programming|Architecture|Cloud Architecture|" data-search="system design patterns every backend engineer should know cqrs, event sourcing, saga pattern, outbox pattern — the patterns that solve specific distributed systems problems, what trade-offs they introduce, and when the simpler option is actually the right one. programming architecture cloud architecture" data-date="2026-10-28" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="system-design-patterns-backend" src="/assets/covers/system-design-patterns-backend.svg?v=60ab3cfa91c4" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -320,7 +327,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Systems|Infrastructure|Enterprise AI|Cloud Architecture|HPC|" data-search="ethernet vs. infiniband: choosing the right network fabric in 2026 a practical breakdown of when to use ethernet and when infiniband makes sense — with key metrics, topology differences, and real-world guidance for cloud, hpc, and ai workloads. systems infrastructure enterprise ai cloud architecture hpc">
+    <li class="field-index-row" data-card data-topics="|Systems|Infrastructure|Enterprise AI|Cloud Architecture|HPC|" data-search="ethernet vs. infiniband: choosing the right network fabric in 2026 a practical breakdown of when to use ethernet and when infiniband makes sense — with key metrics, topology differences, and real-world guidance for cloud, hpc, and ai workloads. systems infrastructure enterprise ai cloud architecture hpc" data-date="2026-10-02" data-minutes="3">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="ethernet-vs-infiniband-networking-2026" src="/assets/covers/ethernet-vs-infiniband-networking-2026.svg?v=40d7afab4a83" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -334,7 +341,7 @@ d.setAttribute('data-theme',t);
       <span>3 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Architecture|Performance|Engineering Leadership|Capacity Planning|" data-search="back-of-envelope engineering: the estimation skill that filters bad architectures in minutes before the design review argues about frameworks, arithmetic should have eliminated half the options. the latency numbers worth memorizing, the estimation moves — traffic, storage, bandwidth, cost — and worked habits that turn guesses into engineering. architecture performance engineering leadership capacity planning">
+    <li class="field-index-row" data-card data-topics="|Architecture|Performance|Engineering Leadership|Capacity Planning|" data-search="back-of-envelope engineering: the estimation skill that filters bad architectures in minutes before the design review argues about frameworks, arithmetic should have eliminated half the options. the latency numbers worth memorizing, the estimation moves — traffic, storage, bandwidth, cost — and worked habits that turn guesses into engineering. architecture performance engineering leadership capacity planning" data-date="2026-04-01" data-minutes="8">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="back-of-envelope-system-design" src="/assets/covers/back-of-envelope-system-design.svg?v=b57861918a69" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -348,7 +355,7 @@ d.setAttribute('data-theme',t);
       <span>8 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Cloud Architecture|Architecture|Reliability|Disaster Recovery|Distributed Systems|" data-search="multi-region architecture patterns: what you&#39;re actually buying at each tier active-passive, pilot light, active-active, and the data problem underneath them all. a tiered framework for multi-region design that matches architecture to actual availability requirements — and prices the tiers honestly. cloud architecture architecture reliability disaster recovery distributed systems">
+    <li class="field-index-row" data-card data-topics="|Cloud Architecture|Architecture|Reliability|Disaster Recovery|Distributed Systems|" data-search="multi-region architecture patterns: what you&#39;re actually buying at each tier active-passive, pilot light, active-active, and the data problem underneath them all. a tiered framework for multi-region design that matches architecture to actual availability requirements — and prices the tiers honestly. cloud architecture architecture reliability disaster recovery distributed systems" data-date="2026-02-12" data-minutes="11">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="multi-region-architecture-patterns" src="/assets/covers/multi-region-architecture-patterns.svg?v=983e36039fa8" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -362,7 +369,7 @@ d.setAttribute('data-theme',t);
       <span>11 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Legacy Modernization|Architecture|Distributed Systems|Engineering Practice|Technical Debt|" data-search="the strangler fig in practice: incremental legacy replacement that actually finishes everyone cites the strangler pattern; few finish a strangulation. the facade and routing mechanics, the data-migration sequencing that makes or breaks it, the organizational funding model, and the anti-patterns that leave estates half-strangled forever. legacy modernization architecture distributed systems engineering practice technical debt">
+    <li class="field-index-row" data-card data-topics="|Legacy Modernization|Architecture|Distributed Systems|Engineering Practice|Technical Debt|" data-search="the strangler fig in practice: incremental legacy replacement that actually finishes everyone cites the strangler pattern; few finish a strangulation. the facade and routing mechanics, the data-migration sequencing that makes or breaks it, the organizational funding model, and the anti-patterns that leave estates half-strangled forever. legacy modernization architecture distributed systems engineering practice technical debt" data-date="2026-01-19" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="strangler-fig-legacy-migration" src="/assets/covers/strangler-fig-legacy-migration.svg?v=33a987ef5476" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -376,7 +383,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Data Engineering|Programming|Cloud Architecture|" data-search="postgresql performance tuning: the settings and patterns that actually matter postgresql&#39;s default configuration is conservative, designed for small deployments. for production workloads, the settings that control memory, parallelism, wal behavior, and connection handling need explicit tuning. here&#39;s where to start. data engineering programming cloud architecture">
+    <li class="field-index-row" data-card data-topics="|Data Engineering|Programming|Cloud Architecture|" data-search="postgresql performance tuning: the settings and patterns that actually matter postgresql&#39;s default configuration is conservative, designed for small deployments. for production workloads, the settings that control memory, parallelism, wal behavior, and connection handling need explicit tuning. here&#39;s where to start. data engineering programming cloud architecture" data-date="2025-12-26" data-minutes="9">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="postgresql-performance-tuning" src="/assets/covers/postgresql-performance-tuning.svg?v=e5203fc1d300" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -390,7 +397,7 @@ d.setAttribute('data-theme',t);
       <span>9 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|WebLogic|Middleware|Architecture|" data-search="weblogic domains, clusters, and managed servers: the architecture explained admin servers, managed servers, clusters, machines, and node manager — the weblogic domain model explained for people who have to run it, not just pass the exam. what each piece does, how they fit together, and where production deployments go wrong. java weblogic middleware architecture">
+    <li class="field-index-row" data-card data-topics="|Java|WebLogic|Middleware|Architecture|" data-search="weblogic domains, clusters, and managed servers: the architecture explained admin servers, managed servers, clusters, machines, and node manager — the weblogic domain model explained for people who have to run it, not just pass the exam. what each piece does, how they fit together, and where production deployments go wrong. java weblogic middleware architecture" data-date="2025-09-09" data-minutes="14">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="weblogic-domains-clusters-explained" src="/assets/covers/weblogic-domains-clusters-explained.svg?v=d41cefa2b872" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -404,7 +411,7 @@ d.setAttribute('data-theme',t);
       <span>14 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|WebLogic|Middleware|Messaging|Architecture|" data-search="weblogic jms in production: servers, stores, and the configuration that survives failover jms servers, persistent stores, distributed destinations, and connection factories — how weblogic messaging actually fits together, and the configuration decisions that determine whether your queues survive a server failure. java weblogic middleware messaging architecture">
+    <li class="field-index-row" data-card data-topics="|Java|WebLogic|Middleware|Messaging|Architecture|" data-search="weblogic jms in production: servers, stores, and the configuration that survives failover jms servers, persistent stores, distributed destinations, and connection factories — how weblogic messaging actually fits together, and the configuration decisions that determine whether your queues survive a server failure. java weblogic middleware messaging architecture" data-date="2025-08-28" data-minutes="13">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="weblogic-jms-production-configuration" src="/assets/covers/weblogic-jms-production-configuration.svg?v=8defa0515998" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -418,7 +425,7 @@ d.setAttribute('data-theme',t);
       <span>13 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Java|WebLogic|Middleware|Performance|Architecture|" data-search="weblogic performance tuning: work managers, connection pools, and the knobs that actually matter a field guide to tuning weblogic server in production — the self-tuning thread pool, work managers, jdbc connection pools, jvm settings, and the diagnostic tools that tell you which knob to turn. java weblogic middleware performance architecture">
+    <li class="field-index-row" data-card data-topics="|Java|WebLogic|Middleware|Performance|Architecture|" data-search="weblogic performance tuning: work managers, connection pools, and the knobs that actually matter a field guide to tuning weblogic server in production — the self-tuning thread pool, work managers, jdbc connection pools, jvm settings, and the diagnostic tools that tell you which knob to turn. java weblogic middleware performance architecture" data-date="2025-08-19" data-minutes="11">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="weblogic-performance-tuning" src="/assets/covers/weblogic-performance-tuning.svg?v=50b03cdbbe6b" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -432,7 +439,7 @@ d.setAttribute('data-theme',t);
       <span>11 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Data Engineering|Cloud Architecture|" data-search="database replication patterns: read replicas, multi-primary, and when each applies database replication serves two distinct goals — high availability (survive a primary failure) and read scaling (distribute read traffic). the configuration that optimizes for one is often wrong for the other. data engineering cloud architecture">
+    <li class="field-index-row" data-card data-topics="|Data Engineering|Cloud Architecture|" data-search="database replication patterns: read replicas, multi-primary, and when each applies database replication serves two distinct goals — high availability (survive a primary failure) and read scaling (distribute read traffic). the configuration that optimizes for one is often wrong for the other. data engineering cloud architecture" data-date="2025-08-04" data-minutes="8">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="database-replication-patterns" src="/assets/covers/database-replication-patterns.svg?v=7f8f8834f1d4" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -446,7 +453,7 @@ d.setAttribute('data-theme',t);
       <span>8 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Data Engineering|Cloud Architecture|Engineering Leadership|" data-search="database migration strategies: moving production data without downtime zero-downtime database migrations are possible but require discipline — dual-write patterns, schema compatibility phases, and a rollback plan that you&#39;ve actually tested. here&#39;s what works at production scale. data engineering cloud architecture engineering leadership">
+    <li class="field-index-row" data-card data-topics="|Data Engineering|Cloud Architecture|Engineering Leadership|" data-search="database migration strategies: moving production data without downtime zero-downtime database migrations are possible but require discipline — dual-write patterns, schema compatibility phases, and a rollback plan that you&#39;ve actually tested. here&#39;s what works at production scale. data engineering cloud architecture engineering leadership" data-date="2025-07-01" data-minutes="10">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="database-migration-strategies" src="/assets/covers/database-migration-strategies.svg?v=4df3acd5e245" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -460,7 +467,7 @@ d.setAttribute('data-theme',t);
       <span>10 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Data Engineering|Oracle|Performance|" data-search="oracle db performance tuning: the 10 things that actually move the needle twenty years of oracle db work distilled into the tuning decisions that produce real, measurable improvements — and the ones that look good on paper but don&#39;t. data engineering oracle performance">
+    <li class="field-index-row" data-card data-topics="|Data Engineering|Oracle|Performance|" data-search="oracle db performance tuning: the 10 things that actually move the needle twenty years of oracle db work distilled into the tuning decisions that produce real, measurable improvements — and the ones that look good on paper but don&#39;t. data engineering oracle performance" data-date="2025-04-18" data-minutes="9">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="oracle-db-performance-tuning" src="/assets/covers/oracle-db-performance-tuning.svg?v=f2db0209822c" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -474,7 +481,7 @@ d.setAttribute('data-theme',t);
       <span>9 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|CDN &amp; Caching|Cloud Architecture|Infrastructure|" data-search="cdn strategy: choosing the right approach for your architecture cdn selection is more than picking the fastest network. origin configuration, cache invalidation, edge compute capabilities, and the overlap between your cdn and your cloud provider&#39;s services all affect the right choice. here&#39;s how to think through it. cdn &amp; caching cloud architecture infrastructure">
+    <li class="field-index-row" data-card data-topics="|CDN &amp; Caching|Cloud Architecture|Infrastructure|" data-search="cdn strategy: choosing the right approach for your architecture cdn selection is more than picking the fastest network. origin configuration, cache invalidation, edge compute capabilities, and the overlap between your cdn and your cloud provider&#39;s services all affect the right choice. here&#39;s how to think through it. cdn &amp; caching cloud architecture infrastructure" data-date="2025-03-13" data-minutes="9">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="cdn-strategy-decision-guide" src="/assets/covers/cdn-strategy-decision-guide.svg?v=254b4f1ed1d1" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -488,7 +495,7 @@ d.setAttribute('data-theme',t);
       <span>9 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|CDN &amp; Caching|Infrastructure|Architecture|" data-search="varnish cache configuration: a practical guide to vcl and caching strategy varnish is a powerful http accelerator, but the configuration language (vcl) has a steep learning curve. here&#39;s how to configure varnish for real workloads — including cache key design, ttl strategy, authentication handling, and esi for partial caching. cdn &amp; caching infrastructure architecture">
+    <li class="field-index-row" data-card data-topics="|CDN &amp; Caching|Infrastructure|Architecture|" data-search="varnish cache configuration: a practical guide to vcl and caching strategy varnish is a powerful http accelerator, but the configuration language (vcl) has a steep learning curve. here&#39;s how to configure varnish for real workloads — including cache key design, ttl strategy, authentication handling, and esi for partial caching. cdn &amp; caching infrastructure architecture" data-date="2025-03-04" data-minutes="8">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="varnish-cache-configuration" src="/assets/covers/varnish-cache-configuration.svg?v=60ba1c835c16" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -502,7 +509,7 @@ d.setAttribute('data-theme',t);
       <span>8 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Data Engineering|Redis|Architecture|Cloud Architecture|" data-search="redis in production: patterns that work and anti-patterns that will break you redis is fast until it isn&#39;t. here are the caching patterns, data structure choices, and operational decisions that determine whether redis is a performance multiplier or a fragile dependency. data engineering redis architecture cloud architecture">
+    <li class="field-index-row" data-card data-topics="|Data Engineering|Redis|Architecture|Cloud Architecture|" data-search="redis in production: patterns that work and anti-patterns that will break you redis is fast until it isn&#39;t. here are the caching patterns, data structure choices, and operational decisions that determine whether redis is a performance multiplier or a fragile dependency. data engineering redis architecture cloud architecture" data-date="2024-12-10" data-minutes="11">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="redis-production-patterns" src="/assets/covers/redis-production-patterns.svg?v=f96e394b7e43" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -516,7 +523,7 @@ d.setAttribute('data-theme',t);
       <span>11 min</span>
       </div>
     </li>
-    <li class="field-index-row" data-card data-topics="|Data Engineering|Architecture|Performance|Infrastructure|" data-search="speed at scale: enterprise caching for oltp and olap workloads a practical guide to multi-tier caching architecture — how to design caching layers that absorb the majority of read load, handle traffic spikes without crashing, and maintain the cache hit ratios that separate resilient systems from fragile ones. data engineering architecture performance infrastructure">
+    <li class="field-index-row" data-card data-topics="|Data Engineering|Architecture|Performance|Infrastructure|" data-search="speed at scale: enterprise caching for oltp and olap workloads a practical guide to multi-tier caching architecture — how to design caching layers that absorb the majority of read load, handle traffic spikes without crashing, and maintain the cache hit ratios that separate resilient systems from fragile ones. data engineering architecture performance infrastructure" data-date="2024-11-01" data-minutes="9">
       <div class="field-index-main">
         <div class="field-index-thumb"><img data-article-art="enterprise-caching-architecture" src="/assets/covers/enterprise-caching-architecture.svg?v=d75a7230ed93" width="1280" height="720" alt="" decoding="async" loading="lazy"></div>
         <div class="field-index-title">
@@ -590,8 +597,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

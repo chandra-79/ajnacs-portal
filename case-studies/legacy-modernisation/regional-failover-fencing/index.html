@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -71,7 +72,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/">Topics</a>
       <a href="/case-studies/" aria-current="location">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -108,7 +109,7 @@ d.setAttribute('data-theme',t);
       <figure class="delivery-flow">
     <figcaption>Technical workflow</figcaption>
     <ol><li>Declare failure</li><li>Fence primary writes</li><li>Promote replica</li><li>Verify ledger and route</li></ol>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Declare failure&quot;},{&quot;label&quot;:&quot;Fence primary writes&quot;},{&quot;label&quot;:&quot;Promote replica&quot;},{&quot;label&quot;:&quot;Verify ledger and route&quot;}]}" hidden></div>
       <div class="prose"><h2 id="situation-and-scope"><a class="h-anchor" href="#situation-and-scope" aria-hidden="true" tabindex="-1">#</a>Situation and scope</h2>
 <p>A regional inventory writer has an asynchronous replica. The rehearsal includes loss of routing to the primary while old clients might still reach it. The service target is less than 25 minutes to restore writes and a documented data loss boundary. An additional acceptance test verifies only one writer remains authorised.</p>
 <h2 id="plan-and-execution"><a class="h-anchor" href="#plan-and-execution" aria-hidden="true" tabindex="-1">#</a>Plan and execution</h2>
@@ -133,6 +134,7 @@ d.setAttribute('data-theme',t);
         <strong>74</strong></li><li><span>Pilot</span>
         <span class="chart-bar" aria-hidden="true"><i style="--bar-width:25.675675675675677%"></i></span>
         <strong>19</strong></li></ul>
+      <p class="chart-difference">Pilot is 55 minutes lower than Baseline (−74.32%).</p>
     </li><li class="case-metric">
       <h3>Acknowledged records absent from promoted ledger <small>records</small></h3>
       <ul class="chart-rows"><li><span>Baseline</span>
@@ -140,8 +142,9 @@ d.setAttribute('data-theme',t);
         <strong>210</strong></li><li><span>Pilot</span>
         <span class="chart-bar" aria-hidden="true"><i style="--bar-width:9.047619047619047%"></i></span>
         <strong>19</strong></li></ul>
+      <p class="chart-difference">Pilot is 191 records lower than Baseline (−90.95%).</p>
     </li></ul>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;metrics&quot;:[{&quot;label&quot;:&quot;Time to restore approved writes&quot;,&quot;unit&quot;:&quot;minutes&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Baseline&quot;,&quot;value&quot;:74},{&quot;label&quot;:&quot;Pilot&quot;,&quot;value&quot;:19}]},{&quot;label&quot;:&quot;Acknowledged records absent from promoted ledger&quot;,&quot;unit&quot;:&quot;records&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Baseline&quot;,&quot;value&quot;:210},{&quot;label&quot;:&quot;Pilot&quot;,&quot;value&quot;:19}]}]}" hidden></div>
       <p class="case-download"><a href="/case-studies/legacy-modernisation/regional-failover-fencing.csv" download>Download the simulated measurements (CSV)</a></p>
       <p class="case-download"><a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">AWS Well-Architected · Disaster recovery strategies</a></p>
       <nav class="series-box" aria-label="Study paths">
@@ -196,7 +199,8 @@ d.setAttribute('data-theme',t);
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 
@@ -256,8 +260,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

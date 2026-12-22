@@ -141,7 +141,7 @@ Close with the new ownership boundary and the evidence that it improves maintain
 | Config adjustments | 3 |
 | Intentional replacement | 1 |
 
-**Figure method.** Synthetic 48-object review: 44+3+1=48. One replacement is 1/48≈2.1%, but count is not risk. Separate scheduling example: 4+6+5=15 minutes sequential; max=6 ideal parallel.
+**Figure method.** Synthetic 48-object review: 44 + 3 + 1 = 48. One replacement is 1/48 ≈ 2.1%, but count is not risk. Separate scheduling example: 4 + 6 + 5 = 15 minutes sequential; max = 6 ideal parallel.
 
 ## Further reading
 

@@ -33,7 +33,7 @@ Record a finding with its violated requirement, affected path, remediation owner
 | Failed token checks | 2 |
 | Policy unresolved | 1 |
 
-**Figure method.** Synthetic twelve-case reset-flow suite: 9/12=75% pass, two failed token cases and one undefined session-policy case. Counts do not establish overall application security.
+**Figure method.** Synthetic twelve-case reset-flow suite: 9/12 = 75% pass, two failed token cases and one undefined session-policy case. Counts do not establish overall application security.
 
 ## Primary references
 

@@ -37,7 +37,7 @@ Repeat the relevant exercise after a material change in engine version, driver, 
 | Application allocation | 160 |
 | Original pool demand | 200 |
 
-**Figure method.** Synthetic limit 180−20 reserved=160 application connections. Eight replicas×25=200 demand, exceeding allocation by 40. At pool 20, eight replicas use 160; twelve permit 240. Not a tuning recommendation.
+**Figure method.** Synthetic limit 180 − 20 reserved = 160 application connections. Eight replicas × 25 = 200 demand, exceeding allocation by 40. At pool 20, eight replicas use 160; twelve permit 240. Not a tuning recommendation.
 
 ## Primary references
 

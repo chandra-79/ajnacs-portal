@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -72,7 +73,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/" aria-current="location">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -88,7 +89,7 @@ d.setAttribute('data-theme',t);
 <article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/topics/">Topics</a> <span aria-hidden="true">/</span> <a href="/learn/systems-architecture/">Systems Architecture</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/systems-architecture/">Systems Architecture</a></nav>
       <h1 class="h1">Speed at Scale: Enterprise Caching for OLTP and OLAP Workloads</h1>
       <p class="lede" style="margin-top:1rem">A practical guide to multi-tier caching architecture — how to design caching layers that absorb the majority of read load, handle traffic spikes without crashing, and maintain the cache hit ratios that separate resilient systems from fragile ones.</p>
       <div class="article-meta">
@@ -226,7 +227,7 @@ d.setAttribute('data-theme',t);
     <figure class="delivery-flow">
     <figcaption>Execution sequence</figcaption>
     <ol><li>Classify reads</li><li>Define freshness</li><li>Replay change and load</li><li>Compare source demand</li></ol>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Classify reads&quot;},{&quot;label&quot;:&quot;Define freshness&quot;},{&quot;label&quot;:&quot;Replay change and load&quot;},{&quot;label&quot;:&quot;Compare source demand&quot;}]}" hidden></div>
     <figure class="field-chart case-chart">
     <figcaption>Example comparison <span>Simulated figures</span></figcaption>
     <ul class="case-metrics"><li class="case-metric">
@@ -236,8 +237,9 @@ d.setAttribute('data-theme',t);
         <strong>10,000</strong></li><li><span>Cache with tested invalidation</span>
         <span class="chart-bar" aria-hidden="true"><i style="--bar-width:21%"></i></span>
         <strong>2,100</strong></li></ul>
+      <p class="chart-difference">Cache with tested invalidation is 7,900 lookups lower than No cache fixture (−79%).</p>
     </li></ul>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;metrics&quot;:[{&quot;label&quot;:&quot;Source lookups per 10,000 requests&quot;,&quot;unit&quot;:&quot;lookups&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;No cache fixture&quot;,&quot;value&quot;:10000},{&quot;label&quot;:&quot;Cache with tested invalidation&quot;,&quot;value&quot;:2100}]}]}" hidden></div>
     <h3>Method and limits</h3>
     <p>This fixture has a fixed repeat distribution. Check the source and cached versions after writes and evaluate analytical queries separately.</p>
     <a href="/field-guides/worked-examples.csv" download>Download the worked figures (CSV)</a>
@@ -328,7 +330,8 @@ d.setAttribute('data-theme',t);
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 
@@ -397,8 +400,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

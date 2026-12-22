@@ -31,7 +31,7 @@ Build two worksheet views: next-year cash movement and long-run service cost. St
 | Replacement allocation | 12000 |
 | Cloud comparator | 34000 |
 
-**Figure method.** Synthetic local total=18,000+12,000=30,000; cloud difference=4,000, or 13.3%. Replacement allocation answers long-run cost, not necessarily next-year cash flow.
+**Figure method.** Synthetic local total = 18,000 + 12,000 = 30,000; cloud difference = 4,000, or 13.3%. Replacement allocation answers long-run cost, not necessarily next-year cash flow.
 
 ## Further reading
 

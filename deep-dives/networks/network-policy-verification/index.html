@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -71,7 +72,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/">Personal Notes</a>
+      <a href="/notes/">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -84,7 +85,7 @@ d.setAttribute('data-theme',t);
 
 <main id="main" tabindex="-1">
 <article class="article"><div class="reading-layout"><header class="article-head">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="/deep-dives/">Deep dives</a><span aria-hidden="true">/</span><a href="/deep-dives/networks/">Networks and workload isolation</a></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">Insights</a><span aria-hidden="true">/</span><a href="/deep-dives/">Deep dives</a><span aria-hidden="true">/</span><a href="/deep-dives/networks/">Networks and workload isolation</a></nav>
           <p class="eyebrow">Level 3 · Build the model</p><h1 class="h1">Verify a workload isolation policy with a traffic matrix</h1><p class="lede field-intro">Test allowed and denied connections from dedicated test workloads before promoting a Kubernetes policy.</p>
           <div class="copy-control">
     <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
@@ -101,7 +102,7 @@ d.setAttribute('data-theme',t);
           <div class="article-copy"><p class="case-notice">The chart uses illustrative inputs. It is a worked example.</p>
           <figure class="depth-chart"><img src="/assets/deep-dives/networks-network-policy-verification.png?v=83fed2ae923f" width="1000" height="370" alt="Outcomes in a 12-probe policy test (probes). Expected allows seen: 5; Expected denials seen: 6; Unexpected success: 1." loading="lazy" decoding="async"></figure>
           <details class="depth-chart-data"><summary>Chart values and units</summary><ul><li>Expected allows seen · 5 probes</li><li>Expected denials seen · 6 probes</li><li>Unexpected success · 1 probes</li></ul>
-          <a href="/deep-dives/networks/network-policy-verification/chart.csv" download>Download the chart data (CSV)</a></details>
+          <a href="/deep-dives/networks/network-policy-verification/chart.csv" download>Download the chart data (CSV)</a></details><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;probes&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Expected allows seen&quot;,&quot;value&quot;:5},{&quot;label&quot;:&quot;Expected denials seen&quot;,&quot;value&quot;:6},{&quot;label&quot;:&quot;Unexpected success&quot;,&quot;value&quot;:1}]}" hidden></div>
           <div class="prose"><h2 id="convert-policy-into-observable-outcomes"><a class="h-anchor" href="#convert-policy-into-observable-outcomes" aria-hidden="true" tabindex="-1">#</a>Convert policy into observable outcomes</h2>
 <p>List the expected source namespace, pod labels, destination, protocol, port, and direction. Create a small matrix for necessary application traffic, name resolution, metrics, and explicitly unwanted paths. Test only against workloads and endpoints you control. Run the same matrix before and after policy changes. Kubernetes NetworkPolicy behavior depends on the installed networking plugin implementing it.</p>
 <h2 id="investigate-the-unexpected-success"><a class="h-anchor" href="#investigate-the-unexpected-success" aria-hidden="true" tabindex="-1">#</a>Investigate the unexpected success</h2>
@@ -144,7 +145,8 @@ d.setAttribute('data-theme',t);
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 </article>
@@ -203,8 +205,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>

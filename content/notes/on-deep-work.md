@@ -1,10 +1,9 @@
 ---
 title: "On Deep Work in an Open-Plan World"
-description: "The kind of work I find most valuable — designing something genuinely difficult, thinking through an architectural problem, writing something that requires sustained attention — does not…"
+description: "The most valuable work happens in unbroken stretches. How I protect the first 90 minutes of the day, give each block a job and settle for doing it imperfectly."
 date: 2025-09-29
 tags: ["Personal", "Productivity", "Career"]
 format: article
-derived: true
 ---
 
 The kind of work I find most valuable — designing something genuinely difficult, thinking through an architectural problem, writing something that requires sustained attention — does not happen in fragments. It happens in stretches of uninterrupted time where the problem can be held in working memory and turned over until the shape of it becomes clear.

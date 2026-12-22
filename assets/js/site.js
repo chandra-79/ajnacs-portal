@@ -60,7 +60,8 @@
     var searchEl = $("postSearch"), countEl = $("postCount"), topicSelect = $("postTopic");
     var chips = [].slice.call(document.querySelectorAll("[data-topic-filter]"));
     var emptyEl = $("postEmpty"), moreBtn = $("postMore"), clearBtn = $("postClear");
-    var activeTopic = "", query = "", queryTerms = [];
+    var sortEl = $("postSort"), randomBtn = $("postRandom");
+    var newest = cards.slice(), activeTopic = "", activeSort = "", query = "", queryTerms = [];
     var PAGE = 24, shown = PAGE, searchTimer;
     var itemName = listEl.dataset.kind || "article";
 
@@ -72,6 +73,20 @@
     function matches(card) {
       return (!activeTopic || card.dataset.topics.includes("|" + activeTopic + "|")) &&
         queryTerms.every(function (term) { return card.dataset.search.includes(term); });
+    }
+
+    var orders = {
+      oldest: function (a, b) { return a.dataset.date.localeCompare(b.dataset.date); },
+      short: function (a, b) { return a.dataset.minutes - b.dataset.minutes; },
+      long: function (a, b) { return b.dataset.minutes - a.dataset.minutes; },
+    };
+    function setSort(value) {
+      value = Object.prototype.hasOwnProperty.call(orders, value) && sortEl ? value : "";
+      if (sortEl) sortEl.value = value;
+      if (value === activeSort) return;
+      activeSort = value;
+      cards = value ? newest.slice().sort(orders[value]) : newest.slice();
+      cards.forEach(function (card) { listEl.appendChild(card); });
     }
 
     function syncFilters() {
@@ -88,6 +103,8 @@
       else url.searchParams.delete("q");
       if (activeTopic) url.searchParams.set("topic", activeTopic);
       else url.searchParams.delete("topic");
+      if (activeSort) url.searchParams.set("sort", activeSort);
+      else url.searchParams.delete("sort");
       if (shown > PAGE) url.searchParams.set("page", String(Math.ceil(shown / PAGE)));
       else url.searchParams.delete("page");
       try { history.replaceState(history.state, "", url); } catch (e) {}
@@ -114,6 +131,7 @@
     function restoreSearch() {
       clearTimeout(searchTimer);
       var params = new URLSearchParams(location.search);
+      setSort(params.get("sort") || "");
       var topic = params.get("topic") || "";
       activeTopic = cards.some(function (card) { return card.dataset.topics.includes("|" + topic + "|"); }) ? topic : "";
       setQuery(params.get("q") || "");
@@ -147,6 +165,19 @@
     function selectTopic(value) {
       activeTopic = value;
       updateSearch();
+    }
+    if (sortEl) {
+      sortEl.hidden = false;
+      sortEl.addEventListener("change", function () { setSort(sortEl.value); updateSearch(); });
+    }
+    if (randomBtn) {
+      randomBtn.hidden = false;
+      randomBtn.addEventListener("click", function () {
+        var pool = cards.filter(matches);
+        if (!pool.length) return;
+        var link = pool[Math.floor(Math.random() * pool.length)].querySelector(".card-destination, .note-row");
+        if (link) location.href = link.href;
+      });
     }
     if (topicSelect) {
       topicSelect.hidden = false;

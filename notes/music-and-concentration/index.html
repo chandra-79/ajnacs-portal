@@ -33,12 +33,13 @@
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/portal.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-art.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=17b20280">
-<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=17b20280">
+<link rel="stylesheet" href="/assets/css/site.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/portal.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=39d9a935">
+<link rel="stylesheet" href="/assets/css/interact.css?v=39d9a935">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
 <link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
@@ -72,7 +73,7 @@ d.setAttribute('data-theme',t);
       <a href="/topics/">Topics</a>
       <a href="/case-studies/">Case studies</a>
       <a href="/services/">Services</a>
-      <a href="/notes/" aria-current="location">Personal Notes</a>
+      <a href="/notes/" aria-current="location">Personal notes</a>
       <a href="/insights/#article-search">Search</a>
       <a class="btn btn-sm" href="/contact/" style="margin-left:.4rem">Engage engineering</a>
     </nav>
@@ -88,11 +89,7 @@ d.setAttribute('data-theme',t);
 <article class="article">
   <div class="reading-layout">
     <header class="article-head">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span aria-hidden="true">/</span>
-        <a href="/notes/">Personal notes</a> <span aria-hidden="true">/</span>
-        <a class="chip" href="/topics/music/">Music</a>
-      </nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/notes/">Personal notes</a><span aria-hidden="true">/</span><a href="/topics/music/">Music</a></nav>
       <h1 class="h1">What I listen to when I&#39;m actually trying to think</h1>
       
       <div class="article-meta">
@@ -141,7 +138,7 @@ d.setAttribute('data-theme',t);
     <figure class="delivery-flow">
     <figcaption>Exercise sequence</figcaption>
     <ol><li>Choose comparable task</li><li>Alternate setting</li><li>Mark restarts</li><li>Review your notes</li></ol>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;steps&quot;,&quot;steps&quot;:[{&quot;label&quot;:&quot;Choose comparable task&quot;},{&quot;label&quot;:&quot;Alternate setting&quot;},{&quot;label&quot;:&quot;Mark restarts&quot;},{&quot;label&quot;:&quot;Review your notes&quot;}]}" hidden></div>
     <figure class="field-chart case-chart">
     <figcaption>Example comparison <span>Simulated figures</span></figcaption>
     <ul class="case-metrics"><li class="case-metric">
@@ -151,8 +148,9 @@ d.setAttribute('data-theme',t);
         <strong>2</strong></li><li><span>Quiet example</span>
         <span class="chart-bar" aria-hidden="true"><i style="--bar-width:100%"></i></span>
         <strong>3</strong></li></ul>
+      <p class="chart-difference">Quiet example is 1 paragraphs higher than Instrumental example (+50%).</p>
     </li></ul>
-  </figure>
+  </figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;metrics&quot;:[{&quot;label&quot;:&quot;Paragraphs restarted in a 30-minute session&quot;,&quot;unit&quot;:&quot;paragraphs&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Instrumental example&quot;,&quot;value&quot;:2},{&quot;label&quot;:&quot;Quiet example&quot;,&quot;value&quot;:3}]}]}" hidden></div>
     <h3>Method and limits</h3>
     <p>These invented counts are a diary example. A small comparison cannot establish a general effect about music or explain the author&#39;s preferences.</p>
     <a href="/field-guides/worked-examples.csv" download>Download the worked figures (CSV)</a>
@@ -231,11 +229,11 @@ d.setAttribute('data-theme',t);
 
   <section class="section">
     <div class="art-wrap"><div class="cta-panel">
-      <h2 class="h2">Working on this in production?</h2>
-      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <h2 class="h2">More to think about</h2>
+      <p class="lede" style="margin-top:.7rem">Personal notes cover learning, craft, career and everyday judgment.</p>
       <div class="row" style="margin-top:1.4rem">
-        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="/services/">See what we do</a>
+        <a class="btn" href="/notes/">Browse personal notes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/follow/">Follow new writing</a>
       </div>
     </div></div>
   </section>
@@ -270,7 +268,8 @@ d.setAttribute('data-theme',t);
   </fieldset>
   <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
   <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
-  <p class="reader-note">Reading preferences are saved in this browser.</p>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
 </div>
 <button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
 
@@ -330,8 +329,9 @@ d.setAttribute('data-theme',t);
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js?v=17b20280" defer></script>
+<script src="/assets/js/site.js?v=39d9a935" defer></script>
+<script src="/assets/js/interact.js?v=39d9a935" defer></script>
 
-<script type="module" src="/assets/js/brand-motion.mjs?v=17b20280"></script>
+<script type="module" src="/assets/js/brand-motion.mjs?v=39d9a935"></script>
 </body>
 </html>
