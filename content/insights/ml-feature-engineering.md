@@ -1,67 +1,71 @@
 ---
 title: "Feature Engineering for Production ML: What Makes the Difference Between a Model That Works and One That Ships"
-description: "Feature failures can undermine production ML even when the model itself is unchanged. The features are inconsistent between training and inference, stale, or encode information the model shouldn't have access to."
+description: "Why features break models in production: training and serving that disagree, stale values and information from the future, with a worked example and tests."
 date: 2027-08-30
 tags: ["AI & MLOps", "Data Engineering"]
 format: article
 ---
 
-Feature engineering is the process of transforming raw data into the input representations that a model uses for prediction. In academic settings, this is often treated as a preprocessing step — clean the data, engineer some features, train the model. In production, feature engineering is an ongoing operational concern with its own failure modes, latency requirements, and governance questions.
+Feature engineering turns raw data into the inputs a model uses to predict. In a course it is a preparation step: clean the data, build some features, train the model.
 
-The failures are predictable and well-documented. Understanding them before they occur is cheaper than investigating them after.
+In production it never ends. Features have to be computed on time, mean the same thing everywhere and stay correct while the systems that feed them change.
+
+The ways this goes wrong are well known, and preventing them costs less than investigating them.
 
 ## Training-serving skew
 
-Training-serving skew is one important source of ML model degradation in production. It occurs when the features used during training are computed differently from the features served at inference time.
+Training-serving skew means a feature is computed one way for training and another way for live predictions. The model then sees inputs it was never trained on, and its quality drops without any change to the model itself.
 
-A concrete example: during training, "average purchase value in the last 30 days" is computed from a full historical dataset in a batch job. At inference time, the same feature is computed from a real-time database query. If the training computation handles null values differently from the inference computation, or if the training dataset has different data quality characteristics than production data, the model is effectively being asked to make predictions on different inputs than it was trained on.
+Take "average purchase value in the last 30 days". For training, a batch job computes it from the full history. For live predictions, a service computes it from a database query. If one treats missing values as zero and the other skips them, the same customer gets two different numbers.
 
-Shared transformation code, versioned outputs and parity tests can reduce this risk. A feature store can help coordinate definitions and historical retrieval, but it is not mandatory and does not automatically eliminate skew.
+Shared code, versioned outputs and tests that compare both paths reduce the risk. A feature store can help by keeping one definition, but you can do without one, and having one does not remove skew by itself.
 
 ## Point-in-time correctness
 
-A subtler version of training-serving skew is point-in-time leakage: features in the training dataset that encode information that would not have been available at the time the prediction would have been made.
+A related problem is leakage from the future: a training feature contains information that did not exist yet when the prediction would have been made.
 
-Example: a fraud detection model trained to predict whether a transaction is fraudulent. If the training feature "number of fraud reports on this account in the last 7 days" is computed using the full historical record (including reports that came in after the transaction), the model is trained on information it cannot have at inference time (when the transaction happens, future fraud reports don't exist yet). The model will appear to perform well in training and fail in production.
+Imagine a model that decides whether a transaction is fraudulent. One feature counts the fraud reports on the account "in the last 7 days". If you compute it from today's full history, reports filed after the transaction can slip into the count. The model looks excellent in testing and then disappoints in production, where those reports have not arrived yet.
 
-Constructing a training dataset with correct point-in-time features requires joining on time: for each training example at time T, compute features using only data that existed before T. This is more complex than a naive join and requires explicit time-bounded feature computation.
+The fix is a point-in-time join. For each training example at time T, use only the data that was available at T. This is harder than an ordinary join, because every source needs a reliable record of when each value became known.
 
 ## Feature freshness
 
-For real-time inference, feature freshness matters. A "user's activity in the last hour" feature computed 6 hours ago is stale. For latency-sensitive applications, features need to be pre-computed and cached, with a refresh frequency appropriate to how quickly they change.
+A feature called "activity in the last hour" is misleading if it was computed six hours ago. When predictions must be fast, features are often computed ahead of time and cached, so the refresh interval has to match how quickly they change.
 
-Feature freshness SLAs:
-- How frequently does this feature change?
-- How stale can the feature be before it meaningfully degrades prediction quality?
-- What is the cost of computing this feature in real-time versus pre-computing and caching?
+Answer three questions for each feature:
 
-Features derived from slowly-changing data (user demographic information) can be pre-computed infrequently. Features derived from rapidly-changing signals (real-time activity, recent transactions) need either real-time computation or high-frequency pre-computation.
+- How often does the underlying value change?
+- How old can it be before predictions get noticeably worse?
+- What does it cost to compute on demand, compared with ahead of time?
+
+A customer's country can be refreshed daily. Their last five transactions may need to be computed on demand, or updated by a stream within seconds.
 
 ## The feature store
 
-A feature store is the infrastructure layer that addresses these concerns. Key capabilities:
+A feature store brings these jobs into one system. It usually offers:
 
-**Consistent feature computation**: feature definitions live in the feature store, not scattered across training pipelines and inference services. Both read from the same definitions.
+**One definition.** Training and serving read the same feature definition instead of each keeping its own copy.
 
-**Offline store (training)**: historical feature values, with point-in-time correct retrieval. Typically backed by a data warehouse or lakehouse.
+**An offline store for training.** It keeps historical values and supports point-in-time joins, usually on top of a data warehouse or lakehouse.
 
-**Online store (inference)**: low-latency key-value store for real-time feature retrieval. Pre-computed features written by a batch or streaming pipeline, retrieved by the inference service.
+**An online store for predictions.** A batch or streaming job writes the latest values to a fast key-value store, and the prediction service reads them from there.
 
-**Feature monitoring**: distribution monitoring on computed features — detecting when feature values have shifted significantly, which is often an early signal of data quality issues upstream.
+**Monitoring.** It watches the distribution of each feature. A sudden shift is often the first sign of a data problem upstream.
 
-Options include open-source feature-store frameworks, managed services and simpler versioned pipelines. Evaluate point-in-time semantics, online serving and operating cost against actual requirements.
+You can use an open-source framework, a managed service or a simpler versioned pipeline. Compare them on three points: how they handle time, how they serve live values and what they cost to run.
 
 ## Feature governance
 
-In production ML systems with multiple models, feature reuse is both a benefit (reduced computation, consistency) and a governance challenge. If Feature A is computed by Team X and used by five models across three teams, a change to the computation logic for Feature A affects all five models.
+Sharing features across models saves work and keeps them consistent. It also creates a dependency. If five models in three teams use one feature, a change to its logic affects all five.
 
-Good feature governance practices:
-- Feature documentation: what does this feature measure, how is it computed, what are the known limitations?
-- Feature owners: who is responsible for the correctness and freshness of a feature?
-- Deprecation process: how is a feature retired without breaking models that depend on it?
-- Change notification: who gets notified when a feature's computation logic changes?
+Settle these points for every shared feature:
 
-These questions are as important as the technical implementation. A feature store without governance is a shared dependency that breaks silently.
+- **Documentation:** what it measures, how it is computed and its known limits
+- **Owner:** who keeps it correct and up to date
+- **Changes:** who is told before the logic changes
+- **Retirement:** how it is removed without breaking the models that use it
+
+Without those answers, a feature store is a shared dependency that can break five models at once without telling anyone.
 
 ## A feature is a contract with a clock
 

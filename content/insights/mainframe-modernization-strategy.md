@@ -6,42 +6,60 @@ tags: ["Legacy Modernization", "Mainframe", "Architecture", "Cloud Migration", "
 format: article
 ---
 
-The mainframe conversation in most enterprises oscillates between two fantasies: the vendor's ("migrate it all in eighteen months with our automated tooling") and the incumbent's ("it works, it's paid for, leave it alone forever"). Reality sits between and is more interesting: core systems may have substantial transaction and reliability obligations; one important constraint can be *people* (the retirement curve of the workforce that understands not just COBOL but the *business rules fossilized in it* — the bus-factor problem at generational scale); and big-bang rewrites of these systems can concentrate substantial migration risk, because they combine every risk factor the strangler discipline exists to manage: decades of undocumented edge cases, batch-and-online interleaving, and correctness stakes measured in regulatory events.
+Conversations about mainframes tend to swing between two promises. One is "we can migrate everything in eighteen months". The other is "it works, so leave it alone". Neither survives contact with a real system.
 
-## The option space, honestly priced
+These systems often run the core of the business, and they run it reliably. The pressure to change frequently comes from people: those who understand the code, and the business rules buried in it, are retiring. A single big rewrite is risky as well, because decades of undocumented special cases all have to be right on the same day.
 
-**Do nothing deliberately** is a legitimate portfolio position for stable, low-change systems — *if* it's chosen with eyes open: the run-rate is known, but the option decays (the talent clock and the vendor-pricing ratchet both run regardless), so "later" must come with a trigger and a date, per the build-vs-buy revisit discipline.
+## Five options, and what each one costs you
 
-**Re-host/re-platform** (emulation or recompilation on x86/cloud — the COBOL runs, the LPAR doesn't) buys data-center exit and sometimes cost relief without touching logic — the classic timebox-friendly move for the deadline-driven tier, with the honest caveat that you've relocated the museum, not modernized it: the code, the skills gap, and the change-friction all survive the move intact (the rehost-preserves-your-problems truth from cloud-migration practice, at maximum strength).
+**Keep it, on purpose.** For a stable system that rarely changes, this can be the right answer. But the choice gets worse with time, as experts leave and prices rise. Set a date to look again, and name the event that would make you look sooner.
 
-**Automated conversion** (for example COBOL-to-Java transpilation) may preserve legacy structure and requires functional, operational and maintainability validation of the generated result — legitimate as a *platform* exit when paired with a funded refactoring program, and a trap when sold as the destination (unmaintainable Java is not more modern than maintainable COBOL; the language was never the primary problem).
+**Move it as it is.** The same COBOL runs on ordinary servers or in the cloud, through emulation or recompilation. This can get you out of a data center by a deadline, and it sometimes lowers the cost. The code, the skills gap and the difficulty of making changes all come with you.
 
-**Progressive replacement** (the strangler discipline, applied at its hardest difficulty setting) is where durable value lives: capability by capability, new services built alongside, traffic and data ownership migrating incrementally with the facade-and-reconciliation machinery, the legacy shrinking rather than exploding.
+**Convert the code automatically.** Tools can turn COBOL into Java, for example. The result often keeps the old structure, so check that it behaves correctly and that people can maintain it. Java that nobody understands is no improvement on COBOL that somebody does. Budget for the cleanup afterward.
 
-**Replace-with-product** applies to the subdomains that were never differentiating (the core-vs-context filter: the bespoke payroll from 1987 is a product purchase wearing archaeology).
+**Replace it piece by piece.** Build one capability in a new service, move its traffic and data across, compare the results, then switch off the old part. This is the *strangler fig* approach. It is slow and demanding, and it is where most of the lasting value comes from.
 
-Real programs compose these per subdomain (rehost the stable bulk to stop the facility bleed, strangle the high-change core, buy the context) which is the same portfolio-sorting move as every migration discipline, applied to the estate's oldest layer.
+**Buy a product.** Some parts were never special. A payroll system written in 1987 can probably be replaced by one you buy.
 
-## The two keys: data access and rule archaeology
+Most programs combine these. You might move the stable bulk as it is, replace the parts that change often, and buy the rest.
 
-Two technical moves disproportionately determine program success. First, **unlock the data before touching the logic**: the CDC pattern earns its keep here more than anywhere — mainframe change capture (from VSAM/DB2/IMS logs) streaming into modern platforms gives every downstream ambition (analytics, APIs, new services, the AI layer) *a replicated view subject to capture overhead, source support, configuration and lag*, and it's the enabling infrastructure for the strangler's read-side phase (new services reading projections while the mainframe stays the writer — the legacy-owns-new-reads posture, verbatim).
+## Two things that decide the outcome
 
-The API-enablement tier (transaction facades exposing CICS/IMS operations as services) similarly converts the mainframe from a sealed box into a *participating backend* — often delivering the integration value that motivated "modernization" in the first place, years before any code is replaced. The trap in both: unmanaged, these conveniences *extend* the mainframe's life as a coupling hub (every new consumer of the facade is new gravity — the strangler-stall pattern); their intended lifespan and ownership should be explicit, whether they are transitional or a deliberate long-term interface.
+**First, make the data available before you touch the logic.** Change data capture reads the mainframe's database logs and streams the changes to newer systems. Reports, APIs and new services can then read a copy while the mainframe remains the only system that writes. The copy lags a little, and capture puts some load on the source, so measure both.
 
-Second, **the business rules are the asset and the risk**: decades of regulatory logic, pricing quirks, and edge-case handling live *only* in the code and the heads of the retiring cohort. Rule extraction — static analysis, execution tracing, and the characterization-test discipline (golden-master testing against production-parallel runs is the mainframe world's most powerful verification tool: run old and new side by side on real volumes, diff everything, per the shadow-traffic pattern) — is the program's true critical path.
+You can also put an API in front of existing CICS or IMS transactions. That often delivers the integration people wanted from "modernization" years before any code is replaced.
 
-It is also where **AI assistance can support bounded analysis tasks that still require verification**: LLM-based code explanation, dependency mapping, and draft documentation of COBOL estates converts "one retiring expert reading code for a year" into "a team validating machine-drafted analyses" — a potential aid whose benefit must be measured on the actual estate, with the SDLC-era caveat applying at maximum stakes (the AI's confident misreading of a copybook's edge case is precisely what parallel-run verification exists to catch; generation accelerates, verification decides).
+There is a catch. Each new consumer of those copies and APIs is another reason to keep the mainframe. Decide whether they are temporary or permanent, and give them an owner.
 
-## The program shape that survives
+**Second, recover the business rules.** Decades of regulation, pricing and special cases may exist only in the code and in a few people's heads. Three methods work together: analyzing the code, tracing what actually runs, and writing tests that record what the system does today.
 
-The organizational findings, compressed:
+The strongest check is a parallel run. Send the same real work through the old and new systems, and compare every result. Expect this to take longer than writing the new code.
 
-- **Fund it as a multi-year product program, not a project:** The strangler economics — visible burn-down of capabilities-remaining, retirement celebrated as the deliverable, the legacy-freeze governance with real teeth, because every new feature added to the mainframe during migration moves the finish line.
-- **Pair the generations deliberately:** The mainframe cohort's knowledge transfers through joint work on the migration itself — extraction, test-writing, parallel-run adjudication — not through documentation sprints; the apprenticeship framing from on-call practice, with a retirement deadline.
-- **Measure the honest metrics:** Capacity consumption and actual cost against the relevant licensing model, capabilities and data ownership migrated, *and* the risk dials — bus-factor per subsystem, parallel-run agreement rates — because a program reporting only "services built" is measuring construction while the strangulation stalls.
-- **Respect what the mainframe got right** — the batch-window disciplines, the transaction-integrity guarantees, the capacity predictability are properties the replacement must *match, prove, and monitor* (the parallel-run diff is also the new stack's audition, and it fails it more often than architecture decks admit).
+**AI tools can help here, with checking.** They can draft explanations of COBOL programs, map dependencies and write first versions of documentation, so experts spend their time reviewing instead of starting from nothing. They can also misread an edge case with complete confidence. The parallel run is what catches that. Measure how much they help on your own code.
 
-The estates that finish are the ones that treated fifty years of accumulated correctness as a specification to be extracted and verified, not as clutter to be swept away by the next diagram.
+## How to run the program
+
+Four habits make it more likely that a program finishes:
+
+- **Fund it as a long-term product.** Count what has been retired, not only what has been built. Limit new features on the old system, because each one moves the finish line.
+- **Pair the generations.** Have the mainframe experts and the new team write tests and settle differences together. Knowledge moves through shared work much better than through a documentation sprint.
+- **Measure progress and risk.** Track capacity use and actual cost, capabilities moved, how often parallel results agree, and how many people understand each subsystem.
+- **Respect what already works.** Reliable overnight batches, sound transactions and predictable capacity are requirements for the replacement. Prove that it meets them.
+
+The old system is, in effect, a very detailed specification. The programs that succeed read it carefully before they replace it.
+
+## Choose the first piece carefully
+
+The first capability you move sets the tone for the program. Look for one that is:
+
+- **useful on its own,** so that people notice the result
+- **bounded,** with few links to other subsystems
+- **checkable,** with outputs you can compare exactly
+- **changed often enough** that a newer platform will help
+- **safe to reverse** if the comparison goes badly
+
+An inquiry function that only reads data is often a good candidate. The month-end close is not. Finish the whole cycle with this first piece, including switching off the old version. Teams that skip the last step end up running two systems and paying for both. Write down how long the full cycle took, because it is your best estimate for the next one.
 
 ## Inventory the operational contract before the code
 

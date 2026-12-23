@@ -1,48 +1,82 @@
 ---
 title: "Bounded Contexts: The Part of Domain-Driven Design That Was Always the Point"
-description: "DDD's tactical patterns come and go with fashion; the strategic insight — that large domains may need distinct models with explicitly designed boundaries — is the most durable idea in enterprise architecture. Context mapping, integration patterns, and finding the seams."
+description: "Why one shared model of a customer rarely works, how bounded contexts keep meanings clear, and how to map, find and migrate the boundaries."
 date: 2027-09-08
 tags: ["Domain-Driven Design", "Architecture", "Distributed Systems", "Engineering Practice"]
 format: article
 ---
 
-Domain-Driven Design has a reception problem: it arrived as a book full of tactical patterns (entities, value objects, aggregates, repositories), and a generation of teams adopted the vocabulary, built the folder structures, and missed the point. The tactical patterns are fine (some have aged well, some read as 2003's Java idioms), but the idea that made DDD permanent is strategic and fits in a sentence: **a large organization may need several models with different meanings and responsibilities; their boundaries deserve explicit design.** The bounded context (a boundary within which one model holds, with translation at the edges) is the design tool that follows, and it turns out to be the conceptual foundation under microservices, team topologies, data mesh, and most of what modern architecture practice got right.
+Many teams meet Domain-Driven Design (DDD) as a set of code patterns: entities, value objects, aggregates and repositories. They adopt the names, build the folders and wonder what the fuss was about.
 
-## The insight: "customer" is not one thing
+The lasting idea is a different one. **A large organization may need several models of the same thing, and the boundaries between them deserve deliberate design.** A *bounded context* is the area in which one model, and one meaning for each word, applies. At its edge, you translate.
 
-Ask five departments what a *customer* is and you get five correct, incompatible answers: sales sees a pipeline of contacts with owners and stages; billing sees a legal entity with payment instruments and credit status; support sees a history of tickets and entitlements; shipping sees addresses and delivery preferences; fraud sees a risk profile. The classic enterprise mistake (the one that consumed a decade of "enterprise data model" and "single customer view" programs) is trying to unify these into one canonical Customer that serves everyone. The result can be a model that is difficult for multiple groups to evolve: bloated with every department's fields, ambiguous in its meaning (which "status"? whose "active"?), and politically frozen because every change now requires everyone's consent. The unified model doesn't reduce complexity; it *concentrates* it, at the point of maximum coupling.
+## "Customer" is not one thing
 
-The bounded-context move is to stop fighting the plurality: let sales, billing, and fraud each hold a *small, sharp, internally consistent* model of what customer means *for their purposes*, and make the boundaries (where one model's terms end and another's begin) explicit and engineered. Within a context, language is strict (the "ubiquitous language" discipline: the code's names match the domain experts' words, and one term means one thing); across contexts, translation is deliberate. Complexity doesn't disappear — it moves to the edges, where it's visible, testable, and owned, instead of ambient in a shared model where it's invisible and everyone's problem.
+Ask five departments what a customer is, and you may get five different answers, all correct:
 
-If that sounds familiar from the org-design discussion: it should. Bounded contexts are Conway's Law harnessed at the model layer — alignment between model and ownership boundaries can clarify responsibility, while deployment boundaries remain a separate decision, and misalignment between these boundaries can create significant coordination problems (services sliced by noun sharing one database and one entangled model — a distributed monolith can result from several forms of deployment, data, or coordination coupling, even when conceptual contexts have been named).
+- **Sales** sees contacts, owners and a stage in the pipeline.
+- **Billing** sees a legal entity with payment details and a credit status.
+- **Support** sees tickets and entitlements.
+- **Shipping** sees addresses and delivery preferences.
+- **Fraud** sees a risk profile.
 
-## Context mapping: the relationships are the architecture
+The classic mistake is to merge them into one Customer model for everyone. It collects every department's fields. Its words become vague: whose "status" is it, and what does "active" mean? Before long, each change needs everyone's consent, and the model stops moving.
 
-Naming the contexts is half the work; the other half is being honest about how they relate, and DDD's context-mapping vocabulary remains the best available for making integration politics *discussable*:
+The alternative is to let each department keep a small, clear model that suits its work, and to make the boundaries explicit.
 
-- **Customer/supplier:** Upstream context serves downstream's needs by negotiated contract — the healthy default between internal teams.
-- **Conformist:** Downstream simply adopts upstream's model — sometimes rational, always worth admitting aloud, because conforming to a vendor's model is a decision with a lock-in bill.
-- **Anti-corruption layer:** Downstream translates upstream's model into its own at the boundary — the pattern that earns its keep against legacy systems and third parties, where importing their model would poison yours; the strangler-migration facade is an ACL wearing operational clothes.
-- **Shared kernel:** Two contexts share a small model subset — high coupling, use sparingly and version it like the API it is.
-- **Open host / published language:** A context offers a stable, well-documented public model for many consumers — what a platform API is.
-- **Separate ways:** No integration — chosen deliberately, the most underused option on the map.
+Inside a context, language is strict. The code uses the words the experts use, and each word has one meaning. Between contexts, translation is deliberate. The complexity has not gone away. It has moved to the edges, where you can see it, test it and give it an owner.
 
-Drawing the current-state map for a real estate is reliably clarifying and occasionally alarming: the diagram surfaces the conformist relationships nobody chose, the shared kernels that grew by accident (a shared domain-model library may function as a shared kernel and needs explicit governance), and the missing ACLs where a legacy model is quietly colonizing new systems through integration.
+This is related to [Conway's Law](/insights/conways-law-team-design/), the observation that systems mirror the way teams communicate. When a model boundary matches a team boundary, responsibility is clear. When it does not, trouble follows. A common example is a set of services split by noun that still share one database and one tangled model. They are deployed separately, but nobody can change one alone.
 
-## Finding the boundaries: heuristics that work
+## Map how the contexts relate
 
-The perennial question — "how big is a context, where do we cut?" — has no formula but has reliable signals:
+Once you have named the contexts, be honest about how they depend on one another. DDD offers a vocabulary for that:
 
-- **Language fault lines:** Where meanings differ, investigate whether distinct models are useful — the "policy" that means one thing to underwriting and another to claims is two contexts announcing themselves.
-- **Transactional truth:** Atomic consistency requirements are a signal to examine aggregate and context boundaries; things that can be eventually consistent across a boundary — per the saga and integration disciplines — are candidates for separation; frequent cross-boundary atomic requirements are a reason to revisit the design or its consistency mechanism.
-- **Rate-of-change and ownership:** Parts of the domain evolving at different speeds, or owned by different business functions, resist cohabiting — the modernization sequencing logic, applied to models.
-- **The pivotal-vs-supporting split:** The core domain — where you differentiate, per the build-vs-buy framing — deserves the richest modeling and your best people; supporting and generic subdomains deserve simpler models and bought software; spending DDD ceremony on the timesheet context is the ritual without the religion.
+- **Customer/supplier:** the upstream team plans with the downstream team's needs in mind. This is a healthy default inside a company.
+- **Conformist:** the downstream team adopts the upstream model as it is. That can be sensible with a vendor, but say so openly, because it ties you to the vendor's choices.
+- **Anti-corruption layer:** the downstream team translates the upstream model into its own. It is worth the effort with legacy systems and third parties.
+- **Shared kernel:** two contexts share a small part of the model. Use it sparingly, and treat every change as a joint decision.
+- **Open host service with a published language:** one context offers a stable, documented interface to many others.
+- **Separate ways:** no integration at all. It is easy to overlook, and sometimes it is the best choice.
 
-Collaborative techniques such as event-storming workshops can surface these questions when the relevant domain experts and engineers participate, less for the artifact than for the argument: the moment two experts disagree about what "order confirmed" means, you've found either a boundary or a bug in the business.
+Draw the map as things are today, not as they should be. It often reveals relationships that nobody chose: a shared library that grew into a shared model, or a legacy system whose terms are spreading into new code because no one translates them.
 
-Two implementation considerations. Boundaries are *expensive to move* (not impossible, but a relocation can require data migration and contract renegotiation), so bias toward **coarser contexts early**, splitting when the seam announces itself, rather than shattering the domain into speculative fragments (the microservice sizing mistake, again, at the model layer). And the map *drifts*: businesses reorganize, products merge, the boundary that matched reality in 2023 quietly stops; a periodic context-map review, a useful architecture-governance agenda item, keeps the drawn boundaries and the real ones from diverging until an incident introduces them.
+## Signals that suggest a boundary
 
-The lasting point: some architectural pain attributed to technology (the unrefactorable monolith, the chatty microservices, the integration spaghetti, the data warehouse nobody trusts) is model pain: meanings coupled that should have been separated, translated nowhere, owned by no one. Bounded contexts are the discipline of deciding *where meanings live* — and twenty years on, with the tactical patterns half-forgotten, that discipline remains the strategic core of building software that matches the business it serves.
+No formula tells you how large a context should be, but some signals are worth following:
+
+- **The same word means different things.** If "policy" means one thing in underwriting and another in claims, look for two contexts.
+- **Rules that must hold at once.** Data that has to change together in one transaction usually belongs together. If a proposed boundary keeps needing transactions across it, reconsider the boundary.
+- **Different pace or owner.** Parts that change at different speeds, or answer to different departments, are awkward to keep in one model.
+- **Different importance.** Put your best modeling effort where the business differs from its competitors. Keep the rest simple, or buy it. A timesheet system does not need elaborate design.
+
+Workshops such as event storming bring out these signals when the right experts and engineers attend. The argument is worth more than the diagram. When two experts disagree about what "order confirmed" means, you have found either a boundary or a problem in the business process.
+
+Two cautions. First, boundaries are expensive to move once data and contracts depend on them. **Start with fewer, larger contexts** and split one when the need is clear.
+
+Second, the map goes out of date. Businesses reorganize and products merge. Review it once or twice a year, before an incident shows you the difference.
+
+Many problems blamed on technology are really problems of meaning: the monolith nobody can change, the services that chatter constantly, the reports nobody trusts. Often two ideas share one name, and nobody has translated between them. Deciding where each meaning applies is what a bounded context is for.
+
+## What translation looks like
+
+Suppose billing needs to know about customers who signed a contract in the sales system. Sales sends an event in its own terms, and billing turns it into its own model at the edge:
+
+```python
+def to_billing_account(event: dict) -> BillingAccount:
+    stage = event["stage"]
+    if stage not in {"closed_won", "renewed"}:
+        raise UnexpectedStage(stage)       # do not guess what a new stage means
+    return BillingAccount(
+        sales_ref=event["account_id"],     # keep the link for reconciliation
+        legal_name=event["contract"]["legal_entity"],
+        credit_status="unchecked",         # billing's own idea, unknown to sales
+    )
+```
+
+Three details matter. Billing keeps the sales identifier but none of the pipeline fields. It refuses stages it does not recognize instead of treating them as success. And credit status starts with a value that only billing understands. If sales renames a stage next year, this function is the only billing code that has to change.
+
+Test it with one real example of each stage, plus one stage that does not exist. Decide in advance where a refused event goes, who looks at it and how it is replayed once someone has fixed the mapping.
 
 ## A bounded context is a model boundary
 
@@ -92,7 +126,7 @@ Analytics may need to combine facts from several contexts. That does not require
 
 ## Review the boundary against change
 
-Track which changes require coordinated edits across contexts, which translations are becoming complex, and which operational incidents cross ownership boundaries. These signals can suggest that a boundary needs revision, but they are not automatic proof. Some cross-context coordination is inherent in the business. Distinguish unavoidable business coupling from accidental implementation coupling.
+Track which changes require coordinated edits across contexts, which translations are becoming complex, and which operational incidents cross ownership boundaries. These signals can suggest that a boundary needs revision, but they are not automatic proof. Some cross-context coordination is simply inherent in the business. Distinguish unavoidable business coupling from accidental implementation coupling.
 
 The practical takeaway is to make meanings, invariants, and responsibilities explicit before deciding how many services to deploy. A useful bounded context helps people reason correctly about a part of the business and integrate it through a clear contract. Its success is visible in understandable changes and recoverable workflows, not in the number of boxes on an architecture diagram.
 

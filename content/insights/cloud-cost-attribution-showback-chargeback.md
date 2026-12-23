@@ -6,55 +6,62 @@ tags: ["FinOps", "Cloud Architecture", "Engineering Leadership"]
 format: article
 ---
 
-One of the first questions in any FinOps engagement is whether to implement showback or chargeback. It sounds like a technical decision. It isn't. It's an organizational one, and the answer reveals a lot about the culture you're working in.
+Teams starting out with cloud cost management soon ask whether to use showback or chargeback. It sounds like a technical choice. It is mostly an organizational one, because it decides who sees a cost, who pays it and who can do something about it.
 
 ## What the difference actually means
 
-**Showback**: Teams can see their cloud spend attributed to them. Costs are reported for visibility and decisions without automatically posting internal charges.
+**Showback** shows each team the cloud spend attributed to it. The report informs decisions, but no money moves.
 
-**Chargeback**: Cloud spend is allocated back to business units or cost centers as actual financial charges. The number affects the team's budget.
+**Chargeback** posts that spend to a business unit or cost center as a real internal charge. The number affects the team's budget.
 
 ## Why showback often doesn't change behavior
 
-Showback assumes that visibility alone is sufficient to motivate cost discipline. Sometimes it is. More often, it produces awareness without accountability.
+Showback assumes that seeing the number is enough to change what people do. Sometimes it is. Often a team looks at the report, agrees that it is interesting and goes back to its roadmap.
 
-Visibility without consequences is a polite suggestion.
+The missing piece is usually a decision. A report changes behavior when someone is expected to act on it and has the time and authority to do so.
 
 ## Why chargeback often fails
 
-Chargeback introduces consequences, but often the wrong ones. The failure modes:
+Chargeback adds consequences, but they can land in the wrong place:
 
-**Attribution fights.** When spend maps to budget, teams spend significant energy disputing attribution accuracy rather than reducing spend. Shared services, cross-team data transfer, central tooling — all become contested line items.
+**Arguments about the bill.** Once spend affects a budget, teams put their energy into disputing the numbers. Shared services, data transfer and central tooling all become contested.
 
-**Risk aversion at the wrong level.** Teams that get charged for compute start refusing to adopt better architectures because the migration cost hits their quarterly budget before the savings do. Chargeback can actively discourage sound technical investment.
+**Good projects get postponed.** A migration costs money this quarter and saves money next year. A team charged for both may put it off, even when the company would gain.
 
-**Political friction.** Chargeback requires finance, platform, and engineering to agree on allocation models. That alignment is hard to achieve and harder to maintain as the architecture evolves.
+**Agreement is hard to keep.** Finance, platform and engineering all have to accept the allocation rules, and accept them again each time the architecture changes.
 
-## The model that actually works
+## A middle path worth trying first
 
-Practically: each squad sees their cost metrics — weekly, in the same dashboard as reliability metrics. Cost efficiency targets are set quarterly as part of OKRs. There are no financial penalties, but cost discipline is visible to engineering leads and feeds into quarterly planning.
+For many organizations, a structured form of showback is a sensible first step:
 
-This works because it separates two things chargeback conflates: **financial accountability** (which belongs at the business unit level) and **engineering accountability** (which belongs at the squad level, where decisions get made).
+- Each team sees its costs every week, on the same dashboard as its reliability numbers.
+- Efficiency targets are agreed each quarter, alongside other goals.
+- Missing a target prompts a conversation in planning. It does not cut the budget.
 
-Engineers who see cost efficiency as part of how their work is evaluated behave differently from engineers who see it as finance's problem. That shift doesn't require chargeback — it requires leadership that treats cost as a first-class engineering metric.
+This separates two kinds of responsibility that chargeback merges. **Financial accountability** stays with the business unit that holds the budget. **Engineering accountability** sits with the team that chooses the architecture and the instance sizes.
+
+It depends on leadership. If managers review cost with the same seriousness as reliability, teams will too. If they never mention it, the dashboard will be ignored.
 
 ## The tagging foundation underneath all of this
 
-Credible reporting requires allocation evidence; resource tags are one input alongside accounts, projects, ownership registries and shared-cost rules.
+A report is only as good as its ownership data. Resource tags are one source. Accounts, projects, a service registry and rules for shared costs fill the gaps.
 
-Mandatory tags at provisioning time:
-- `team`: owning squad
-- `env`: production / staging / dev / sandbox
-- `workload`: service or application name
-- `cost-center`: for chargeback or showback rollup
+Require these tags when a resource is created:
 
-Validate supported ownership metadata in provisioning and monitor resources whose creation paths do not support the same controls. Retroactive ownership reconstruction can be incomplete and should retain explicit uncertainty.
+- `team`: the owning team
+- `env`: production, staging, dev or sandbox
+- `workload`: the service or application
+- `cost-center`: where the cost rolls up in finance reports
 
-Ownership metadata needs ongoing maintenance as resources and teams change. Everything downstream depends on it.
+Check for them in the deployment pipeline. Some resources are created in ways the pipeline cannot see, so scan for untagged ones as well. When you have to work out ownership afterward, record how certain you are.
+
+Tags go stale as teams reorganize and services move. Give someone the job of keeping them current, because every report depends on them.
 
 ## Design the reconciliation before the dashboard
 
-Showback provides visibility into allocated costs; chargeback incorporates allocations into internal financial treatment. Either can support accountability, and neither guarantees better engineering decisions. Choose the model with finance and service owners based on budgeting needs, allocation maturity and the cost of disputes. The technical work is substantial: ownership data, shared-service allocation, billing normalization and correction handling must all remain trustworthy.
+Neither model guarantees better engineering decisions. Choose with finance and the service owners, based on how budgets work, how reliable your allocation data is and how much disputes would cost.
+
+Whichever you pick, the technical work is similar: ownership data, rules for shared services, a consistent treatment of discounts and credits, and a way to handle corrections.
 
 A useful first artifact is a reconciliation table. Start with the billing total for a defined period and accounting basis. Separate directly attributable spend, shared services, unallocated spend and adjustments. Every transformation should preserve the ability to trace a reported number to source line items. Keep disputed amounts visible until resolved. Assigning them arbitrarily to eliminate an “unknown” category creates false precision.
 

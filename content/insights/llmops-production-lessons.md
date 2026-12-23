@@ -6,76 +6,78 @@ tags: ["Enterprise AI", "AI & MLOps", "Observability", "Cloud Architecture"]
 format: article
 ---
 
-An LLM feature can reach staging before its team has defined quality monitoring, versioning, cost controls and recovery. Those gaps create hard-to-reproduce failures and make changes difficult to assess.
+A feature built on a large language model (LLM) can reach staging before anyone has decided how to measure its quality, version its prompts, cap its cost or recover when it fails. The gaps show up later as failures nobody can reproduce and changes nobody can judge.
 
-The following operating practices make those responsibilities explicit.
+The practices below give each of those jobs an owner and a method.
 
 ## The observability gap
 
-Traditional application observability (latency, error rate, throughput) is necessary but insufficient for an LLM-integrated system. You can have perfect p99 latency and a system that's producing harmful, incorrect, or off-brand outputs at a significant rate.
+Latency, error rate and throughput still matter, but they are not enough. A system can answer quickly, return no errors and still give wrong or harmful answers.
 
-The observability layer for LLM production systems needs to track:
+Track four more things:
 
-**Input/output logging**: request and response metadata (model version, token counts, latency, and a unique request ID), with controlled sampling of the content itself. This is the foundation for debugging, cost analysis, and safety review. It requires privacy review — you may not be able to log raw user inputs depending on data classification.
+**Requests and responses.** Record the model version, token counts, latency and a unique ID for every request. Sample the content itself under controlled access. Get a privacy review first, because your data classification may not allow raw user input to be logged.
 
-**Output quality signals**: automated evaluation of completions against quality rubrics. This can be another LLM acting as a judge, a classifier, or a set of rule-based checks (length, format compliance, prohibited content). Use continuous operational telemetry and quality sampling appropriate to volume and risk.
+**Output quality.** Score a sample of answers against a written rubric. The scorer can be a set of rules (length, format, banned content), a classifier or another model acting as judge. Sample more where volume or risk is higher.
 
-**Token budget tracking**: per-user, per-feature, and per-session token consumption. LLM costs scale with usage in ways that can be surprising — a feature that seems cheap in testing can become your largest cloud cost item in production if prompt design is inefficient or users interact with it longer than expected.
+**Token use.** Break it down by user, feature and session. A feature that looks cheap in testing can become expensive in production when prompts are long or people stay in the conversation longer than you expected.
 
-**Model version tracking**: when you upgrade a model (or a model provider updates their base model), you need to know which model version produced which outputs. This matters for debugging regressions and for compliance documentation.
+**Model version.** When you or your provider change the model, you need to know which version produced which answer. Without that, you cannot trace a regression.
 
 ## Prompt engineering is engineering
 
-A common mistake in LLM system design: treating prompt design as a one-time task rather than a software engineering practice.
+A common mistake is to write a prompt once and treat it as finished.
 
-Prompts are code. They should be:
-- Stored in version control
-- Tested against a representative set of inputs
-- Reviewed before deployment
-- Versioned alongside model versions
-- Monitored for performance drift
+A prompt controls behavior, so handle it like code:
 
-Prompt changes that look minor can have significant effects on output quality. "Add a sentence to the system prompt" is a deployment event, not a configuration tweak.
+- keep it in version control
+- test it against representative inputs
+- review it before release
+- record which model version it was tested with
+- watch its results over time
 
-The teams doing this well maintain a prompt evaluation harness: a set of representative inputs with expected output characteristics, run automatically against every prompt change. The signal is relative ("this version produces better outputs on our test set than the previous version") not absolute, because LLM output is probabilistic.
+A change that looks minor can shift the output noticeably. Adding one sentence to the system prompt is a release, not a configuration tweak.
+
+Build a small evaluation set: representative inputs, each with the qualities a good answer must have. Run it on every prompt change and compare the new version with the old one. Outputs vary between runs, so repeat the cases that matter and look for a consistent difference.
 
 ## Context window management
 
-Large context windows (128K+ tokens in current frontier models) create a tempting engineering pattern: stuff everything into the context and let the model figure it out. This pattern produces:
-- Unpredictable costs (token count directly determines cost)
-- Degraded quality at very long contexts (models' effective attention is not uniform across the full window)
-- Latency that depends on context length, batching, caching and implementation
+Many current models accept hundreds of thousands of tokens, and some accept a million. That makes it tempting to send everything and let the model sort it out. The costs are:
 
-Effective context management for production systems:
+- **Money.** You pay for the tokens you send, even with a discount for cached ones.
+- **Quality.** Some models use information less reliably when it is buried in a very long input.
+- **Speed.** Longer inputs generally take longer to process, depending on caching and the provider.
 
-**Retrieval-augmented generation with controlled context**: retrieve the most relevant information for the specific query, not everything potentially relevant. The retrieval layer quality directly determines output quality — poor retrieval produces poor responses regardless of model capability.
+Three habits keep the input under control:
 
-**Structured context templates**: define exactly what information goes into the context, in what format, and in what order. Structured contexts are more predictable, cheaper to debug, and easier to optimize.
+**Retrieve only what the question needs.** Retrieval sets a ceiling on quality: if the right passage is missing, even a strong model has nothing to work with.
 
-**Context compression**: for multi-turn conversations, previous turn summarization rather than full history accumulation. The conversation history from turn 1 doesn't need to be in full detail by turn 20.
+**Use a fixed template.** Decide what goes in, in what format and in what order. A predictable layout is easier to debug and cheaper to cache.
+
+**Summarize long conversations.** By turn 20, the full text of turn 1 rarely matters. Keep the facts and decisions, and drop the rest.
 
 ## Fallback and degradation design
 
-LLM APIs fail. They return errors, they time out under load, they occasionally return nonsensical outputs. Production systems need explicit fallback behavior for each failure mode:
+LLM services return errors, time out under load and sometimes produce nonsense. Decide what happens in each case:
 
-- **API timeout**: return a graceful error or cached response rather than hanging
-- **Quality check failure**: route to human review or return a conservative fallback response rather than serving a low-quality output
-- **Rate limit**: exponential backoff with jitter, with a user-facing "high demand" message rather than a raw error
-- **Model unavailability**: failover to an alternative model or provider if the primary is unavailable
+- **Timeout:** show a clear error or a cached answer instead of leaving the user waiting.
+- **Failed quality check:** send the case to a person, or return a cautious fallback answer.
+- **Rate limit:** retry with increasing, randomized delays, and tell the user that the service is busy.
+- **Model unavailable:** switch to an alternative model that you have already tested for this task.
 
-The fallback design question is the same one that applies to any external dependency: "what does graceful degradation look like?" Deciding this before the first production incident is significantly cheaper than deciding it during one.
+It is the same question you would ask about any outside dependency: what should the user see when it is down? The answer is much easier to work out before the first incident than during it.
 
 ## The cost model
 
-LLM operating costs are different from traditional compute costs. A few things that catch teams off guard:
+Three things tend to surprise teams:
 
-**Prompt tokens are not free**: system prompts with extensive instructions, few-shot examples, and retrieved context add up. A 2,000-token system prompt on every request at high volume costs more than most teams budget for.
+**Instructions cost money on every call.** System prompts, examples and retrieved text are all billed as input. A 2,000-token system prompt sent a million times is two billion input tokens before any user has typed a word. Prompt caching can cut that cost if your provider offers it.
 
-**Price input, output and cached tokens separately using the selected provider's current contract.** Output-token prices can differ from input prices, but there is no universal multiplier or permanent provider-wide rule. Features that generate long outputs (summaries, reports, emails) have higher per-request costs than features that generate short outputs (classifications, entity extractions).
+**Input, output and cached tokens have different prices.** Use your provider's current price list, because there is no universal ratio between them. Features that write long text, such as reports, usually cost more per request than those that return a label.
 
-**Latency and cost are correlated**: longer context and longer outputs take more time and cost more. Optimizing for cost usually improves latency, and vice versa.
+**Cost and speed often move together.** Shorter inputs and outputs are usually both cheaper and faster, so trimming one tends to help the other.
 
-Build a unit economics model for your LLM features before production launch. Cost per request × expected request volume should be a number your engineering and product leads have seen and agreed to.
+Before launch, multiply the cost per request by the expected number of requests. Engineering and product leads should both have seen that number and agreed to it. Set an alert at a fraction of the budget, so that a runaway feature is noticed in hours instead of on the monthly bill.
 
 ## Define a deployable configuration
 
