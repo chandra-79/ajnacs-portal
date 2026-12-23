@@ -6,40 +6,98 @@ tags: ["Architecture", "Engineering Practice", "Programming", "Domain-Driven Des
 format: article
 ---
 
-Hexagonal architecture, clean architecture, onion architecture, the family of concentric diagrams that dominates architecture blogs, are related approaches with overlapping goals, but different descriptions and emphases. One important shared concern is **dependency direction.** Business logic sits at the center; infrastructure (databases, HTTP, queues, third-party APIs) sits at the edge; and *all source-code dependencies point inward* — the domain defines interfaces (*ports*) for what it needs, and infrastructure supplies implementations (*adapters*) that plug in from outside. The domain never imports the framework; the framework imports the domain. That inversion is useful, while the original ports-and-adapters pattern also emphasizes interchangeable driving and driven interactions. What the diagrams don't tell you is when it pays, what it costs, and how it degenerates in practice, which is where the engineering judgment lives.
+Hexagonal, clean and onion architecture are close relatives. They differ in detail but share one rule: **dependencies point inward.** Business logic sits in the center. Databases, web frameworks, queues and outside services sit at the edge.
 
-## What the inversion actually buys
+The center says what it needs through an interface, called a *port*. The edge supplies an *adapter* that does the work. So the business code never imports the framework, and you can drive it from a web request, a test or a command line in the same way.
 
-**Testability is the headline benefit, and it's real.** When the pricing logic depends on a `PaymentGateway` port rather than on the Stripe SDK, the test suite exercises the domain's actual complexity (the rules, the edge cases, the state machines) with in-memory fakes, at unit-test speed, with no containers and no mocks-of-mocks. This is precisely the fakes-over-mocks, test-behavior-not-choreography discipline from testing practice, made structurally cheap: the architecture *manufactures* the seams that good tests need. A potential benefit worth measuring: the combinatorial business-rule testing that would be prohibitive through HTTP-and-database becomes routine, and the slower integration tier shrinks to verifying the adapters themselves (does the Postgres repository round-trip? does the Stripe adapter map errors correctly?) — the pyramid shape, produced by the dependency structure rather than by exhortation.
+The diagrams rarely say when this is worth doing, what it costs or how it goes wrong. That is what this article covers.
 
-**Deferability and swap-ability are the quieter benefits.** The domain-first structure lets teams build and validate business logic before infrastructure choices harden ("we'll decide Kafka-vs-SQS in month two; the port is `EventPublisher` either way"), and it makes the genuinely-swapped things swappable, not the database (nobody swaps Postgres for Mongo on a Tuesday, and selling hexagonal on that fantasy discredits it) but the things that *actually* churn: payment providers, email vendors, the legacy system being strangled behind an adapter (an anti-corruption layer can be implemented through an adapter, although its semantic translation responsibility is a separate design concern), the notification channel that marketing changes quarterly. And the framework-independence has one honest cash-out: framework *upgrades* (the Spring Boot 2→3, the breaking SDK bump) touch adapters instead of business logic, which can reduce the scope of some migrations, although changed semantics may still affect the core — the modernization economics, improved structurally.
+## What you gain
 
-**Legibility is the underrated benefit:** in a well-kept hexagonal codebase, the domain layer reads as *the business* — a new engineer (or, increasingly relevantly, an AI assistant being asked to modify billing rules) can find and reason about the rules without wading through HTTP plumbing and ORM annotations, because the rules live in one place with one vocabulary. The bounded-context discipline gets its natural code shape: the context's model at the center, its published contracts and translations at the edge.
+**Easier testing is the main benefit.** If the pricing rules depend on a `PaymentGateway` port instead of the Stripe library, you can test them with a simple in-memory stand-in. There are no containers and no network. You can afford to test hundreds of combinations.
 
-## What it costs, and how it degenerates
+A smaller set of slower tests then checks the adapters themselves. Does the repository save and load correctly in a real database? Does the Stripe adapter translate errors properly?
 
-The honest tax: **indirection and ceremony.** Every boundary adds interfaces, mapping code (domain objects ↔ persistence models ↔ API DTOs — the triple-model separation from API-design practice, now with a fourth mapping layer if you're careless), and navigational hops that make "where does this actually happen?" a two-jump question. For a service that's genuinely CRUD (forms over data, no rules to speak of), full hexagonal ceremony is architecture cosplay: the domain layer is empty, the ports mirror the repositories one-to-one, and every feature costs four files to change one behavior. The framework-integrated shortcut (the Rails/Django/Spring-Data idiom) ships the same outcome faster, and choosing it *knowingly* for the supporting-subdomain services is exactly the core-vs-context calibration: **spend the architecture where the domain is rich; spend the shortcut where it isn't.**
+**Some choices can wait, and some things are easier to replace.** You can build the rules before choosing between two message queues. Few teams ever swap their database, so do not adopt the pattern for that. Payment providers, email services and old systems on their way out do change, and then only the adapter has to.
 
-The degeneration patterns to catch in review:
+Framework upgrades benefit as well. A major upgrade touches mostly the edge, although changed behavior can still reach the center.
 
-- **The incoherent center:** Business rules scattered across adapters and services with no clear ownership; a procedural application core can be valid when its responsibilities and invariants are explicit.
-- **The leaky port:** Interfaces that mirror their implementation's vocabulary — a port taking a `MongoFilter` or returning the vendor SDK's types has inverted nothing; ports must be written in the *domain's* language, which is the actual skill.
-- **Mapping fatigue:** Teams that respond to the DTO tax by sharing one model across all layers — quietly re-coupling persistence, domain, and API shapes, and rediscovering why schema migrations now break API clients.
-- **Abstraction-in-advance:** A port with exactly one adapter, forever, for a dependency that will never vary — sometimes right for testability alone, but worth the explicit question, because YAGNI applies to hexagons too.
+**The rules are easier to read.** In a well-kept codebase, the center describes the business in its own words. A new engineer, or an AI assistant asked to change a billing rule, can find it without digging through web and database code.
 
-## Adopting it without the religion
+## What it costs, and how it goes wrong
 
-The pragmatic playbook:
+The price is **more layers.** You write interfaces and code that converts between domain objects, database records and API responses. Answering "where does this actually happen?" takes an extra jump or two.
 
-- **Apply it per-context, not per-company:** The estate has rich cores and boring edges; match the pattern to the subdomain.
-- **Start with the two boundaries that pay immediately:** Domain-vs-persistence and domain-vs-external-services — the HTTP layer can stay thin-controller-conventional without much loss.
-- **Enforce the dependency rule mechanically:** The architecture fitness functions from governance practice — import-direction linting is cheap and catches the drift that review misses; a rule that isn't machine-checked erodes one convenient import at a time.
-- **Let the domain own its language:** The review question for every port: could a domain expert read this interface aloud and nod?
-- **Keep the adapters honest with contract tests:** The fake used by a thousand unit tests must behave like the real adapter — the verify-the-fake discipline, or the whole edifice tests a fiction.
+For a service that only stores and shows forms, that is wasted effort. The center is empty, and each small change touches four files. A conventional framework such as Rails, Django or Spring Data gets you there sooner. **Use the pattern where the rules are rich, and take the shortcut where they are not.**
 
-For existing systems, the migration is incremental and follows the strangler logic: carve the domain out of the transaction scripts one capability at a time, introducing ports where the tests hurt most — the pattern earns adoption by making the next feature cheaper, not by a big-bang restructure.
+Watch for these problems in review:
 
-The summary judgment, two decades in: hexagonal architecture is not how all software should be built — it can be a useful choice for software with *rich, tested, long-lived business logic*, and the enterprise has more of that than the CRUD-shaped hype cycles admit. Hold the dependency rule where the domain deserves it, relax it where it doesn't, lint the boundary either way, and the reward is the rarest property in legacy systems: a core you can still read, test, and change at year ten, wearing whatever infrastructure that decade demands.
+- **Scattered rules.** Business logic ends up in adapters and controllers, and nobody can say where a rule lives.
+- **Leaky ports.** An interface that takes a `MongoFilter` or returns a vendor's type has not separated anything. Write ports in the language of the business.
+- **One model for everything.** Tired of conversion code, a team shares one class across the database, the rules and the API. Then a change to a table breaks API clients.
+- **Ports nobody needs.** An interface with one adapter can be worth it for testing alone. If it does not help there either, remove it.
+
+## How to adopt it sensibly
+
+A practical way to start:
+
+- **Choose where.** Use it in the parts of the system with real business rules, not everywhere.
+- **Start with two boundaries.** Separate the rules from the database and from outside services. The web layer can stay thin and conventional.
+- **Automate the rule.** A small check in your build can fail when the center imports something from the edge. Without it, the boundary wears away one convenient import at a time.
+- **Read each port aloud.** Would someone from the business understand it?
+- **Test the stand-ins too.** Run the same tests against the fake and the real adapter. A thousand tests against a fake that behaves differently prove very little.
+
+In an existing system, move one capability at a time, and begin where the tests hurt most. You do not need a rewrite.
+
+Hexagonal architecture is not how all software should be built. It suits software with rich rules and a long life. Keep the boundary strict where the business logic deserves it, relax it elsewhere, and let a build check watch the line.
+
+## What it looks like in code
+
+Here is a small refund example in Python. The port and the rule live in the center, and neither mentions a payment provider:
+
+```python
+from dataclasses import dataclass
+from typing import Literal, Protocol
+
+Outcome = Literal["accepted", "rejected", "unknown"]
+
+@dataclass(frozen=True)
+class Order:
+    payment_ref: str
+    paid_cents: int
+    refunded_cents: int
+
+class RefundGateway(Protocol):          # the port
+    def refund(self, request_id: str, payment_ref: str, cents: int) -> Outcome: ...
+
+def refund_order(order: Order, cents: int, request_id: str,
+                 gateway: RefundGateway) -> Outcome:
+    if cents <= 0 or cents > order.paid_cents - order.refunded_cents:
+        return "rejected"               # a business rule, no network needed
+    return gateway.refund(request_id, order.payment_ref, cents)
+```
+
+A test can use a stand-in that records what it was asked to do:
+
+```python
+class FakeGateway:
+    def __init__(self, outcome: Outcome):
+        self.outcome, self.calls = outcome, []
+
+    def refund(self, request_id, payment_ref, cents):
+        self.calls.append((request_id, payment_ref, cents))
+        return self.outcome
+
+def test_cannot_refund_more_than_was_paid():
+    gateway = FakeGateway("accepted")
+    order = Order("pay_1", paid_cents=5000, refunded_cents=4000)
+    assert refund_order(order, 1500, "r1", gateway) == "rejected"
+    assert gateway.calls == []          # the provider was never contacted
+```
+
+The real adapter would call the provider's library and translate its errors into the same three outcomes. Notice the `unknown` result. When a request times out, the provider may or may not have made the refund, and the business code has to handle that.
+
+This also shows where the limits are. The rule trusts that `refunded_cents` is up to date. If two refund requests arrive together, both can read the same old value and both can pass the check. Nothing in the shape of the code prevents it. The adapter that loads and saves the order needs a transaction, a lock or a version check, and it needs a test against a real database that sends two requests at once. A tidy center is helpful, but it does not make the edge correct.
 
 ## Choose a boundary with observable semantics
 

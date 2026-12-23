@@ -8,17 +8,20 @@ seriesOrder: 2
 format: article
 ---
 
-Some difficult production bugs depend on timing. Two operations that should not happen simultaneously are happening simultaneously. Understanding processes, threads, and concurrency is not theoretical knowledge — it is the foundation for diagnosing the class of bugs that only appear at load, under specific timing conditions, or in production environments with multiple CPU cores.
+Some of the hardest production bugs depend on timing. Two operations that should happen one after the other overlap, and only under load, or only on a server with many cores.
+
+To diagnose them you need a clear picture of three things: what a process isolates, what threads share, and what the order of events does and does not guarantee.
 
 ## Process: The unit of isolation
 
 A process is a running instance of a program. It has:
-- Its own virtual address space, subject to explicit shared mappings and privileged inspection mechanisms
-- Its own file descriptors (open files, network connections)
-- At least one thread of execution
-- A process ID (PID) assigned by the OS
 
-When you run a Python script, start a web server, or launch a database — each creates one or more processes. The isolation is enforced by the OS: ordinary private-memory access is isolated, although shared memory, privileged access, and kernel faults are important qualifications.
+- its own virtual address space, private unless memory is deliberately shared
+- its own table of file descriptors (open files and network connections)
+- at least one thread of execution
+- a process ID (PID) assigned by the operating system
+
+Running a Python script, starting a web server or launching a database each creates one or more processes. The operating system keeps them apart: one process cannot normally read or write another's private memory. Shared memory, debuggers and other privileged tools are the deliberate exceptions.
 
 ```bash
 # List running processes on Linux
@@ -32,21 +35,23 @@ htop  # more readable version
 
 ## Thread: The unit of execution within a process
 
-A thread is a unit of execution within a process. Multiple threads in the same process share:
-- Memory (heap, global variables)
-- File descriptors
-- The process's resources
+Threads run inside a process. All the threads in one process share:
 
-But each thread has its own:
-- Stack (local variables, function call history)
-- Program counter (which instruction it is executing)
+- memory, including the heap and global variables
+- open file descriptors
+- other process-wide state, such as the working directory
+
+Each thread has its own:
+
+- stack, which holds local variables and the chain of function calls
+- program counter, which marks the instruction it is executing
 - CPU register state
 
-Threads often have lower creation overhead and can communicate through shared memory. Process creation costs depend on the mechanism; Linux fork uses copy-on-write rather than eagerly copying every page. The cost: shared memory must be protected from concurrent modification.
+Threads are usually cheaper to create than processes, and they can exchange data simply by sharing memory. The gap is smaller than many people expect, because Linux `fork` copies memory pages only when one side changes them. The price of sharing is that you must protect shared data from conflicting changes.
 
 ## The race condition
 
-A race condition occurs when correctness depends on an uncontrolled ordering of operations. Conflicting reads and writes can interleave on one core as well as execute across several cores; two simultaneous writes are only one possible example.
+A race condition exists when the result depends on an order of events that nothing controls. It does not need two cores. Threads taking turns on a single core can interleave their reads and writes in a harmful order too.
 
 ```python
 # Two threads both execute this:
@@ -64,7 +69,7 @@ count = count + 1
 # Final count: 6 — should be 7
 ```
 
-This illustrates a possible lost-update interleaving. Whether this exact Python expression reproduces it depends on implementation, version and execution details; it is not a portable race trigger. A particular run may not expose the problem. Load can increase the chance of exposing it, but a deterministic test is preferable to waiting for production.
+This is one possible interleaving, called a lost update. Whether this exact line of Python shows it depends on the interpreter version and build, so the code may appear to work for years. Load makes the bad ordering more likely. A test that forces the ordering, described below, is better than waiting for production to find it.
 
 **Fix: use a lock (mutex) to enforce exclusive access**:
 
@@ -82,27 +87,30 @@ def increment():
 
 These terms are often used interchangeably. They describe different things.
 
-**Concurrency**: multiple tasks are in progress simultaneously (but may not be running at the same instant). A single-core CPU can run concurrent tasks by rapidly switching between them.
+**Concurrency** means several tasks are in progress over the same period. They may not be running at the same instant. A single core can run concurrent tasks by switching between them.
 
-**Parallelism**: multiple tasks are running at the same instant, on multiple CPU cores or CPUs.
+**Parallelism** means several tasks are running at the same instant, on different cores.
 
-A server with 1,000 requests in progress is concurrent. It is also executing work in parallel only when its runtime and worker configuration use multiple execution resources at once. A single event loop can overlap many waiting requests without running their application code on four cores.
+A server with 1,000 requests in progress is concurrent. It is parallel only if its workers actually run on several cores at once. One event loop can juggle many waiting requests while its application code uses a single core.
 
 ## Python's GIL: A special case
 
-A conventional GIL-enabled CPython build permits only one thread at a time to execute Python bytecode within the relevant interpreter. Free-threaded builds and other implementations require separate consideration. This is a design decision in CPython (the reference implementation) that simplifies memory management at the cost of true thread parallelism.
+The standard build of CPython, the reference Python implementation, has a global interpreter lock (GIL). It lets only one thread at a time run Python bytecode in an interpreter. The lock simplifies memory management, and the cost is that threads do not run Python code in parallel.
 
-Implications:
-- **CPU-bound Python code**: in a conventional GIL-enabled interpreter, threads generally do not execute Python bytecode in parallel. Native extensions that release the GIL are a qualification. Separate processes can use multiple cores, but measure serialization, startup and coordination costs.
-- **I/O-bound Python code**: many blocking I/O operations release the GIL, allowing other threads to progress; verify the libraries and their concurrency contracts. `asyncio` can support many waiting tasks with suitable nonblocking libraries; measure its cost for the workload.
-- **Java, Go, C#, Rust**: their common runtimes do not impose CPython's interpreter-wide bytecode lock. Suitable workers can execute in parallel when CPU resources and scheduling permit. Shared state still requires appropriate synchronization.
+Since version 3.13, CPython also comes in a free-threaded build that can run without the GIL. Importing an extension module that does not support it can switch the lock back on. To see what you are running, check `python -VV` for "free-threading build" and call `sys._is_gil_enabled()`.
+
+What this means in practice:
+
+- **CPU-heavy Python code:** with the GIL, extra threads rarely make it faster. Separate processes can use more cores, at the cost of starting them and passing data between them. Some native extensions release the lock while they work, so measure your own case.
+- **Python code that mostly waits:** threads help, because blocking input and output usually releases the lock. `asyncio` can also handle many waiting tasks, provided the libraries you call do not block.
+- **Java, Go, C# and Rust:** their common runtimes have no equivalent lock, so threads can run in parallel. Shared data still needs synchronization.
 
 ## Practical: Reading CPU and thread state
 
 ```bash
-# Number of CPU cores
+# CPUs this process may use, then all CPUs on the host
 nproc
-lscpu | grep "CPU(s)"
+lscpu | grep "^CPU(s)"
 
 # Threads per process (Linux)
 ls /proc/<PID>/task | wc -l
@@ -114,9 +122,9 @@ ps -eo nlwp | tail -n +2 | awk '{sum+=$1} END {print sum}'
 pidstat -t -p <PID> 1
 ```
 
-These commands establish process and CPU context, not the cause of every wait. In a hypothetical investigation, 200 threads and 85% host CPU idle would not alone prove database contention. Correlating thread stacks, traces and database lock records might show that 40 requests are waiting on one lock; CPU quotas and affinity still need checking.
+These commands show how much work is running, not why something is waiting. Suppose a process has 200 threads and the host CPU is 85% idle. That alone does not prove the database is the bottleneck. Thread stacks, traces and database lock records might show 40 requests waiting on one lock. A CPU quota on the container could produce the same symptoms, so check that as well.
 
-The next lesson covers memory management at the OS level — virtual memory, page faults, swap, and the `/proc` filesystem that exposes all of it.
+The next lesson covers memory at the operating system level: virtual memory, page faults, swap and the `/proc` files that expose them.
 
 ## Start with the invariant, not the thread count
 

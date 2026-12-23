@@ -6,69 +6,77 @@ tags: ["Cloud Architecture", "Governance", "DevSecOps"]
 format: article
 ---
 
-Microsoft's Cloud Adoption Framework (CAF) landing zone guidance is genuinely good. It gives you a well-reasoned pattern for organizing Azure subscriptions, management groups, and governance policies. Organizations that follow it usually start with clearer ownership and fewer networking and policy changes to undo later.
+Microsoft's Cloud Adoption Framework gives you a well-reasoned pattern for organizing Azure subscriptions, management groups and policies. Organizations that follow it usually start with clearer ownership and have fewer networking and policy changes to undo later.
 
-What the documentation doesn't cover is the organizational friction, the implementation sequencing, and the decisions the framework deliberately leaves open that you need to close before you can ship.
+It is harder to find advice on the rest: the friction between teams, the order to do things in, and the decisions the framework leaves open for you to make.
 
 ## The core pattern (and why it holds up)
 
-The CAF landing zone uses a management group hierarchy to separate governance concerns:
+The framework uses a tree of management groups to separate concerns:
 
-- **Platform** management group — connectivity, identity, management subscriptions
-- **Landing zones** management group — workload subscriptions, split by environment or business unit
-- **Sandboxes**: isolated subscriptions for experimentation, disconnected from the corporate network
+- **Platform** holds the shared subscriptions for security, management, connectivity and identity.
+- **Landing zones** holds the workload subscriptions. Microsoft's starting point splits them by connectivity: *Corp* for workloads joined to the corporate network, *Online* for those that face the internet, and *Local* for Azure Local.
+- **Sandboxes** holds subscriptions for experiments, kept off the corporate network.
+- **Decommissioned** holds subscriptions waiting to be deleted.
 
-This separation matters because Azure Policy assignments and RBAC roles scope to management groups. Policies applying to all production workloads (encryption requirements, allowed regions, mandatory tags) live at the landing zones level. Connectivity and identity governance lives at the platform level. Nothing from sandboxes can contaminate production.
+One common instinct is wrong here. Microsoft advises against separate management groups for development, test and production. Put those environments in different subscriptions under the same group, so that a policy tested in one applies unchanged in the next. Keep the tree flat too, at three or four levels.
 
-The hierarchy forces an organizational question most teams haven't answered: who owns the platform subscriptions? In practice this is the platform engineering team, the cloud center of excellence, or a dedicated cloud operations function. If the answer is "nobody, we'll figure it out," the landing zone will degrade into an ungoverned sprawl within 18 months.
+The separation matters because policies and role assignments are inherited down the tree. Rules for every workload, such as allowed regions and required tags, sit at the landing zones level. Rules for the network hub and identity sit under platform. Sandboxes get looser rules without weakening anyone else's.
+
+The tree also raises a question many teams have not answered: who owns the platform subscriptions? It is usually a platform engineering team, a cloud center of excellence or a cloud operations group. If the answer is "nobody yet", settle that first. Without an owner, exceptions pile up and the structure stops meaning anything.
 
 ## The hub-and-spoke networking decision
 
-The most consequential early decision in an Azure landing zone isn't governance — it's networking. The two patterns:
+The early decision that is hardest to reverse is usually the network, not governance. There are two main patterns.
 
-**Hub-and-spoke**: a centralized hub VNet (in the connectivity subscription) hosting shared services (Azure Firewall, VPN/ExpressRoute gateway, DNS), with workload VNets peered to it. All internet egress routes through the hub firewall.
+**Hub-and-spoke.** You run a central virtual network with shared services such as Azure Firewall, DNS and the VPN or ExpressRoute gateway. Workload networks peer with it, and outbound internet traffic can be routed through the hub firewall.
 
-**Azure Virtual WAN**: Microsoft-managed backbone routing, with branches and VNets connecting to a virtual WAN hub. Simpler to operate at scale, less flexibility for custom routing.
+**Azure Virtual WAN.** Microsoft runs the hub and its routing, and your branches and virtual networks connect to it. There is less to operate as you grow, and less control over custom routing.
 
-For most enterprise patterns, hub-and-spoke with Azure Firewall gives you the control and inspection capability that compliance requirements typically demand. Virtual WAN makes sense at genuinely large scale or where you have significant branch office connectivity requirements.
+Hub-and-spoke suits organizations with a few regions that need detailed control over routing and inspection. Virtual WAN is worth a close look when you have many branch offices, many regions or a lot of traffic between them.
 
-The decision has long-term consequences: changing your network topology after workloads are deployed is painful. Get this right in the design phase.
+Changing the topology after workloads are deployed means moving live connections, addresses and firewall rules. Spend the time on it while everything is still on paper.
 
 ## Azure Policy: The implementation gap
 
-Landing zone design always includes "implement governance with Azure Policy." What it glosses over: building, testing, and operating a policy set that covers your compliance requirements without breaking the engineering teams trying to deploy workloads.
+Every design says "implement governance with Azure Policy". The hard part is building, testing and running a set of policies that meets your requirements without stopping teams from deploying.
 
-The failure mode I see repeatedly: a central team deploys Azure Policy in Deny mode, engineering teams immediately start getting blocked by policies that weren't calibrated against actual workloads, and the response is either a growing list of exemptions (undermining the governance) or a CTO mandate to remove the blocking policies (losing the governance entirely).
+A common failure starts when a central team switches on policies in Deny mode without testing them against real workloads. Deployments start failing. The response is either a growing list of exemptions or an order from above to turn the policies off. Both lose the governance you set out to build.
 
-The right approach: deploy policies in Audit mode first, run for 60–90 days, review the findings, tune before switching to Deny. This gives engineering teams visibility into what's coming and time to remediate before it blocks them.
+Start in Audit mode instead. Let it run long enough to cover a normal release cycle, often 60 to 90 days. Review what it finds, adjust the rules, then switch to Deny. Teams see what is coming and have time to fix it.
 
-The policies worth putting in Deny mode early (before the audit period) are the ones with no legitimate exceptions: no resources outside approved regions, no storage accounts with public blob access enabled, no VMs without disk encryption. These are safe to enforce immediately.
+A few policies can go to Deny early, because legitimate exceptions are rare:
+
+- no resources outside approved regions
+- no storage accounts that allow anonymous public access to blobs
+
+Check that a policy means what you think. "No unencrypted disks" sounds like a safe rule, but Azure always encrypts managed disks at rest. What you may want to require is encryption at host, which also covers temporary disks and caches. Do not base a new standard on Azure Disk Encryption, because Microsoft retires it on September 15, 2028.
 
 ## Identity and access: Don't underestimate this
 
-Landing zone designs sometimes treat identity and access as a checkbox. It isn't — it's the surface area that most security incidents exploit.
+Some designs treat identity as a box to tick. It deserves more attention than that, because a stolen or overpowered identity can bypass most of the network controls you have just built.
 
-The decisions that need to be explicit:
+Make these decisions explicit:
 
-**Break-glass accounts**: at least two emergency access accounts not dependent on the usual Entra ID conditional access policies. Audited, rotated, and tested regularly. Not a nice-to-have; a requirement.
+**Emergency access accounts.** Keep at least two, and exclude them from Conditional Access policies that could lock you out. They still need multifactor authentication, so use a passkey (FIDO2) or a certificate, and choose a different method from your normal admin accounts. Microsoft recommends testing them at least every 90 days. Alert on every sign-in.
 
-**Privileged Identity Management (PIM)**: just-in-time elevation for subscription owner, contributor, and user access administrator roles. Permanent standing access at these levels is a risk that most compliance frameworks flag.
+**Privileged Identity Management.** Grant owner, contributor and user access administrator roles just in time, for a limited period. Permanent access at these levels is a risk that auditors regularly flag.
 
-**Service principal governance**: every automation workload should use a managed identity or a service principal with a documented owner, minimum-necessary permissions, and a credential rotation policy. Unowned service principals with Owner-level access are a persistent finding in landing zone reviews.
+**Workload identities.** Use a managed identity wherever the service supports one. Otherwise use a service principal with a named owner, the fewest permissions that work and a plan for its credentials. Look for unowned service principals with Owner rights; they are easy to create and easy to forget.
 
 ## The sequencing that works
 
-From multiple landing zone implementations, the sequence that works:
+This order keeps each step resting on one that is already settled:
 
-1. Management group hierarchy and subscription structure — before anything else
-2. Azure Policy in Audit mode — establish the governance baseline
-3. Hub-and-spoke networking — connectivity and DNS before workload VNets
-4. Identity governance — PIM, conditional access, emergency accounts
-5. First workload landing zone — a pilot workload to validate the pattern
-6. Refined policies based on pilot findings — then Deny mode for high-confidence policies
-7. Additional workload landing zones — templated from the pilot
+1. **Management groups and subscriptions.** Agree on owners at the same time.
+2. **Policies in Audit mode.** This gives you a baseline to measure against.
+3. **Network.** Connectivity and DNS come before any workload network.
+4. **Identity.** Set up just-in-time roles, Conditional Access and emergency accounts.
+5. **A pilot workload.** Use a real one with a patient team.
+6. **Refined policies.** Fix what the pilot exposed, then move the policies you trust to Deny.
+7. **More workloads.** Build them from the template the pilot produced.
 
-Step 5 is where most implementations learn the most, fastest. The pilot workload surfaces all the gaps in the design that weren't apparent on paper.
+Expect to learn the most from step 5. A real workload finds the gaps that nobody could see on paper.
 
 ## Make the operating contract explicit
 
@@ -132,4 +140,6 @@ A fictional onboarding request needs two hours for approved identity assignment,
 ## Sources for the mechanisms
 
 - [Azure landing-zone architecture](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/)
-- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [Management group recommendations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups)
+- [Emergency access accounts in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access)
+- [Azure disk encryption options](https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview)

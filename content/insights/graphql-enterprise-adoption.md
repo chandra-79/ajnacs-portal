@@ -1,46 +1,78 @@
 ---
 title: "GraphQL in the Enterprise: Where It Earns Its Complexity and Where REST Should Stay"
-description: "A decade in, the honest verdict on GraphQL — the aggregation problems it genuinely solves, federation as the enterprise pattern, the N+1 and security homework it assigns, and a decision framework that isn't fashion-driven in either direction."
+description: "When GraphQL is worth its extra work and when REST is the better choice: many clients, federation, N+1 queries, cost limits, authorization and caching."
 date: 2027-09-17
 tags: ["API Design", "GraphQL", "Programming", "Architecture", "Distributed Systems"]
 format: article
 ---
 
-GraphQL has completed the full hype cycle arc: the revolutionary years ("REST is legacy"), the backlash years ("GraphQL was a mistake"), and now the useful years — where enough large-scale experience exists to say precisely what it's for. The mature answer is neither faction's: GraphQL is a **client-driven aggregation layer** that pays for itself under specific, identifiable conditions, and can add costs where those conditions do not apply. The architecture skill is recognizing the conditions.
+GraphQL was once going to replace REST, and later it was called a mistake. Neither was right. It is a way for clients to ask for exactly the data they need, gathered from several sources. That is valuable in some situations and extra work in others. The skill lies in telling them apart.
 
-## What GraphQL actually solves
+## The problems it solves
 
-Strip the syntax and the value proposition is: **clients declare their data needs; the server assembles exactly that, across sources, in one round trip.** The problems this dissolves are real and specific:
+The client describes the data it wants, and the server assembles it in one response. That helps with three real problems.
 
-**The many-clients, many-shapes problem.** When one backend serves web, iOS, Android, partner integrations, and an internal admin tool (each wanting different slices of the same entities) REST's answer degenerates: either chatty clients making five calls and over-fetching (mobile radio pays), or a proliferation of bespoke backend-for-frontend endpoints (`/orders-for-mobile-v3`) that someone maintains forever. GraphQL moves shape-selection to the client, and the endpoint sprawl evaporates. This was Facebook's original problem, and if it's your problem, GraphQL is a candidate worth comparing with a deliberately designed backend-for-frontend.
+**Many clients that need different things.** A web app, two mobile apps, partners and an internal tool may all use the same orders and customers, each in a different shape. With REST you often end up with one of two problems: clients that make several calls and receive more than they need, or a growing pile of special endpoints such as `/orders-for-mobile-v3`.
 
-**The org-scale aggregation problem.** Enterprises with dozens of domain services face the question of who composes them for frontends. **Federation**, the pattern that made GraphQL genuinely enterprise-relevant, answers it: each domain team owns a subgraph (its types, its resolvers, its slice of the schema), and a gateway/router composes them into one supergraph that clients query as a unit. The killer feature isn't technical elegance; it's *organizational*: type ownership is explicit, cross-team contracts are schema-checked at composition time (configured composition checks can catch certain incompatible subgraph changes before deployment), and frontend teams get one coherent API surface without a monolithic API team owning it. Federation is, honestly assessed, the strongest reason enterprises adopt GraphQL today.
+GraphQL lets each client choose its own shape. Facebook created it for this kind of problem in its mobile apps. Compare it with the main alternative, a small dedicated backend for each frontend.
 
-**Typed contracts with introspection.** The schema is a machine-readable, tooling-rich contract — codegen for clients, automatic documentation, schema deprecation plus separately implemented usage telemetry (the schema alone does not record which deployed clients still use a field).
+**Many teams behind one API.** In a large company, dozens of services may feed one screen. With **federation**, each team owns its part of the schema, called a subgraph, and a router combines the parts into one graph.
 
-## The homework GraphQL assigns
+Ownership is clear, and automated checks can catch some incompatible changes before release. Frontend teams see a single API, and no central team has to build all of it. For large organizations, this is often the strongest reason to adopt GraphQL.
 
-Every one of those wins is purchased with obligations that REST didn't impose, and skipping them is how GraphQL earns its detractors:
+**A contract that tools can read.** The schema generates client code and documentation, and it can mark a field as deprecated. It does not tell you who still uses that field, so collect usage data separately.
 
-**The N+1 problem is structural, not incidental.** A query for 100 orders, each resolving its customer, naively fires 101 database calls — resolvers compose beautifully and query databases terribly. Batching and appropriately scoped caching are important options when independent resolvers create repeated work; the same applies at the federation layer (entity resolution batching). Teams that discover this in production discover it as a database incident.
+## The work it adds
 
-**Unbounded query surface.** REST endpoints also require cost controls; a GraphQL schema is a query *language* over your object graph, and clients can compose queries whose cost explodes combinatorially (deep nesting, wide fan-outs, aliased repetition). Production GraphQL requires **cost governance**: depth limits, complexity/cost analysis with per-client budgets (the weighted rate limiting discussed elsewhere, which GraphQL made necessary first), timeouts per resolver, and, for internal/partner APIs, **trusted documents with an enforced allowlist** (clients register approved operations and production rejects unregistered ones; automatic persisted-query transport by itself does not imply this restriction), which converts the open language back into a known endpoint inventory and incidentally shrinks the security surface dramatically.
+Each benefit comes with work that REST does not ask of you in the same way.
 
-**Security shifts shape.** Field-level authorization (the same type is reachable via many paths — authz must live at the field/entity layer, not the "endpoint"), an explicit introspection policy appropriate to the API audience, and the standard injection/abuse hygiene applied to a much richer input language. None of it is exotic; all of it must be *designed*, because the framework defaults are permissive.
+**Repeated queries.** A request for 100 orders, each with its customer, can trigger 101 database calls: one for the orders and one per customer. This is called the N+1 problem, and it follows naturally from how fields are resolved one at a time. Batching and per-request caching fix it. Plan for them early, or you may discover the problem as a database incident.
 
-**Caching gets harder.** POSTed dynamic queries require different HTTP cache handling; suitably designed query GET requests and persisted operations can still use HTTP caching; GraphQL caching happens at the client (normalized stores — Apollo/Relay-class, genuinely excellent) and per-entity server-side, with more engineering per cache hit. APIs whose value is heavily cacheable public reads (product catalogs, content) give up one of REST's best properties by switching.
+**Queries of any size.** Clients can write queries you never imagined: deeply nested, very wide or repeating an expensive field under different names. You need limits:
 
-**And observability needs upgrading:** one endpoint means URL-based metrics go blind; you need per-operation, per-resolver tracing (the ecosystem provides it, but again, provision, don't assume).
+- maximum depth and page size
+- an estimated cost per query, with a budget per client
+- time limits on the work behind each field
+- for your own apps and partners, a list of approved operations, with everything else rejected
 
-## The decision framework
+The last one is called *trusted documents*. It is the strongest of the four, because an open query language becomes a known list again.
 
-**GraphQL earns its keep when:** multiple heterogeneous clients consume overlapping data in different shapes; frontend iteration speed is strategically important (product teams shipping UI without waiting on backend endpoint work); you're composing many domain services for consumption and want contract-checked, team-owned federation rather than a hand-built aggregation tier; or your data is genuinely graph-shaped and clients traverse relationships variably.
+**Authorization on every path.** The same customer can be reached through an order, a search or a direct lookup. Check permissions where the data is loaded, not at the endpoint. Decide too whether outsiders may explore your schema.
 
-**REST (or gRPC internally) stays the right answer when:** the API is service-to-service with stable, known shapes (internal calls with stable shapes may not justify client-driven selection; compare gRPC and HTTP interfaces using workload evidence); the API is a public commodity surface where HTTP caching, simplicity of onboarding, and predictable cost matter (files, payments, webhooks, CRUD with well-understood resources); or the team is small and the client is one web app — the BFF-with-REST pattern covers a single frontend fine without the resolver infrastructure.
+**Harder caching.** Queries are often sent with POST, which browsers and content delivery networks do not normally cache. GET requests and stored queries bring some of that back. Client libraries such as Apollo and Relay cache well inside the app. For public data that is read constantly, such as a product catalog, plain REST is simpler.
 
-The hybrid truth most enterprises land on: **GraphQL as the frontend-facing aggregation tier (federated across domains), REST/gRPC underneath and for public APIs** — using each where its economics work. And the adoption warnings from a decade of scar tissue: don't wrap your database in GraphQL (schema should model the domain, not the tables — exposing your schema's raw shape couples every client to your storage decisions); don't adopt without funding the platform layer (DataLoaders, cost limits, persisted queries, resolver tracing — the "GraphQL was a mistake" testimonies are overwhelmingly stories of adopting the query language without the operating apparatus); and don't federate before you have the multi-team problem federation solves — a three-service startup with a supergraph router is wearing enterprise armor to a picnic.
+**Different monitoring.** Everything goes through one URL, so measuring by URL tells you nothing. Record the operation name, and trace individual fields when you need more detail.
 
-The one-line verdict: GraphQL is not a better REST — it's a different contract model that trades server-side simplicity for client-side power, and the trade pays exactly where client diversity and organizational scale make that power valuable. Judge it like any infrastructure: by the problems on your desk, not the ones in the conference talk.
+## How to choose
+
+**GraphQL is a good fit when:**
+
+- several kinds of client need overlapping data in different shapes
+- frontend teams are often held up waiting for new endpoints
+- many teams contribute to one API and need clear ownership
+- clients follow relationships in the data in ways you cannot predict
+
+**REST, or gRPC between services, is usually better when:**
+
+- services call each other with stable, known requests
+- the API is public, and simple onboarding, HTTP caching and predictable cost matter most
+- a small team serves a single web app
+
+Many large companies use both: GraphQL in front of their own apps, with REST or gRPC underneath and for public APIs. Three mistakes are worth avoiding:
+
+- **Do not expose your database tables as the schema.** Model the business instead. Otherwise every client depends on how you store things.
+- **Do not skip the supporting work.** Batching, cost limits, approved operations and tracing are part of the price.
+- **Do not federate early.** With three services and one team, a router adds work and solves nothing.
+
+GraphQL is not a better REST. It moves flexibility to the client and complexity to the server. Choose it when you have the problems it solves.
+
+## Try it in one place first
+
+You do not need a company-wide decision to learn whether GraphQL helps. Choose one screen that needs data from at least two services and changes often. Build it over your existing APIs, and leave everything else alone.
+
+Set the limits on the first day: a page size, a depth limit, a timeout and batching for every lookup by ID. Name every operation, so that you can see it in your monitoring.
+
+After a few weeks, ask the frontend team whether changes got easier, and ask the backend team what the server cost them to run. If only one side is happy, find out why before you add a second screen.
 
 ## Evaluate one operation before adopting an organizational pattern
 

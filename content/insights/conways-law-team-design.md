@@ -1,46 +1,62 @@
 ---
 title: "Conway's Law as a Design Tool: Team Topologies and the Architecture You'll Ship Anyway"
-description: "Your org chart is your architecture's first draft — so design it on purpose. The inverse Conway maneuver, the four team types and three interaction modes, cognitive load as the sizing constraint, and the reorg mistakes that ship themselves as coupling."
+description: "How team boundaries shape software, and how to use that on purpose: four team types, three ways of working together, cognitive load and a workshop to try."
 date: 2027-09-06
 tags: ["Engineering Leadership", "Architecture", "Team Topologies", "Platform Engineering", "Engineering Practice"]
 format: article
 ---
 
-Conway's Law (systems mirror the communication structures of the organizations that build them) has graduated from conference-slide curiosity to the most practically consequential observation in software architecture, for one reason: it provides a useful hypothesis about the relationship between communication and design. Team boundaries can influence component boundaries, shared data ownership, and release coordination, but these outcomes are not inevitable. Architects who ignore the law design systems that the org chart quietly redesigns behind them. The mature move is the inversion: **since organization shapes architecture anyway, design the organization as deliberately as the architecture** — the "inverse Conway maneuver," and the core of the Team Topologies vocabulary that operationalized it.
+Conway's Law says that organizations tend to design systems that mirror how their people communicate. If three teams build a compiler, you are likely to get a compiler in three parts.
 
-## The mechanism, and the sizing constraint underneath
+It is a tendency, not a certainty. But it is common enough that ignoring it is risky: you draw one architecture, and the org chart quietly builds another. The practical response is to design the teams and the software together. This is often called the **inverse Conway maneuver**, and the book *Team Topologies* gave it a useful vocabulary.
 
-The law works through communication cost: interfaces requiring constant negotiation stay fluid within a team (cheap communication) and calcify between teams (expensive communication), so component boundaries can drift toward team boundaries despite the intended diagram. The design implication runs through **cognitive load**: a team can genuinely own only what fits in its collective head — the domain complexity, the operational surface, the toolchain. Overload can appear in several forms, including delayed decisions, shortcuts, and neglected operational work.
+## Why it happens, and how big a team's share should be
 
-Investigate those mechanisms rather than treating an incident or an awkward interface as proof that a team is overloaded. Which yields the first design rule: **size service boundaries to team cognitive capacity, not to domain aesthetics.** The famous "two-pizza team owning a service end-to-end" works not because of pizza economics but because it aligns the unit of ownership, the unit of deployment, and the unit of communication — Conway's Law harnessed instead of fought. (And its corollary explains the microservices hangover: forty services across six teams averages about 6.7 services per team, but the operational burden depends on their complexity and tooling — service count alone cannot establish whether the organizational design is adequate.)
+The cause is the cost of talking. Inside a team, changing an interface takes a short conversation. Between teams, it takes a meeting, a ticket and a place in someone else's plan. So interfaces inside a team keep changing, interfaces between teams harden, and components drift toward team boundaries whatever the diagram says.
 
-## The vocabulary: four team types, three interaction modes
+That leads to **cognitive load**: a team can only look after what its members can understand, including the business rules, the operations and the tools. When a team has too much, decisions slow down, shortcuts appear and maintenance is skipped.
 
-Team Topologies' lasting contribution is a small, strict taxonomy that makes org design discussable:
+This gives a first design rule: **size a team's share of the system to what the team can understand and run.** One team that builds, deploys and supports a service keeps ownership, release and communication in the same place.
 
-**Stream-aligned teams**, the default and the majority — own a flow of business value end-to-end (a product area, a customer journey): build, ship, run. Every other team type exists to make these teams faster.
+Counting services does not tell you whether the load is right. Forty services across six teams is about seven each. That may be easy with good tooling and simple services, or far too much without them. Look at the work itself before deciding that a team is overloaded.
 
-**Platform teams** own the internal products (deployment, observability, data infrastructure, the golden paths of platform-engineering practice) that reduce stream-aligned cognitive load — success measured by *adoption and reduced load*, not by mandate (the internal-product discipline).
+## Four team types, three ways of working together
 
-**Enabling teams** are temporary capability injectors (the SRE coaching pod, the security enablement group) embedding to upskill stream teams, then *leaving* (an indefinitely continuing dependency deserves review; an enabling team that never leaves has become a dependency, the opposite of enablement).
+*Team Topologies* describes four kinds of team:
 
-**Complicated-subsystem teams** own the rare components needing deep specialism (the pricing engine, the ML core, the codec) — justified only where the specialism is real and the interface can be kept narrow.
+**Stream-aligned teams** are the default, and most teams should be this kind. Each one owns a product area or customer journey from end to end: it builds it, ships it and runs it. The other three kinds exist to help these teams.
 
-The **interaction modes** matter as much as the types: **X-as-a-service** (consume via API/self-service — the low-bandwidth ideal for steady state), **collaboration** (high-bandwidth joint work — powerful, expensive, and *deliberately temporary*: for discovery, not operation), and **facilitating** (the enabling mode). The diagnostic power is in the mismatches: persistent intensive collaboration can indicate a boundary that needs review; a platform consumed only through tickets and meetings isn't a platform, it's a dependency with a backlog; a stream team blocked quarterly on a "shared service" team is Conway's Law invoicing you for an ownership boundary nobody designed.
+**Platform teams** provide internal products such as deployment, monitoring and data infrastructure. Judge them by how many teams choose to use the platform and how much work it saves them, not by a rule that everyone must.
 
-## The maneuver in practice
+**Enabling teams** help other teams learn a skill, such as reliability or security, and then move on. If one can never leave, the skill has not been transferred.
 
-Applying the inversion when architecture change is the goal: **sketch the intended architecture and ownership boundaries together, then test whether the proposed team interfaces make the work easier.** Want the monolith decomposed along business capabilities? Capability-aligned teams may help a staged decomposition where the business boundaries are understood, but changing reporting lines does not separate data or make releases independent. Pilot one boundary and inspect the coordination and migration costs before a wider reorganization. Want a platform? Charter the platform team with product discipline before mandating the migration. The anti-pattern is architectural aspiration with contradicting org structure — the "microservices initiative" run by layer-organized teams (frontend team, backend team, DBA team) can produce distributed layers rather than independently operable services, because each request's path still crosses every team.
+**Complicated-subsystem teams** own the few parts that need deep specialist knowledge, such as a pricing engine or a video codec. They make sense when the specialism is real and the interface can stay small.
 
-Three implementation considerations.
+The book also names three ways for teams to work together:
 
-**Reorgs are architecture changes and inherit their physics** — frequent reorgs produce the coupling equivalent of churn (half-calcified boundaries from each era layered like sediment); reorganize deliberately, rarely, and with the architecture diagram on the same table.
+- **X-as-a-service:** one team uses what another provides, with little discussion. This suits steady, well-understood work.
+- **Collaboration:** two teams work closely for a while. It is powerful and expensive, so use it to discover something, then stop.
+- **Facilitating:** one team coaches another. This is how enabling teams work.
 
-**Ownership must be explicit** — build and operate responsibilities can sit within one team or across a documented operating model. Specify who approves changes, owns data contracts, responds to incidents, and funds maintenance; a separate operations team is not automatically a design failure.
+Mismatches are useful clues. Two teams that never stop collaborating may have a boundary in the wrong place. A platform you can only use by filing tickets is not self-service yet. A team blocked every quarter by the same shared service has a dependency that nobody designed.
 
-**The communication *tooling* counts as structure** — the shared-everything chat channel, the mandatory cross-team design review, the architecture guild: each is a communication pathway that may influence decisions; prune the ones whose imprint you don't want, and protect the narrow, well-defined interfaces (API contracts, schema registries, SLO agreements) that let teams *not* talk — because a documented interface can reduce repeated negotiation while preserving collaboration for new or ambiguous work.
+## Using it on purpose
 
-The executive summary: the org chart is a first-class architectural artifact — one that can strongly influence the intended design. Inventory your team boundaries, interaction modes, and cognitive loads with the same rigor as your service inventory; align them with the architecture you want; and treat every persistent inter-team friction not as a people problem but as what it may be — a boundary, drawn by default, shipping itself into your system one sprint at a time.
+Sketch the architecture you want and the teams that would own it side by side. Then ask whether the proposed teams could change their parts without constant coordination.
+
+Suppose you want to split a monolith by business capability. Teams organized around those capabilities will help, but a new reporting line does not separate a shared database or make releases independent. Try one boundary first and measure the cost before reorganizing everyone.
+
+The classic mistake is a microservices program run by a frontend team, a backend team and a database team. Every feature still crosses all three, so you end up with distributed layers instead of independent services.
+
+Keep three things in mind.
+
+**A reorganization is an architecture change.** Each one leaves half-finished boundaries behind. Do it rarely and deliberately, with the architecture diagram on the table.
+
+**Write ownership down.** Say who approves changes, owns the data contracts, answers incidents and pays for maintenance. A separate operations team can work well, as long as those answers are clear.
+
+**Channels and meetings are structure too.** A shared chat channel, a mandatory design review and an architecture guild all influence decisions. Keep the ones that help. Invest in clear interfaces, such as API contracts and service-level agreements, so that teams need fewer conversations about routine matters and have time for the ones that count.
+
+In short, treat the org chart as part of the architecture. List your team boundaries as carefully as you list your services. When two teams keep running into friction, look at the boundary between them before you look at the people. Ask what each team is waiting for, how often it happens and whether a clearer interface would remove the wait. The answers usually point to one or two boundaries that are worth changing first.
 
 ## Use the law as a hypothesis, not a prediction engine
 

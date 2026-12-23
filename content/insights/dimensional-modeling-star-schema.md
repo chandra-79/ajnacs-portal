@@ -6,34 +6,79 @@ tags: ["Data Engineering", "Analytics", "Data Modeling", "Architecture"]
 format: article
 ---
 
-Every few years a new platform arrives with the same implicit promise — columnar engines, then big data, then the lakehouse: *storage is cheap and compute is elastic now, so you can skip the modeling*. And every few years, organizations that believed it rediscover the same swamp: a thousand bespoke tables nobody can join, seventeen definitions of revenue, dashboards that disagree, and analysts spending most of their time re-deriving what a modeled layer would have made a lookup. Dimensional modeling, the Kimball-lineage discipline of facts and dimensions, keeps outliving its obituaries for a reason the platform pitches miss: **it provides an interface for people asking questions of data, alongside physical-design tradeoffs**, and humans haven't changed.
+Every few years a new data platform arrives with the same promise: storage is cheap and compute is elastic, so you can skip the modeling. Organizations that believe it tend to end up in the same place. They have hundreds of tables nobody can join, several definitions of revenue and dashboards that disagree.
 
-## The core: facts, dimensions, and the grain declaration
+Dimensional modeling, the approach Ralph Kimball made popular, survives because it solves a human problem. It gives people a clear way to ask questions of data, whatever engine sits underneath.
 
-The model's two citizens: **fact tables** hold measurements at a declared **grain**, such as an order-line event, a daily account snapshot or an accumulating process record — with numeric measures and foreign keys outward; **dimension tables** hold the descriptive context — who, what, where, which product, which day — denormalized into wide, human-readable tables that queries filter and group by.
+## Facts, dimensions and grain
 
-The star shape (facts center, dimensions radiating) gives the analytical engine exactly what it optimizes for and gives the analyst something better: *a predictable question grammar* — every business question becomes "measures from the fact, sliced by attributes of the dimensions," which is why BI tools, semantic layers, and — increasingly load-bearing — **AI query generation** can benefit from clear dimensional contracts compared with undocumented operational-schema sprawl (a star schema is, in context-engineering terms, a machine-legible statement of what the business measures; a documented star can clarify text-to-SQL context, but generated queries still require correctness checks).
+There are two kinds of table:
 
-The single most valuable discipline in the practice costs one sentence per table: **declare the grain, explicitly, first** — "one row per order line item as of latest state" — because grain confusion can cause consequential modeling errors: mixed grains in one table (order-level discounts jammed into line-level rows — the double-counting machine), or measures summed across a grain they don't own (the classic dashboard-inflation bug). Grain declared, everything else follows: which measures are additive (summable across all dimensions — the comfortable case), semi-additive (balances: summable across accounts, *not* across time — the snapshot-fact case), or non-additive (ratios and percentages — recomputed from their compatible additive components when aggregating; storing a ratio for a declared grain is possible, but summing or unweighted averaging it generally answers a different question, which is the "average of averages" lie in table form).
+- **Fact tables** hold measurements, such as quantities and amounts, plus keys that point to the context.
+- **Dimension tables** hold that context: who, what, where and when. They are wide and readable, and you use them to filter and group.
 
-## Slowly changing dimensions: history as a design decision
+Drawn on a page, the facts sit in the center with the dimensions around them, like a star. The shape gives analysts a predictable pattern: every question becomes "these measures, broken down by those attributes". Reporting tools rely on the same pattern.
 
-The famous SCD taxonomy is really one question — *when a customer moves segments, what should last year's revenue report say?* — with two honest answers: **Type 1** (overwrite — history reflects current attributes; simpler, and correct when the business genuinely wants "as of now" reporting) and **Type 2** (versioned rows with effective-date ranges and a current flag — history reflects *what was true at the time*, which is useful when the reporting requirement needs historical attributes).
+It also helps AI tools that write SQL, because a documented star says plainly what the business measures. The generated queries still need checking.
 
-The engineering notes that spare pain: Type 2 commonly uses **surrogate keys** to identify versions (the fact row points at the *version* of the customer that existed at event time — a natural key alone does not identify a particular version, which is the actual argument for surrogates, not warehouse folklore), the current-flag-plus-date-range pattern needs the same gap-and-overlap testing as any interval data (the data-quality checks that catch the customer with two "current" rows), and the CDC pipelines from integration practice are the natural feed (change events *are* SCD deltas — the pattern compositions keep converging). The pragmatic default: Type 2 for the dimensions whose history the business will ever ask about (customer, product, org hierarchy), Type 1 for correction-shaped attributes, and the decision *documented per column*, because "did we mean to lose that history?" is a question with no good retroactive answer.
+The most valuable habit takes one sentence per table: **state the grain first.** The grain is what one row represents, for example "one row per order line at the time of purchase".
 
-## The modern amendments: what actually changed
+Most serious modeling errors come from confusion about it. If an order-level discount is copied onto every line, the total counts it several times.
 
-Honest scorekeeping on the platform era's claims:
+Once the grain is clear, you can sort the measures by how they add up:
 
-- **Columnar storage changes the tradeoff:** Compression can make repeated dimension attributes efficient — star and snowflake choices still depend on workload and governance; the compression-and-encoding economics reward exactly the repetitive columns dimensions have.
-- **One Big Table has a real niche:** Pre-joined wide tables as *serving* artifacts — performance-optimized projections for specific dashboards or feature stores, generated *from* the dimensional layer; the mistake is OBT as the *modeling* layer, where every new question re-litigates the joins that dimensions had already settled, and every definition fork breeds — the derived-store discipline applies: OBTs are caches of the model, rebuildable, never the truth.
-- **The semantic layer is dimensional modeling's new enforcement point:** Metrics defined once — measure, grain, allowed dimensions — and served to every tool; the seventeen-revenues problem is a governance failure the metrics layer exists to close, and it works precisely because it's a dimensional contract wearing modern tooling.
-- **The transformation stack changed the workflow, not the design:** Dbt-style layered builds — staging → dimensional core → serving marts — with the model under version control, tested (grain uniqueness, referential integrity, SCD validity as CI checks per the data-contract disciplines), and documented where analysts and AI agents can read it; the medallion-architecture vocabulary maps cleanly: a gold layer can expose dimensional or other purpose-built products with explicit semantics.
+- **Additive:** can be summed across every dimension, like units sold.
+- **Semi-additive:** can be summed across some. Account balances add up across accounts, but not across days.
+- **Non-additive:** should not be summed at all, like ratios and percentages. Recompute them from their parts, as the example below shows.
 
-The placement judgment, because the discipline has boundaries: dimensional modeling is particularly useful for *human and BI analytical consumption*. Its governed facts and historical dimensions can also feed ML features or streaming projections, whose point-in-time joins, freshness and serving contracts need additional design. It does not replace the transactional model merely because an analytical star is convenient to query. The estates that thrive run the layered flow: raw → cleaned → *dimensional core as the semantic contract* → purpose-shaped serving projections — with the middle layer as the only place "what does revenue mean" gets decided.
+A small star for retail sales might look like this:
 
-The closing argument mirrors every interface discipline in this series: cheap storage and elastic compute made it *possible* to skip modeling, and simultaneously made the cost of skipping it larger, because the bottleneck was never the terabytes; it was the humans (and now the models) trying to ask questions and trust answers. Facts, dimensions, declared grains, and versioned history are how a data platform states its meaning once, legibly, for every consumer that follows. Platforms keep changing; the questions, and the questioners, keep needing the interface.
+```sql
+-- Grain: one row per order line at the time of purchase
+CREATE TABLE fact_order_line (
+  order_id      BIGINT        NOT NULL,
+  line_number   INT           NOT NULL,
+  date_key      INT           NOT NULL,  -- points to dim_date
+  customer_key  BIGINT        NOT NULL,  -- points to one version of a customer
+  product_key   BIGINT        NOT NULL,  -- points to one version of a product
+  quantity      INT           NOT NULL,
+  net_amount    NUMERIC(12,2) NOT NULL,
+  PRIMARY KEY (order_id, line_number)
+);
+```
+
+The comment on the first line is the most important part. The primary key enforces it. Average price is missing on purpose, because you can always work it out from the amount and the quantity.
+
+Before you build a table like this, ask two people who use the numbers to read the comment and describe one row in their own words. If their descriptions differ, settle that first.
+
+## Decide how to keep history
+
+When a customer moves from one segment to another, what should last year's revenue report say? There are two common answers, known as types of *slowly changing dimension*:
+
+- **Type 1** overwrites the old value. Reports show history using today's attributes. It is simple, and right when that is what the business wants.
+- **Type 2** adds a new row with start and end dates. Reports can show what was true at the time.
+
+Some practical notes on Type 2:
+
+- **Use a surrogate key for each version.** The fact row then points to the version of the customer that applied at the time. The customer number alone cannot say which version you mean.
+- **Test the date ranges.** Look for gaps, overlaps and customers with two "current" rows.
+- **Consider change data capture as the source.** A stream of changes from the operational system contains the versions you need.
+- **Decide column by column, and write it down.** Keep history for attributes people will ask about, such as segment or region. Overwrite simple corrections, such as a misspelled name. You cannot recover history you did not keep.
+
+## What modern platforms changed
+
+Newer platforms did change some of the trade-offs:
+
+- **Repetition got cheaper.** Columnar storage compresses repeated values well, so wide dimension tables cost less than they used to.
+- **One wide table has its place.** A pre-joined table can speed up a particular dashboard or feed a model. Build it from the dimensional model and be ready to rebuild it. If the wide table becomes the only model, each new question reopens decisions you had already made.
+- **Semantic layers help enforce definitions.** Define a metric once, with its grain and allowed dimensions, and serve it to every tool. This is the most direct cure for having several versions of revenue.
+- **The workflow improved.** Tools such as dbt keep the model in version control and test it on every change: unique keys, valid references and sound date ranges.
+
+Dimensional models are built for people and reporting tools. They can also feed machine learning or streaming systems, which need extra work on timing and freshness. They do not replace the operational database.
+
+A layout that works well is raw data, then cleaned data, then a dimensional core, then tables shaped for particular uses. The core is the one place where "what does revenue mean" is decided.
+
+Cheap storage made it possible to skip modeling. It did not remove the reason for it. The slow part was always people trying to ask a question and trust the answer.
 
 ## Start with a business event and an exact grain
 

@@ -1,46 +1,70 @@
 ---
 title: "Context Engineering: Designing the Information an LLM Receives"
-description: "As LLM applications matured from prompts to systems, the craft moved from wording instructions to architecting everything the model sees — retrieval, memory, tool results, and token budgets. The principles of context engineering for production AI systems."
+description: "How to choose what an LLM sees on each call: instructions, retrieved evidence, history and tool results, with a token budget, memory rules and tests."
 date: 2027-09-03
 tags: ["AI Adoption", "LLM", "Enterprise AI", "Architecture", "AI & MLOps"]
 format: article
 ---
 
-Prompt design remains useful, but production systems also require deliberate management of the information surrounding each request. A deployed LLM application assembles, for every single call, a context window containing some mixture of: system instructions, conversation history, retrieved documents, tool definitions and their results, user data, and examples. *That assembly* (what goes in, in what form, in what order, within what budget, refreshed by what rules) can materially affect behavior alongside model choice and instruction wording. The industry's name for this discipline is **context engineering**, and it's best understood as the information architecture of AI systems.
+How you word a prompt still matters, but in a real product the prompt is a small part of what the model reads. Each call can also carry conversation history, retrieved documents, tool definitions, tool results, user data and examples.
 
-## The mental model: the context window is a working set, not a transcript
+Someone has to decide what goes in, in what form, in what order and within what limit. That work is called **context engineering**, and it can affect the result as much as the choice of model.
 
-The naive model of an LLM call is conversational: everything so far, plus the new question. The engineering model is different: the context window is a **scarce, expensive, per-call working set** (like a CPU cache or a working memory) that you populate deliberately with the minimum sufficient information for *this* step. Three properties drive everything:
+## Treat the context window as a workspace, not a transcript
 
-**Attention is finite and unevenly distributed.** The Lost in the Middle study found position-sensitive performance in the models and tasks it evaluated; the effect should be tested for each current configuration. A correct fact embedded in a large amount of distracting material may be harder for a particular model to use than the same fact in a curated context; compare those configurations on the actual task rather than treating context length as a universal accuracy law. Bigger windows raised the ceiling, not the discipline: "we have a million tokens, ship everything" can increase cost without improving accuracy, depending on the model and task.
+It is natural to think of a call as a conversation: everything said so far, plus the new question. A more useful picture is a small desk. For each step, you put on it only what that step needs. There are three reasons to keep it tidy.
 
-**Cost and latency scale with what you send.** Input processing and billing depend on context size, caching and the serving implementation (prefill compute, per-token pricing, time-to-first-token), and conversation-style accumulation makes cost quadratic-ish over long sessions. Context discipline *is* cost engineering (and pairs directly with prefix-caching economics: stable content first, volatile content last, so the cacheable prefix stays cacheable).
+**Models do not use every part of a long input equally well.** The *Lost in the Middle* study found that the models it tested did worse when the key fact sat in the middle of a long input. Newer models may behave differently, so test yours. A large window lets you send more, but it does not make everything you send useful.
 
-**Context supplements the model's learned knowledge for that call.** The model can rely on learned priors when evidence is absent and can misuse material that is present, including the injected instruction in the retrieved document (the security dimension covered under prompt injection). Curation is therefore both an accuracy and a safety function.
+**You pay for what you send.** Input size affects price and response time. If every turn resends the whole conversation, the total grows with roughly the square of the number of turns. Put stable content first and changing content last, so that prompt caching can reuse the beginning.
 
-## The craft: what to include, and in what shape
+**The model may trust whatever is there.** If evidence is missing, it can fall back on what it learned in training. If a retrieved document contains a hidden instruction, it may follow it. Choosing the input is therefore a safety job as well as a quality job.
 
-The working questions of context engineering, in the order they pay:
+## Decide what to include, and in what shape
 
-**Selection over accumulation.** Retrieval (the RAG stack) is one selector among several: recency windows over conversation history, summarization of older turns (a running compressed state instead of raw transcript), tool-result truncation with drill-down affordances ("the query returned 4,000 rows; here are the first 20 and the aggregates — ask for more"), and per-step task framing in agentic loops (each step gets *its* relevant slice, not the whole odyssey). The recurring anti-pattern is the append-only context — sessions that degrade over an hour as the window silts up with stale tool output and dead conversational branches; production systems need **context hygiene**: pruning, summarizing, and resetting as first-class operations.
+Four habits matter most.
 
-**Structure beats prose.** Delimiters, labels and consistent formatting can make context easier to interpret, with their effect verified on the task: mark sections (instructions vs data vs examples vs history), tag provenance on retrieved material (source, date, trust tier — which also enables the model to cite and the system to audit), prefer schemas (JSON, tables) for structured facts, and keep instructions *out* of data channels as thoroughly as your architecture allows — the same separation the security layer wants for injection resistance turns out to be what accuracy wants too. Unlike parameterized database queries, role labels and delimiters do not provide a complete security boundary against prompt injection.
+**Select instead of accumulating.** Document retrieval is one way to select. Others are just as useful:
 
-**Test position deliberately.** Stable prefixes can support caching in compatible serving systems. Evaluate placement of task instructions and evidence using the chosen model and task; primacy, recency and middle-position effects are empirical behaviors, not guaranteed attention priorities. And **budget explicitly**: a production context assembly should be a composed pipeline with per-section token budgets and eviction rules ("instructions 1k, tools 2k, retrieved 6k with rerank-then-truncate, history 4k summarized past 10 turns") not a string concatenation that grows until something breaks.
+- keep only the most recent turns in full, and summarize the older ones
+- shorten tool results and offer more on request, for example "4,000 rows found; here are the first 20 and the totals"
+- give each step of an agent only the material for that step
 
-**Memory is a database problem wearing a novelty costume.** Long-running assistants need state across sessions (user preferences, accumulated facts, task progress), and the mature pattern treats this as *storage with retrieval policies* (write summaries and structured facts to a store; retrieve selectively into future contexts) rather than ever-longer transcripts. All the boring data-engineering questions apply — freshness, conflict (the user changed their mind), provenance, deletion (very much including the compliance kind) — and teams that pretend memory is "just more context" meet those questions in production instead of design review.
+The pattern to avoid is a context that only grows. After an hour it is full of old tool output and abandoned ideas, and quality slips. Plan when to prune, summarize and start fresh.
+
+**Label the parts.** Mark which text is instruction, which is data and which is an example. Attach a source, date and trust level to retrieved passages, so the model can cite them and you can audit them. Use tables or JSON for structured facts.
+
+Keep instructions separate from data as far as you can. Labels help, but they are not a security boundary: they do not stop prompt injection the way parameterized queries stop SQL injection.
+
+**Set a budget and test the order.** Give each section a token limit and a rule for what to drop first. For example: 1,000 for instructions, 2,000 for tools, 6,000 for retrieved passages and 4,000 for history, summarized after ten turns. Then test where the task and the evidence work best with your model.
+
+**Treat memory as stored data.** An assistant that remembers preferences or progress between sessions needs a store and rules for reading from it, not an ever longer transcript. Ask the usual questions about data. How fresh is it? What happens when the user changes their mind? Where did it come from? How is it deleted?
 
 ## Making it an engineering practice
 
-What separates context engineering from context vibes is the loop around it.
+Three practices turn this from guesswork into engineering.
 
-**Observability**: log the *assembled context* (or its recipe and hashes — mind the sensitivity) per call, because "why did the model say that?" is unanswerable without knowing what it saw; trace token spend by section to find what's eating the budget for no lift.
+**Record what the model saw.** You cannot explain an answer without knowing its input. Log the assembled context, or the recipe and source IDs if the content is sensitive. Track tokens by section to see where the budget goes.
 
-**Evaluation**: context changes are behavior changes — the same eval-gate discipline as model or serving changes; retrieval quality gets measured *separately* from generation quality (was the answer wrong because the context lacked the fact, or because the model missed it in context? — the diagnosis fork that directs all improvement effort).
+**Test context changes like code changes.** Measure retrieval and generation separately. When an answer is wrong, ask whether the fact was missing from the context or present and overlooked. The two problems have different fixes.
 
-**Ablation as a habit**: the cheapest experiment in the field is removing a context section and measuring — teams are routinely surprised by how much of their carefully assembled context is inert, and removing unhelpful material can reduce processing work and cost, subject to caching, billing granularity and the effect on task quality.
+**Remove things and measure.** Take out one section, run the evaluation and compare. If nothing changes, leave it out. This is one of the cheapest experiments available, and it often shows that some carefully written section does nothing.
 
-The strategic reframe for architects: the model is becoming the *commodity* layer in these systems, swapped as vendors leapfrog; the durable, differentiating asset is the context system — the retrieval quality, the memory architecture, the assembly pipeline, the evaluation harness around it all. That's where the engineering hours compound, and it's also (conveniently) the layer that transfers when the next model generation arrives. Prompt engineering asked "what should I say to the model?" Context engineering asks the systems question: "what should this component know, from where, in what form, at what cost, verified how?", which is to say, it asks the question software architecture has always asked, about the newest component in the stack.
+Models get replaced, sometimes several times a year. Your retrieval, memory rules, assembly code and test set carry over from one to the next, so time spent on them keeps its value.
+
+## Audit one real request this week
+
+You can learn a lot from a single call. Pick a typical request from your own product and print everything the model received. Then go through it:
+
+1. **Count tokens by section.** Instructions, tools, retrieved text, history and the user's message each get a number. The largest is often not the one you expected.
+2. **Mark what the answer used.** Highlight the sentences that a good answer needs. If they are a small fraction of the total, selection is your first job.
+3. **Look for duplicates.** The same policy may appear in the instructions, in a retrieved passage and in an earlier reply.
+4. **Look for contradictions.** An old rule and a new one in the same context leave the model to choose.
+5. **Find the oldest item.** Ask why it is still there.
+6. **Check what moves.** A timestamp or a random ID near the top changes the beginning of every request, and that can prevent the cache from being reused.
+7. **Read it as an outsider.** If a colleague could not answer the question from this text alone, the model is relying on guesswork.
+
+Repeat the exercise with a request that went wrong and compare the two. Fix one thing, run your test set and keep the change only if the result improves.
 
 ## A context budget with an actual denominator
 

@@ -1,39 +1,76 @@
 ---
 title: "Building Enterprise SSO Into Your SaaS: The Feature That Gates Every Big Deal"
-description: "SSO support is the first line of every enterprise security questionnaire — and multi-tenant identity federation has sharp edges the OAuth tutorials skip. SAML's persistence, per-tenant IdP architecture, the JIT-provisioning and domain-verification traps, and the SSO tax debate."
+description: "What enterprise customers expect from single sign-on: SAML and OIDC, a connection per customer, domain checks, account linking, offboarding and pricing."
 date: 2027-09-13
 tags: ["Identity", "SaaS", "Security", "Architecture", "B2B"]
 format: article
 ---
 
-Every B2B SaaS company meets the moment: the six-figure deal advances, the security questionnaire arrives, and its first line reads "Does your product support SSO with our identity provider?" — at which point the authentication system built for email-and-password (or "Sign in with Google") discovers what it's missing. Enterprise SSO is not a login button; it's **multi-tenant identity federation** — each customer bringing their own IdP (Entra, Okta, Ping, occasionally something self-hosted and elderly), their own protocol expectations, and their own lifecycle requirements — and the engineering has a shape worth knowing before the deal forces improvisation.
+Sooner or later a large customer sends a security questionnaire, and one of the first questions is "Does your product support single sign-on with our identity provider?"
 
-## The protocol reality: OIDC's world, SAML's install base
+A login built for passwords, or for "Sign in with Google", is not ready for that. In enterprise single sign-on (SSO), every customer brings its own identity provider, such as Microsoft Entra ID, Okta or Ping, with its own settings and its own rules for joiners and leavers. It helps to know what that involves before a deal depends on it.
 
-The modern-stack answer (OIDC per the OAuth chapter) meets enterprise reality's asterisk: **SAML remains the lingua franca of enterprise IdPs**, entrenched in procurement checklists and IdP admin muscle memory, and a serious enterprise-SSO offering supports both. The engineering posture that keeps this sane: **normalize at the boundary** — a single internal identity layer (your session/token architecture, per session-management practice) with protocol adapters at the edge (the hexagonal seam: SAML's XML-signature world and OIDC's JWT world both collapse to "a verified assertion about a user from a trusted tenant IdP" before touching anything downstream).
+## Support both OIDC and SAML
 
-SAML's specific sharp edges deserve respect rather than improvisation — XML signature validation is a historically vulnerability-rich surface (use the hardened libraries, never hand-rolled parsing; validate against the *tenant's* configured certificate, reject unsigned assertions, and mind the signature-wrapping attack class), clock skew and assertion-validity windows need the time-honesty tolerances, and replay protection (assertion ID caching) is your job. The build-vs-buy verdict has shifted decisively toward *buy the federation layer*: the auth-platform tier (WorkOS/Auth0-class, or the open-source equivalents) sells exactly this multi-protocol, multi-tenant machinery, and the calculus follows the standard framework, with the note that identity is close enough to core-security that the *integration* still demands your engineering attention even when the protocol plumbing is rented.
+OpenID Connect (OIDC) is the modern protocol and the easier one to work with. Many enterprises still use SAML, an older XML-based standard, and their administrators know it well. A serious offering supports both.
 
-## The multi-tenant architecture: connections, discovery, and domains
+Keep the difference at the edge. Write one adapter per protocol, and have each produce the same internal result: a verified user from a known customer. Nothing deeper in your product should need to know which protocol was used.
 
-The structural difference from consumer social login: **IdP configuration is per-tenant state** — each enterprise customer gets a *connection* (their metadata/issuer, certificates, attribute mappings, protocol choice), self-service-configurable by their admin (the setup wizard with metadata-URL import is the difference between a five-minute onboarding and a support-ticket saga — this admin surface *is* the product for the buyer's IT team, and it deserves product-grade investment including test-connection tooling and clear error surfaces).
+SAML needs particular care:
 
-Around it sit the two decisions that define the user experience:
+- **Use a maintained library.** XML signature checking has a long history of vulnerabilities, including signature wrapping, where an attacker hides a forged assertion next to a genuinely signed one. Do not write your own parser.
+- **Check against that customer's certificate.** Reject anything unsigned.
+- **Check who and when.** Verify the audience, the recipient, the validity period and the request it answers, allowing for small clock differences.
+- **Block replays.** Remember the IDs of assertions you have accepted until they expire.
 
-- **Home-realm discovery** (how does the login page know alice@bigcorp.com goes to BigCorp's IdP? — email-domain routing as the default pattern, org-specific login URLs as the complement).
-- **Domain verification**: a tenant claiming an email domain must *prove* it (DNS TXT verification, per the domain-ownership patterns), because the alternative is the tenant-impersonation attack where a malicious workspace claims a domain and harvests logins routed to their IdP.
+You can also buy this layer. Services such as WorkOS and Auth0, and open-source alternatives, handle the protocols and the per-customer settings. You still own the integration, and decisions about sessions and roles remain yours.
 
-Related and equally sharp: **account linking** — the user who existed with a password before their company enabled SSO needs a deliberate merge story (verified-email linking with re-authentication, never silent), and **the enforcement policy** — once a tenant enables SSO, may members still use passwords? (Enterprise buyers say no; the "SSO required" per-tenant flag, with break-glass admin access designed per the identity-lifecycle rules, is a checklist item with real incident stories behind it.)
+## Give each customer its own connection
 
-**Provisioning completes the lifecycle**: JIT (just-in-time) user creation from the first SSO assertion covers the joiner half cheaply (with attribute mapping into your roles per the authorization model — and the trap: JIT-created users whose *role* assignments then drift from IdP group membership), while the leaver half — the one that fails audits — needs SCIM (the provisioning chapter) or at minimum session-length discipline: without deprovisioning signals, a fired employee's access lives until token expiry, which is why enterprise SSO without SCIM support is increasingly judged incomplete by the same questionnaires that demanded SSO — and why your session revocation architecture (the stateful-edge model) is part of the SSO feature whether or not it appears on the pricing page.
+With "Sign in with Google" you configure one provider. With enterprise SSO you store a **connection** for each customer: the protocol, the issuer, the certificates and how their attributes map to yours.
 
-## The operational and commercial rim
+Let customers' administrators set this up themselves. A page that imports their metadata, tests the connection and explains errors clearly can turn days of support tickets into a short task. For the customer's IT team, this page is their first impression of your product.
 
-The operations inherit every federation failure mode: per-tenant IdP certificate expiry (the customer's cert lapses and *their* whole workforce is locked out of *your* product — proactive expiry monitoring on tenant connections, with automated customer notifications, converts a support fire into an email), per-tenant login observability (SSO failure rates by connection — the "is it us or their IdP?" triage question, answerable in one dashboard), and test coverage against the IdP matrix (the major providers behave differently enough — attribute formats, logout semantics, metadata quirks — that a connection-simulation test tier pays for itself by the third enterprise onboarding).
+Two decisions shape how people sign in:
 
-The commercial question every SaaS eventually faces — the **"SSO tax"** debate (gating SSO behind the enterprise tier) — deserves a deliberate answer rather than a default: the security community's position (SSO is a baseline security control, and paywalling it pushes customers toward worse security) has real force and public shaming lists; the pragmatic middle many land on prices *SSO* accessibly while reserving the genuinely enterprise-shaped machinery (SCIM, audit-log APIs, custom policies) for the enterprise tier — aligning the paywall with operational cost rather than with a security fundamental.
+- **Finding the right provider.** When alice@bigcorp.com types her address, the login page has to know which provider to use. Routing by email domain is the usual approach, with a dedicated login URL per customer as an alternative.
+- **Proving the domain.** A customer that claims an email domain must prove control of it, usually with a DNS record. Otherwise someone could claim another company's domain and have its staff sent to a provider they control.
 
-The closing calibration: enterprise SSO is a rare feature that's simultaneously a security control, an operational integration, and a sales artifact, and it rewards being built once, properly: protocols normalized at the edge, connections as tenant state with self-service setup, domains verified, lifecycles closed with SCIM, connections monitored like the dependencies they are. The deal that demanded it is rarely the last; the questionnaire, as ever, is just the enterprise writing its incident history down as requirements.
+**Linking existing accounts** needs the same care. Someone may have had a password account before their company turned on SSO. Never merge the two silently because the email matches. Ask the person to prove that they own the old account first.
+
+**Requiring SSO** is the next question. Once it is on, can members still use a password? Most enterprise buyers want the answer to be no. Offer a setting per customer, and keep a well-guarded emergency route for administrators.
+
+**Joiners and leavers** complete the picture. Creating an account at first sign-in, known as just-in-time provisioning, handles joiners simply. Watch the roles, though: they can drift from the customer's groups if you set them only once.
+
+Leavers are harder. If nobody tells your product that a person has left, their session continues until it expires. SCIM, a standard for sending account changes between systems, solves this. Without it, keep sessions short and make sure you can end them on demand. Many questionnaires now ask about SCIM as well as SSO.
+
+## Running it, and pricing it
+
+Once customers depend on it, expect these jobs:
+
+- **Watch certificate expiry.** When a customer's certificate lapses, their whole company is locked out of your product. Track the dates and warn their administrators early.
+- **Measure failures per connection.** The first support question is always whether the fault is yours or the provider's. One dashboard should answer it.
+- **Test against the main providers.** They differ in attribute formats, logout behavior and metadata.
+
+Then there is the price. Charging extra for SSO is often called the "SSO tax". Critics argue that it is a basic security control, and that putting it behind an expensive plan pushes customers toward weaker logins. They have a point.
+
+A reasonable middle ground is to price SSO accessibly, and keep the more costly features, such as SCIM, audit log exports and custom policies, for the enterprise plan.
+
+Enterprise SSO is a security control, an integration and a sales requirement all at once. The first customer to ask is rarely the last, so build it once and build it properly.
+
+## A minimum first version
+
+If a deal is waiting, this is a sensible first scope:
+
+- one connection per customer, for both SAML and OIDC
+- sign-in that starts from your login page
+- domain verification through DNS
+- a test button that administrators can use before switching SSO on for everyone
+- a setting to require SSO, plus one emergency administrator route
+- sessions you can end on demand
+- a log of sign-in failures by customer, with a readable reason
+
+Leave sign-in that starts from the identity provider until a customer needs it. With SAML it is weaker by design, because there is no earlier request for the response to match, so it needs extra checks. Plan SCIM as the next release, and tell the customer when to expect it.
 
 ## Make the operating contract explicit
 
@@ -97,4 +134,5 @@ A hypothetical rollout has twelve federation acceptance cases: three ordinary si
 ## Sources for the mechanisms
 
 - [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html)
+- [OWASP SAML security](https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html)
 - [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
