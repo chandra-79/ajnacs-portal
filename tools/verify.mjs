@@ -3,7 +3,7 @@ import { readFile, readdir, access } from "node:fs/promises";
 import { constants } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { markFile } from "./mark.mjs";
+import { ICON_SOURCES, markFile, smallMarkFile } from "./mark.mjs";
 import { SITE, esc, seriesSlug } from "./lib.mjs";
 import { publicationDate } from "./publication.mjs";
 import { fieldGuides, worksheetCsv } from "./field-guides.mjs";
@@ -393,7 +393,7 @@ if (!promotionErrors) ok("one house promotion slot per writing page, after the c
 
 console.log("\nBrand & reader");
 {
-  for (const f of ["images/ajna-mark.svg", "images/favicon.ico", "images/apple-touch-icon.png", "images/icon-512.png"]) {
+  for (const f of ["images/ajna-mark.svg", "images/favicon.svg", "images/favicon.ico", "images/apple-touch-icon.png", "images/icon-192.png", "images/icon-512.png", "images/icon-maskable-512.png", "site.webmanifest"]) {
     try { await access(f, constants.R_OK); } catch { fail(`missing ${f}`); }
   }
   const shell = await readFile(`insights/${dirs[0].name}/index.html`, "utf8");
@@ -555,6 +555,11 @@ console.log("\nAssets");
   if (spins !== 4) fail(`ajna-mark.svg has ${spins} baked rotations, expected 4 — the mark will render as one petal`);
   else ok("standalone mark carries its own rotations");
 
+  // Brand kit edition 2: the light stays inside the faces. The bright line
+  // drawn along the outer edges is retired and must not come back.
+  if (/stroke=/.test(markSvg)) fail("the mark has an outlined edge again - use the brand kit drawing");
+  else ok("the mark has no bright outer edge");
+
   // Everything with the mark on it - the SVG icon, the .ico, the touch
   // icons - is generated from markFile(), but by a script that needs a
   // browser and so does not run in the build. The <head>'s cache-busting
@@ -562,10 +567,11 @@ console.log("\nAssets");
   // which is exactly how a redrawn mark once shipped under a fresh version
   // with every icon still showing the old one. The stamp closes that.
   {
-    const want = createHash("sha256").update(markFile(512)).digest("hex");
+    const want = createHash("sha256").update(ICON_SOURCES).digest("hex");
     let stamp = "";
     try { stamp = (await readFile("images/.mark-hash", "utf8")).trim(); } catch {}
     if (markSvg !== markFile(512)) fail("images/ajna-mark.svg is not what tools/mark.mjs draws - run `node tools/icons.mjs`");
+    else if (await readFile("images/favicon.svg", "utf8") !== smallMarkFile(32)) fail("images/favicon.svg is not the kit's small mark - run `node tools/icons.mjs`");
     else if (stamp !== want) fail("the mark has changed since the icons were built - run `node tools/icons.mjs`");
     else ok("every icon is built from the current mark");
   }

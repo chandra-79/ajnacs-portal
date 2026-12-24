@@ -947,7 +947,6 @@ h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:800;line-height:1.12;
 .brand-motion:focus-visible,.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .brand-home{display:flex;align-items:center;color:inherit;text-decoration:none}
 .ajna-mark{overflow:visible;display:block;pointer-events:none}
-.ajna-mark .am-petal{transform-box:view-box;transform-origin:50px 50px;transform:rotate(var(--a))}
 /* No hover/focus/load animation overrides: transform attributes are driven
    together by the time-based spring in assets/js/brand-motion.mjs. */
 
