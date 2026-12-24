@@ -1,12 +1,12 @@
 /* The page shell: head, header, footer. Everything renders through this. */
 import { SITE, esc, icon } from "./lib.mjs";
-import { mark, markFile } from "./mark.mjs";
+import { mark, ICON_SOURCES } from "./mark.mjs";
 import { pageImageAlt, siteImagePath } from "./site-images.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-/* Short content hash of the mark itself. */
-const MARK_V = createHash("sha256").update(markFile(512)).digest("hex").slice(0, 8);
+/* Short content hash of every drawing behind the icons. */
+const MARK_V = createHash("sha256").update(ICON_SOURCES).digest("hex").slice(0, 8);
 const PORTAL_STYLES = ["portal.css", "lanes-art.css", "lanes-pages.css", "lanes-reader.css", "topic-scroller.css", "interact.css"];
 const SITE_FILES = ["../assets/css/site.css", ...PORTAL_STYLES.map(name => `../assets/css/${name}`),
   "../assets/js/site.js", "../assets/js/interact.js", "../assets/js/brand-motion.mjs", "../assets/js/motion-spring.mjs", "../assets/js/topic-scroller.js"];
@@ -78,8 +78,9 @@ ${modified ? `<meta property="article:modified_time" content="${modified}">` : '
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 
 <link rel="icon" href="/favicon.ico?v=${MARK_V}" sizes="any">
-<link rel="icon" href="/images/ajna-mark.svg?v=${MARK_V}" type="image/svg+xml">
+<link rel="icon" href="/images/favicon.svg?v=${MARK_V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=${MARK_V}">
+<link rel="manifest" href="/site.webmanifest?v=${MARK_V}">
 <meta name="theme-color" content="#0a1020">
 
 <link rel="stylesheet" href="/assets/fonts/fonts.css">

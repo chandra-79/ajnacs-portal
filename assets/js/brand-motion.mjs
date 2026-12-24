@@ -7,13 +7,13 @@ export class BrandBloom{
     this.button=button;this.preference=preference;this.p=0;this.velocity=0;this.target=0;this.frame=0;this.timer=0;
     this.svg=button.querySelector('.ajna-mark');
     this.leaves=[...this.svg.querySelectorAll('.am-leaf')];
-    this.heart=[...this.svg.querySelectorAll('.am-bud,.am-core')];
+    this.heart=[...this.svg.querySelectorAll('.am-bud')];
     button.addEventListener('click',()=>this.move(1-this.target));
     preference.addEventListener('change',()=>this.settle(this.target));
     document.addEventListener('visibilitychange',()=>{if(document.hidden)this.settle(0);});
     this.paint();this.sync();
     if(button.hasAttribute('data-arrival')&&!preference.matches){
-      this.move(1);this.timer=setTimeout(()=>this.move(0),1150);
+      this.move(1);this.timer=setTimeout(()=>this.move(0),1350);
     }
   }
   sync(){
