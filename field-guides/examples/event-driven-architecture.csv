@@ -1,0 +1,4 @@
+"label","value","unit","data_origin","method"
+"Start","0","queued events","synthetic","Start empty. Burst arrivals 120/s minus processing 100/s for 300 s yields 6,000 events. Then processing 100/s minus arrivals 60/s drains 6,000 in 150 s. Constant rates, no failures, no expiry, no partition skew."
+"After 300-second burst","6000","queued events","synthetic","Start empty. Burst arrivals 120/s minus processing 100/s for 300 s yields 6,000 events. Then processing 100/s minus arrivals 60/s drains 6,000 in 150 s. Constant rates, no failures, no expiry, no partition skew."
+"After 150-second drain","0","queued events","synthetic","Start empty. Burst arrivals 120/s minus processing 100/s for 300 s yields 6,000 events. Then processing 100/s minus arrivals 60/s drains 6,000 in 150 s. Constant rates, no failures, no expiry, no partition skew."

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Event-Driven Architecture: When It Helps and When It Creates Problems | Ajna CS</title>
+<meta name="description" content="Event-driven architecture decouples producers from consumers and enables asynchronous workflows. It also introduces eventual consistency, message ordering…">
+<meta name="author" content="Chandra Lanka">
+<link rel="canonical" href="https://ajnacs.com/insights/event-driven-architecture/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajna Consulting Services">
+<meta property="og:title" content="Event-Driven Architecture: When It Helps and When It Creates Problems">
+<meta property="og:description" content="Event-driven architecture decouples producers from consumers and enables asynchronous workflows. It also introduces eventual consistency, message ordering…">
+<meta property="og:url" content="https://ajnacs.com/insights/event-driven-architecture/">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/event-driven-architecture.png?v=5f10156bbac5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="In a fictional stream, arrivals exceed processing long enough to create six thousand queued events, then the backlog drains in one hundred fifty seconds.">
+<meta property="article:published_time" content="2026-12-25">
+
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Event-Driven Architecture: When It Helps and When It Creates Problems">
+<meta name="twitter:description" content="Event-driven architecture decouples producers from consumers and enables asynchronous workflows. It also introduces eventual consistency, message ordering…">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/event-driven-architecture.png?v=5f10156bbac5">
+<meta name="twitter:image:alt" content="In a fictional stream, arrivals exceed processing long enough to create six thousand queued events, then the backlog drains in one hundred fifty seconds.">
+
+<link rel="icon" href="/favicon.ico?v=1e886030" sizes="any">
+<link rel="icon" href="/images/favicon.svg?v=1e886030" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=1e886030">
+<link rel="manifest" href="/site.webmanifest?v=1e886030">
+<meta name="theme-color" content="#0a1020">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/portal.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/interact.css?v=576152a8">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
+<script>
+/* Theme and reading preferences are applied before first paint, so the page
+   never flashes the wrong ground or resets someone's text size mid-read. */
+(function(){try{
+var d=document.documentElement,t=localStorage.getItem('acs-theme');
+if(t!=='dark'&&t!=='light'&&t!=='sepia')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);
+['rsize','rwidth','rface'].forEach(function(k){
+  var v=localStorage.getItem('acs-'+k);
+  if(v&&/^[a-z]{1,5}$/.test(v))d.setAttribute('data-'+k,v);
+});
+
+}catch(e){}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Event-Driven Architecture: When It Helps and When It Creates Problems","description":"Event-driven architecture decouples producers from consumers and enables asynchronous workflows. It also introduces eventual consistency, message ordering complexity, and debugging challenges that synchronous systems don't have. Here's how to think through the trade-offs.","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/event-driven-architecture/","image":"https://ajnacs.com/assets/og/articles/event-driven-architecture.png?v=5f10156bbac5","keywords":"Architecture, Cloud Architecture, Data Engineering","articleSection":"Systems Architecture","wordCount":1803}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Systems Architecture","item":"https://ajnacs.com/learn/systems-architecture/"},{"@type":"ListItem","position":4,"name":"Event-Driven Architecture: When It Helps and When It Creates Problems"}]}</script>
+</head>
+<body class="article-frame" data-topic="Architecture">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell-inner header-inner">
+    <div class="brand">
+      <button class="brand-motion" type="button" data-ajna-motion data-arrival aria-label="Open Ajna logo" aria-pressed="false"><svg class="ajna-mark" viewBox="0 0 100 100" width="56" height="56" aria-hidden="true" focusable="false"><defs><linearGradient id="hdr-b" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-opacity=".15"/><stop offset=".3" stop-opacity=".05"/><stop offset=".45" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-opacity="0"/><stop offset="1" stop-opacity=".08"/></linearGradient><radialGradient id="hdr-c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient></defs><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(0) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#D95547"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(45) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#D95547"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(90) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#E8A347"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(135) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#E8A347"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(180) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#348C72"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(225) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#348C72"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(270) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#3B69C4"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(315) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#3B69C4"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-bud"><g><path d="M50 4.4L95.6 50L50 95.6L4.4 50Z" fill="#0B1226"/><g transform="rotate(0 50 50)"><path d="M50 4L96 50H50Z" fill="#D95547"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.07"/></g><g transform="rotate(90 50 50)"><path d="M50 4L96 50H50Z" fill="#E8A347"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.12"/></g><g transform="rotate(180 50 50)"><path d="M50 4L96 50H50Z" fill="#348C72"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.05"/></g><g transform="rotate(270 50 50)"><path d="M50 4L96 50H50Z" fill="#3B69C4"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.3"/></g><path d="M50 4.8L50.45 49.55L95.2 50L50.45 50.45L50 95.2L49.55 50.45L4.8 50L49.55 49.55Z" fill-opacity=".3"/><circle cx="50" cy="50" r="6" fill="#0B1226"/><circle cx="50" cy="50" r="6" fill="url(#hdr-c)"/></g></g></svg></button>
+      <a class="brand-home" href="/" aria-label="Ajna Consulting Services — home"><span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/topics/" aria-current="location">Topics</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/services/">Services</a>
+      <a href="/notes/">Personal notes</a>
+      <a href="/insights/#article-search">Search</a>
+      <a class="btn btn-sm" href="/contact/">Engage engineering</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M3 6h18M3 12h18M3 18h18"/><path class="when-open" d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="reading-layout">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/systems-architecture/">Systems Architecture</a></nav>
+      <h1 class="h1">Event-Driven Architecture: When It Helps and When It Creates Problems</h1>
+      <p class="lede" style="margin-top:1rem">Event-driven architecture decouples producers from consumers and enables asynchronous workflows. It also introduces eventual consistency, message ordering complexity, and debugging challenges that synchronous systems don&#39;t have. Here&#39;s how to think through the trade-offs.</p>
+      <div class="article-meta">
+        <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
+        <span class="dot" aria-hidden="true"></span><time datetime="2026-12-25">25 Dec 2026</time>
+        
+        <span class="dot"></span><span>8 min read</span>
+        <div class="copy-control">
+    <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
+    <span class="sr-only" id="copyStatus" role="status"></span>
+    <label class="copy-fallback" id="copyFallback" hidden>Page link
+      <input id="copyValue" type="text" readonly>
+      <span>Select and copy this link.</span>
+    </label>
+  </div>
+      </div>
+    </header>
+
+    <div class="article-hero" data-topic="Architecture"><img data-article-art="event-driven-architecture" src="/assets/covers/event-driven-architecture.svg?v=29fee569f6b8" width="1280" height="720" alt="In a fictional stream, arrivals exceed processing long enough to create six thousand queued events, then the backlog drains in one hundred fifty seconds." decoding="async" fetchpriority="high"></div>
+<div class="reader-aside"><nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol><li><a href="#where-eda-genuinely-helps">Where EDA genuinely helps</a></li><li><a href="#where-eda-creates-problems">Where EDA creates problems</a></li><li><a href="#practical-patterns">Practical patterns</a></li><li><a href="#the-synchronous-first-heuristic">The synchronous-first heuristic</a></li><li><a href="#define-what-the-producer-is-allowed-to-promise">Define what the producer is allowed to promise</a></li><li><a href="#model-backlog-and-recovery-explicitly">Model backlog and recovery explicitly</a></li><li><a href="#make-duplicate-handling-transactional-where-it-matters">Make duplicate handling transactional where it matters</a></li><li><a href="#rehearse-poison-messages-and-ordering-gaps">Rehearse poison messages and ordering gaps</a></li><li><a href="#a-practical-architecture-review-worksheet">A practical architecture review worksheet</a></li><li><a href="#further-reading-and-source-boundaries">Further reading and source boundaries</a></li></ol>
+</nav></div>
+    <div class="article-copy">
+      <div class="prose">
+
+<p>Event-driven architecture (EDA) has become the default recommendation for microservices integration. Decouple your services with events, achieve independent deployability, scale producers and consumers independently — the benefits are real.</p>
+<p>What gets less coverage: the operational complexity that comes with asynchronous messaging, the consistency challenges that arise when coordination crosses independent service and transaction boundaries, and the debugging experience when something goes wrong across an event chain.</p>
+<p>The right question is not &quot;should we use events?&quot; but &quot;where do events help more than they cost?&quot;</p>
+<h2 id="where-eda-genuinely-helps"><a class="h-anchor" href="#where-eda-genuinely-helps" aria-hidden="true" tabindex="-1">#</a>Where EDA genuinely helps</h2>
+<p><strong>Decoupling high-frequency producers from lower-frequency consumers</strong>: an order service that emits order events does not need to wait for the inventory service, the billing service, and the notification service to each process the order synchronously. The producer can acknowledge the state it has durably accepted; completion may still depend on downstream business obligations. This is especially useful when downstream consumers have variable processing speeds or lower reliability requirements than the producer.</p>
+<p><strong>Fan-out to multiple consumers</strong>: one event consumed by many independent systems. Adding a new consumer (a new analytics pipeline, a new notification channel) requires no change to the producer. Compare this to adding another synchronous call to the producer&#39;s code path — each new consumer adds latency and failure risk to the producer.</p>
+<p><strong>Audit trail and replayability</strong>: a deliberately retained event log can preserve the events captured, subject to retention, durability and schema policies. If you need to rebuild a consumer&#39;s state (a new analytics system, a consumer that was down for maintenance), you replay events from the beginning. Synchronous systems typically do not have this capability without explicit audit logging.</p>
+<p><strong>Handling workload spikes</strong>: a message queue buffers traffic spikes. If your order service receives 10x normal traffic, the queue absorbs the surge and consumers process at their capacity. In a synchronous model, the spike hits every downstream service simultaneously.</p>
+<h2 id="where-eda-creates-problems"><a class="h-anchor" href="#where-eda-creates-problems" aria-hidden="true" tabindex="-1">#</a>Where EDA creates problems</h2>
+<p><strong>Eventual consistency is harder to reason about than immediate consistency</strong>: a successful local transaction gives guarantees within its transaction boundary; synchronous calls across services do not automatically create one global transaction. In an event-driven system, consumers may lag — the order is confirmed, but inventory is not yet decremented, and the notification is not yet sent. Code that assumes consistency across services is a common source of bugs.</p>
+<p><strong>Delivery and business effects have different boundaries</strong>: broker behavior depends on acknowledgments, persistence, retention and failure configuration. At-least-once processing permits redelivery, while some systems offer transactions within a defined boundary. Neither label alone proves an external payment or shipment happens once. Design duplicate handling, effect coordination and recovery explicitly; an unprotected repeated handler can repeat a business effect.</p>
+<p><strong>Debugging across event chains is significantly harder</strong>: a synchronous call stack shows you what called what, in what order, with what arguments. An event chain has no call stack. When a downstream failure traces back to an upstream event with unexpected content, correlating the events, understanding the sequence, and finding the root cause requires good tooling and trace IDs threaded through every message.</p>
+<p><strong>Ordering guarantees require design</strong>: Kafka ordering is partition-scoped. SQS Standard and FIFO queues have different guarantees, with FIFO order scoped to message groups. Broker delivery order and application completion order must be considered separately, especially with competing consumers. If you need &quot;event A must be processed before event B for a given entity,&quot; you need to design for this explicitly.</p>
+<h2 id="practical-patterns"><a class="h-anchor" href="#practical-patterns" aria-hidden="true" tabindex="-1">#</a>Practical patterns</h2>
+<p><strong>Event schema as a contract</strong>: events are an interface between producer and consumer. Breaking that interface breaks consumers. Treat event schemas with the same rigor as API contracts — versioned, documented, backward-compatible by default. A configured registry can check supported structural compatibility rules; semantic compatibility still requires review and tests.</p>
+<p><strong>Dead letter queues</strong>: events that fail processing (after retries) should go to a dead letter queue, not be discarded. Dead letter queues need monitoring; an event in DLQ is a silent failure. Build alerting on DLQ message count and a process for investigating and replaying failed events.</p>
+<p><strong>Correlation IDs</strong>: every event should carry a correlation ID that originated at the request boundary. Log that ID in every consumer that processes the event. This is what makes debugging across an event chain possible.</p>
+<p><strong>Outbox pattern for transactional consistency</strong>: if a service needs to update its database and emit an event atomically (either both happen or neither does), the outbox pattern solves this: write the event to a database table (the outbox) in the same transaction as the state change, then a separate process reads the outbox and publishes to the message broker. The event is only emitted after the database commit succeeds.</p>
+<pre><code class="language-sql">-- In the same transaction as your business update:
+BEGIN;
+  UPDATE orders SET status = &#39;confirmed&#39; WHERE id = $1;
+  INSERT INTO outbox (aggregate_type, aggregate_id, event_type, payload)
+  VALUES (&#39;order&#39;, $1, &#39;OrderConfirmed&#39;, $2);
+COMMIT;
+-- A separate outbox relay process reads and publishes
+</code></pre>
+<h2 id="the-synchronous-first-heuristic"><a class="h-anchor" href="#the-synchronous-first-heuristic" aria-hidden="true" tabindex="-1">#</a>The synchronous-first heuristic</h2>
+<p>A useful default: start synchronous, add asynchronous messaging where you have a demonstrated need. Synchronous calls are easier to implement, easier to test, and easier to debug. Add event-driven patterns where you have:</p>
+<ul>
+<li>High-frequency producers with multiple independent consumers</li>
+<li>Long-running processes that should not block the user</li>
+<li>Services with significantly different availability or performance requirements</li>
+<li>A genuine need for replay or audit history</li>
+</ul>
+<p>If none of these apply, a direct API call is probably the right choice.</p>
+<h2 id="define-what-the-producer-is-allowed-to-promise"><a class="h-anchor" href="#define-what-the-producer-is-allowed-to-promise" aria-hidden="true" tabindex="-1">#</a>Define what the producer is allowed to promise</h2>
+<p>An order-accepted event and an order-confirmed event can imply different business commitments. If stock must be reserved before confirmation, emitting an event does not remove that obligation. The user-visible state may need to remain pending until the reservation succeeds. Choose event names and API responses that communicate the actual state rather than making eventual work sound complete.</p>
+<p>For each workflow, identify the invariant, the owner of authoritative state, and the point at which a durable commitment is made. An event consumer may maintain a useful projection without becoming the authority for the underlying fact. A cached shipping address in analytics should not silently override the address accepted by fulfillment.</p>
+<p>The producer and consumer remain coupled through meaning even when they no longer call each other synchronously. Units, identifiers, timestamps, deletion rules, and enum values are part of the contract. A schema checker can detect some structural incompatibilities, but it cannot prove that a renamed business concept still means the same thing.</p>
+<h2 id="model-backlog-and-recovery-explicitly"><a class="h-anchor" href="#model-backlog-and-recovery-explicitly" aria-hidden="true" tabindex="-1">#</a>Model backlog and recovery explicitly</h2>
+<p>Consider a fictional stream receiving 120 events per second while consumers process 100 per second for five minutes. Backlog grows by 20 × 300 = 6,000 events, assuming an initially empty queue and no rejected or expired events. After the burst, arrivals fall to 60 per second while processing remains at 100. Net drain is 40 per second, so clearing the backlog takes 6,000 / 40 = 150 seconds.</p>
+<p>The chart shows backlog at the start, after the five-minute burst, and after the 150-second drain: 0, 6,000, and 0 events. This is a deterministic teaching model. Real processing times, partition skew, failures, batching, and quotas create variation. Queue storage and message retention must cover the intended recovery interval as well as the burst.</p>
+<p>Message count alone does not reveal user impact. Track oldest unprocessed age and the business deadline. Six thousand small analytics events may be acceptable; six thousand time-sensitive fulfillment operations may not. Define what happens when the deadline cannot be met: reject new work, degrade a feature, alert an owner, or move an order into an explicit exception state.</p>
+<h2 id="make-duplicate-handling-transactional-where-it-matters"><a class="h-anchor" href="#make-duplicate-handling-transactional-where-it-matters" aria-hidden="true" tabindex="-1">#</a>Make duplicate handling transactional where it matters</h2>
+<p>A consumer can crash after applying an effect but before acknowledging the message. The broker may then deliver it again. A deduplication check stored separately from the business update creates its own failure window. When both live in the same database, a unique event identifier and the effect can often be recorded in one transaction.</p>
+<p>External effects require a different protocol. A payment provider or email service may support an idempotency key, but the caller must understand its scope and retention. If the key expires before a delayed replay, the same message can create a new effect. Keep event identity, consumer identity, and business-operation identity distinct where their lifetimes differ.</p>
+<p>The outbox pattern records the intent to publish alongside the local business transaction. It does not make the database commit and broker acknowledgment one atomic operation. The relay can publish successfully and crash before marking the row sent, producing a duplicate. Consumers still need the declared duplicate strategy, and operators need a way to detect a stalled relay.</p>
+<h2 id="rehearse-poison-messages-and-ordering-gaps"><a class="h-anchor" href="#rehearse-poison-messages-and-ordering-gaps" aria-hidden="true" tabindex="-1">#</a>Rehearse poison messages and ordering gaps</h2>
+<p>Construct a synthetic event sequence for one order: accepted, stock reserved, shipment requested. Deliver a duplicate, delay the middle event, and supply an unsupported schema version. Define the expected state after each case. Depending on the contract, a consumer may buffer, reject, retry, or reconcile from an authoritative source. Silently skipping a state transition is rarely an adequate default.</p>
+<p>A dead-letter queue is an exception workflow, not a successful completion path. Record the original event identifier, failure reason, consumer version, attempt history, and enough non-sensitive context to investigate. Assign ownership and an age target. Replaying without fixing the cause can simply recreate the same failure or duplicate a partial effect.</p>
+<p>Ordering is scoped. A broker&#39;s partition or message-group order does not guarantee that parallel application handlers finish in that order. Changing partition keys or consumer concurrency can change the effective guarantee. Test the application state machine under the actual processing model, especially during retries and rolling deployments.</p>
+<h2 id="a-practical-architecture-review-worksheet"><a class="h-anchor" href="#a-practical-architecture-review-worksheet" aria-hidden="true" tabindex="-1">#</a>A practical architecture review worksheet</h2>
+<p>Use one row per event type: producer, authoritative entity, semantic meaning, schema version, ordering key, duplicate rule, retention, sensitive fields, consumers, and recovery owner. Add a concrete example payload and a counterexample that must be rejected. This makes the event contract reviewable without requiring a large platform rollout first.</p>
+<p>Run the workflow with the broker unavailable, the relay stopped, and a consumer offline in a disposable environment. Confirm which requests can still be accepted and where durable work accumulates. Then restore each component and measure catch-up without overwhelming dependencies. A system that survives an outage but collapses during replay has not completed its recovery design.</p>
+<p>Use events where these obligations earn their cost: independent consumers, asynchronous work, durable processing intent, or explicit replay requirements. Keep synchronous interactions where the caller genuinely needs an immediate authoritative decision. A system can use both, with each boundary chosen for a clear reason.</p>
+<p><em>Designing the integration strategy for a microservices system or evaluating a transition from synchronous to event-driven? The data model and consistency requirements shape the answer significantly. <a href="/contact/">Happy to think through the specifics.</a></em></p>
+<h2 id="further-reading-and-source-boundaries"><a class="h-anchor" href="#further-reading-and-source-boundaries" aria-hidden="true" tabindex="-1">#</a>Further reading and source boundaries</h2>
+<ul>
+<li><a href="https://kafka.apache.org/41/design/design/" rel="noopener" target="_blank">Apache Kafka: design and delivery semantics</a></li>
+<li><a href="https://microservices.io/patterns/data/transactional-outbox.html" rel="noopener" target="_blank">Chris Richardson: transactional outbox</a></li>
+<li><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html" rel="noopener" target="_blank">Amazon SQS: FIFO queues</a></li>
+</ul>
+
+      </div>
+
+<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Start empty. Burst arrivals 120/s minus processing 100/s for 300 s yields 6,000 events. Then processing 100/s minus arrivals 60/s drains 6,000 in 150 s. Constant rates, no failures, no expiry, no partition skew.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="event-driven-architecture" role="img" aria-label="A fictional burst and drain cycle. Start: 0 queued events; After 300-second burst: 6000 queued events; After 150-second drain: 0 queued events. Illustrative inputs."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">A fictional burst and drain cycle</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Illustrative inputs · queued events</tspan></text><path d="M390 193V594" stroke="#dce4ed"/><text x="390" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="390" dy="0">0</tspan></text><path d="M608.3333333333334 193V594" stroke="#dce4ed"/><text x="608.3333333333334" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="608.3333333333334" dy="0">2,000</tspan></text><path d="M826.6666666666667 193V594" stroke="#dce4ed"/><text x="826.6666666666667" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="826.6666666666667" dy="0">4,000</tspan></text><path d="M1045 193V594" stroke="#dce4ed"/><text x="1045" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="1045" dy="0">6,000</tspan></text><text x="352" y="280.6666666666667" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Start</tspan></text><rect x="390" y="250.66666666666669" width="0" height="44" rx="7" fill="#206c68"/><text x="403" y="280.6666666666667" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="403" dy="0">0</tspan></text><text x="352" y="404" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">After 300-second burst</tspan></text><rect x="390" y="374" width="655" height="44" rx="7" fill="#306cb3"/><text x="1058" y="404" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="1058" dy="0">6,000</tspan></text><text x="352" y="527.3333333333333" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">After 150-second drain</tspan></text><rect x="390" y="497.33333333333326" width="0" height="44" rx="7" fill="#986527"/><text x="403" y="527.3333333333333" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="403" dy="0">0</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Ajna Consulting Services · Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;queued events&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Start&quot;,&quot;value&quot;:0},{&quot;label&quot;:&quot;After 300-second burst&quot;,&quot;value&quot;:6000},{&quot;label&quot;:&quot;After 150-second drain&quot;,&quot;value&quot;:0}]}" hidden></div><details><summary>Read the chart values</summary><ul><li>Start: <strong>0 queued events</strong></li><li>After 300-second burst: <strong>6000 queued events</strong></li><li>After 150-second drain: <strong>0 queued events</strong></li></ul></details><p><a href="/field-guides/examples/event-driven-architecture.csv" download>Download these example values (CSV)</a></p></section>
+
+
+<aside class="refs" aria-labelledby="refs-h">
+  <h2 id="refs-h" class="refs-title">References &amp; further reading</h2>
+  <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
+  <ul>
+    <li><a href="https://kafka.apache.org/documentation/" rel="noopener" target="_blank">Apache Kafka documentation</a><span>Partitioning, consumer groups and delivery semantics.</span></li>
+  </ul>
+</aside>
+<nav class="series-box" aria-label="Study paths">
+    <h2 class="h3">Study this in more depth</h2>
+    <ul class="series-list"><li><a href="/deep-dives/reliability/">Service reliability <span>· Levels 2–4</span></a></li><li><a href="/deep-dives/platform/">Platform onboarding <span>· Levels 2–4</span></a></li></ul>
+  </nav>
+
+
+
+      <section class="lane-reading" data-lane-continuation="systems-architecture" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#5f56a1"><h2 id="lane-reading-title" class="h3">Continue in Systems Architecture</h2><a class="lane-reading-next" data-lane-next href="/insights/postgresql-performance-tuning/"><strong>PostgreSQL Performance Tuning: The Settings and Patterns That Actually Matter</strong><span class="lane-reading-reason">Continue with data engineering in another part of this topic.</span><span class="lane-reading-meta">9 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/database-replication-patterns/"><strong>Database Replication Patterns: Read Replicas, Multi-Primary, and When Each Applies</strong><span class="lane-reading-reason">Another perspective on data engineering.</span></a></li><li><a data-lane-related href="/insights/database-migration-strategies/"><strong>Database Migration Strategies: Moving Production Data Without Downtime</strong><span class="lane-reading-reason">Another perspective on data engineering.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/systems-architecture/">All Systems Architecture articles</a></section>
+      <footer class="article-foot">
+        <div class="row" style="gap:.4rem">
+          <a class="chip" href="/topics/architecture/">Architecture</a><a class="chip" href="/topics/cloud-architecture/">Cloud Architecture</a><a class="chip" href="/topics/data-engineering/">Data Engineering</a>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="writing-promos" aria-label="Promotions" data-ad-slot="article-rail">
+  <p class="promo-label">From our projects</p>
+  <div class="promo-cards">
+    <section class="promo-card promo-techknowen" aria-label="TechKnowen">
+      <p class="promo-name">TechKnowen</p>
+      <p>Practical reading on software, architecture, and engineering.</p>
+      <a class="card-destination" href="https://www.techknowen.com/" rel="noopener">Explore TechKnowen</a>
+    </section>
+    <section class="promo-card promo-ziggle" aria-label="Ziggle">
+      <p class="promo-name">Ziggle</p>
+      <p>A new place to play brain teasers.</p>
+      <a class="card-destination" href="/projects/ziggle/">Ziggle preview</a> <span class="promo-status">Coming soon</span>
+    </section>
+  </div>
+</aside>
+  </div>
+
+  
+
+  <section class="section">
+    <div class="art-wrap"><div class="cta-panel">
+      <h2 class="h2">Working on this in production?</h2>
+      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/services/">See what we do</a>
+      </div>
+    </div></div>
+  </section>
+</article>
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
+<div class="reader-tools">
+  <button class="icon-btn" id="readerBtn" type="button" aria-expanded="false" aria-controls="readerPanel" title="Reading settings" aria-label="Reading settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode" aria-label="Enter focus mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+</div>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-label="Reading settings" hidden>
+  <fieldset><legend>Text size</legend>
+    <div class="seg" data-pref="rsize">
+      <button type="button" data-val="s" aria-pressed="false"><span class="sample s">Aa</span>Small</button><button type="button" data-val="m" aria-pressed="false"><span class="sample ">Aa</span>Default</button><button type="button" data-val="l" aria-pressed="false"><span class="sample l">Aa</span>Large</button><button type="button" data-val="xl" aria-pressed="false"><span class="sample l">Aa</span>Largest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Ground</legend>
+    <div class="seg" data-pref="theme">
+      <button type="button" data-val="light" aria-pressed="false"><span class="swatch light"></span>Light</button><button type="button" data-val="sepia" aria-pressed="false"><span class="swatch sepia"></span>Sepia</button><button type="button" data-val="dark" aria-pressed="false"><span class="swatch dark"></span>Dark</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Column width</legend>
+    <div class="seg" data-pref="rwidth">
+      <button type="button" data-val="s" aria-pressed="false">Narrow</button><button type="button" data-val="m" aria-pressed="false">Default</button><button type="button" data-val="l" aria-pressed="false">Wide</button><button type="button" data-val="xl" aria-pressed="false">Widest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Typeface</legend>
+    <div class="seg" data-pref="rface">
+      <button type="button" data-val="sans" aria-pressed="false"><span class="sample">Aa</span>Sans</button>
+      <button type="button" data-val="serif" aria-pressed="false"><span class="sample serif">Aa</span>Serif</button>
+    </div>
+  </fieldset>
+  <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
+  <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
+</div>
+<button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
+
+<div class="chapter-bar" id="chapterBar">
+  <div class="chapter-where">
+    <b>Event-Driven Architecture: When It Helps and When It Creates Problems</b>
+    <span>Systems Architecture</span>
+  </div>
+  <span class="chapter-left" id="chapterLeft"></span>
+  <nav class="chapter-step" aria-label="Article navigation">
+    <a href="/insights/database-replication-patterns/" aria-label="Previous: Database Replication Patterns: Read Replicas, Multi-Primary, and When Each Applies"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="/insights/postgresql-performance-tuning/" aria-label="Next: PostgreSQL Performance Tuning: The Settings and Patterns That Actually Matter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell-inner">
+    <div class="grid g-4" style="gap:2rem">
+      <div>
+        <a class="brand" href="/" style="color:#fff;margin-bottom:.9rem" aria-label="Ajna Consulting Services — home">
+          <svg class="ajna-mark is-still" viewBox="0 0 100 100" width="52" height="52" aria-hidden="true" focusable="false"><defs><linearGradient id="ftr-b" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-opacity=".15"/><stop offset=".3" stop-opacity=".05"/><stop offset=".45" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-opacity="0"/><stop offset="1" stop-opacity=".08"/></linearGradient><radialGradient id="ftr-c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient></defs><g class="am-bud"><g><path d="M50 4.4L95.6 50L50 95.6L4.4 50Z" fill="#0B1226"/><g transform="rotate(0 50 50)"><path d="M50 4L96 50H50Z" fill="#D95547"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.07"/></g><g transform="rotate(90 50 50)"><path d="M50 4L96 50H50Z" fill="#E8A347"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.12"/></g><g transform="rotate(180 50 50)"><path d="M50 4L96 50H50Z" fill="#348C72"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.05"/></g><g transform="rotate(270 50 50)"><path d="M50 4L96 50H50Z" fill="#3B69C4"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.3"/></g><path d="M50 4.8L50.45 49.55L95.2 50L50.45 50.45L50 95.2L49.55 50.45L4.8 50L49.55 49.55Z" fill-opacity=".3"/><circle cx="50" cy="50" r="6" fill="#0B1226"/><circle cx="50" cy="50" r="6" fill="url(#ftr-c)"/></g></g></svg>
+          <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
+        </a>
+        <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+        </p>
+        <div class="social" style="margin-top:1.1rem">
+          <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>
+          <a href="https://techknowen.com" rel="noopener" aria-label="TechKnowen blog"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v3H4zm0 5h16v13l-8-4-8 4z"/></svg></a>
+          <a href="/feed.xml" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3a6.6 6.6 0 0 1 6.6 6.6h3A9.6 9.6 0 0 0 4 10.2zM4 4v3c7.2 0 13 5.8 13 13h3C20 11.2 12.8 4 4 4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-title">Services</h2>
+        <ul>
+          <li><a href="/services/#architecture">Enterprise architecture</a></li>
+          <li><a href="/services/#ai">AI &amp; MLOps</a></li>
+          <li><a href="/services/#training">Technical enablement</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Insights</h2>
+        <ul>
+          <li><a href="/insights/">All articles</a></li>
+          <li><a href="/field-guides/">Field guides</a></li>
+          <li><a href="/deep-dives/">Deep dives</a></li>
+          <li><a href="/follow/">Follow new writing</a></li>
+          <li><a href="/series/">Series</a></li>
+          <li><a href="/topics/">Topics</a></li>
+          <li><a href="/notes/">Personal notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@ajnacs.com">info@ajnacs.com</a></li>
+          <li><a href="/contact/">Start an engagement</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> Ajna Consulting Services. All rights reserved.</span>
+      <span style="display:flex;gap:1.2rem"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=576152a8" defer></script>
+<script src="/assets/js/interact.js?v=576152a8" defer></script>
+
+<script type="module" src="/assets/js/brand-motion.mjs?v=576152a8"></script>
+</body>
+</html>
