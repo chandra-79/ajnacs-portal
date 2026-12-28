@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MongoDB Schema Design for Enterprise Applications: Embed or Reference? | Ajna CS</title>
+<meta name="description" content="Choose embedding and references from read and write patterns, bound document growth, and test a synthetic workload before committing to a schema.">
+<meta name="author" content="Chandra Lanka">
+<link rel="canonical" href="https://ajnacs.com/insights/mongodb-schema-design-enterprise/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajna Consulting Services">
+<meta property="og:title" content="MongoDB Schema Design for Enterprise Applications: Embed or Reference?">
+<meta property="og:description" content="Choose embedding and references from read and write patterns, bound document growth, and test a synthetic workload before committing to a schema.">
+<meta property="og:url" content="https://ajnacs.com/insights/mongodb-schema-design-enterprise/">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/mongodb-schema-design-enterprise.png?v=1a98a94bf3e7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An order embeds purchased quantity and agreed price as historical facts while a product reference still points to current catalog information.">
+<meta property="article:published_time" content="2026-12-28">
+
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MongoDB Schema Design for Enterprise Applications: Embed or Reference?">
+<meta name="twitter:description" content="Choose embedding and references from read and write patterns, bound document growth, and test a synthetic workload before committing to a schema.">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/mongodb-schema-design-enterprise.png?v=1a98a94bf3e7">
+<meta name="twitter:image:alt" content="An order embeds purchased quantity and agreed price as historical facts while a product reference still points to current catalog information.">
+
+<link rel="icon" href="/favicon.ico?v=1e886030" sizes="any">
+<link rel="icon" href="/images/favicon.svg?v=1e886030" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=1e886030">
+<link rel="manifest" href="/site.webmanifest?v=1e886030">
+<meta name="theme-color" content="#0a1020">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/portal.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=576152a8">
+<link rel="stylesheet" href="/assets/css/interact.css?v=576152a8">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
+<script>
+/* Theme and reading preferences are applied before first paint, so the page
+   never flashes the wrong ground or resets someone's text size mid-read. */
+(function(){try{
+var d=document.documentElement,t=localStorage.getItem('acs-theme');
+if(t!=='dark'&&t!=='light'&&t!=='sepia')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);
+['rsize','rwidth','rface'].forEach(function(k){
+  var v=localStorage.getItem('acs-'+k);
+  if(v&&/^[a-z]{1,5}$/.test(v))d.setAttribute('data-'+k,v);
+});
+
+}catch(e){}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MongoDB Schema Design for Enterprise Applications: Embed or Reference?","description":"Choose embedding and references from read and write patterns, bound document growth, and test a synthetic workload before committing to a schema.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/mongodb-schema-design-enterprise/","image":"https://ajnacs.com/assets/og/articles/mongodb-schema-design-enterprise.png?v=1a98a94bf3e7","keywords":"Data Engineering, MongoDB, Architecture","articleSection":"AI & Data Engineering","wordCount":2110}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"AI & Data Engineering","item":"https://ajnacs.com/learn/ai-data/"},{"@type":"ListItem","position":4,"name":"MongoDB Schema Design for Enterprise Applications: Embed or Reference?"}]}</script>
+</head>
+<body class="article-frame" data-topic="Data Engineering">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell-inner header-inner">
+    <div class="brand">
+      <button class="brand-motion" type="button" data-ajna-motion data-arrival aria-label="Open Ajna logo" aria-pressed="false"><svg class="ajna-mark" viewBox="0 0 100 100" width="56" height="56" aria-hidden="true" focusable="false"><defs><linearGradient id="hdr-b" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-opacity=".15"/><stop offset=".3" stop-opacity=".05"/><stop offset=".45" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-opacity="0"/><stop offset="1" stop-opacity=".08"/></linearGradient><radialGradient id="hdr-c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient></defs><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(0) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#D95547"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(45) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#D95547"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(90) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#E8A347"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(135) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#E8A347"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(180) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#348C72"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(225) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#348C72"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(270) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#3B69C4"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(315) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#3B69C4"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-bud"><g><path d="M50 4.4L95.6 50L50 95.6L4.4 50Z" fill="#0B1226"/><g transform="rotate(0 50 50)"><path d="M50 4L96 50H50Z" fill="#D95547"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.07"/></g><g transform="rotate(90 50 50)"><path d="M50 4L96 50H50Z" fill="#E8A347"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.12"/></g><g transform="rotate(180 50 50)"><path d="M50 4L96 50H50Z" fill="#348C72"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.05"/></g><g transform="rotate(270 50 50)"><path d="M50 4L96 50H50Z" fill="#3B69C4"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.3"/></g><path d="M50 4.8L50.45 49.55L95.2 50L50.45 50.45L50 95.2L49.55 50.45L4.8 50L49.55 49.55Z" fill-opacity=".3"/><circle cx="50" cy="50" r="6" fill="#0B1226"/><circle cx="50" cy="50" r="6" fill="url(#hdr-c)"/></g></g></svg></button>
+      <a class="brand-home" href="/" aria-label="Ajna Consulting Services — home"><span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/topics/" aria-current="location">Topics</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/services/">Services</a>
+      <a href="/notes/">Personal notes</a>
+      <a href="/insights/#article-search">Search</a>
+      <a class="btn btn-sm" href="/contact/">Engage engineering</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M3 6h18M3 12h18M3 18h18"/><path class="when-open" d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="reading-layout">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/ai-data/">AI &amp; Data Engineering</a></nav>
+      <h1 class="h1">MongoDB Schema Design for Enterprise Applications: Embed or Reference?</h1>
+      <p class="lede" style="margin-top:1rem">Choose embedding and references from read and write patterns, bound document growth, and test a synthetic workload before committing to a schema.</p>
+      <div class="article-meta">
+        <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
+        <span class="dot" aria-hidden="true"></span><time datetime="2026-12-28">28 Dec 2026</time>
+        
+        <span class="dot"></span><span>9 min read</span>
+        <div class="copy-control">
+    <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
+    <span class="sr-only" id="copyStatus" role="status"></span>
+    <label class="copy-fallback" id="copyFallback" hidden>Page link
+      <input id="copyValue" type="text" readonly>
+      <span>Select and copy this link.</span>
+    </label>
+  </div>
+      </div>
+    </header>
+
+    <div class="article-hero" data-topic="Data Engineering"><img data-article-art="mongodb-schema-design-enterprise" src="/assets/covers/mongodb-schema-design-enterprise.svg?v=10ad698da76e" width="1280" height="720" alt="An order embeds purchased quantity and agreed price as historical facts while a product reference still points to current catalog information." decoding="async" fetchpriority="high"></div>
+<div class="reader-aside"><nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol><li><a href="#the-embed-vs-reference-decision">The embed vs. reference decision</a></li><li><a href="#schema-design-for-common-enterprise-patterns">Schema design for common enterprise patterns</a></li><li><a href="#indexing-decisions-that-compound-over-time">Indexing decisions that compound over time</a></li><li><a href="#transactions-use-them-but-understand-the-cost">Transactions: use them, but understand the cost</a></li><li><a href="#validation-and-schema-enforcement">Validation and schema enforcement</a></li><li><a href="#model-the-update-boundary-before-choosing-the-shape">Model the update boundary before choosing the shape</a></li><li><a href="#time-series-storage-needs-a-product-specific-decision">Time-series storage needs a product-specific decision</a></li><li><a href="#validation-must-cover-every-write-path">Validation must cover every write path</a></li><li><a href="#index-and-transaction-decisions-require-evidence">Index and transaction decisions require evidence</a></li><li><a href="#primary-references-and-further-study">Primary references and further study</a></li></ol>
+</nav></div>
+    <div class="article-copy">
+      <div class="prose">
+
+<p>The most common MongoDB mistake in enterprise applications isn&#39;t picking the wrong index type or misconfiguring replication. It&#39;s carrying a relational data modeling mindset into a document store. MongoDB&#39;s schema flexibility is real, but &quot;flexible&quot; doesn&#39;t mean &quot;no design required&quot; — it means the design decisions are yours to make, and the wrong decisions are yours to live with.</p>
+<h2 id="the-embed-vs-reference-decision"><a class="h-anchor" href="#the-embed-vs-reference-decision" aria-hidden="true" tabindex="-1">#</a>The embed vs. reference decision</h2>
+<p>Every MongoDB data model involves a fundamental choice: should related data live inside the same document (embedding) or in a separate collection pointed to by an ID (referencing)?</p>
+<p><strong>Embed when:</strong></p>
+<ul>
+<li>The related data is always accessed together with the parent</li>
+<li>The related data is only meaningful in the context of the parent</li>
+<li>The related data is bounded in size and won&#39;t grow indefinitely</li>
+<li>You&#39;re writing the parent and the related data in the same operation</li>
+</ul>
+<p>An order document embedding its line items is the canonical example. An order-detail workflow commonly reads line items with the order, though analytical and fulfillment workflows may access them differently. Line items only exist as part of an order. The number of line items is finite. When you place an order, you write the whole thing at once.</p>
+<p><strong>Reference when:</strong></p>
+<ul>
+<li>The related data is accessed independently of the parent</li>
+<li>The related data is shared across multiple parent documents</li>
+<li>The related data grows without bound</li>
+<li>The related data changes independently of the parent</li>
+</ul>
+<p>A product embedded in an order is the canonical mistake. Products are shared across many orders. Product details (price, description, image) change independently of orders. If you embed the product, every order has its own copy — which is actually correct for immutable order history, but wrong if you think you&#39;re creating a live reference to the product.</p>
+<p>The distinction matters: if you want to record the price the customer paid at the time of the order, embed a snapshot. If you want to display the current product name alongside the order, reference the product and fetch it.</p>
+<h2 id="schema-design-for-common-enterprise-patterns"><a class="h-anchor" href="#schema-design-for-common-enterprise-patterns" aria-hidden="true" tabindex="-1">#</a>Schema design for common enterprise patterns</h2>
+<p><strong>Time-series and event log data:</strong></p>
+<p>Evaluate native time-series collections, individual event documents and bounded application buckets against the workload. A bucket pattern groups measurements, for example:</p>
+<pre><code class="language-javascript">{
+  deviceId: &quot;sensor-001&quot;,
+  hour: ISODate(&quot;2026-06-01T14:00:00Z&quot;),
+  measurements: [
+    { timestamp: ISODate(&quot;2026-06-01T14:00:03Z&quot;), value: 42.1 },
+    { timestamp: ISODate(&quot;2026-06-01T14:01:03Z&quot;), value: 42.3 },
+    // ... up to 60 readings per hour
+  ],
+  count: 60,
+  minValue: 41.8,
+  maxValue: 43.1,
+  sum: 2526.4  // for efficient average calculation
+}
+</code></pre>
+<p>An application bucket can group a device&#39;s readings by hour; measure query cost, growth and concurrent-update behavior before adopting it.</p>
+<p><strong>Hierarchical or tree structures:</strong></p>
+<p>For category trees, organizational charts, or comment threads with nesting, MongoDB offers several patterns:</p>
+<ul>
+<li><em>Parent reference</em>: each document stores its parent&#39;s ID. Simple. Traversing to the root is N queries.</li>
+<li><em>Path enumeration</em>: each document stores its full path (<code>/electronics/laptops/gaming</code>). Fast ancestor queries. Path updates require updating all descendants.</li>
+<li><em>Materialized paths with array of ancestors</em>: each document stores an array of ancestor IDs. An index on that array makes it fast to find every document in a subtree.</li>
+</ul>
+<p>For most enterprise use cases (product categories, org charts) with fewer than a few thousand nodes, a materialized path or an ancestor array works well. If you store only parent references, <code>$graphLookup</code> can walk the tree recursively.</p>
+<p><strong>High-volume user activity:</strong></p>
+<p>Pattern: per-user activity documents, capped at a maximum size, with a reference to an archive collection for older activity.</p>
+<pre><code class="language-javascript">{
+  userId: ObjectId(&quot;...&quot;),
+  period: &quot;2026-06&quot;,
+  activities: [ /* up to N entries */ ],
+  archivedCount: 340  // items moved to activity_archive
+}
+</code></pre>
+<p>This bounds document growth while keeping recent activity fast to retrieve.</p>
+<h2 id="indexing-decisions-that-compound-over-time"><a class="h-anchor" href="#indexing-decisions-that-compound-over-time" aria-hidden="true" tabindex="-1">#</a>Indexing decisions that compound over time</h2>
+<p><strong>Compound indexes follow prefix queries.</strong> An index on <code>{ customerId: 1, status: 1, createdAt: -1 }</code> supports queries on <code>customerId</code> alone, <code>customerId + status</code>, or all three fields. It does not support queries on <code>status</code> alone. Build indexes around your query patterns, not your fields.</p>
+<p><strong>Sparse indexes</strong> only include documents where the indexed field exists. Useful for optional fields where most documents won&#39;t have the field — a sparse index on <code>couponCode</code> is much smaller than an index including documents where <code>couponCode</code> is null.</p>
+<p><strong>Text indexes</strong> vs. regex queries: MongoDB&#39;s text indexes are the right tool for full-text search on string fields. A regex query (<code>{ name: /laptop/i }</code>) can&#39;t use an index efficiently; a text query (<code>{ $text: { $search: &quot;laptop&quot; } }</code>) uses the text index. For richer search, evaluate the capabilities of the deployed MongoDB search offering and external engines against relevance, operational and consistency requirements.</p>
+<p><strong>Index on write vs. index on read:</strong> each index adds storage and write-maintenance work; it improves only reads whose access paths can benefit. On write-heavy collections (event logs, time-series, append-only audit tables), be deliberate about index count. On read-heavy collections (product catalog, user profiles), more indexes are often fine.</p>
+<h2 id="transactions-use-them-but-understand-the-cost"><a class="h-anchor" href="#transactions-use-them-but-understand-the-cost" aria-hidden="true" tabindex="-1">#</a>Transactions: use them, but understand the cost</h2>
+<p>MongoDB has supported multi-document ACID transactions since version 4.0. For operations that must be atomic across multiple documents or collections, use them.</p>
+<p>The cost: transactions acquire locks, increase latency, and reduce throughput compared to single-document writes. Design your schema so that the operations you perform most frequently are single-document operations — updates to a single document are atomic without transactions. Use transactions for the minority of operations that genuinely require cross-document atomicity.</p>
+<p>If you find yourself needing transactions for the majority of your writes, review whether the transaction boundary matches the invariant; embedding may help some workloads but is not always appropriate.</p>
+<h2 id="validation-and-schema-enforcement"><a class="h-anchor" href="#validation-and-schema-enforcement" aria-hidden="true" tabindex="-1">#</a>Validation and schema enforcement</h2>
+<p>MongoDB&#39;s schema validation (<code>$jsonSchema</code> validators on collections) is often underused in enterprise deployments. Required fields, type constraints, and enum values can be enforced at the database level, not just in application code. This matters when multiple services write to the same collection — application-level validation only protects writes through that application.</p>
+<pre><code class="language-javascript">db.createCollection(&quot;orders&quot;, {
+  validator: {
+    $jsonSchema: {
+      bsonType: &quot;object&quot;,
+      required: [&quot;customerId&quot;, &quot;status&quot;, &quot;createdAt&quot;, &quot;lineItems&quot;],
+      properties: {
+        status: { enum: [&quot;pending&quot;, &quot;confirmed&quot;, &quot;shipped&quot;, &quot;delivered&quot;, &quot;canceled&quot;] },
+        lineItems: { bsonType: &quot;array&quot;, minItems: 1 }
+      }
+    }
+  }
+});
+</code></pre>
+<p>This isn&#39;t a substitute for application validation, but it&#39;s a last line of defense against malformed data entering your collections.</p>
+<h2 id="model-the-update-boundary-before-choosing-the-shape"><a class="h-anchor" href="#model-the-update-boundary-before-choosing-the-shape" aria-hidden="true" tabindex="-1">#</a>Model the update boundary before choosing the shape</h2>
+<p>Embedding is valuable when data has a shared lifecycle and a bounded size. Referencing is useful when independent access, growth or update ownership makes one document an awkward boundary. A schema review should therefore list the reads and writes, not just draw a hierarchy. Two values that appear together in a screen do not necessarily belong to the same mutation or retention boundary.</p>
+<p>Consider a hypothetical order system. Store the purchased quantity and agreed unit price as immutable order-line facts. Keep a product identifier for access to the current catalog. A customer changing the catalog description should not rewrite the historical amount paid. Conversely, a current-stock count copied into every order would become stale immediately. Naming a field <code>priceAtPurchase</code> rather than <code>price</code> makes the intended temporal meaning visible.</p>
+<p>Define monetary precision, currency and rounding policy. A document store does not remove the need for exact arithmetic or a clear financial model. Test cancellation, partial refund and correction flows against the stored facts. An order snapshot is not the same thing as a complete accounting ledger; the latter has additional invariants and reconciliation obligations.</p>
+<h3 id="a-hypothetical-document-growth-budget"><a class="h-anchor" href="#a-hypothetical-document-growth-budget" aria-hidden="true" tabindex="-1">#</a>A hypothetical document-growth budget</h3>
+<p>Suppose a parent document has a base serialized size of 2 KiB and each embedded child adds approximately 512 bytes. With ten children the estimate is 7 KiB; with one hundred it is 52 KiB; with one thousand it is 502 KiB. The figure uses those arithmetic estimates: 2 + child_count × 0.5 KiB. It omits changing field-name and encoding overhead, so actual BSON size must be measured.</p>
+<p>The purpose is to expose growth, not to recommend approaching the maximum document limit. A document can become operationally inconvenient well before a hard limit because updates, network transfer, working-set size or contention become expensive. Establish a practical bound from the access pattern and measure serialized sizes at high percentiles. A median document does not protect a few unusually active tenants from hitting a limit.</p>
+<p>If the child collection grows indefinitely, choose bounded buckets or separate documents with a stable parent reference. Define bucket rollover atomically enough for the required invariants and test concurrent writers at the boundary. A bucket that silently exceeds its intended count under contention has not solved the growth problem. Include retention and deletion behavior in the design, especially when parent and child records have different lifetimes.</p>
+<h2 id="time-series-storage-needs-a-product-specific-decision"><a class="h-anchor" href="#time-series-storage-needs-a-product-specific-decision" aria-hidden="true" tabindex="-1">#</a>Time-series storage needs a product-specific decision</h2>
+<p>One document per event is not inherently a poor design. MongoDB time-series collections accept measurement documents and organize storage internally. Compare a native time-series collection, ordinary event documents and application-managed buckets using the required query and update patterns. Native collection restrictions and capabilities are version-specific, so verify the deployed documentation before choosing it.</p>
+<p>For a sensor stream, define time field, stable metadata and retention. Avoid putting frequently changing values into metadata merely because they are useful filters; that can affect grouping and storage efficiency. Test late readings, duplicate measurements and clock corrections. If a bucket contains precomputed minimum, maximum and sum, specify how corrections or deletions update those aggregates. An average computed from a stale sum and count can look precise while being wrong.</p>
+<h2 id="validation-must-cover-every-write-path"><a class="h-anchor" href="#validation-must-cover-every-write-path" aria-hidden="true" tabindex="-1">#</a>Validation must cover every write path</h2>
+<p>Database validation provides a common boundary when several clients write to a collection. Application validation can give better error messages and enforce contextual rules, but it should not be the only protection for critical structural requirements. Specify how existing invalid documents are handled when validation is introduced. A new validator is not evidence that historical data has already been repaired.</p>
+<p>Version the contract when multiple shapes must coexist. Record the supported versions and define whether old documents are migrated eagerly, adapted on read or retained as historical records. Test a rolling deployment where old and new application versions overlap. A deployment can be safe for new writes while breaking a reader that assumes every historical document already has the new field.</p>
+<p>Use fixtures with absent fields, explicit nulls, unexpected types and oversized arrays. The sample validator above only checks a subset of the order contract; it does not validate every line item&#39;s product identifier, quantity and price. Expand it according to the actual rules rather than treating a short documentation example as a complete production schema.</p>
+<h2 id="index-and-transaction-decisions-require-evidence"><a class="h-anchor" href="#index-and-transaction-decisions-require-evidence" aria-hidden="true" tabindex="-1">#</a>Index and transaction decisions require evidence</h2>
+<p>A compound index&#39;s leading fields strongly influence useful access paths, but do not reduce the analysis to a universal rule that every non-prefix query is impossible. Explain the actual query and inspect examined keys and documents. A scan of a large portion of an index may technically use it while offering little benefit. Evaluate sort requirements and selectivity with skewed tenant sizes.</p>
+<p>Sparse indexes omit documents without the indexed field but can include documents where the field exists with null. Partial indexes express more precise inclusion predicates where supported. Choose based on query semantics and uniqueness requirements. Test missing, null and populated values explicitly rather than assuming all optional-field cases behave alike.</p>
+<p>Multi-document transactions can be the correct design when the invariant spans independently useful documents. Frequent transactions are a reason to inspect the data model and workload, not proof that the schema is wrong. Compare transaction duration, contention and retry behavior. Keep external side effects outside a database transaction unless a separate protocol makes them safe; a database rollback does not undo an email or remote charge.</p>
+<h3 id="a-modeling-decision-exercise"><a class="h-anchor" href="#a-modeling-decision-exercise" aria-hidden="true" tabindex="-1">#</a>A modeling decision exercise</h3>
+<p>Take one workflow and write three alternatives: embed everything, reference independent entities, and embed only an immutable snapshot with a live reference. For each, list the number of reads, required atomic changes, expected size growth and correction mechanism. Add one hot customer, one unusually large order and one independent product update to the fixture.</p>
+<p>Implement the smallest representative slice and measure latency, document size and write conflicts. Test schema evolution and recovery from a timeout after a possible commit. Document the choice with its rejected alternatives and the threshold that would trigger a redesign. A good schema is one whose boundaries continue to match the product&#39;s invariants as data grows, not one that avoids joins or transactions at any cost.</p>
+<h3 id="figure-methodology"><a class="h-anchor" href="#figure-methodology" aria-hidden="true" tabindex="-1">#</a>Figure methodology</h3>
+<p>Synthetic size model: a 2 KiB fixed parent plus 0.5 KiB per child. Totals for 10, 100 and 1,000 children are 7, 52 and 502 KiB. Real BSON encoding and update cost must be measured; these estimates are not size-limit recommendations.</p>
+<div class="table-wrap"><table><thead><tr><th>Worked observation</th><th>KiB</th></tr></thead><tbody><tr><td>10 children</td><td>7</td></tr><tr><td>100 children</td><td>52</td></tr><tr><td>1,000 children</td><td>502</td></tr></tbody></table></div>
+<p><em>Reviewing a MongoDB schema design or migrating from relational to document? <a href="/contact/">Happy to walk through the trade-offs.</a></em></p>
+<h2 id="primary-references-and-further-study"><a class="h-anchor" href="#primary-references-and-further-study" aria-hidden="true" tabindex="-1">#</a>Primary references and further study</h2>
+<ul>
+<li><a href="https://www.mongodb.com/docs/manual/data-modeling/" rel="noopener" target="_blank">MongoDB data-modeling guidance</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/core/timeseries-collections/" rel="noopener" target="_blank">MongoDB time-series collections</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/core/aggregation-pipeline-optimization/" rel="noopener" target="_blank">MongoDB aggregation optimization</a></li>
+</ul>
+
+      </div>
+
+<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Synthetic size model: 2 KiB fixed parent plus 0.5 KiB per child. Totals for 10,100 and 1,000 children are 7,52 and 502 KiB. Real BSON encoding and update cost must be measured; these estimates are not size-limit recommendations.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="mongodb-schema-design-enterprise" role="img" aria-label="Estimated embedded-document growth. 10 children: 7 KiB; 100 children: 52 KiB; 1,000 children: 502 KiB. Illustrative values."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">Estimated embedded-document growth</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Illustrative inputs · KiB</tspan></text><path d="M390 193V594" stroke="#dce4ed"/><text x="390" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="390" dy="0">0</tspan></text><path d="M608.3333333333334 193V594" stroke="#dce4ed"/><text x="608.3333333333334" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="608.3333333333334" dy="0">200</tspan></text><path d="M826.6666666666667 193V594" stroke="#dce4ed"/><text x="826.6666666666667" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="826.6666666666667" dy="0">400</tspan></text><path d="M1045 193V594" stroke="#dce4ed"/><text x="1045" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="1045" dy="0">600</tspan></text><text x="352" y="280.6666666666667" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">10 children</tspan></text><rect x="390" y="250.66666666666669" width="7.641666666666667" height="44" rx="7" fill="#206c68"/><text x="410.64166666666665" y="280.6666666666667" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="410.64166666666665" dy="0">7</tspan></text><text x="352" y="404" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">100 children</tspan></text><rect x="390" y="374" width="56.766666666666666" height="44" rx="7" fill="#306cb3"/><text x="459.76666666666665" y="404" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="459.76666666666665" dy="0">52</tspan></text><text x="352" y="527.3333333333333" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">1,000 children</tspan></text><rect x="390" y="497.33333333333326" width="548.0166666666667" height="44" rx="7" fill="#986527"/><text x="951.0166666666667" y="527.3333333333333" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="951.0166666666667" dy="0">502</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Ajna Consulting Services · Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;KiB&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;10 children&quot;,&quot;value&quot;:7},{&quot;label&quot;:&quot;100 children&quot;,&quot;value&quot;:52},{&quot;label&quot;:&quot;1,000 children&quot;,&quot;value&quot;:502}]}" hidden></div><details><summary>Read the chart values</summary><ul><li>10 children: <strong>7 KiB</strong></li><li>100 children: <strong>52 KiB</strong></li><li>1,000 children: <strong>502 KiB</strong></li></ul></details><p><a href="/field-guides/examples/mongodb-schema-design-enterprise.csv" download>Download these example values (CSV)</a></p></section>
+
+
+
+<nav class="series-box" aria-label="Study paths">
+    <h2 class="h3">Study this in more depth</h2>
+    <ul class="series-list"><li><a href="/deep-dives/performance/">Latency and capacity <span>· Levels 2–4</span></a></li><li><a href="/deep-dives/migration/">Database migration and recovery <span>· Levels 2–4</span></a></li></ul>
+  </nav>
+
+
+
+      <section class="lane-reading" data-lane-continuation="ai-data" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#21758c"><h2 id="lane-reading-title" class="h3">Continue in AI &amp; Data</h2><a class="lane-reading-next" data-lane-next href="/insights/is-mastering-data-analytics-enough/"><strong>Is Mastering Data Analytics Enough? The Discount That Worked and Still Lost Money</strong><span class="lane-reading-reason">Continue with data engineering in another part of this topic.</span><span class="lane-reading-meta">5 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/a-guide-to-mongodb-certification/"><strong>A Guide to MongoDB Certification: Pick One of Four Doors, Then Break Something</strong><span class="lane-reading-reason">Another perspective on data engineering.</span></a></li><li><a data-lane-related href="/insights/snowflake-architecture-patterns/"><strong>Snowflake Architecture Patterns for Enterprise Data Platforms</strong><span class="lane-reading-reason">Another perspective on data engineering.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/ai-data/">All AI &amp; Data articles</a></section>
+      <footer class="article-foot">
+        <div class="row" style="gap:.4rem">
+          <a class="chip" href="/topics/data-engineering/">Data Engineering</a><a class="chip" href="/topics/mongodb/">MongoDB</a><a class="chip" href="/topics/architecture/">Architecture</a>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="writing-promos" aria-label="Promotions" data-ad-slot="article-rail">
+  <p class="promo-label">From our projects</p>
+  <div class="promo-cards">
+    <section class="promo-card promo-techknowen" aria-label="TechKnowen">
+      <p class="promo-name">TechKnowen</p>
+      <p>Practical reading on software, architecture, and engineering.</p>
+      <a class="card-destination" href="https://www.techknowen.com/" rel="noopener">Explore TechKnowen</a>
+    </section>
+    <section class="promo-card promo-ziggle" aria-label="Ziggle">
+      <p class="promo-name">Ziggle</p>
+      <p>A new place to play brain teasers.</p>
+      <a class="card-destination" href="/projects/ziggle/">Ziggle preview</a> <span class="promo-status">Coming soon</span>
+    </section>
+  </div>
+</aside>
+  </div>
+
+  
+
+  <section class="section">
+    <div class="art-wrap"><div class="cta-panel">
+      <h2 class="h2">Working on this in production?</h2>
+      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/services/">See what we do</a>
+      </div>
+    </div></div>
+  </section>
+</article>
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
+<div class="reader-tools">
+  <button class="icon-btn" id="readerBtn" type="button" aria-expanded="false" aria-controls="readerPanel" title="Reading settings" aria-label="Reading settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode" aria-label="Enter focus mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+</div>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-label="Reading settings" hidden>
+  <fieldset><legend>Text size</legend>
+    <div class="seg" data-pref="rsize">
+      <button type="button" data-val="s" aria-pressed="false"><span class="sample s">Aa</span>Small</button><button type="button" data-val="m" aria-pressed="false"><span class="sample ">Aa</span>Default</button><button type="button" data-val="l" aria-pressed="false"><span class="sample l">Aa</span>Large</button><button type="button" data-val="xl" aria-pressed="false"><span class="sample l">Aa</span>Largest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Ground</legend>
+    <div class="seg" data-pref="theme">
+      <button type="button" data-val="light" aria-pressed="false"><span class="swatch light"></span>Light</button><button type="button" data-val="sepia" aria-pressed="false"><span class="swatch sepia"></span>Sepia</button><button type="button" data-val="dark" aria-pressed="false"><span class="swatch dark"></span>Dark</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Column width</legend>
+    <div class="seg" data-pref="rwidth">
+      <button type="button" data-val="s" aria-pressed="false">Narrow</button><button type="button" data-val="m" aria-pressed="false">Default</button><button type="button" data-val="l" aria-pressed="false">Wide</button><button type="button" data-val="xl" aria-pressed="false">Widest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Typeface</legend>
+    <div class="seg" data-pref="rface">
+      <button type="button" data-val="sans" aria-pressed="false"><span class="sample">Aa</span>Sans</button>
+      <button type="button" data-val="serif" aria-pressed="false"><span class="sample serif">Aa</span>Serif</button>
+    </div>
+  </fieldset>
+  <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
+  <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
+</div>
+<button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
+
+<div class="chapter-bar" id="chapterBar">
+  <div class="chapter-where">
+    <b>MongoDB Schema Design for Enterprise Applications: Embed or Reference?</b>
+    <span>AI &amp; Data Engineering</span>
+  </div>
+  <span class="chapter-left" id="chapterLeft"></span>
+  <nav class="chapter-step" aria-label="Article navigation">
+    <a href="/insights/a-guide-to-mongodb-certification/" aria-label="Previous: A Guide to MongoDB Certification: Pick One of Four Doors, Then Break Something"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="/insights/is-mastering-data-analytics-enough/" aria-label="Next: Is Mastering Data Analytics Enough? The Discount That Worked and Still Lost Money"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell-inner">
+    <div class="grid g-4" style="gap:2rem">
+      <div>
+        <a class="brand" href="/" style="color:#fff;margin-bottom:.9rem" aria-label="Ajna Consulting Services — home">
+          <svg class="ajna-mark is-still" viewBox="0 0 100 100" width="52" height="52" aria-hidden="true" focusable="false"><defs><linearGradient id="ftr-b" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-opacity=".15"/><stop offset=".3" stop-opacity=".05"/><stop offset=".45" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-opacity="0"/><stop offset="1" stop-opacity=".08"/></linearGradient><radialGradient id="ftr-c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient></defs><g class="am-bud"><g><path d="M50 4.4L95.6 50L50 95.6L4.4 50Z" fill="#0B1226"/><g transform="rotate(0 50 50)"><path d="M50 4L96 50H50Z" fill="#D95547"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.07"/></g><g transform="rotate(90 50 50)"><path d="M50 4L96 50H50Z" fill="#E8A347"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.12"/></g><g transform="rotate(180 50 50)"><path d="M50 4L96 50H50Z" fill="#348C72"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.05"/></g><g transform="rotate(270 50 50)"><path d="M50 4L96 50H50Z" fill="#3B69C4"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.3"/></g><path d="M50 4.8L50.45 49.55L95.2 50L50.45 50.45L50 95.2L49.55 50.45L4.8 50L49.55 49.55Z" fill-opacity=".3"/><circle cx="50" cy="50" r="6" fill="#0B1226"/><circle cx="50" cy="50" r="6" fill="url(#ftr-c)"/></g></g></svg>
+          <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
+        </a>
+        <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+        </p>
+        <div class="social" style="margin-top:1.1rem">
+          <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>
+          <a href="https://techknowen.com" rel="noopener" aria-label="TechKnowen blog"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v3H4zm0 5h16v13l-8-4-8 4z"/></svg></a>
+          <a href="/feed.xml" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3a6.6 6.6 0 0 1 6.6 6.6h3A9.6 9.6 0 0 0 4 10.2zM4 4v3c7.2 0 13 5.8 13 13h3C20 11.2 12.8 4 4 4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-title">Services</h2>
+        <ul>
+          <li><a href="/services/#architecture">Enterprise architecture</a></li>
+          <li><a href="/services/#ai">AI &amp; MLOps</a></li>
+          <li><a href="/services/#training">Technical enablement</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Insights</h2>
+        <ul>
+          <li><a href="/insights/">All articles</a></li>
+          <li><a href="/field-guides/">Field guides</a></li>
+          <li><a href="/deep-dives/">Deep dives</a></li>
+          <li><a href="/follow/">Follow new writing</a></li>
+          <li><a href="/series/">Series</a></li>
+          <li><a href="/topics/">Topics</a></li>
+          <li><a href="/notes/">Personal notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@ajnacs.com">info@ajnacs.com</a></li>
+          <li><a href="/contact/">Start an engagement</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> Ajna Consulting Services. All rights reserved.</span>
+      <span style="display:flex;gap:1.2rem"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=576152a8" defer></script>
+<script src="/assets/js/interact.js?v=576152a8" defer></script>
+
+<script type="module" src="/assets/js/brand-motion.mjs?v=576152a8"></script>
+</body>
+</html>
