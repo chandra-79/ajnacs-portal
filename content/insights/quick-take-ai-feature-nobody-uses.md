@@ -8,36 +8,37 @@ format: article
 
 An AI feature can be technically capable and still offer little value in the workflow where users need it. Low adoption has several possible causes, including task fit, quality, discovery, and correction effort.
 
-Understanding why this happens is more useful than being frustrated by it.
+It helps to find out which cause you have before you try to fix it.
 
 ## The capability trap
 
-One reason AI features can fail adoption is that they were designed from the model outward rather than from the user inward. The team asked "what can we do with this model?" and found an impressive answer. They built it. They launched it. And users did not change their behavior.
+Some AI features fail because they started from the model instead of the user. The team asked "what can we do with this model?", found an impressive answer and shipped it. Nothing changed for the people using the product.
 
-The user's question is different: "does this make the specific thing I am trying to do faster or easier?" If the answer requires them to remember the feature exists, navigate to it, and interpret its output — those steps need to earn their place in the workflow.
+Users ask something else: "does this make the thing I am trying to do faster or easier?" Remembering that the feature exists, finding it and checking its answer all take effort. Each of those steps has to earn its place.
 
 ## The trust cliff
 
-AI output quality does not need to be bad to kill adoption. It needs to be inconsistent. Even a feature with a high aggregate success rate can disappoint users whose important tasks fall in its failure cases. Inconsistent quality can make it difficult for users to learn when a feature is dependable. Evaluate repeat use, checking effort and failure patterns rather than asserting a universal ranking of which quality defect damages trust fastest.
+Output does not have to be bad to put people off. It only has to be unpredictable. A feature that works most of the time can still fail on the tasks that matter most to one group. If people cannot tell when to rely on it, they check everything, and then it saves them nothing. Watch how often people come back, how long they spend checking and which cases fail.
 
-A bounded scope can make quality and limitations easier to understand. Broad scope requires correspondingly broad evidence.
+A narrow scope helps, because people can learn what it does well. The broader the promise, the more evidence you need to support it.
 
 ## The workflow addition problem
 
-Many AI features add a step to an existing workflow in order to save a later step. In theory, the net is positive. In practice, users abandon the feature at the added step because the promised saving is downstream and uncertain.
+Many features add a step now in return for a saving later. On paper the exchange is worth it. In practice people skip the extra step, because the saving is distant and uncertain.
 
-A useful design pattern is to embed into the existing workflow with no additional navigation. Autocomplete is the canonical example — no new UI, no decision to use it, just a suggestion appearing where you already are.
+Where you can, put the help inside the work people already do. Autocomplete is the best-known example: there is no new screen and no decision to make, only a suggestion where you are already typing.
 
 ## What to do about it
 
-Before building the feature, answer three questions with specificity:
+Before you build, answer three questions precisely:
+
 - What existing user action does this replace or accelerate, and by how much?
 - What does the user do when the output is wrong?
 - Where in the existing workflow does this appear, without requiring navigation?
 
-If any of these answers are vague, the feature is not ready to build. It is ready to be scoped more tightly.
+If any answer is vague, narrow the idea before you build it.
 
-AI adoption is a behavior change problem. Behavior changes when the new path is noticeably easier than the old path, reliably. Not impressively. Reliably.
+Using a new feature means changing a habit. People do that when the new way is noticeably easier, and dependably so.
 
 ## Build an adoption funnel that matches the task
 

@@ -234,7 +234,7 @@
   });
 
   /* ---------- code samples ---------- */
-  var names = { js: "JavaScript", javascript: "JavaScript", ts: "TypeScript", typescript: "TypeScript", py: "Python", python: "Python", sh: "Shell", bash: "Shell", shell: "Shell", yaml: "YAML", yml: "YAML", json: "JSON", sql: "SQL", java: "Java", go: "Go", hcl: "HCL", nginx: "NGINX", dockerfile: "Dockerfile", rego: "Rego", powershell: "PowerShell", http: "HTTP", promql: "PromQL", graphql: "GraphQL", toml: "TOML", ini: "INI", xml: "XML", html: "HTML", css: "CSS", rust: "Rust", c: "C", cpp: "C++", csharp: "C#", kotlin: "Kotlin", text: "Text", txt: "Text" };
+  var names = { js: "JavaScript", javascript: "JavaScript", ts: "TypeScript", typescript: "TypeScript", py: "Python", python: "Python", sh: "Shell", bash: "Shell", shell: "Shell", yaml: "YAML", yml: "YAML", json: "JSON", sql: "SQL", java: "Java", go: "Go", hcl: "HCL", nginx: "NGINX", dockerfile: "Dockerfile", rego: "Rego", powershell: "PowerShell", http: "HTTP", promql: "PromQL", graphql: "GraphQL", toml: "TOML", ini: "INI", xml: "XML", html: "HTML", css: "CSS", lua: "Lua", vcl: "VCL", markdown: "Markdown", mdx: "MDX", rust: "Rust", c: "C", cpp: "C++", csharp: "C#", kotlin: "Kotlin", text: "Text", txt: "Text" };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     all(".prose pre").forEach(function (pre) {
       var code = pre.querySelector("code");

@@ -1,48 +1,86 @@
 ---
 title: "Designing Sustainable On-Call: Coverage, Load, and Feedback"
-description: "On-call is a system you design, not a hardship you distribute. Rotation structure, page-load budgets, compensation honesty, the follow-the-sun question, and the feedback loop that turns pages into engineering work instead of attrition."
+description: "Design on-call so people can live with it: limits on pages, rotation structure, fair compensation, cross-time-zone coverage and reviews that fix causes."
 date: 2027-10-20
 tags: ["Reliability", "Engineering Leadership", "On-Call", "Platform Engineering"]
 format: article
 ---
 
-On-call is where an engineering organization's stated values meet its 3 AM reality. Companies that describe themselves as sustainable, learning-oriented, and blameless will nonetheless run rotations where the same two people absorb every page, nobody remembers why half the alerts exist, and the exit interviews cluster around the phrase "I couldn't sleep." The tell is treating on-call as a *burden to distribute fairly* rather than what it actually is: a **system with design parameters** (load, structure, escalation, compensation, feedback) that produce either a sustainable practice or a slow-motion attrition engine, depending on choices someone is responsible for.
+Many companies describe themselves as sustainable places to work, and then run on-call rotations in which the same two people take every alert and nobody remembers why half the alerts exist.
 
-Here are those parameters, and the settings that work.
+It happens when on-call is treated as a hardship to share out. It is better understood as a **system you design**. Its load, structure, pay and feedback are choices, and someone should be responsible for them.
 
-## The load budget: on-call has an SLO too
+Here are the choices, with a sensible starting point for each.
 
-Start with the number almost nobody writes down: **how many pages per shift is acceptable?** The teams that run on-call well treat page load as a budgeted quantity with alarms on the budget — a locally agreed target might specify a small number of actionable pages and rare overnight interruptions; a shift that exceeds its agreed threshold triggers not sympathy but *work*: alert review, reliability investment, or staffing decisions. Two corollaries with teeth. First, **every page must be actionable by the person paged** — if the response to an alert is "watch it" or "forward to the team that owns it," it isn't a page; it's a notification wearing a siren, and it belongs in a ticket queue or someone else's rotation.
+## Set a limit on pages
 
-The single highest-leverage on-call improvement in most organizations remains deleting and demoting alerts (the burn-rate migration covered under SLO practice does much of this mechanically). Second, **track and publish load per shift** (pages, hours of interrupted sleep, weekend interventions), because unmeasured load distributes invisibly and unevenly, and the person silently absorbing it is usually your most conscientious engineer, right up until their resignation surprises you.
+Start with a number that few teams write down: **how many pages per shift are acceptable?** Agree on it together, for example a small number of pages per shift and very few at night. When a shift goes over the limit, something has to follow: a review of the alerts, reliability work or more people.
 
-## Structure: rotations, depth, and the ownership question
+Two rules support the limit:
 
-**Rotation size:** calculate qualified coverage, primary and secondary duty, leave, and recovery time for the service. No single team-size range guarantees sustainability. Teams too small to staff a rotation shouldn't run one alone — merge rotations with adjacent teams over a shared service surface, or question whether the service tier justifies paging at all.
+- **Every page needs an action.** If the response is "keep an eye on it" or "pass it to another team", it should be a ticket, not a page.
+- **Record the load.** Count pages, interrupted nights and weekend work for each shift. If you do not measure it, the most conscientious person quietly absorbs it.
 
-**Depth:** a primary/secondary structure with explicit escalation timers (primary has 5–10 minutes to acknowledge before secondary pages) protects against the single point of failure that is one human's phone, and doubles as the mentorship channel — new joiners ride secondary for a cycle or two before taking primary, converting on-call onboarding from hazing into apprenticeship. Beyond secondary, escalation goes to a *named* incident-command or leadership chain, not to "whoever's around."
+In many organizations, the quickest improvement is to delete or downgrade alerts. Start with the ones that nobody acts on.
 
-**The ownership question — "you build it, you run it" versus a dedicated ops/SRE rotation:** a developer-on-call model can strengthen the feedback loop; the person woken by the memory leak has both the ability and now the motivation to fix it, and reliability work stops being someone else's backlog. The centralized model retains its place at platform scale (shared infrastructure with deep specialist skills) and as a *transitional* structure. What doesn't work is the worst hybrid: developers ship, a separate team gets paged, and the pain never reaches the people who can end it — that's the 1990s ops model with extra YAML.
+## Decide the structure
 
-**Follow-the-sun** is the structural luxury of genuinely distributed organizations — hand coverage across time zones to reduce overnight duty when staffing and handoffs support it. If you have engineering hubs eight-ish hours apart, building rotations around them is worth real organizational effort (shared runbooks, disciplined handoffs with a written state summary, symmetric tooling access); if you don't, resist the fiction — a lone remote engineer "covering APAC" is a single point of failure with jet lag.
+**How many people?** Work it out from the hours you must cover, the backup role, holidays and recovery time. No single number is right for every team. If your team is too small, share a rotation with a neighboring team, or ask whether the service really needs to wake anyone.
 
-## The humane mechanics
+**Who is the backup?** Have a primary and a secondary. If the primary does not respond within, say, five or ten minutes, the secondary is paged. The secondary role is also a good way to train newcomers. After that, escalate to a named person, not to "whoever is around".
 
-The parts that determine whether people volunteer for or flee from the rotation:
+**Who should be paged?** When the people who build a service also answer its alerts, they have both the knowledge and the reason to fix the cause. A separate operations team can make sense for shared infrastructure that needs specialists. What works badly is a split in which developers ship, someone else is woken up, and the people who could fix the problem never hear about it.
 
-**Compensation honesty** — on-call constrains a person's life whether or not pages fire (can't travel, can't drink, sleep with a phone), and organizations that pay for that constraint (stipends per shift, time-off-in-lieu after disrupted nights, page-load-triggered recovery days) are stating that they know it costs something; organizations that don't are pricing it at zero and paying in turnover instead.
+**Can other time zones help?** If you have full teams about eight hours apart, passing the duty between them can remove most night work. It takes shared documentation, equal access and careful handovers. One lone engineer in another time zone is not a team. That only moves the burden to one person.
 
-**Shift hygiene** — trade shifts freely with a visible calendar and no manager ceremony; never schedule someone's shift against their vacation re-entry week; and after a brutal overnight incident, the *default* (not the request) is that the responder's next morning is theirs.
+## Look after the people
 
-**Tooling floor** — a page must arrive with context (alert → runbook link → dashboard → recent deploys), because preparation can reduce avoidable delay during an incident: runbooks that exist and are tested, access that works from a phone/laptop without a VPN scavenger hunt, and a one-command way to declare an incident and summon help. Every friction in that path is paid at the worst possible hourly rate.
+These details decide whether people accept the rotation or try to escape it.
 
-## The feedback loop is the actual product
+**Pay for it.** Being on call limits a person's life even when nothing happens. They cannot travel freely, and they sleep near a phone. Payment per shift, time off after a bad night or extra recovery days all recognize that. If you offer nothing, you may pay in resignations instead.
 
-A rotation without a feedback loop is pain distribution; the loop is what converts pain into engineering. The cadence that works: **every shift ends with a handoff review** (ten minutes: what fired, what was noise, what's still smoldering) feeding a **standing on-call review** (weekly or per-cycle: page trends, top noisy alerts, stuck remediations) with **real backlog authority** — the review must be empowered to demote alerts, schedule reliability work against feature pressure, and invoke the error-budget policy when page load says the system is out of balance. Close the loop personally too: the engineer who took the 3 AM page gets first claim on fixing its root cause during business hours, so operational knowledge informs the improvement.
+**Make shifts easy to live with.** Let people swap without asking a manager. Do not schedule someone for the week they return from vacation. After a hard night, the next morning off should be automatic, not a favor.
 
-And the leading indicators of rot, worth watching explicitly: rising acknowledge-then-ignore rates (alert trust eroding), page load concentrating on a subset of the rotation (skill or ownership imbalance), veterans quietly trading away their shifts (the market pricing your rotation's misery before HR does), and runbook edits trending to zero (knowledge fossilizing). Each has a boring intervention, and all of them are cheaper than the senior engineer who leaves.
+**Give them what they need.** A page should link to instructions, a dashboard and the latest changes. Access should work from a laptop at home without a struggle. One command should be enough to declare an incident and call for help.
 
-The reframe that pulls it together: the pager is a *product* whose users are your own engineers, and it deserves what any product gets — load budgets, UX investment, feedback cycles, and a roadmap. Teams that run it that way discover the counterintuitive endgame: a well-designed on-call rotation becomes one of the *stickiest* parts of engineering culture — the place people learn the system deepest, trust each other most, and see their fixes matter fastest. The 3 AM page never becomes pleasant. It can become rare, actionable, fairly shared, honestly paid, and connected to funded work that improves the service, and that's the whole design brief.
+## Turn pages into improvements
+
+A rotation that only responds will respond to the same problems forever. Two habits prevent that:
+
+- **A short handover after every shift.** Ten minutes: what fired, what was noise and what is still unresolved.
+- **A regular review with real authority.** It looks at trends and noisy alerts, and it can put reliability work ahead of features.
+
+Offer the person who took the 3 a.m. page the first chance to fix its cause, during working hours.
+
+Watch for early signs of trouble:
+
+- alerts that are acknowledged and then ignored
+- pages that keep landing on the same few people
+- experienced people trading away their shifts
+- instructions that nobody has updated for months
+
+Each has a simple remedy, and all of them cost less than losing a senior engineer.
+
+No one will ever enjoy a page at 3 a.m. But it can be rare, useful, fairly shared, properly paid and followed by a fix. That is the goal of the whole design.
+
+## A one-page agreement to start from
+
+Write the arrangement down before anyone's first shift. One page is enough if it answers these questions:
+
+- **Hours.** When is the service covered? Is that every night, or only working hours?
+- **Response.** How quickly should someone acknowledge a page, and how quickly should they be at a keyboard?
+- **Limit.** How many pages per shift are acceptable, and what happens after that?
+- **Backup.** Who is second, and who comes after them?
+- **Authority.** What may the responder do alone, such as roll back a release, turn off a feature or switch regions?
+- **Pay and rest.** What is a shift worth, and how does recovery time work after a bad night?
+- **Swaps.** How do people trade shifts, and where is the current calendar?
+- **Review.** When does the team look at the numbers, and who can act on them?
+
+Ask everyone in the rotation to read it and object before it takes effect. The objections are useful. If three people say that they could not respond within ten minutes on their commute, the rule is wrong, not the people.
+
+Then test the page itself. Send an alert at an agreed time and check that it arrives, makes a noise on a silenced phone and escalates when nobody answers. Repeat the test after every change of phone, app or phone number. Many missed pages are simply notifications that never arrived.
+
+Look at the agreement again after three months. By then you will know which parts were guesses. Change those, keep what works, and note the date and the reason, so that newcomers understand why the rules look the way they do.
 
 ## Calculate coverage before announcing a rotation
 

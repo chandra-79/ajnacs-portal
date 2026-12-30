@@ -8,27 +8,29 @@ seriesOrder: 21
 format: article
 ---
 
-Discretionary access control, the standard Unix permission model, lets the owner of a file or process decide who can access it. Mandatory access control (MAC) removes that discretion. The kernel enforces a policy that applies regardless of what the owner wants. A confined root process can still be restricted by policy, but privileged policy administration, unconfined domains, and kernel compromise affect the boundary. MAC can reduce a compromised process's permitted actions; it is not a universal escape prevention guarantee.
+In the standard Unix model, the owner of a file decides who can use it. That is called discretionary access control. *Mandatory* access control (MAC) adds a second check that the owner cannot switch off: the kernel applies a policy to each program, even one running as root.
+
+The benefit is containment. If someone takes over your web server, the policy still limits what the web server can touch. It is one layer among several. An administrator can change the policy, some programs run without one, and a kernel flaw can get around it.
 
 ## Why MAC matters
 
-Consider a web server process that gets exploited. With discretionary controls only:
-- The exploit runs as `www-data`
-- `www-data` can read `/etc/passwd` (world-readable)
-- `www-data` can write to `/tmp` and use it to stage further attacks
-- A local privilege escalation bug can get the attacker to root
-- Root privileges can expand access, subject to namespaces, capabilities, MAC, and other controls
+Suppose an attacker takes control of a web server process. With ordinary permissions only:
 
-With a MAC policy (SELinux or AppArmor) confining the web server:
-- The exploit runs with the web server's MAC context/profile
-- The actual policy defines the files and operations allowed
-- Access to other paths depends on the installed policy; do not assume these paths are universally denied
-- Even if the attacker reaches root user-space, the MAC kernel enforcement still applies
-- A maintained, enforced policy can restrict permitted actions; privileged policy changes and kernel vulnerabilities remain relevant
+- the attacker's code runs as `www-data`
+- it can read any file that everyone can read, such as `/etc/passwd`
+- it can write to `/tmp` and prepare the next step there
+- if it finds a way to become root, very little is out of reach
+
+With an enforced SELinux or AppArmor policy on the web server:
+
+- the attacker's code is held to the web server's policy
+- it can use only the files and operations that the policy allows
+- the policy still applies if the code becomes root
+- how much this helps depends on the policy you installed, so read it instead of assuming
 
 ## SELinux
 
-SELinux (Security-Enhanced Linux) was developed by the NSA and is the default MAC system on RHEL, Fedora, and their derivatives. It uses **labels** (security contexts) on every process and file. Access is determined by policy rules that specify which process labels can perform which operations on which file labels.
+SELinux was originally developed by the US National Security Agency. It is the default on RHEL, Fedora and related distributions. It puts a **label** on every process and every file. Rules then say which process labels may do what to which file labels.
 
 ```bash
 # Check SELinux status
@@ -101,7 +103,7 @@ setsebool -P httpd_can_network_connect_db on  # persistent database-connect perm
 
 ## AppArmor
 
-AppArmor is commonly enabled on Ubuntu and supported on other distributions; defaults vary by release, including within the SUSE family. Inspect the active Linux security modules and installed profiles. Where SELinux uses labels on every object, AppArmor uses **profiles** — per-application text files that list what the application is allowed to do. Its path-oriented policy differs from SELinux labels; maintainability depends on application behavior and team experience.
+AppArmor is the default on Ubuntu and is available on other distributions. Defaults change between releases, so check yours. Instead of labels, it uses **profiles**: one text file per application that lists what the application may do, mostly by file path. Many people find profiles easier to read.
 
 ```bash
 # Check AppArmor status
@@ -214,7 +216,7 @@ sudo apparmor_parser -r /etc/apparmor.d/usr.sbin.nginx
 | Container ecosystem | containerd/Docker/Kubernetes all support SELinux | Kubernetes supports the appArmorProfile security-context field |
 | Effectiveness | Depends on policy coverage and enforcement | Depends on policy coverage and enforcement |
 
-Both are effective. The question is not which is theoretically better; it is which you can maintain for your environment. An enforced AppArmor policy you understand is better than a permissive SELinux installation you do not.
+Both work well. Choose the one your distribution supports and your team can maintain. A simple AppArmor profile that is enforced protects you better than an SELinux setup left in permissive mode.
 
 ## MAC in Kubernetes
 
@@ -237,7 +239,7 @@ spec:
       level: "s0:c123,c456"
 ```
 
-Kubernetes also supports Seccomp profiles (syscall filtering) as a complementary layer — covered in the namespaces and cgroups lesson.
+Kubernetes also supports seccomp profiles, which limit the system calls a container can make. The lesson on namespaces and cgroups covers them.
 
 ## Start with the access decision that failed
 

@@ -6,29 +6,68 @@ tags: ["WebAssembly", "Cloud Architecture", "Platform Engineering", "Edge Comput
 format: article
 ---
 
-WebAssembly's origin story (a fast, portable compilation target so browsers could run more than JavaScript) turned out to be the least interesting thing about it. The properties it needed for that job (a specified execution model, sandboxed linear memory, explicit host interfaces, and runtime-dependent startup and execution costs) are precisely the properties server platforms have spent two decades approximating with heavier tools. Containers, VMs and Wasm use different execution and isolation mechanisms. Startup and memory depend on workload, runtime, image preparation and cache state; compare them with a published method. That resume explains both the genuine excitement and the genre of overreach ("Wasm will replace containers") that has muddied its adoption. The truth is more specific and more useful: **server-side Wasm is winning particular niches for particular reasons**, and knowing the niches is knowing the technology.
+WebAssembly (Wasm) began as a way to run languages other than JavaScript in the browser. To do that safely, it needed a small, portable program format, its own isolated memory and strict control over what a program can reach. Those properties are useful on servers too.
 
-## Where it's already the right answer
+They have also led to claims that Wasm will replace containers. The truth is narrower and more useful: **it suits certain jobs very well**, and the skill is in recognizing them.
 
-**Plugin and extension systems**: the quiet killer app. Any platform that runs *someone else's code* inside its process faces an ugly trade: embed a scripting language (slow, one language, sandbox-by-hope) or fork processes (heavy, complex IPC). Wasm dissolves it: users write plugins through supported language toolchains or embedded interpreters; Rust, Go, C# and Python routes have different runtime, library and component-interface constraints; the host instantiates them with costs that depend on compilation and initialization state, hands them *only* the capabilities the plugin API defines (a function to read the request, a function to write the response — nothing else exists for the guest), can apply configured resource controls, while host calls and shared-process effects still need careful design.
+## Where it fits well
 
-This is why proxies (Envoy's Wasm filters), databases (extension mechanisms), stream processors, observability pipelines, and SaaS platforms with customer-logic features have converged on it — "safe, fast, polyglot embedded extension" had no good answer before, and now it has a standard one.
+**Plugins.** Many products need to run code that someone else wrote. Embedding a scripting language ties you to that language, and starting a separate process for each plugin is heavy.
 
-**Edge and serverless with brutal cold-start budgets.** The CDN-edge platforms (JavaScript-isolate and Wasm-based platforms, which are distinct execution models) run untrusted multi-tenant code at per-request granularity, where startup cost and isolation requirements influence the platform design. Some Wasm runtimes support lightweight instance creation that can make short-lived execution practical under measured constraints — the reason it's the execution substrate under several major edge platforms and a natural fit for the functions tier of the placement spectrum from edge-architecture practice.
+With Wasm, authors can write in Rust, Go, C# and other supported languages. Your application runs the result and gives it only the functions you choose, for example "read this request" and "write this response". You can also cap its memory and running time.
 
-**Sandboxed execution of untrusted or semi-trusted logic generally:** user-defined functions in data platforms, smart-contract runtimes, policy engines, multi-tenant computation (run the customer's transformation on their data, safely, in-process) — and, increasingly relevant, **agent-generated code execution**: platforms letting LLMs write and run code need exactly Wasm's deal — full computational power, explicitly controlled imports and correctly configured resource limits — making it a load-bearing piece of AI-era infrastructure security.
+Proxies, databases, stream processors and software products with customer-written rules have all adopted it for this purpose. Check how mature each integration is. Envoy, for example, still labels its Wasm filter experimental in its documentation.
 
-## WASI and the component model: the platform bet
+**Short-lived functions at the edge.** Content delivery networks run small pieces of customer code close to visitors, often one instance per request. Startup time and isolation matter a great deal there. Some platforms use Wasm, and others use lightweight JavaScript environments. Many support both.
 
-What separates "clever sandbox" from "platform" is the standards work. **WASI** gives Wasm a system interface (files, sockets, clocks) designed capability-first (a module receives *handles* to what it may touch, never ambient access; the security model of the least-privilege discussions, supported by interface and host capability design). The **component model** layers on typed, language-neutral composition: components declare imported and exported *interfaces* (typed contracts, defined in WIT), so components written in supported languages can interact through declared interfaces without depending on each other's implementation language — the microservices contract discipline, with boundary costs that depend on interfaces, data conversion and runtime, inside one process.
+**Code you do not fully trust.** This includes customer-written functions in a data platform, policy rules, and **code written by an AI agent**. In each case you want real computing power with tight control over files, network and time. Wasm gives you a strong starting point. You still have to choose the limits and review what the host exposes.
 
-The strategic implication if the bet lands: a component ecosystem where "dependency" means a sandboxed, capability-scoped, language-agnostic unit — addressing the software-supply-chain problem (today's transitive dependency runs with *your* full authority; a component runs with what you hand it) in a way no amount of scanning can. That future is credible and *not yet here*: the component model and WASI have stabilized substantially but the ecosystem — library breadth, tooling maturity, threading and async stories, language-support unevenness (Rust first-class; garbage-collected languages improving via WasmGC but trailing) — remains the constraint an adopting enterprise must budget around. Anyone selling Wasm-everywhere today is selling a slide about the future; anyone dismissing it is ignoring where it's already load-bearing.
+## WASI and the component model
 
-## The honest comparison, and the adoption posture
+Two standards turn Wasm from a clever sandbox into something you can build on.
 
-**Wasm vs containers is a false rivalry at the estate level**, the granularities differ: containers package *applications* with their OS userland (and will keep doing so; the Docker-compatible Wasm runtimes and Kubernetes runtime classes make Wasm workloads *schedulable alongside* containers, not replacements for them); Wasm packages *functions and extensions*. The placement rule: reach for Wasm where its specific virtues bind — cold-start latency that containers can't meet, density that VMs can't touch (tenant density demonstrated by a representative resource benchmark), embedding inside a host process, or capability-grade isolation of untrusted logic. Keep containers where the workload is an application with OS expectations, mature tooling needs, and no multi-tenancy-in-process requirement, which remains most workloads.
+**WASI** defines how a program reaches files, clocks and the network. A program gets access only to what the host passes to it, instead of everything the user can see.
 
-For an enterprise evaluating now, the pragmatic sequence: **adopt where it's already boring** (Envoy/proxy filters, product plugin systems, edge functions on managed platforms — mature paths with references), **pilot where the pain is specific** (that multi-tenant UDF feature, that agent-code sandbox), **track the component model** as the trigger for broader bets, and hold the platform team to the same discipline as any runtime addition — observability (Wasm-aware profiling and tracing exist but need wiring), resource governance, and a story for the day a guest module misbehaves. The technology's arc is familiar: like containers circa 2015, server-side Wasm is simultaneously overhyped in general and underused in the specific niches where it's already clearly superior. The skill, as ever, is telling the two apart, and the niches are real enough today that most platform roadmaps should have a Wasm line-item with a date on it.
+The **component model** describes how parts written in different languages connect. Each component declares, in a typed interface, what it needs and what it offers. A Rust component can then call one written in Go without either knowing about the other.
+
+The promise is appealing. Today a library you install can usually do anything your application can do. A component could do only what you allow.
+
+The pieces are arriving. WASI 0.3, released in June 2026, added built-in support for asynchronous work. Language support is still uneven: Rust is the furthest along, and others are catching up. Check that your language, libraries and debugging tools are ready before you commit.
+
+## Wasm or containers?
+
+They solve different problems. A container packages a whole application with the operating system files it expects. Wasm packages a function or a plugin.
+
+Choose Wasm when you need one of these:
+
+- faster startup than your containers can achieve
+- many small, isolated tenants on one machine, confirmed by your own tests
+- code that runs inside another program
+- strict control over what untrusted code can reach
+
+Keep containers for complete applications, for anything that needs ordinary operating system features, and wherever mature tools matter more. That is still most workloads. The two also work side by side, because Kubernetes can run both.
+
+If you are considering it now, a sensible order is:
+
+1. **Use it where someone else runs it,** such as functions on a managed edge platform.
+2. **Try it on one specific problem,** such as customer plugins or a sandbox for generated code.
+3. **Follow the component model** before you plan anything larger.
+
+Treat it like any other runtime. You will need monitoring, limits, updates and a plan for the day a plugin misbehaves.
+
+## Questions to settle before a pilot
+
+Pick one plugin or function that you need, and answer these on a single page:
+
+- **What does it read and write?** Describe the input and output in a few lines. If you cannot, the interface is too wide.
+- **What must it never reach?** Name the files, networks and secrets. Then check that no function you expose gives a way around the rule.
+- **Which languages will its authors use?** Build a small example in each one, with the libraries they expect, before you promise support.
+- **How big and how slow may it be?** Set limits for module size, memory, running time and output.
+- **How will people debug it?** Try to find a deliberate bug using only the logs and tools you plan to give them.
+- **Who updates the runtime?** Security fixes for the sandbox are as important as those for your own code.
+- **What happens when you change the interface?** Decide how long old plugins keep working.
+
+If a normal process or a container answers the same questions with less effort, use that. The page is still useful, because the limits and the interface apply either way.
 
 ## Define the host's authority before the guest API
 
@@ -83,4 +122,5 @@ Adopt Wasm when a concrete use case benefits from its execution boundary and sup
 - [Wasmtime: security model](https://docs.wasmtime.dev/security.html)
 - [Wasmtime: interrupting execution](https://docs.wasmtime.dev/examples-interrupting-wasm.html)
 - [WebAssembly Component Model documentation](https://component-model.bytecodealliance.org/)
+- [Bytecode Alliance: WASI 0.3](https://bytecodealliance.org/articles/WASI-0.3)
 - [WASI standards repository](https://github.com/WebAssembly/WASI)

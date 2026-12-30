@@ -1,47 +1,64 @@
 ---
 title: "Technical Due Diligence: Reading a Company's Engineering in Two Weeks"
-description: "M&A and investment decisions hinge on technology assessments performed under time pressure with imperfect access. What actually predicts integration pain and hidden cost — architecture honesty, delivery capability, key-person risk, and the questions that surface them."
+description: "How to assess a company's technology in two weeks: what to look at, questions that work, how to weigh evidence and how to write findings a buyer can use."
 date: 2027-10-01
 tags: ["Engineering Leadership", "Technology Strategy", "M&A", "Architecture", "Technical Debt"]
 format: article
 ---
 
-Technical due diligence is the strange discipline of assessing years of engineering decisions in days, through a keyhole, while everyone you interview has rehearsed. The acquirer wants to know what the technology is *actually* worth — what it costs to run, extend, and integrate; what risks hide in it; whether the team that built it can keep building. The target wants the deal to close. Between those incentives sits the assessor, and the craft is knowing which observations are load-bearing, because in two weeks you cannot audit a system, but you can gather evidence about engineering risks, with confidence limited by access and sampling.
+Technical due diligence means judging years of engineering decisions in a few days, with limited access, while everyone you meet has prepared for the conversation. The buyer wants to know what the technology is worth, what it costs to run and what could go wrong. The seller wants the deal to close.
 
-## What you're actually assessing (it's not the code)
+You cannot audit a whole company in two weeks. You can gather good evidence about the risks that matter most, and say honestly how sure you are.
 
-The rookie framing is "is the code good?", and it's the least useful question, both because code quality varies wildly within every codebase and because code is the most fixable layer. The senior framing assesses four things that are expensive to change:
+## What to assess (mostly not the code)
 
-**Architecture honesty**: not whether the architecture is fashionable, but whether the *description matches the reality* and the reality matches the business. A well-understood monolith with clean boundaries is a better asset than a "microservices platform" that's actually a distributed monolith requiring synchronized deploys (the Conway signatures are readable in the deploy calendar). The diagnostic gold is the *delta* between the slideware and what engineers describe under gentle specific questioning ("walk me through what happens when a customer places an order, which systems, which teams, what breaks").
+The obvious question is "is the code any good?" It is rarely the most useful one. Quality varies within every codebase, and code can be fixed. Look instead at four things that are expensive to change.
 
-**Delivery capability**, the DORA-shaped vitals, read from evidence rather than assertion: deployment frequency and lead time (visible in CI history and release logs — ask for the raw data, not the summary), change-failure signatures (the incident list, the hotfix ratio), test-and-pipeline reality (watch a deploy happen; the difference between "we have CI" and a trustworthy pipeline is an afternoon of observation). Delivery cadence and validation practices inform integration planning, but neither alone establishes what a company can fix or how long integration will take.
+**Does the architecture match its description?** A single, well-understood application can be a better asset than a set of "microservices" that must all be released together. Ask an engineer to describe what happens when a customer places an order: which systems, which teams, and what breaks. Then compare the answer with the slides.
 
-**Dependency and liability surface**, the layer where deals acquire surprises: license compliance (license obligations require a verified component inventory and qualified legal review; run approved scans only within the agreed scope), the security posture signatures (secrets handling, patch cadence against the CVE stream, the IAM sprawl indicators, whether there's ever been a pen test and what happened after it), data-protection reality versus policy (where personal data lives — including the logs, per the logging-hygiene truths — and whether deletion is implementable, because data obligations can affect transaction and integration planning), and the vendor/infrastructure commitments (the pricing cliffs, the expiring enterprise agreements, the single-region architecture whose DR story is a diagram).
+**Can the team deliver?** Ask for raw data, not a summary: how often they release, how long a change takes to reach production and how many releases need a quick fix. Watch one deployment from start to finish. An afternoon of observation tells you more than the statement "we have automated pipelines".
 
-**Key-person and knowledge risk**, an assessment that can materially affect a deal decision: which systems have exactly one comprehender (the bus-factor mapping — ask "who would you call if X broke at 3 AM" across interviews and watch the same two names recur), what's written down versus tribal (runbooks, ADRs, onboarding time for recent hires as the honest documentation metric), and the retention reality of the people the deal's thesis quietly depends on.
+**What obligations come with it?** This is where surprises hide:
 
-## The craft: how to see through the keyhole
+- **Licenses.** Which open-source components are used, and on what terms? Lawyers should judge the consequences.
+- **Security.** How are secrets stored, how quickly are known vulnerabilities patched, and what happened after the last penetration test?
+- **Personal data.** Where is it kept, including in logs, and can it really be deleted?
+- **Contracts.** Which vendor agreements expire soon, and which prices will jump?
 
-The access is limited and the presentations are polished, so the techniques matter:
+**Who holds the knowledge?** Ask in several interviews, "Who would you call if this broke at 3 a.m.?" If the same two names keep coming up, you have found a risk. Check what is written down, and ask recent hires how long it took them to become productive.
 
-- **Triangulate artifacts against interviews** (repo history, ticket records, and incident logs provide additional evidence, subject to completeness and interpretation — commit patterns show the real team's shape, ticket age-distribution shows the real backlog, incident recurrence shows what postmortems actually change).
-- **Interview down the stack** (the CTO gives the vision; the senior engineer who's been there four years gives the archaeology — ask them what they'd fix first with a free quarter, then ask why it hasn't happened; the answer is usually the organizational finding).
-- **Watch for the honesty signature** — teams that volunteer their debt, name their fragile systems, and describe past incidents in mechanism-level detail are demonstrating exactly the engineering culture that makes debt fixable, while defensive polish on every answer is itself a finding.
-- **Run the cheap scans** (SCA, secrets scanning, dependency-age profiling — hours of tooling that surface objective conversation-starters).
-- **Size the remediation, not the sin** — every finding gets an order-of-magnitude cost and a timeline ("the single-region posture is a two-quarter, N-engineer project"), because diligence output is an *investment model input*, not a code review.
+## How to learn a lot in a short time
 
-## The output: findings that price, block, or plan
+A few habits help you get past polished presentations:
 
-Structure the report by what the deal team can do with it:
+- **Compare what people say with what the records show.** Code history, tickets and incident logs each tell part of the story. Repeated incidents show what past reviews failed to change.
+- **Talk to people at different levels.** Leaders give you the vision. An engineer who has been there four years gives you the history. Ask what they would fix with a free quarter, and why it has not happened yet.
+- **Notice openness.** A team that names its weak spots and explains past incidents in detail is usually in better shape than one with a smooth answer for everything.
+- **Run simple scans, if you have permission.** Tools that list dependencies and look for exposed secrets give you concrete things to discuss.
+- **Estimate the repair.** "One region only, about two quarters of work for a small team" is useful to a buyer. "Poor resilience" is not.
 
-- **Value-adjusting findings:** Run-cost realities, the re-platform the roadmap silently requires, the license remediation — numbers into the model.
-- **Term-adjusting findings:** Key-person retention packages, escrow for compliance remediation, closing conditions on specific fixes.
-- **Integration-planning findings:** The identity-system merge, the data-model reconciliation, the delivery-cadence mismatch between acquirer and target — the items that dominate the first eighteen months and are cheaper to plan pre-close.
-- **Thesis-breaking findings** (the "AI platform" that's an outsourced demo, the architecture that cannot reach the scale the deal math assumes — the assessor's job on these is early, evidenced escalation, not report-padding).
+## Write findings that people can act on
 
-Everything gets confidence levels; two-week keyhole assessments that express certainty are advertising their own methodology gap.
+Sort the findings by what the buyer can do with them:
 
-And the mirror version is worth every technology leader's attention *before* any deal: the estate that would pass diligence (documented architecture matching reality, delivery metrics on dashboards, dependency hygiene automated, bus factors managed, incident learning visible) is simply a well-run estate; the diligence checklist is a health checklist with a deadline attached. Companies that run themselves as if the assessors arrive next quarter don't just close deals faster — they've internalized the discipline the assessment was ever trying to measure: engineering whose stated reality and actual reality are the same thing. That congruence, in the end, is what the two weeks are spent looking for, because everything else can be fixed, and a lack of reliable evidence requires explicit follow-up rather than unsupported confidence.
+- **They change the price.** Running costs, a rebuild that the roadmap quietly depends on, or license problems.
+- **They change the terms.** Agreements to keep key people, or fixes that must be finished before closing.
+- **They shape the integration.** Merging sign-in systems, matching customer data, or combining teams that release at very different speeds.
+- **They undermine the deal.** The "AI platform" is an outsourced demo, or the design cannot reach the scale the plan assumes. Raise these at once, with evidence. Do not save them for the report.
+
+State how confident you are in each finding, and why. A two-week review that sounds certain about everything should make its readers suspicious.
+
+If you lead technology in a company that nobody is buying, the same list still works as a health check. Does your documentation match reality? Could someone else run each system? Do you know what you depend on? Good answers are worth having whether or not anyone comes to look.
+
+## A plan for ten working days
+
+- **Days 1 and 2.** Agree on scope and access. Read the documents. Write down the three beliefs that the deal depends on.
+- **Days 3 to 5.** Interview leaders and engineers. Ask for the raw release, incident and cost data.
+- **Days 6 and 7.** Watch a deployment and a restore. Run the scans you have permission for.
+- **Day 8.** Follow up on whatever did not match.
+- **Days 9 and 10.** Write the findings, estimate the repairs, and check the facts with the target's team before the report goes out.
+
+If something serious appears on day 3, report it on day 3.
 
 ## Agree the assessment boundary before collecting evidence
 

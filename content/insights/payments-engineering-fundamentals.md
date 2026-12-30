@@ -6,39 +6,54 @@ tags: ["Payments", "Programming", "Distributed Systems", "FinTech", "Architectur
 format: article
 ---
 
-Payments is the domain where this series' abstractions acquire subpoenas: the at-least-once delivery that duplicates a log line elsewhere duplicates a *charge* here; the eventual consistency that staleness-budgets a dashboard misstates a *balance*; the unhandled edge case is a customer's rent money in limbo and a regulator's letter. Engineers arriving from general backend work bring exactly the right instincts (idempotency, reconciliation, event-time honesty), and need the domain's specific machinery, because payments punishes improvisation with the industry's least forgiving failure modes.
+In most systems, processing a message twice is a nuisance. In payments, it charges a customer twice. A stale number becomes a wrong balance, and an unhandled edge case can hold up someone's rent.
 
-## The lifecycle: authorization is not money
+If you come from general backend work, you already have the right instincts: make operations safe to repeat, check one system against another, and record when things really happened. This article adds the parts that are specific to money.
 
-The card payment's state machine is the foundational vocabulary:
+## An authorization is not money
 
-- **Authorization:** The issuer approves and *holds* funds — no money has moved; authorization validity and release behavior depend on the method and transaction type.
-- **Capture:** The instruction to move the held funds — separable from auth by design, which is what makes ship-then-charge flows possible: authorize at order, capture at fulfillment.
-- **Settlement:** The batch machinery that moves money between banks, on banking-day rhythms your real-time systems must model as the *pending→settled* distinction — the event-time-versus-processing-time split, with money attached.
-- **Refunds:** A new money movement referencing the original — not an undo; partial, multiple, and time-limited per scheme rules.
-- **Disputes/chargebacks:** The issuer-initiated reversal with an evidence workflow and deadlines — the state machine's adversarial branch, where your audit trail becomes your defense.
+A card payment moves through several stages, and each has its own meaning:
 
-The engineering consequence: **model the full state machine explicitly** (the explicit-status discipline from saga practice — `requires_capture`, `pending_settlement`, `disputed` are states, not booleans), because every shortcut ("paid: true") is a future incident where the system can't represent what actually happened — and in payments, what actually happened is a legal question.
+- **Authorization.** The customer's bank approves the amount and holds it. No money has moved. How long the hold lasts depends on the payment method and the type of transaction.
+- **Capture.** You ask for the held money. Because this is a separate step, a shop can authorize when the order is placed and capture when it ships.
+- **Settlement.** The money moves between banks, usually in batches and on banking days. Until then it is pending.
+- **Refund.** This is a new movement of money that refers to the original payment. It does not undo it. Refunds can be partial or repeated, and they may have a time limit.
+- **Dispute, or chargeback.** The customer's bank reverses the payment and asks for evidence by a deadline. Your records are your defense.
 
-Underneath: the **idempotency disciplines graduate to fiduciary duty** (where the provider supports it, money-moving calls carry stable idempotency keys whose scope and retention are documented. Retries reuse the intended operation key, while reconciliation covers expired keys and uncertain outcomes — this is the chapter the idempotency article was secretly about), and **amounts use exact arithmetic and explicit currency, with API minor-unit conventions handled correctly** (the floating-point rounding error is a real reconciliation break; multi-currency means the rounding *rules* are per-currency spec knowledge, and conversion timestamps are part of the record).
+So **store the real state, not a flag called `paid`.** Names such as `requires_capture`, `pending_settlement` and `disputed` describe what happened. A yes-or-no field cannot, and sooner or later someone will need to know exactly what happened.
 
-## The ledger and the reconciliation loop: the books are the system
+Two rules apply everywhere:
 
-The architectural center of any serious payments system is not the gateway integration — it's the **ledger**: an append-only, double-entry record of every money movement (debits and credits balancing by construction, per accounting's oldest invariant), from which authoritative balances follow validated postings, with any stored balance projection reconciled to those entries (the event-sourcing instinct, applied where it was invented — corrections are new compensating entries, never edits, because the audit trail *is* the product).
+- **Make every request safe to repeat.** Send a stable key with each operation that moves money, and use the same key when you retry. Check how long your provider remembers keys, and use reconciliation to catch what the keys miss.
+- **Use exact amounts with a currency.** Never store money as a floating-point number. Many payment APIs count in the smallest unit, such as cents, but some currencies have no smaller unit and a few have three decimal places. When you convert between currencies, record the rate and the time.
 
-Around it, the **reconciliation loop** from integration practice becomes the daily heartbeat: your ledger versus the processor's reports versus the bank's settlement files, tied out on schedule, with every discrepancy triaged by an owner, because the gaps are where the real failure modes announce themselves (the captured-but-never-settled, the refund that bounced, the settlement file's fee line nobody modeled). The estates that skip ledger rigor run on the processor's dashboard as their source of truth, which works until the first multi-processor setup, the first migration, or the first audit — the three events that arrive at every growing payments operation.
+## Keep a ledger, and check it every day
 
-**Failure handling** gets its domain-specific taxonomy: declines split into *hard* (stolen card, closed account — do not retry, per the issuer's explicit signal; retrying hard declines damages your fraud reputation with the networks — the sender-reputation physics from email practice, with card networks as the mailbox providers) and *soft* (codes whose retry handling follows current provider and network guidance: timing intelligence, retry budgets, and the dunning workflows of subscription practice), plus the *unknown-outcome* case (the timeout mid-capture — resolved through the provider's documented status lookup, event records and idempotent retry protocol rather than assuming that a timeout means no charge; the distributed-systems "did it happen?" question, with the answer's cost measured in dollars either direction).
+The center of a serious payments system is not the connection to the provider. It is the **ledger**: a record of every movement of money, in which each entry has two equal sides, a debit and a credit.
 
-## The perimeter: compliance shapes the architecture
+You only ever add to it. A mistake is corrected with a new entry, never by editing an old one. Balances are calculated from the entries, and any stored balance is checked against them.
 
-Two structural forces every payments architecture bends around.
+Every day, compare three things: your ledger, the provider's report and the bank's settlement file. Give each difference an owner. This is where hidden problems surface, such as a payment that was captured but never settled, a refund that bounced or a fee nobody expected.
 
-**PCI DSS scope** — security requirements for systems storing, processing or transmitting card data, with scope determined for the actual integration — supports a common integration pattern: **tokenize at the edge** (hosted fields/SDK capture where the processor's iframe touches the PAN and your systems only ever see tokens — reducing raw-card-data exposure while leaving integration-specific compliance responsibilities; the scope-minimization instinct from every security discipline, with certification costs as the forcing function).
+Some companies treat the provider's dashboard as their books. That works until they add a second provider, move to a new one or face an audit.
 
-**Payment-method and jurisdiction requirements** need a separate review. Authentication challenges, authorization validity, settlement finality, dispute handling, refund support and record-retention obligations differ by method, provider and market. Do not project a card authorization/capture model onto an account-to-account rail. Confirm the applicable integration and compliance requirements with the provider and responsible specialists, and encode the resulting states and deadlines explicitly. The build-vs-buy verdict lands decisively at the orchestration tier: many teams use established gateways and processors (the Stripe/Adyen tier — their fraud models and network relationships are decades of moat), while your *ledger, state machines, reconciliation, and orchestration* — the layer encoding your business's money semantics — is the part that's genuinely yours, and the part this article is about.
+**Failures come in three kinds**, and each needs its own response:
 
-The closing calibration: payments engineering's reputation for difficulty is really a reputation for *honesty enforcement* — the domain simply refuses the shortcuts other systems absorb quietly. Explicit states, idempotent effects, append-only books, daily tie-outs, taxonomized failures, and a minimized compliance perimeter: every discipline is one this series already argued for, applied where the stakes make the argument unnecessary. Money is the best teacher of distributed systems — tuition due only from those who skip the reading.
+- **Hard declines**, such as a stolen card or a closed account. Do not retry. Repeated attempts can lead to extra fees or penalties from the card networks.
+- **Soft declines**, such as insufficient funds. A later retry may work. Follow your provider's current guidance on timing and limits.
+- **Unknown outcomes**, such as a timeout during capture. The charge may or may not have happened. Look up the status or retry with the same key. Never assume that a timeout means no charge.
+
+## Compliance shapes the design
+
+Two outside requirements influence almost every design.
+
+**Card data rules.** PCI DSS is the security standard for systems that store, process or transmit card data. The usual approach is to keep card numbers away from your servers. The provider's hosted form collects them, and you receive a token. This reduces what you have to protect, but some responsibilities remain, so confirm which ones apply to your setup.
+
+**Local rules and payment methods.** Authentication, settlement times, disputes and refunds differ by method and country. A bank transfer does not behave like a card payment, so do not force it into the same states. Confirm the details with your provider and your compliance specialists.
+
+Most teams should use an established provider for the connection to the banks and card networks. The ledger, the states and the reconciliation describe how *your* business handles money, and those are worth building with care.
+
+Payments has a reputation for being hard. Much of the difficulty comes from shortcuts that other systems tolerate and money does not. The sections below work through the parts that most often go wrong.
 
 ## Separate provider state from the business ledger
 

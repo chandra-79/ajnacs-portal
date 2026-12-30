@@ -6,39 +6,75 @@ tags: ["Data Engineering", "Distributed Systems", "Stream Processing", "Architec
 format: article
 ---
 
-Batch processing has a comforting shape: the data arrives, the job runs, the answer exists. Stream processing removes the comfort by removing the end — the data never stops, so "the answer" becomes a moving computation over an unbounded input, and an entire batch-era mental model quietly breaks: there is no "all the data," no "job finished," no natural moment when the count is final. Teams that adopt streaming infrastructure while keeping batch mental models produce the field's characteristic bugs — counts that change after being reported, aggregations missing the events that arrived late, pipelines that silently double-count after failures. The fixes are conceptual first, tooling second.
+A batch job is comfortable: the data arrives, the job runs, and you have an answer. A stream has no end. There is never a moment when all the data is in, so the answer keeps changing.
 
-## The concepts that do the heavy lifting
+Teams that bring batch habits to streaming tend to meet the same bugs: totals that change after they were reported, events that arrive too late to be counted, and double counting after a crash. The cure begins with a few ideas, before any choice of tool.
 
-**Event time versus processing time** is the foundational split: *when the thing happened* versus *when your system saw it* — and they diverge constantly (mobile clients batching uploads, network delays, replayed backfills). Any computation whose meaning references the real world ("orders per hour," "sessions per user") usually needs **event time**, with explicit handling of timestamp quality and lateness. Which creates the problem event time can't dodge: how long do you wait for stragglers before declaring an hour's window closed? That answer is the **watermark** — the stream's own moving assertion that "events earlier than T have (probably) all arrived" — and it's a *policy you choose*, trading latency against completeness: aggressive watermarks report fast and miss late events; more delayed ones trade additional latency for a larger opportunity to receive late data.
+## Two ideas to understand first
 
-Mature pipelines make the trade explicit and handle the leftovers deliberately (late-event side-outputs, window retractions/updates downstream — the "count was 1,042, now it's 1,047" reality that consuming systems must be designed to absorb, which is an *interface contract*, not an implementation detail).
+**When it happened is not when you saw it.** *Event time* is when something took place. *Processing time* is when your system received it. A phone that was offline can send yesterday's events today.
 
-**State is what makes streaming hard**: and useful. The interesting computations (joins across streams, sessionization, running aggregates, deduplication, the fraud model's per-card history) all require remembering things per key across events, which means the processor is a *stateful distributed system*: state must be partitioned (by key, riding the Kafka-partition discipline), persisted (local stores with changelog/checkpoint backup), and, the crux, **restored consistently after failure**. This is where "exactly-once" earns its honest formulation: not an unqualified guarantee about every delivery and external effect but **exactly-once *state effects*** — checkpointing input positions and state snapshots atomically (Flink's coordinated checkpoints, Kafka Streams' transactional commits), so a crash rewinds to a consistent point and replays without double-counting *within the pipeline*. The fine print that survives all marketing: outputs to *external* systems still need transactional sinks or idempotent writes — the boundary discipline never goes away; the framework just handles the interior.
+A question such as "how many orders per hour?" is about event time. But then how long do you wait for late events before you call an hour complete? The answer is a *watermark*: the system's estimate that events up to a certain time have probably arrived. You choose the policy. A short wait gives faster results and misses more late events. A longer wait gives more complete results, later.
 
-## The tooling decision, by workload shape
+Decide what happens to events that arrive after that. You can send them to a separate output, or correct the earlier result. If the count can change from 1,042 to 1,047, everything that reads it has to expect the change.
 
-**Kafka Streams** (and its lighter functional kin) is a *library, not a cluster*: your stream job is a normal JVM application — deployed, scaled, and operated like any service (the same CI/CD, the same Kubernetes), with state in embedded stores backed by Kafka changelogs. It's the right default when the sources and sinks are Kafka, the team already operates services well, and the topology is application-shaped (enrich, join, aggregate, emit). Its constraints: JVM-only, Kafka-only, and coordination features (large state rebalancing, complex event-time machinery) that are workable but not its center of gravity.
+**The processor has to remember things.** Joining two streams, counting per customer and removing duplicates all depend on earlier events. That memory is called *state*, and it must survive a crash.
 
-**Flink** is a *platform*: a cluster (or managed service) running jobs with extensive event-time, watermark and state machinery, genuinely large state (terabytes, with incremental checkpoints), sophisticated windowing/CEP, and SQL as a first-class interface. It earns its operational weight when the workloads are pipeline-shaped and demanding (multi-stream joins at scale, complex event-time correctness, state beyond what embedded stores comfortably hold) or when a platform team serves many streaming use cases centrally. The managed offerings have substantially blunted the "Flink ops are hard" objection, per the usual buy-the-control-plane logic.
+Frameworks handle this by saving the state together with the position in the input. After a failure, the job goes back to the last saved point and replays from there. This is what "exactly once" usually means: each event affects the *state* once.
 
-**Streaming SQL engines** (Flink SQL, the materialized-view engines, the streaming-database products) are the rising third option: declare the computation, let the engine maintain it incrementally. For the large fraction of streaming needs that are really "keep this aggregation/join current" (dashboards, features, caches), they collapse enormous implementation surface, and the honest modern evaluation starts here: *can this be a maintained view?* before *should this be a coded topology?*
+It does not automatically cover the outside world. An email or a write to another database can still happen twice, unless the destination joins the transaction or ignores repeats.
 
-(And the perennial pragmatic contender: **micro-batch** — Spark Structured Streaming and friends — remains a legitimate answer when its measured latency and processing model meet the requirement and the team's world is already Spark; the "real streaming vs micro-batch" purity debate matters far less than the latency requirement, which should be written down before any of this is chosen.)
+## Choose a tool by the kind of work
 
-## The operational reality: jobs that never finish
+**Kafka Streams** is a library. Your job is an ordinary Java application that you deploy like any other service, with its state backed up to Kafka. It is a good default when data comes from Kafka and goes back to Kafka, and your team already runs services well. The limits are clear: it runs on the Java virtual machine and is built around Kafka.
 
-A streaming job is a service with a database inside, and its operations follow:
+**Flink** is a platform. A cluster, or a managed service, runs your jobs. It has rich support for event time, very large state and SQL. It suits demanding pipelines, such as joins across several big streams, or a central team that serves many others. Managed services remove much of the operating work.
 
-- **Lag is the vital sign:** Consumer lag per partition — the streaming SLO, alarmed by burn-rate logic like any other.
-- **Checkpoint health is the safety net's pulse:** Duration and failure alarms, because a job whose checkpoints silently fail is accumulating an unbounded replay.
-- **State size is capacity planning:** Unbounded keys mean unbounded state — TTLs and windowing as policy, per the retention disciplines.
-- **Backpressure is the design question, not the incident:** When input outruns processing, something must give — buffer, shed, or scale; choosing at design time beats discovering at 2 AM.
-- **Schema evolution rides the same governance as every stream:** The message-contract discipline, doubly binding because state *outlives* deployments — the job restored from checkpoint must read its own year-old state under the new code, which is a versioning discipline teams discover exactly once.
+**Streaming SQL** lets you describe the result and leaves the engine to keep it up to date. Many needs amount to "keep this total current" for a dashboard or a cache. Ask first whether a query like that would do, before you write a custom job.
 
-And the **replay/backfill path is the superpower to preserve**: the log-plus-deterministic-job combination means bugs can be fixed by reprocessing history — if event-time logic is honest, sinks are idempotent, and topics retain enough (the tiered-storage economics making "enough" generous). Pipelines designed for replay make some data repairs reproducible, with reconciliation and communication still required — the same rebuildability principle as every derived-store pattern, and the reason the discipline pays for itself the first bad week.
+**Micro-batch**, as in Spark Structured Streaming, processes small groups of events every few seconds or so. If that is fast enough and your team knows Spark, it is a perfectly good answer. Write down the delay you can accept before you compare tools.
 
-The compact placement rule: **materialized-view engines for "keep this current," Kafka Streams for Kafka-native application logic, Flink for heavy multi-stream event-time work, micro-batch where its measured latency fits** — with event-time correctness, exactly-once state semantics, idempotent sinks, and replay-ability as the non-negotiables whatever runs underneath. The unbounded world is now the default shape of enterprise data; the teams that think in watermarks and state (rather than in jobs that finish) are the ones whose numbers stay true while the data keeps arriving.
+## Running a job that never finishes
+
+A streaming job is a service with a database inside it. Watch these five things:
+
+- **Lag.** How far behind the input is each partition? This is the most important number.
+- **Checkpoints.** Alert when saving state fails or slows down. The longer since the last good one, the more there is to replay.
+- **State size.** New keys keep arriving, so set an expiry for old ones.
+- **Backpressure.** Decide in advance what happens when input arrives faster than you can process it: queue it, drop some or add capacity.
+- **Changes to the code.** A new version must be able to read the state that the old version saved. Test that before you deploy.
+
+**Keep the ability to replay.** If the log still holds the events, you can fix a bug and process them again. For that to work, the job must rely on event time, the destination must handle repeats, and the log must keep data long enough. You will be glad of it the first time something goes wrong.
+
+In short: streaming SQL to keep a result current, Kafka Streams for applications built around Kafka, Flink for heavy work across many streams, and micro-batch when its delay is acceptable. Whichever you choose, the rules about time, state and repeats stay the same.
+
+## See it in twenty lines
+
+You can try the central idea without a cluster. This Python script counts events per minute, using the time when each event happened. It closes a minute once the watermark passes its end:
+
+```python
+from collections import Counter
+
+WINDOW, WAIT = 60, 10            # window length and allowed delay, in seconds
+events = [(5, "a"), (42, "b"), (63, "c"), (58, "d"), (75, "e"), (30, "f"), (131, "g")]
+
+counts, closed, late, newest = Counter(), {}, [], 0
+for happened_at, name in events:
+    start = happened_at // WINDOW * WINDOW
+    if start in closed:
+        late.append(name)        # too late: report it, do not lose it
+        continue
+    counts[start] += 1
+    newest = max(newest, happened_at)
+    watermark = newest - WAIT
+    for s in [s for s in counts if s + WINDOW <= watermark]:
+        closed[s] = counts.pop(s)
+
+print("closed", closed, "open", dict(counts), "late", late)
+# closed {0: 3, 60: 2} open {120: 1} late ['f']
+```
+
+Event `d` arrives after `c` although it happened earlier, and it is still counted. Event `f` arrives after its minute has closed, so it goes to the late list. Change `WAIT` to 20 and run it again: `f` is now counted, and each minute closes ten seconds later. That is the trade-off a watermark makes.
 
 ## Write down when an answer is allowed to change
 

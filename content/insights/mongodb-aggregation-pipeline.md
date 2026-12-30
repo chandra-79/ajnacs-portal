@@ -6,15 +6,15 @@ tags: ["Data Engineering", "MongoDB"]
 format: article
 ---
 
-Most teams use MongoDB's aggregation pipeline for simple count-and-group operations and reach for application-level code for anything more complex. The pipeline supports more than this (windowed aggregations, multi-collection joins, complex transformations, and conditional logic), and doing this in the database rather than application code is often faster and simpler.
+Many teams use MongoDB's aggregation pipeline to count and group, then switch to application code for anything harder. The pipeline can do much more: join collections, compute running totals, reshape documents and apply conditions. Doing that work in the database often means less code and less data sent over the network.
 
-Here's a practical walk through the stages and patterns that solve real problems.
+This article goes through the stages you will use most, with examples you can adapt.
 
 ## The pipeline model
 
 An aggregation pipeline is a sequence of stages, each transforming the documents from the previous stage:
 
-```
+```javascript
 db.orders.aggregate([
   { $match: { status: "confirmed", createdAt: { $gte: cutoff } } },
   { $group: { _id: "$customerId", total: { $sum: "$amount" }, count: { $sum: 1 } } },
@@ -23,7 +23,7 @@ db.orders.aggregate([
 ])
 ```
 
-The key performance rule: `$match` and `$sort` at the beginning of a pipeline, before any transformation stages, can use indexes. The optimizer may move eligible filters ahead of projections; predicates depending on transformed values remain later. Inspect the optimized plan and filter early when semantics permit.
+The first performance rule is to filter early. A `$match` or `$sort` at the start of a pipeline can use an index. MongoDB can move some filters forward for you, but not those that depend on a value calculated earlier in the pipeline. Check the plan it actually chose.
 
 ## $lookup: joining collections
 
@@ -43,7 +43,7 @@ db.orders.aggregate([
 ])
 ```
 
-**The performance caveat**: `$lookup` execution and index use depend on the join form, predicates and server version. Ensure the `foreignField` is indexed. An absent suitable foreign index can make a lookup expensive; verify the actual algorithm and examined-document counts.
+**Index the `foreignField`.** Without a suitable index, a lookup can become very slow, because MongoDB may have to search the other collection again and again. The method it uses depends on the server version and the form of the join, so check the plan and the number of documents examined.
 
 For complex join conditions (multiple fields, or joining on computed values), use the pipeline form of `$lookup`:
 
@@ -83,7 +83,7 @@ db.orders.aggregate([
 ])
 ```
 
-`$unwind` multiplies documents — a 1000-document collection where each document has an average of 10 array elements becomes 10,000 intermediate documents after `$unwind`. Inspect stage-specific memory, spill support and output limits; `allowDiskUse` does not relax every limit.
+`$unwind` multiplies documents. A thousand orders with ten items each become ten thousand documents in the middle of the pipeline. Keep an eye on memory. `allowDiskUse` lets some stages spill to disk, but it does not lift every limit.
 
 ## $group patterns beyond count-and-sum
 
@@ -163,7 +163,7 @@ db.products.aggregate([
 ])
 ```
 
-A single query produces category counts, price distribution, total count, and the first page of results — no multiple round-trips required.
+One request returns the category counts, the price distribution, the total and the first page of results. The trade-offs are covered below.
 
 ## $setWindowFields: sequential and ranking operations
 
@@ -191,21 +191,21 @@ Added in MongoDB 5.0, `$setWindowFields` enables SQL window functions — runnin
 }
 ```
 
-This eliminates the need to sort and accumulate in application code for time-series and ranking operations.
+You no longer need to sort and add up in application code to get a running total or a rank.
 
 ## Indexing for aggregation pipelines
 
-The stages that benefit from indexes: `$match`, `$sort`, `$group` (on the grouping field), `$lookup` (the foreign collection's join field).
+Four stages can benefit from an index: `$match`, `$sort`, `$lookup` (on the joined collection's field) and, in some cases, `$group`.
 
-The pattern for a frequently-run pipeline: create an index that matches the `$match` fields first, then the `$sort` field. Use `explain("executionStats")` to verify the pipeline is using the index:
+For a pipeline that runs often, create an index with the fields you match exactly first, then the sort field, then any range field. Then check that it is used:
 
 ```javascript
 db.orders.explain("executionStats").aggregate(pipeline)
 ```
 
-Look for `IXSCAN` (index scan) rather than `COLLSCAN` (collection scan) in the query planner output.
+In the output, `IXSCAN` means an index was used. `COLLSCAN` means the whole collection was read.
 
-For repeated expensive queries, compare materialized collections against on-demand aggregation, including freshness and maintenance costs.
+If an expensive query runs all day, consider storing its result in a collection and refreshing it on a schedule. Weigh the saving against how fresh the result has to be.
 
 ## Trace cardinality through the pipeline
 

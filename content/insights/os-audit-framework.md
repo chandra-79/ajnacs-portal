@@ -1,6 +1,6 @@
 ---
 title: "Linux Audit Framework and Compliance Logging"
-description: "Configuring auditd to log who ran what command, file access by privileged accounts, and network activity — and turning those logs into evidence for SOC 2, PCI DSS, and security incident investigations."
+description: "Set up auditd to record who ran what and who changed which file, search the results, protect the logs and use them as evidence in an investigation."
 date: 2027-10-15
 tags: ["Programming", "Fundamentals"]
 series: "Linux: A Complete Practical Course"
@@ -8,15 +8,17 @@ seriesOrder: 22
 format: article
 ---
 
-The Linux Audit Framework (`auditd`) is a kernel-level logging subsystem that records security-relevant events: who executed which command, who accessed which file, who called which system call. Kernel-generated audit records provide evidence beyond application logs, but coverage depends on rules and successful collection. Privileged compromise, event loss, storage failure, and disabled collection can undermine the record; use protected off-host evidence and tested monitoring.
+The Linux audit system records security-relevant events in the kernel: who ran a program, who changed a file, who called a particular system call. Because the kernel writes the record, it can show things that an application's own log would miss.
+
+It is not perfect. It records only what your rules ask for. Events can be lost when the disk fills up or the queue overflows, and an attacker with root access can switch it off. So copy the records to another machine and check that they arrive.
 
 ## Architecture
 
-The audit subsystem has three parts:
+It has three parts:
 
-1. **Kernel audit subsystem**: generates selected syscall and other audit records under the active configuration
-2. **auditd** daemon — receives records from the kernel audit subsystem over its audit transport and writes them to `/var/log/audit/audit.log`
-3. **audit tools**: `auditctl` (rule management), `ausearch` (querying logs), `aureport` (summarizing), `audit2allow`/`audit2why` (SELinux integration)
+1. **The kernel** creates the records, following your rules.
+2. **The `auditd` service** receives them and writes them to `/var/log/audit/audit.log`.
+3. **The tools** let you work with them: `auditctl` manages rules, `ausearch` finds events and `aureport` summarizes them.
 
 ```bash
 # Install and start
@@ -37,7 +39,7 @@ auditctl -l
 
 ## Writing audit rules
 
-Rules tell the kernel what to log. They are defined in `/etc/audit/rules.d/` (persistent) or added live with `auditctl` (not persistent across reboot unless included in the configured rule-loading process).
+Rules tell the kernel what to record. Put permanent rules in `/etc/audit/rules.d/`. Rules added with `auditctl` disappear at the next restart.
 
 ```text
 # /etc/audit/rules.d/99-production.rules
@@ -88,8 +90,8 @@ Rules tell the kernel what to log. They are defined in `/etc/audit/rules.d/` (pe
 -a always,exit -F arch=b64 -S init_module -S finit_module -S delete_module -k kernel-modules
 
 # Failed file access attempts (reconnaissance detection)
--a always,exit -F arch=b64 -S open -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access-denied
--a always,exit -F arch=b64 -S open -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access-denied
+-a always,exit -F arch=b64 -S open -S openat -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access-denied
+-a always,exit -F arch=b64 -S open -S openat -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access-denied
 
 # Mount and unmount (detecting unauthorized storage)
 -a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k mounts
@@ -97,7 +99,7 @@ Rules tell the kernel what to log. They are defined in `/etc/audit/rules.d/` (pe
 
 ```
 
-Select rules for paths and syscall architectures that exist on the target. Do not paste the whole inventory into a production host. After reviewing the rule file, load and inspect it using shell commands:
+Treat this as a menu, not a file to paste into production. Choose the rules that answer your questions, and check that each path exists on your system. The `-w` form is easy to read, but newer versions of the audit tools recommend the longer system call form instead. Then load the rules and check them:
 
 ```bash
 augenrules --load   # loads all files in /etc/audit/rules.d/
@@ -126,7 +128,7 @@ ausearch -x /bin/bash
 ausearch -m USER_LOGIN --success no
 
 # Pipe to aureport for summary
-ausearch -k root-commands | aureport -x --summary
+ausearch -k root-commands --raw | aureport -x --summary
 
 # Standard report formats
 aureport                             # overall summary
@@ -136,7 +138,7 @@ aureport -u                          # user report
 aureport -f                          # file access report
 aureport -m                          # account-modification report
 aureport --failed                    # failed events only
-aureport -l --failed -ts last-week   # failed logins last week
+aureport -l --failed -ts week-ago    # failed logins in the last seven days
 ```
 
 ## Reading raw audit events
@@ -162,9 +164,9 @@ ausearch -k root-commands --interpret   # -i shorthand
 
 ## Centralizing logs and protecting them
 
-Audit logs on the local machine can be tampered with by a root-level attacker. Forward them to an external SIEM or log aggregator immediately.
+An attacker with root access can alter the logs on the machine. Send them to another system as they are written.
 
-Use the forwarding plugin and configuration shipped with the installed audit package. Plugin paths and formats vary across distribution releases. Configure authenticated, protected transport using the supported deployment design, and test receiver authorization, reconnect behavior, queue persistence, and disk exhaustion. Plain TCP alone does not provide confidentiality or authenticated delivery.
+Use the forwarding plugin that comes with your distribution's audit package. File locations differ between releases. Encrypt the connection and make both ends prove who they are, because plain TCP does neither. Then test what happens when the receiver is down and when the disk is full.
 
 The following is an illustrative fragment of `auditd.conf`, not a complete production policy:
 
@@ -173,11 +175,13 @@ space_left_action = email
 admin_space_left_action = suspend
 ```
 
-Email requires working notification delivery. Suspending logging loses coverage; a different policy may sacrifice service availability instead. Define and test thresholds, notification recipients, retention, and the acceptable failure response. Kernel rate limits belong in audit rules (`-r`), not a `rate_limit` entry in `auditd.conf`; a nonzero limit can discard evidence and must not be treated as harmless flood protection.
+Two warnings about these settings. Email works only if the machine can send mail. And `suspend` stops recording when the disk is nearly full, so you lose evidence. The alternative is to stop the machine, which costs you availability. Decide which one you can accept, and test it.
+
+You can also limit the rate of records with `-r` in the audit rules. A limit throws events away, so use it with care.
 
 ## Immutable rules
 
-Where the approved control design requires it, immutable mode can prevent audit-rule changes until reboot. It is not a universal certification requirement, and reboot evidence itself depends on collection coverage.
+You can lock the rules so that nobody can change them until the next restart. It is worth considering once your rules are stable. Do not switch it on while you are still testing.
 
 ```text
 # Last line of /etc/audit/rules.d/99-production.rules
@@ -203,7 +207,7 @@ auditctl -s | grep "enabled"
 | Detect collection failure | Backlog, lost-event, disk and forwarding monitoring | A running daemon alone does not prove complete collection |
 | Support investigation | Correlated, protected off-host records | Retention, clocks, access and completeness must be verified |
 
-A rule set is only part of an audit-control design. Map the exact current framework and assessment scope with qualified reviewers; this article does not claim that a few example rules establish PCI DSS, SOC2, or HIPAA compliance. Use distribution-supported baselines and document exceptions rather than deleting noisy rules without understanding their control purpose.
+Rules alone do not make you compliant with PCI DSS, SOC 2 or HIPAA. Work out with your auditor which controls apply, and which records would show that they work.
 
 ## Design for an investigation question
 

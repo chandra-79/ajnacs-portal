@@ -1,6 +1,6 @@
 ---
 title: "eBPF: The Future of Linux Observability and Security"
-description: "What eBPF is, why it changes Linux observability fundamentally, and how tools like bpftrace, BCC, Cilium, and Falco use it to instrument the kernel without a custom kernel module; loading and management still use kernel interfaces such as the bpf system call."
+description: "What eBPF is, how it lets you observe a running Linux kernel safely, and how to start with bpftrace, BCC, Cilium and Falco, including the limits to know."
 date: 2027-10-18
 tags: ["Programming", "Fundamentals"]
 series: "Linux: A Complete Practical Course"
@@ -8,44 +8,49 @@ seriesOrder: 25
 format: article
 ---
 
-eBPF enables verified programs to run at supported Linux hooks for tracing, networking, and other uses. Available program types, helpers, privileges, and attachment points depend on the kernel and configuration. It can add instrumentation without loading a custom kernel module, but its safety and performance still require operational review.
+eBPF lets you run small programs inside the Linux kernel without changing the kernel or loading a custom module. You can use it to see what a busy system is really doing, to handle network traffic and to watch for suspicious behavior.
 
-## What eBPF Is
+What you can do depends on your kernel version, its configuration and your privileges. And although the kernel checks each program first, tracing still has a cost, so measure it.
 
-Classical BPF was introduced in 1992 to filter network packets efficiently. eBPF extended the concept to the entire kernel: a sandboxed virtual machine inside the kernel that can be attached to supported hooks.
+## What eBPF is
 
-When an eBPF program is loaded:
-1. The kernel's **verifier** checks program constraints, including memory access and bounded execution under supported constructs
-2. Where enabled and supported, a JIT compiler translates it to native machine code
-3. The program attaches to a **hook** — a tracepoint, kprobe, uprobe, socket, or XDP event
-4. When that hook fires, the eBPF program runs in kernel context
+BPF first appeared in the early 1990s as a fast way to filter network packets. eBPF extends the idea to many other places in the kernel.
 
-The program can:
-- Read kernel data structures
-- Aggregate data in eBPF maps (key-value stores in kernel memory)
-- Call a restricted set of kernel helper functions
-- Pass data to user space via ring buffers or perf events
+Here is what happens when you load a program:
 
-The verifier reduces specific classes of risk; it is not a guarantee against kernel bugs, excessive overhead, or a logically incorrect security policy.
+1. The **verifier** checks it. The program must finish, and it may not read memory it should not.
+2. A compiler usually turns it into native machine code, so it runs fast.
+3. The program is attached to a **hook**: a point in the kernel, in an application or in the network path.
+4. Each time that point is reached, the program runs.
+
+A program can:
+
+- read kernel data
+- keep counts and other results in *maps*, which are small tables in kernel memory
+- call a limited set of kernel functions
+- send data to a tool running outside the kernel
+
+The verifier prevents many mistakes. It does not prove that your program is cheap to run, that its logic is right or that the kernel itself has no bugs.
 
 ## Why eBPF changes everything
 
-Other kernel-observation approaches include:
-- **Kernel modules**: load arbitrary code into kernel space, privileged and version-sensitive; many can be loaded without reboot
-- **System call tracing** (strace, ptrace): can add substantial overhead depending on the syscall workload and tracing mode
-- **Static kernel instrumentation** (tracepoints): limited to pre-defined probe points
+Before eBPF, you had three main options:
 
-eBPF allows:
-- Instrumentation at supported kernel, user-space, and networking hooks — without restarts
-- Workload-dependent overhead that must be measured
-- Custom aggregation in the kernel — only send summaries to user space, not every individual event
-- Improved portability through BTF and CO-RE, subject to kernel capabilities and compatible types
+- **Kernel modules** can do anything, including crash the machine, and they often break when the kernel changes.
+- **Tools such as `strace`** follow every system call of a process and can slow it down badly.
+- **Built-in tracepoints** are safe and stable, but limited to the places the kernel developers chose.
 
-Cilium can use eBPF for supported kube-proxy replacement configurations, and Falco can consume events through an eBPF driver. These are deployment choices with version and kernel prerequisites, not universal replacements for all networking or security mechanisms.
+eBPF adds something new:
 
-## bpftrace — scripting the kernel
+- you can observe many places in the kernel and in applications without restarting anything
+- you can count and summarize inside the kernel, and send out only the result
+- with BTF and CO-RE, described below, one program can work on several kernel versions
 
-`bpftrace` is a high-level eBPF scripting language (similar to awk syntax) for on-the-fly kernel tracing.
+Larger products build on this. Cilium uses it for Kubernetes networking, and Falco can use it to detect suspicious activity. Both have their own requirements for kernel versions and settings.
+
+## bpftrace: quick questions
+
+`bpftrace` is a small scripting language, a little like awk, for asking the kernel a question right now.
 
 ```bash
 # Install
@@ -77,7 +82,7 @@ sudo bpftrace -l 'tracepoint:syscalls:*'
 sudo bpftrace -l 'kprobe:*tcp*'
 ```
 
-## BCC — the higher-level toolkit
+## BCC: ready-made tools
 
 BCC (BPF Compiler Collection) provides Python/Lua wrappers around eBPF programs, plus a collection of pre-written tools.
 
@@ -108,7 +113,7 @@ sudo profile-bpfcc -F 99 -a 30              # CPU sampling for 30 seconds
 
 ## eBPF for networking: XDP and Cilium
 
-XDP (eXpress Data Path) supports early packet processing. Native driver, generic, and hardware-offload modes have different attachment points and requirements. Achievable packet rate depends on hardware, program work, traffic, and configuration.
+XDP (eXpress Data Path) runs a program on network packets very early, before most of the network code sees them. That makes it useful for dropping unwanted traffic quickly. The speed you get depends on your network card, its driver and what the program does.
 
 ```bash
 # Inspect an approved test interface; substitute its actual name.
@@ -118,11 +123,12 @@ ip -details link show dev test0
 # Keep the prior attachment and a tested recovery path before replacing any program.
 ```
 
-**Cilium** can provide kube-proxy replacement when configured for a supported cluster. Its datapath uses eBPF, while some L7 functions involve a proxy:
-- Datapath behavior and remaining iptables use depend on configuration
-- Identity-based security policies (based on pod labels, not IP addresses)
-- L7 policy enforcement (allow only specific HTTP paths)
-- Deep network visibility (Hubble — the eBPF-based observability plane)
+**Cilium** provides networking for Kubernetes. It can:
+
+- replace `kube-proxy`, when it is configured to
+- apply rules based on what a workload *is* (its labels) instead of its IP address
+- allow only certain HTTP paths, using a proxy for that part
+- show you the traffic, through a tool called Hubble
 
 ```bash
 # Install Cilium in a Kubernetes cluster
@@ -141,7 +147,7 @@ hubble observe --namespace production --protocol http
 
 ## eBPF for security: Falco
 
-Falco uses supported event sources and drivers to evaluate runtime rules. Coverage depends on configuration, supported events, and event loss; an alerting rule is not a complete security boundary.
+Falco watches events such as system calls and raises an alert when one matches a rule. It tells you about a problem; it does not stop it. What it can see depends on its rules and on whether any events are lost.
 
 ```bash
 # Illustrative Falco installation in an approved test cluster.
@@ -164,7 +170,9 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco
 
 ## BTF and CO-RE: Portability across kernel versions
 
-Before CO-RE (Compile Once, Run Everywhere), many tracing workflows compiled against target-kernel information or maintained compatibility code for differing layouts. Target-local compilation was one approach, not a requirement for every eBPF program. BTF describes types, and CO-RE relocations let a loader adapt supported field accesses to target-kernel layouts. BTF availability alone does not guarantee that required helpers, hooks, or semantics exist.
+Kernel data structures change between versions. A program built for one kernel might read the wrong field on another, so many tools used to compile themselves on every machine.
+
+**BTF** is a description of the kernel's types, and **CO-RE** ("compile once, run everywhere") uses it to adjust a program when it is loaded. This solves the layout problem. It cannot add a feature that an older kernel does not have.
 
 ```bash
 # Check if your kernel has BTF support
@@ -185,16 +193,15 @@ sudo bpftool map list
 
 ## The road from here
 
-eBPF is used by several Linux networking, observability, and security tools. Adoption and suitability vary by workload, kernel, operating model, and required evidence. Understanding its capabilities and limitations is useful for teams operating these tools.
+You do not need to write eBPF programs to benefit from them. A good order to learn in is:
 
-The progression from this course into eBPF production work is:
-1. Start with bpftrace one-liners for performance diagnosis (immediate value)
-2. Choose BCC, strace, or perf according to the diagnostic question and overhead
-3. If you run Kubernetes, evaluate Cilium by measuring the relevant datapath and operational tradeoffs
-4. Evaluate Falco rules and event coverage for specific runtime-detection requirements
-5. Write custom eBPF programs with libbpf and CO-RE when standard tools do not cover your observability requirements
+1. Start with `bpftrace` one-liners to answer real questions.
+2. Move on to the ready-made BCC tools for disks, network and CPU scheduling.
+3. If you run Kubernetes, compare Cilium with your current networking.
+4. If you need to detect threats at run time, try Falco with a few rules of your own.
+5. Write your own programs, with libbpf and CO-RE, only when nothing else answers your question.
 
-This is the full arc of the Linux course: from shell basics to the kernel primitives that define modern cloud infrastructure. What happens next is in your hands.
+That completes the path from basic shell commands to the kernel features behind modern infrastructure. The rest of this lesson is about using these tools carefully.
 
 ## Begin with a diagnostic question
 

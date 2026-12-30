@@ -1,53 +1,73 @@
 ---
 title: "Monorepo vs Polyrepo: The Decision Is About Coordination, Not Git"
-description: "The repository question is really a question about how changes coordinate across team boundaries — atomic refactors vs independent lifecycles, tooling costs on both sides, and the honest middle ground most enterprises actually inhabit."
+description: "One repository or many? How each choice affects shared changes, releases, access and tooling, with a worked example and a plan for trying it safely."
 date: 2027-10-22
 tags: ["Engineering Practice", "Developer Experience", "Engineering Leadership", "Platform Engineering"]
 format: article
 ---
 
-The monorepo debate is perennially miscast as a technology argument — Google does it, so it scales; Git chokes on it, so it doesn't — when the technology was never the decision. Repository boundaries are **coordination boundaries**: they determine which changes can be atomic, which dependencies can drift, whose build breaks when you refactor, and what "the latest version" even means. Choose them by how your organization needs changes to flow, and the tooling question answers itself. Choose them by fashion, and no tooling saves you.
+The argument about monorepos often sounds technical. Google has one, so it must scale. Git slows down on huge repositories, so it must not. But the real question is about people: **how do changes need to move between your teams?**
 
-## What a monorepo actually buys
+A repository boundary decides which changes can happen together, which versions can drift apart and whose build breaks when you change something. Start there, and the tools follow.
 
-One repository holding many projects delivers exactly one superpower, from which everything else derives: **atomic cross-project change.** Rename the shared library's API and update all forty consumers in one commit, reviewed together, tested together, landed together — no version dance, no deprecation window, no consumer left behind on the old signature. From this follow the real benefits:
+## What one repository gives you
 
-- **The option of coordinated internal dependency versions:** When the build policy deliberately keeps consumers on a shared revision.
-- **Universal visibility and refactorability:** One grep, one IDE index, one place code review sees everything — large-scale refactors and consistent tooling migrations become mechanical rather than multi-quarter diplomatic campaigns.
-- **One toolchain:** Shared CI, lint, and dependency policies when explicitly implemented.
+The main strength of a single repository is that **one change can cover many projects.** You can rename a function in a shared library and update all forty places that use it, in one reviewed and tested commit. Nobody is left on the old version. Other benefits follow:
 
-The costs are the mirror image.
+- **Shared versions, if you want them.** Every project can use the same version of an internal library.
+- **Everything is visible.** One search covers all the code, so large cleanups become manageable.
+- **One set of tools.** Build, style and dependency rules can be the same everywhere.
 
-**A single-version policy can couple projects to head:** your build breaks because a team you've never met landed a change in a library you transitively use — when consumers track that head revision rather than a pinned version. The blast radius of mistakes widens, which is why large shared-head workflows benefit from trunk-based disciplines (fast trustworthy CI, small changes, merge queues) as a survival requirement rather than a virtue.
+The costs come from the same source.
 
-**Tooling stops being free:** past modest scale, naive `git status` and "build everything on every commit" collapse; you need build systems that understand the dependency graph and build/test only what changed (Bazel/Nx/Turborepo-class), CODEOWNERS and path-scoped review to restore ownership boundaries inside the shared space, and eventually virtual-filesystem and sparse-checkout machinery. Google's monorepo works because of a platform-engineering investment most companies cannot and should not replicate — the honest question is never "can a monorepo scale?" but "will *we* fund the tooling ours needs at our size?"
+**Mistakes travel further.** If every project always uses the latest version of a library, a bad change by a team you have never met can break your build. You need small changes, fast and reliable tests, and a queue that checks each change before it is merged.
 
-## What polyrepo actually buys
+**You have to invest in tools.** Beyond a certain size, building and testing everything on every change takes too long. Tools such as Bazel, Nx and Turborepo work out what a change affects and build only that. You will also need rules about who reviews which folder. Google's setup works because Google pays a large team to maintain it. Ask what *yours* would need, and whether you will fund it.
 
-Many repositories deliver the complementary superpower: **independent lifecycles.** Each service/library versions, builds, deploys, and controls access on its own schedule; teams are decoupled by *interface* (published artifacts with versions) rather than coordinated at *source*; some source and permission boundaries are easier to separate, while runtime blast radius still depends on architecture; and the per-repo tooling is the industry default that works out of the box. For organizations whose units genuinely evolve independently (separate products, plugin ecosystems, open-source components, acquisitions, different compliance domains), this is simply the correct model.
+## What many repositories give you
 
-Its costs are the monorepo's benefits inverted, and they compound quietly:
+With many repositories, **each project moves at its own pace.** It has its own versions, releases and permissions, and other teams use it through published packages. Ordinary tools work without special setup. This suits projects that really are independent: separate products, open-source libraries, acquired companies, or code under different compliance rules.
 
-- **Cross-cutting change becomes a campaign:** The security fix in the shared library rolls out via forty version-bump PRs across forty repos on forty teams' schedules — with the last five taking a year, which is precisely how known-vulnerable versions live on in production.
-- **Version skew is the steady state:** Every pair of services meets in production running dependency combinations no CI ever tested together — the integration testing gap that contract testing exists to patch.
-- **Discovery and consistency decay:** Which repo has the canonical date-handling code? All six of them, differently.
-- **Tooling drift** — each repo's CI, lint, and standards fork gently until "how we build software here" has no single true answer.
+The costs are the reverse of the monorepo's strengths, and they grow slowly:
 
-Polyrepo estates need their own funded machinery to counter this: internal artifact registries with dependency-update automation (Renovate-class bots doing the forty PRs), a platform-owned template/scaffold with drift detection, and org-wide code search — the polyrepo tax is paid in glue, and estates that don't pay it get the decay instead.
+- **Shared changes take a campaign.** A security fix in a common library needs forty updates in forty repositories, on forty schedules. The last few can take a very long time.
+- **Versions drift.** Services meet in production in combinations that nobody has tested together.
+- **Code is hard to find.** You may discover six different versions of the same date function.
+- **Tools drift too.** Each repository's build and rules slowly become a little different.
 
-## The actual decision framework
+You need tools here as well: a private package registry, a bot such as Renovate or Dependabot that opens update requests, shared templates that are kept up to date, and search across all repositories.
 
-Ask where your *coordination pain* lives:
+## How to choose
 
-**High internal coupling → monorepo pull.** If your services share many internal libraries, refactors routinely cross project boundaries, and you value fleet-wide consistency (one framework migration, executed once) — the atomic-change superpower is worth real tooling investment. This describes most *product companies with one platform* and most tightly-integrated frontend estates (where the JS ecosystem's workspace tooling has made mid-size monorepos cheap enough to be the default).
+Ask where coordination hurts today.
 
-**High independence → polyrepo pull.** Genuinely separate products, external/open-source components, strong compliance isolation, teams on different clocks — forcing these into one repo buys coupling nobody wanted.
+**Many shared changes point toward one repository.** Your services share internal libraries, and cleanups regularly cross project lines. This is common in companies with one main product, and in frontend code, where the tools for medium-sized monorepos are good and easy to set up.
 
-**Scale changes the math at both ends:** tiny organizations can consider a simple monorepo (one repo, no tooling needed, atomic everything — splitting a five-person startup across twelve repos is process cosplay), and very large organizations converge on *deliberate hybrids* regardless of ideology.
+**Real independence points toward many.** Separate products, open-source projects and strict access rules all fit this pattern. Putting them together creates ties that nobody wanted.
 
-Which is the empirically honest endpoint: many organizations can benefit from a deliberate middle ground — **a few large repos aligned to platform/product boundaries** (the frontend monorepo, the backend services monorepo, the data platform repo) plus satellite repos for the genuinely separate — capturing atomic-change benefits within the boundaries where coupling is real, and lifecycle independence across the boundaries where it isn't. The repo-count religion, in either direction, mostly signals that the coordination analysis was skipped.
+**Size matters as well.** A five-person startup rarely needs twelve repositories. A very large company usually ends up with a mixture, whatever it planned.
 
-Two closing rules give the decision its teeth. First, **repo boundaries should follow ownership-and-coupling boundaries, not team-du-jour org charts** — reorgs are frequent, repo migrations are traumatic; draw the lines on the architecture, which moves slower. Second, **whichever model you choose, fund its tax explicitly**: the monorepo's graph-aware build and merge-queue infrastructure, or the polyrepo's update-automation and consistency machinery. The failure mode common to both isn't the choice — it's choosing the model while skipping its maintenance budget, then blaming the model for the debt. Repository topology is a tool for shaping how change flows through your organization; decide how you want change to flow, and the topology follows.
+For many organizations the middle is the best place to be: **a few larger repositories that follow product or platform lines**, such as one for the frontend and one for backend services, plus separate ones for projects that truly stand alone.
+
+Whatever you choose, two rules help:
+
+- **Follow the architecture, not this year's org chart.** Teams are reorganized often, and moving repositories is painful.
+- **Pay for the upkeep.** One repository needs smart builds and a merge queue. Many repositories need update bots and shared templates. Most of the disappointment with either model comes from skipping that part.
+
+## Look at your last twenty changes
+
+Opinions about repositories are cheap, but your own history is evidence. Take the last twenty changes that needed work in more than one project, and note for each one:
+
+- how many repositories and teams were involved
+- how many days passed between the first and the last merge
+- whether anything broke because two versions did not match
+- whether the change could have waited behind a stable interface
+
+Then take twenty changes that touched only one project. Ask what would have slowed them down in a shared repository, such as longer builds or more reviewers.
+
+If the first list is full of long, painful updates to the same few projects, those projects probably belong together. Moving just them may be enough. If the first list is hard to fill, your projects are already independent, and a big move would solve a problem you do not have.
+
+Repeat the exercise a year later. The answer can change as the company does.
 
 ## Source atomicity is not deployment atomicity
 
