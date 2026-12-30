@@ -5,7 +5,7 @@
   <link rel="self" href="https://ajnacs.com/updates.xml"/>
   <link href="https://ajnacs.com/follow/"/>
   <icon>https://ajnacs.com/favicon.png</icon>
-  <updated>2026-12-28T09:00:00.000Z</updated>
+  <updated>2026-12-30T09:00:00.000Z</updated>
   <author><name>Ajna Consulting Services</name></author>
   <entry>
     <title>SRE Toil: How to Measure It and Decide What to Automate</title>
@@ -30,6 +30,22 @@
     <published>2025-10-15T09:00:00.000Z</published>
     <updated>2026-11-23T09:00:00.000Z</updated>
     <summary>Reconcile effective cloud cost, allocate shared services, and compare spend per completed business unit using a repeatable worksheet.</summary>
+  </entry>
+  <entry>
+    <title>RAG Architecture for Enterprise Knowledge Bases: What Works, What Doesn&#39;t</title>
+    <id>https://ajnacs.com/insights/rag-architecture-enterprise/</id>
+    <link href="https://ajnacs.com/insights/rag-architecture-enterprise/"/>
+    <published>2026-12-30T09:00:00.000Z</published>
+    <updated>2026-12-30T09:00:00.000Z</updated>
+    <summary>Retrieval-Augmented Generation sounds simple — retrieve relevant documents, pass them to an LLM, get better answers. The implementation decisions that make it work in production are less obvious.</summary>
+  </entry>
+  <entry>
+    <title>The Future Is Hollow: How Fiber Got Faster by Removing the Glass</title>
+    <id>https://ajnacs.com/insights/the-future-is-hollow-how-air-is-breaking/</id>
+    <link href="https://ajnacs.com/insights/the-future-is-hollow-how-air-is-breaking/"/>
+    <published>2026-12-30T09:00:00.000Z</published>
+    <updated>2026-12-30T09:00:00.000Z</updated>
+    <summary>Hollow-core fiber sends light through air, cutting delay by about a third. How it traps light without a solid core, what it beats, and where it still struggles.</summary>
   </entry>
   <entry>
     <title>MongoDB Schema Design for Enterprise Applications: Embed or Reference?</title>
@@ -310,21 +326,5 @@
     <published>2026-12-16T09:00:00.000Z</published>
     <updated>2026-12-16T09:00:00.000Z</updated>
     <summary>REST and gRPC serve different needs. REST&#39;s broad tooling and human-readability suit external APIs and browser clients. gRPC&#39;s efficiency and strong contracts suit high-throughput internal service communication.</summary>
-  </entry>
-  <entry>
-    <title>Multipass for Reproducible Ubuntu Development Labs</title>
-    <id>https://ajnacs.com/insights/multipass-local-vm-development/</id>
-    <link href="https://ajnacs.com/insights/multipass-local-vm-development/"/>
-    <published>2026-12-14T09:00:00.000Z</published>
-    <updated>2026-12-14T09:00:00.000Z</updated>
-    <summary>Validate bootstrap scripts and service behavior in disposable Ubuntu VMs, with explicit limits on what local tests establish.</summary>
-  </entry>
-  <entry>
-    <title>The Real Cost of Technical Debt: How to Measure It and When to Pay It Down</title>
-    <id>https://ajnacs.com/insights/cost-of-technical-debt/</id>
-    <link href="https://ajnacs.com/insights/cost-of-technical-debt/"/>
-    <published>2026-12-11T09:00:00.000Z</published>
-    <updated>2026-12-11T09:00:00.000Z</updated>
-    <summary>Technical debt is real but often argued about in vague terms. The conversations that get debt prioritized are the ones that translate it into concrete cost: slower delivery, higher incident rates, longer onboarding time.</summary>
   </entry>
 </feed>
