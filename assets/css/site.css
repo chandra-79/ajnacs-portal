@@ -1316,7 +1316,7 @@ a.chip:hover{text-decoration:underline}
 .notes-search p{font-size:.875rem;padding-block:.5rem}
 .notes-list + #postEmpty{margin-block:1rem}
 .notes-list ~ #postMore{margin-block:1.5rem}
-.concept-method{margin-block:2rem;padding:1.4rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
+.concept-method{margin-block:2rem;overflow-wrap:anywhere;padding:1.4rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
 .concept-method h2{font-size:1.3rem;margin-bottom:1rem}
 .concept-method p{line-height:1.7;margin-block:.8rem}
 .concept-method summary{cursor:pointer;font-weight:650;padding-block:.5rem}

@@ -7,21 +7,24 @@ import { metricValue } from "./measurements.mjs";
 
 const hook = data => `<div class="explore" data-explore="${esc(JSON.stringify(data))}" hidden></div>`;
 
+// "percent" and "%" mean the same thing; one spelling keeps the wording right.
+const symbol = unit => unit === "percent" ? "%" : unit;
+
 const show = value => Number(value.toPrecision(4)).toLocaleString("en-US", { maximumFractionDigits: 6 });
 
 export function figureHook(figure) {
   return figure.kind === "flow"
     ? hook({ kind: "steps", steps: figure.steps.map(({ label, detail }) => ({ label, detail })) })
-    : hook({ kind: "values", recall: true, unit: figure.unit, points: figure.points.map(({ label, value }) => ({ label, value })) });
+    : hook({ kind: "values", recall: true, unit: symbol(figure.unit), points: figure.points.map(({ label, value }) => ({ label, value })) });
 }
 
 export function lessonHook(lesson) {
-  return hook({ kind: "values", recall: true, unit: lesson.unit, points: lesson.points.map(({ label, number }) => ({ label, value: number })) });
+  return hook({ kind: "values", recall: true, unit: symbol(lesson.unit), points: lesson.points.map(({ label, number }) => ({ label, value: number })) });
 }
 
 export function metricsHook(metrics, labels) {
   return hook({ kind: "values", metrics: metrics.map(([label, unit, ...raw]) => ({
-    label, unit, points: raw.map((value, index) => ({ label: labels[index], value: metricValue(value) })),
+    label, unit: symbol(unit), points: raw.map((value, index) => ({ label: labels[index], value: metricValue(value) })),
   })) });
 }
 
@@ -32,6 +35,7 @@ export function sequenceHook(stages) {
 /* One plain sentence for the difference a two-bar chart is drawn to show. */
 export function comparison(unit, labels, raw) {
   if (raw.length !== 2) return "";
+  unit = symbol(unit);
   const [a, b] = raw.map(metricValue);
   if (a === b) return `${labels[0]} and ${labels[1]} are equal.`;
   const direction = b > a ? "higher" : "lower";

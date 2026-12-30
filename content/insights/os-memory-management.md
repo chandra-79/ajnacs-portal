@@ -8,26 +8,27 @@ seriesOrder: 3
 format: article
 ---
 
-Memory failures can cause production incidents: out-of-memory kills, latency from reclaim or swapping, and leaks that exhaust a process budget. Understanding how the OS manages memory makes these failures easier to diagnose and helps identify which preventive controls are appropriate.
+When memory runs short, a server slows down, or the operating system kills one of its programs. To find out why, you need to know how Linux hands out memory and what its numbers mean. This lesson covers both, then shows how to tell a leak from a program that simply needs more room.
 
-## Virtual memory: The abstraction
+## Virtual memory
 
-Each process uses a virtual address space with regions for mappings such as executable code, libraries and allocated data. Many addresses can be unmapped or reserved; an address-space range does not imply that every address has physical backing. Physical RAM is shared across processes and can be much smaller than their combined virtual mappings.
+Each process works with its own set of addresses, called virtual memory. Some of those addresses hold code, some hold libraries, some hold data, and most are not used at all. Having an address does not mean there is real memory behind it. Physical RAM is shared by every process and is often much smaller than all their virtual memory added together.
 
-The OS maintains a **page table** for each process: a mapping from virtual addresses to physical addresses. Each mapping covers a page — commonly 4 KiB on Linux systems, with other base page sizes and larger pages depending on architecture and configuration. When your program accesses a virtual address, the CPU's Memory Management Unit (MMU) translates it to a physical address using the page table.
+The operating system keeps a **page table** for each process, which records where each block of virtual memory lives in physical memory. A block is called a page and is commonly 4 KiB on Linux. When your program uses an address, a part of the CPU called the memory management unit looks it up in this table.
 
-Benefits of virtual memory:
-- **Isolation**: each process sees its own address space. Ordinary access to private mappings is protected. Explicit shared mappings, privileged inspection and security vulnerabilities require separate consideration.
-- **Flexibility**: physical memory can be non-contiguous; the process sees a contiguous address space anyway.
-- **Overcommit**: the OS can allocate more virtual memory than physical RAM exists, expecting that not all of it will be used simultaneously.
+This arrangement has three benefits:
 
-## Page faults: When the mapping does not exist
+- **Isolation:** a process cannot normally read another's private memory. Deliberately shared memory and privileged tools are the exceptions.
+- **Flexibility:** a program sees one continuous range, even when the real pages are scattered.
+- **Overcommit:** the system can promise more memory than it has, because programs rarely use everything they ask for.
 
-A page fault occurs when an access cannot proceed under the current page-table mapping or permissions. The OS may resolve it, for example by providing a page or handling copy-on-write, or reject an invalid access.
+## Page faults
 
-**Minor page fault**: the fault is resolved without reading a page from backing storage. Examples can include demand-zero allocation and copy-on-write handling, as well as establishing a mapping to an already resident page. The required allocation or copying can still consume CPU and memory bandwidth. Minor faults do not require storage I/O, although their overhead can still matter at high rates.
+A page fault happens when the CPU cannot complete an access using the current page table. Despite the name, it is usually routine. The operating system fixes the mapping and the program carries on, or it rejects an access that is not allowed.
 
-**Major page fault**: the page is not in RAM — it is on disk (in the swap space or a memory-mapped file). The OS must read it from disk into a physical page and update the page table before execution can continue. Storage-backed faults can add latency. Major faults may involve file-backed pages as well as swap, so the fault count alone does not prove swap pressure.
+**Minor page fault.** The page can be supplied without reading from disk. This happens when a program first touches new memory, or when a library is already loaded for someone else. One is cheap. Millions can add up.
+
+**Major page fault.** The data has to be read from disk, either from swap or from a file that the program has mapped. The program waits for the disk, which is far slower than memory. A high count does not prove that you are swapping, because ordinary file reads count too.
 
 ```bash
 # Monitor system activity, including swap I/O
@@ -41,11 +42,11 @@ cat /proc/<PID>/status | grep -E "VmRSS|VmSwap|VmPeak"
 
 ## Physical memory concepts
 
-**RSS (Resident Set Size)**: the amount of physical RAM currently used by a process. RSS is useful, but shared pages, proportional attribution and cgroup accounting also matter. Virtual size answers a different question.
+**RSS (resident set size)** is the physical memory a process has in use right now. It counts shared pages in full for every process that uses them, so adding up RSS across processes gives too high a total.
 
-**VSZ (Virtual Size)**: total virtual address space allocated. Often much larger than RSS.
+**VSZ (virtual size)** is all the address space the process has reserved. It is often much larger than RSS, and a large value on its own is not a problem.
 
-**Swap**: configured backing space that can hold eligible anonymous-memory pages outside ordinary resident RAM. Reclaim can begin before all RAM is exhausted. Clean file-backed cache pages can instead be discarded and reread from their files; not every reclaimed page is written to swap. The policy and cost depend on the system, and compressed swap arrangements also exist. A later access that requires storage I/O is a major fault.
+**Swap** is disk space, or compressed memory, where Linux can put pages that have not been used lately. It can start doing so before RAM is completely full. Pages that came from a file do not need swap: Linux can drop them and read the file again.
 
 ```bash
 # Memory usage summary
@@ -62,9 +63,9 @@ pmap -x <PID>
 dmesg | grep -E "oom|Out of memory|Killed process"
 ```
 
-## Memory leaks: What they actually are
+## Memory leaks
 
-A memory leak occurs when memory that is no longer useful is not reclaimed as intended. In a garbage-collected program, unnecessary references can keep objects reachable. In a manually managed program, losing the last usable pointer without freeing an allocation can also leak memory. Both require investigation of ownership and lifetime.
+A memory leak is memory that your program no longer needs but never gives back. In C, that may be an allocation nobody freed. In Python or Java, it is usually an object that something still refers to, such as an entry in a cache.
 
 ```python
 # Subtle Python memory leak: unbounded cache
@@ -76,9 +77,9 @@ def get_data(key: str) -> dict:
     return cache[key]
 ```
 
-The cache grows without bound as new keys are requested. In a long-running service with a large key space, this eventually exhausts available memory.
+Every new key stays forever. In a service that runs for weeks and sees many different keys, this eventually uses all the memory available. A size limit or an expiry time fixes it.
 
-**Detection**: graph RSS over time. Investigate growth after comparable work cycles. Caches, allocator retention and workload changes can also raise RSS, while some leaks grow in steps.
+**How to spot one:** record RSS over time, and compare it at points where the program has done similar work. Steady growth is a reason to investigate, not proof. Caches and memory allocators also hold on to memory, and some leaks grow in steps.
 
 ```bash
 # Watch RSS of a specific process over time
@@ -88,9 +89,11 @@ while true; do
 done
 ```
 
-## OOM killer: The last resort
+## The OOM killer
 
-Under unresolved system or cgroup memory pressure, Linux may invoke an OOM (Out-of-Memory) killer. A cgroup limit can be reached while the host still has available memory. Selection considers eligible tasks within the relevant memory domain, memory use and the configured `oom_score_adj`, with kernel-specific exclusions and policy. Ordinary CPU scheduling priority is not a reliable description of the current OOM selection rule.
+When memory runs out and nothing more can be reclaimed, Linux picks a process and kills it. This is the out-of-memory (OOM) killer. A container has its own limit, so its process can be killed while the host still has plenty of memory free.
+
+Linux chooses mainly by memory use. You can adjust a process's chances with `oom_score_adj`.
 
 ```bash
 # Check if OOM killer has fired recently
@@ -98,9 +101,9 @@ dmesg | grep "oom_kill"
 journalctl -k | grep "oom"
 ```
 
-A container may report OOMKilled and exit status 137 after an OOM event, but 137 alone is not proof. Earlier application logs can remain available. Correlate runtime termination details, cgroup counters and kernel logs where accessible.
+A killed container often shows exit status 137. That number only says the process was stopped with SIGKILL, which can happen for other reasons. Look for `OOMKilled` in the container's status, and check the kernel log if you can.
 
-Understanding memory at the OS level means you can diagnose whether a memory incident is a leak, a sizing issue, a specific workload spike, or swap pressure, and fix the right problem.
+With these numbers you can ask the right question: is this a leak, a limit that is too small, a burst of work or a system that is swapping? Each has a different fix.
 
 ## Separate the address-space view from the pressure view
 

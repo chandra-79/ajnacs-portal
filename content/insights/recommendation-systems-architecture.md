@@ -6,33 +6,51 @@ tags: ["AI & MLOps", "Architecture", "Data Engineering", "Product Engineering"]
 format: article
 ---
 
-Recommendation is one established application of machine learning at scale, not the flashy generative tier but the quiet systems deciding which products, articles, videos, or accounts appear in which order, millions of times daily, with revenue moving on single-digit relevance improvements. The field converged years ago on a production architecture whose shape is worth knowing even if you buy rather than build, because the shape explains the operational questions (freshness, cold starts, feedback corruption) that arrive regardless of whose models run inside.
+Recommendation systems decide which products, articles or videos you see, and in what order. They get less attention than chatbots, yet on many sites they influence a large share of what people read and buy.
 
-## The two-stage shape: retrieve cheap, rank expensive
+The common design is well established. It is worth knowing even if you plan to buy a product, because the same questions come up either way: how fresh is the data, what happens with new users, and how does the system avoid fooling itself?
 
-The defining constraint: scoring every item can exceed the latency or cost budget for very large catalogs (millions of items × a model of any sophistication × the latency budget), so production recommenders decompose into a funnel:
+## Find candidates quickly, then rank them carefully
 
-- **Candidate retrieval** (from millions to hundreds, in milliseconds — multiple cheap sources fanned out and unioned: embedding-similarity lookup via the vector-index machinery, collaborative signals — users-like-you engaged with these, popularity and recency pools, and the business-rule feeds like "new from brands you follow").
-- **Ranking** (hundreds to dozens: the heavyweight model — gradient-boosted trees historically, increasingly neural — scoring each candidate against the full feature context: user history, item attributes, session signals, context like time and device).
-- **Re-ranking/policy** (the final ordering pass where product reality lives: diversity injection so the feed isn't ten variants of one thing, exploration slots per the bandit logic below, freshness boosts, and the business constraints — sponsored placement, category quotas, the compliance filters).
+A large catalog can hold millions of items. Scoring every one with a good model on every page view would be too slow or too expensive, so the work is split into stages:
 
-The layering mirrors every performance funnel in this series: cheap-and-recall-oriented early, expensive-and-precision-oriented late — and its operational corollary is that *retrieval and ranking fail differently* (a retrieval gap means the right item never got considered; a ranking miss means it was considered and mis-scored — the diagnosis fork that directs all model debugging, and the reason offline evaluation must measure the stages separately).
+- **Retrieval** narrows millions of items to a few hundred in milliseconds. It combines several cheap sources: items similar to what you viewed, items that people like you chose, popular items, new items and brands you follow.
+- **Ranking** scores those few hundred with a heavier model that looks at your history, the item, the current session, the time and the device.
+- **Policy** makes the final adjustments. It avoids ten versions of the same thing, leaves room for new items and applies business rules such as stock and sponsored placement.
 
-## The data layer: features, freshness, and the two clocks
+The stages fail in different ways. If retrieval misses the right item, no ranking model can bring it back. If ranking misjudges it, better retrieval will not help. Measure the two separately, or you will fix the wrong one.
 
-Models are one part of a recommender; feature machinery creates substantial engineering responsibilities, and it runs on two clocks. **Batch features** (user's 90-day category affinities, item quality scores — computed on the warehouse rhythm via the pipeline disciplines) and **real-time features** (this session's clicks, the item's last-hour engagement velocity — the stream-processing tier, with session windows doing exactly what they were built for), converging in the **feature store** whose defining contract is *train/serve consistency*: the feature computed one way in the training pipeline and subtly differently in the serving path is the field's signature silent bug (the skew that makes offline gains evaporate online), and the store can help manage consistent definitions and point-in-time retrieval, but does not guarantee consistency automatically.
+## Features, freshness and new arrivals
 
-Freshness is a product property here, not just a data-quality metric: the recommender that doesn't know what you did thirty seconds ago feels broken to users in interactive contexts ("I just bought a lawnmower; stop showing lawnmowers" is the canonical complaint, and its fix is the real-time feature path plus re-ranking rules — the staleness-budget honesty from every derived-store discussion, with UX stakes).
+Much of the work goes into features, the facts the model uses. They come at two speeds:
 
-**Cold starts** are the permanent boundary condition, in both directions: new *users* (no history — the fallbacks: contextual signals and explicitly supplied preferences, popularity tiers, and the onboarding flows that buy signal explicitly) and new *items* (no engagement — content-based features carry them: embeddings from descriptions/images via the modern encoder tier, which is where LLM-era representation quietly upgraded a classic weakness; plus deliberate exploration traffic to gather the engagement the ranker needs). Exploration deserves its explicit budget — the bandit framing (a small percentage of slots serving uncertainty-reduction rather than exploitation) is the recommender's version of the error-budget trade, and skipping it produces the rich-get-richer stagnation where yesterday's winners are the only things with enough data to win today.
+- **Slow features** are computed in batches, such as your favorite categories over 90 days.
+- **Fast features** come from the current session, such as the last few things you clicked.
 
-## The feedback loops: where recommenders corrupt themselves
+Both have to be computed the same way in training and in live use. If they differ even slightly, a model that looked better in testing can turn out no better in production. A *feature store* can help by sharing one definition, though it does not guarantee consistency.
 
-The recommender's distinguishing operational hazard: **it trains on data it generated**. Position bias (items shown first get clicked more, which trains the model that they deserve first — the self-fulfilling ordering; mitigations: position-aware modeling, logged propensities, randomization budgets), popularity spirals (the exploration-starved variant above), and the metric traps — optimizing click-through discovers clickbait; optimizing watch time discovers autoplay abuse; the honest objective is a *balanced scorecard* (engagement plus longer-horizon signals — retention cohorts, satisfaction proxies, diversity health metrics) with the online experimentation machinery as the arbiter (offline gains need confirmation against the intended online outcome — the recommender is the system that made interleaving and holdout discipline mandatory).
+Visitors notice stale data. The classic complaint is "I just bought a lawnmower, so stop showing me lawnmowers". Fixing it takes a fast path for recent events and a policy rule that reacts to them.
 
-The governance layer arrives with scale: recommendation is increasingly regulated surface (transparency obligations, the filter-bubble critiques, per-market rules on amplification), and the audit-trail question — *why was this recommended?* — needs an answer at the logging layer (the decision record with retrieved-from-which-source, ranked-with-which-features — the explainability plumbing built before the regulator or the PR crisis asks).
+**New users and new items** never stop arriving, and neither has any history.
 
-The build-vs-buy calibration follows the core-context line: retrieval infrastructure and feature stores are commodity (the vector-database and streaming tiers — buy or adopt); the ranking objective and the re-ranking policy — where your business's definition of "good recommendation" lives — are the differentiating core that stays yours. And the honest starting point for teams entering the space: the two-stage architecture with a boring gradient-boosted ranker over well-engineered features, shipped with proper experimentation and freshness plumbing, provides a useful baseline against more complex models and feature pipelines — the recurring lesson of every applied-ML chapter, at the layer where it was learned first: the pipeline is the product; the model is a tenant.
+- For a new user, start with what you can see now: the page they are on, the topic they chose, what is popular. You can also simply ask what they like.
+- For a new item, use its description and images to find similar items, and show it to some people on purpose to learn how it performs.
+
+Set aside a small, fixed share of positions for this kind of exploration. Without it, yesterday's winners stay on top because they are the only items with enough data.
+
+## The system learns from its own choices
+
+A recommender trains on data that it created. People click what they are shown, so the system can mistake its own choices for their preferences. Three problems follow:
+
+- **Position bias.** Items at the top get more clicks because they are at the top. Record the position, account for it in training and vary the order for a small share of traffic.
+- **Popularity spirals.** Popular items are shown more, so they become more popular.
+- **The wrong target.** Optimize for clicks and you find clickbait. Optimize for viewing time and you find ways to keep people watching. Balance engagement with longer-term signals, such as whether people return and whether they say they are satisfied.
+
+Offline tests cannot settle these questions. You need controlled experiments with real visitors.
+
+Be ready to answer "why was this recommended?" Record which source supplied the item, which model scored it and which rules changed its position. Some markets now require a degree of transparency about recommendations, so check the rules where you operate.
+
+Start simple. A two-stage design with a standard model, well-made features and proper experiments is a strong baseline, and more complex models should have to beat it. You can buy the storage and retrieval infrastructure. Keep the definition of a *good* recommendation in your own hands.
 
 ## Define relevance before choosing the model
 
