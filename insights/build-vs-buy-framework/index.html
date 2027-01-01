@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build vs Buy: A Framework That Survives Both Vendor Demos and Engineer Pride | Ajna CS</title>
+<meta name="description" content="The most expensive decisions in enterprise technology are build-vs-buy calls made on instinct. Core-vs-context discipline, total-cost honesty on both sides…">
+<meta name="author" content="Chandra Lanka">
+<link rel="canonical" href="https://ajnacs.com/insights/build-vs-buy-framework/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ajna Consulting Services">
+<meta property="og:title" content="Build vs Buy: A Framework That Survives Both Vendor Demos and Engineer Pride">
+<meta property="og:description" content="The most expensive decisions in enterprise technology are build-vs-buy calls made on instinct. Core-vs-context discipline, total-cost honesty on both sides…">
+<meta property="og:url" content="https://ajnacs.com/insights/build-vs-buy-framework/">
+<meta property="og:image" content="https://ajnacs.com/assets/og/articles/build-vs-buy-framework.png?v=1cfa098bcf91">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two hypothetical totals are equal across three years after accounting for setup, ongoing operation and exit in both options.">
+<meta property="article:published_time" content="2027-01-01">
+
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build vs Buy: A Framework That Survives Both Vendor Demos and Engineer Pride">
+<meta name="twitter:description" content="The most expensive decisions in enterprise technology are build-vs-buy calls made on instinct. Core-vs-context discipline, total-cost honesty on both sides…">
+<meta name="twitter:image" content="https://ajnacs.com/assets/og/articles/build-vs-buy-framework.png?v=1cfa098bcf91">
+<meta name="twitter:image:alt" content="Two hypothetical totals are equal across three years after accounting for setup, ongoing operation and exit in both options.">
+
+<link rel="icon" href="/favicon.ico?v=1e886030" sizes="any">
+<link rel="icon" href="/images/favicon.svg?v=1e886030" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=1e886030">
+<link rel="manifest" href="/site.webmanifest?v=1e886030">
+<meta name="theme-color" content="#0a1020">
+
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=877e1d8e">
+<link rel="stylesheet" href="/assets/css/portal.css?v=877e1d8e">
+<link rel="stylesheet" href="/assets/css/lanes-art.css?v=877e1d8e">
+<link rel="stylesheet" href="/assets/css/lanes-pages.css?v=877e1d8e">
+<link rel="stylesheet" href="/assets/css/lanes-reader.css?v=877e1d8e">
+<link rel="stylesheet" href="/assets/css/topic-scroller.css?v=877e1d8e">
+<link rel="stylesheet" href="/assets/css/interact.css?v=877e1d8e">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — New Insights" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Ajna Consulting Services — Engineering updates" href="/updates.xml">
+<link rel="alternate" type="application/rss+xml" title="Ajna Consulting Services — Personal notes" href="/notes/feed.xml">
+<script>
+/* Theme and reading preferences are applied before first paint, so the page
+   never flashes the wrong ground or resets someone's text size mid-read. */
+(function(){try{
+var d=document.documentElement,t=localStorage.getItem('acs-theme');
+if(t!=='dark'&&t!=='light'&&t!=='sepia')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+d.setAttribute('data-theme',t);
+['rsize','rwidth','rface'].forEach(function(k){
+  var v=localStorage.getItem('acs-'+k);
+  if(v&&/^[a-z]{1,5}$/.test(v))d.setAttribute('data-'+k,v);
+});
+
+}catch(e){}})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Build vs Buy: A Framework That Survives Both Vendor Demos and Engineer Pride","description":"The most expensive decisions in enterprise technology are build-vs-buy calls made on instinct. Core-vs-context discipline, total-cost honesty on both sides, the integration tax nobody models, and the middle options everyone forgets.","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Chandra Lanka","url":"https://ajnacs.com/about/#chandra-lanka"},"publisher":{"@type":"Organization","name":"Ajna Consulting Services","url":"https://ajnacs.com"},"mainEntityOfPage":"https://ajnacs.com/insights/build-vs-buy-framework/","image":"https://ajnacs.com/assets/og/articles/build-vs-buy-framework.png?v=1cfa098bcf91","keywords":"Engineering Leadership, Architecture, Technology Strategy, FinOps, Engineering Practice","articleSection":"Cloud & FinOps","wordCount":2123}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ajnacs.com/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://ajnacs.com/topics/"},{"@type":"ListItem","position":3,"name":"Cloud & FinOps","item":"https://ajnacs.com/learn/cloud-finops/"},{"@type":"ListItem","position":4,"name":"Build vs Buy: A Framework That Survives Both Vendor Demos and Engineer Pride"}]}</script>
+</head>
+<body class="article-frame" data-topic="Engineering Leadership">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="shell-inner header-inner">
+    <div class="brand">
+      <button class="brand-motion" type="button" data-ajna-motion data-arrival aria-label="Open Ajna logo" aria-pressed="false"><svg class="ajna-mark" viewBox="0 0 100 100" width="56" height="56" aria-hidden="true" focusable="false"><defs><linearGradient id="hdr-b" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-opacity=".15"/><stop offset=".3" stop-opacity=".05"/><stop offset=".45" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-opacity="0"/><stop offset="1" stop-opacity=".08"/></linearGradient><radialGradient id="hdr-c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient></defs><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(0) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#D95547"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(45) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#D95547"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(90) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#E8A347"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(135) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#E8A347"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(180) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#348C72"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(225) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#348C72"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(270) scale(.38 .02) translate(-50 -50)"><path d="M50 50C34 30.26 40.08 9.58 50 3C59.92 9.58 66 30.26 50 50Z" fill="#3B69C4"/><path d="M50 50C66 30.26 59.92 9.58 50 3Z" fill-opacity=".13"/><path d="M49.6 50L50 3.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-leaf" opacity="0" transform="translate(50 50) rotate(315) scale(.38 .02) translate(-50 -50)"><path d="M50 50C36 33.62 41.32 16.46 50 11C58.68 16.46 64 33.62 50 50Z" fill="#3B69C4"/><path d="M50 50C64 33.62 58.68 16.46 50 11Z" fill-opacity=".13"/><path d="M49.6 50L50 11.6L50.4 50Z" fill="#fff" fill-opacity=".3"/></g><g class="am-bud"><g><path d="M50 4.4L95.6 50L50 95.6L4.4 50Z" fill="#0B1226"/><g transform="rotate(0 50 50)"><path d="M50 4L96 50H50Z" fill="#D95547"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.07"/></g><g transform="rotate(90 50 50)"><path d="M50 4L96 50H50Z" fill="#E8A347"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.12"/></g><g transform="rotate(180 50 50)"><path d="M50 4L96 50H50Z" fill="#348C72"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.05"/></g><g transform="rotate(270 50 50)"><path d="M50 4L96 50H50Z" fill="#3B69C4"/><path d="M50 4L96 50H50Z" fill="url(#hdr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.3"/></g><path d="M50 4.8L50.45 49.55L95.2 50L50.45 50.45L50 95.2L49.55 50.45L4.8 50L49.55 49.55Z" fill-opacity=".3"/><circle cx="50" cy="50" r="6" fill="#0B1226"/><circle cx="50" cy="50" r="6" fill="url(#hdr-c)"/></g></g></svg></button>
+      <a class="brand-home" href="/" aria-label="Ajna Consulting Services — home"><span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="/topics/" aria-current="location">Topics</a>
+      <a href="/case-studies/">Case studies</a>
+      <a href="/services/">Services</a>
+      <a href="/notes/">Personal notes</a>
+      <a href="/insights/#article-search">Search</a>
+      <a class="btn btn-sm" href="/contact/">Engage engineering</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M3 6h18M3 12h18M3 18h18"/><path class="when-open" d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="reading-layout">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><a href="/learn/cloud-finops/">Cloud &amp; FinOps</a></nav>
+      <h1 class="h1">Build vs Buy: A Framework That Survives Both Vendor Demos and Engineer Pride</h1>
+      <p class="lede" style="margin-top:1rem">The most expensive decisions in enterprise technology are build-vs-buy calls made on instinct. Core-vs-context discipline, total-cost honesty on both sides, the integration tax nobody models, and the middle options everyone forgets.</p>
+      <div class="article-meta">
+        <a class="article-byline" href="/about/#chandra-lanka">Chandra Lanka</a>
+        <span class="dot" aria-hidden="true"></span><time datetime="2027-01-01">1 Jan 2027</time>
+        
+        <span class="dot"></span><span>9 min read</span>
+        <div class="copy-control">
+    <button class="btn btn-ghost btn-sm" id="copyLink" type="button">Copy link</button>
+    <span class="sr-only" id="copyStatus" role="status"></span>
+    <label class="copy-fallback" id="copyFallback" hidden>Page link
+      <input id="copyValue" type="text" readonly>
+      <span>Select and copy this link.</span>
+    </label>
+  </div>
+      </div>
+    </header>
+
+    <div class="article-hero" data-topic="Engineering Leadership"><img data-article-art="build-vs-buy-framework" src="/assets/covers/build-vs-buy-framework.svg?v=273a760f2356" width="1280" height="720" alt="Two hypothetical totals are equal across three years after accounting for setup, ongoing operation and exit in both options." decoding="async" fetchpriority="high"></div>
+<div class="reader-aside"><nav class="toc" aria-label="On this page">
+  <p class="toc-title">On this page</p>
+  <ol><li><a href="#the-first-question-is-this-core-or-context">The first question: is this core or context?</a></li><li><a href="#the-honest-cost-model-both-sides-lie-by-default">The honest cost model (both sides lie by default)</a></li><li><a href="#the-forgotten-middle-and-the-modifiers">The forgotten middle, and the modifiers</a></li><li><a href="#the-decision-as-a-process-not-an-event">The decision as a process, not an event</a></li><li><a href="#define-the-capability-before-comparing-products">Define the capability before comparing products</a></li><li><a href="#a-three-year-cost-example-with-explicit-assumptions">A three-year cost example with explicit assumptions</a></li><li><a href="#opportunity-cost-without-counting-the-same-labor-twice">Opportunity cost without counting the same labor twice</a></li><li><a href="#exit-is-a-testable-capability">Exit is a testable capability</a></li><li><a href="#decision-worksheet-and-review-triggers">Decision worksheet and review triggers</a></li><li><a href="#sources-and-further-reading">Sources and further reading</a></li></ol>
+</nav></div>
+    <div class="article-copy">
+      <div class="prose">
+
+<p>Build-vs-buy decisions can create substantial commitments without an explicit comparison of alternatives. A million-dollar infrastructure purchase gets procurement review, security assessment, and three quotes; a team&#39;s quiet decision to <em>build</em> the same capability (committing a decade of maintenance, on-call, and opportunity cost) often gets a sprint-planning conversation. The reverse failure is equally routine: capabilities bought because a demo was slick, then buried under two years of customization that cost more than building would have. Both failures share a root: the decision was made on instinct — engineer pride (&quot;we could build this better&quot;) or executive fatigue (&quot;just buy something&quot;) — rather than on the handful of questions that actually determine the answer.</p>
+<h2 id="the-first-question-is-this-core-or-context"><a class="h-anchor" href="#the-first-question-is-this-core-or-context" aria-hidden="true" tabindex="-1">#</a>The first question: is this core or context?</h2>
+<p>The strategic filter that should precede all spreadsheet math: <strong>does this capability differentiate us to customers, or does it merely need to work?</strong> Core (the capability your customers choose you for, where being better <em>is</em> the business) justifies building, because owning its evolution is owning your differentiation, and vendor dependence deserves particular scrutiny when it constrains differentiation. Context capabilities such as authentication, billing infrastructure, CRM, observability, CI, and ticketing are candidates for adoption or purchase, because every engineer-hour spent rebuilding commodity capability is an hour taken from the differentiating work, and the <em>opportunity cost is the real cost</em>.</p>
+<p>The filter&#39;s power is in how rarely teams apply it honestly. The gravitational pull runs both ways: teams can misclassify context as core (&quot;our deployment needs are unique&quot; — they aren&#39;t; the claimed uniqueness needs to be tested against actual requirements), and executives misclassify core as context (&quot;isn&#39;t search just a product you buy?&quot; — not when relevance is your marketplace&#39;s whole experience). A useful forcing question: <em>if a competitor had a visibly better version of this, would customers leave?</em> If no, it&#39;s context. Write the classification down; it settles half the argument before the argument.</p>
+<h2 id="the-honest-cost-model-both-sides-lie-by-default"><a class="h-anchor" href="#the-honest-cost-model-both-sides-lie-by-default" aria-hidden="true" tabindex="-1">#</a>The honest cost model (both sides lie by default)</h2>
+<p><strong>Build costs are underestimated by the construction fallacy:</strong> the estimate covers version one, but the commitment is a <em>product lifetime</em> — maintenance (the well-worn multiple of initial build cost, compounding annually), operations and on-call, security patching and compliance evidence, documentation and onboarding every new team member into the bespoke thing, and the succession risk when its two authors leave (the bus-factor line item nobody prices). The honest build estimate is initial cost plus an explicit estimate of recurring work over the chosen horizon, <em>plus</em> the permanent claim on your scarcest resource — senior engineering attention.</p>
+<p><strong>Buy costs are underestimated by the sticker fallacy:</strong> license fees are the visible fraction, under which sit the <strong>integration tax</strong> (connecting the product to your identity, data, workflows — potentially exceeding year-one license cost, and recurring at every major upgrade), customization drift (every configuration beyond vanilla is quasi-code you maintain without owning), the vendor-management overhead (contracts, security reviews, roadmap dependence), per-seat/usage growth (the pricing curve at 3× your current scale is the number to negotiate <em>now</em>, not at renewal), and <strong>exit cost</strong> — the migration you&#39;d pay to leave, which is the true price of lock-in and should be estimated <em>at purchase</em>, because it&#39;s the number that determines your renewal-negotiation leverage forever after.</p>
+<p>Run both sides over the same horizon (choose a horizon suited to the commitment, with sensitivity to longer use) with opportunity cost explicit (&quot;build&quot; proposals compete against the features the same engineers would otherwise ship), and most contested decisions stop being contested.</p>
+<h2 id="the-forgotten-middle-and-the-modifiers"><a class="h-anchor" href="#the-forgotten-middle-and-the-modifiers" aria-hidden="true" tabindex="-1">#</a>The forgotten middle, and the modifiers</h2>
+<p>The binary framing hides where the best answers usually live:</p>
+<ul>
+<li><strong>Open source adopted with operational ownership:</strong> Build-grade control at buy-grade start speed — priced honestly: you&#39;re buying a codebase and committing to operate it, the &quot;free&quot; that costs an SRE.</li>
+<li><strong>Open core with managed control planes:</strong> The pattern that has eaten infrastructure: Kafka/Temporal/Elastic-class systems run by vendors — often the rational midpoint for the operate-vs-differentiate trade.</li>
+<li><strong>Buy-then-extend:</strong> Vanilla product, differentiation built <em>at its extension points</em> — healthy exactly as long as the extensions respect the product&#39;s upgrade path; the graveyard is &quot;customized beyond upgradability,&quot; the worst of both worlds.</li>
+<li><strong>Build-on-primitives:</strong> Composing cloud services with thin custom logic — most modern &quot;build&quot; is actually this, and it changes the maintenance math substantially versus build-from-scratch.</li>
+</ul>
+<p>Then the modifiers that legitimately bend the default:</p>
+<ul>
+<li><strong>Data gravity and sovereignty</strong> (capabilities entangled with your most sensitive data raise buy-side diligence and sometimes force build/self-host).</li>
+<li><strong>Vendor viability</strong> (buying context from a fragile startup imports their mortality into your stack — the acquisition-then-deprecation arc is common enough to price).</li>
+<li><strong>Volume economics at scale</strong> (per-usage pricing that&#39;s rational at your size and ruinous at 10× is a scheduled future build decision — better made deliberately now).</li>
+<li><strong>The talent question asked both ways</strong> (can we staff the build&#39;s <em>decade</em>? and: does the buy leave us competent enough to ever leave?).</li>
+</ul>
+<h2 id="the-decision-as-a-process-not-an-event"><a class="h-anchor" href="#the-decision-as-a-process-not-an-event" aria-hidden="true" tabindex="-1">#</a>The decision as a process, not an event</h2>
+<p>The lightweight governance that separates mature organizations: build-vs-buy calls above a threshold get a <strong>written one-page case</strong> (core-or-context classification, five-year both-sides cost, exit estimate, the middle options considered) reviewed by someone with portfolio view, because the pattern failures are portfolio failures: five teams severally building the same context capability, or an estate quietly accumulating forty SaaS products with overlapping functions and no owner (a rationalization audit can identify overlap, subject to migration and contract costs). And every decision gets a <strong>revisit trigger</strong> — scale thresholds, renewal dates, vendor-health events — because the answer is time-indexed: the market commoditizes yesterday&#39;s build (the thing you rightly built in 2019 may be a product now — retiring your bespoke version is a <em>victory</em>, not an admission), and your scale can un-commoditize yesterday&#39;s buy.</p>
+<p>The summary that fits in the exec review: classify core-versus-context first and let it set the default; cost both sides over five years with maintenance multipliers, integration tax, opportunity cost, and exit priced in; check the middle options before the binary; document, portfolio-review, and revisit on triggers. The goal isn&#39;t to build less or buy less — it&#39;s to spend your engineers where they differentiate you, your money where the market has already done the work, and your decision-making effort in proportion to the decade-long commitments these choices are.</p>
+<h2 id="define-the-capability-before-comparing-products"><a class="h-anchor" href="#define-the-capability-before-comparing-products" aria-hidden="true" tabindex="-1">#</a>Define the capability before comparing products</h2>
+<p>A decision that starts with a vendor name already contains an unexamined solution. Start instead with the workflow and its constraints. For a job scheduler, define the kinds of jobs, peak arrival rate, maximum tolerable delay, retry behavior, audit requirements, and support coverage. Separate mandatory conditions from preferences. A product that cannot satisfy data residency is not made acceptable by a low price, while a preferred dashboard layout should not outweigh a critical recovery requirement.</p>
+<p>Define the operating boundary as carefully as the feature boundary. A managed control plane might remove infrastructure maintenance while leaving schema design, access review, application retries, and incident coordination with your team. A self-hosted open-source package might avoid license charges while adding upgrades, vulnerability response, and availability engineering. Neither label tells you the actual allocation of work. Write a responsibility table before assigning costs to either option.</p>
+<p>A useful proof of concept should test the uncertain boundary, not merely reproduce the vendor tutorial. For a scheduler, intentionally kill a worker after it performs a side effect but before it acknowledges completion. Verify retry and deduplication behavior. Test an export and restore, rotate a credential, and examine the audit trail. Record what the trial did not establish, particularly production scale and behavior under a provider outage.</p>
+<h2 id="a-three-year-cost-example-with-explicit-assumptions"><a class="h-anchor" href="#a-three-year-cost-example-with-explicit-assumptions" aria-hidden="true" tabindex="-1">#</a>A three-year cost example with explicit assumptions</h2>
+<p>Consider an invented internal workflow service. Building it requires 120,000 currency units initially, then 50,000 per year for operation and maintenance. A planned exit or replacement at the end of year three costs 20,000. The undiscounted three-year build total is 120,000 + 3 × 50,000 + 20,000 = 290,000. These inputs represent a hypothetical budget, not an industry cost ratio or an Ajna customer engagement.</p>
+<p>The purchase alternative needs 30,000 for integration, 60,000 per year in subscription charges, 15,000 per year of internal operating effort, and 35,000 to exit. Its equivalent total is 30,000 + 3 × (60,000 + 15,000) + 35,000 = 290,000. The chart deliberately shows equal totals. A cost model should be able to reveal a tie; it should not be constructed to validate a preferred option.</p>
+<p>The two alternatives still differ. Buying may deliver a usable workflow earlier. Building may permit a specific capability the vendor does not support. Those differences need evidence and a decision owner; they do not disappear into the equal total. The example excludes tax, inflation, discounting, financing, and uncertain business benefits. For a formal investment decision, finance should choose the appropriate treatment rather than silently mixing nominal cash costs with discounted estimates.</p>
+<p>Sensitivity analysis is more useful than adding decimal places. A twenty-percent increase in the annual subscription adds 12,000 per year, or 36,000 over the horizon. An extra 1,000 maintenance hours at 60 currency units per hour adds 60,000 to the build estimate. Neither change is a forecast. They expose which assumptions deserve validation and which uncertainty could reverse the decision. Include both favorable and unfavorable scenarios for both options.</p>
+<h2 id="opportunity-cost-without-counting-the-same-labor-twice"><a class="h-anchor" href="#opportunity-cost-without-counting-the-same-labor-twice" aria-hidden="true" tabindex="-1">#</a>Opportunity cost without counting the same labor twice</h2>
+<p>An engineer assigned to maintenance cannot simultaneously deliver another project during the same hours. That is a capacity constraint even when the salary budget is already committed. Show the hours explicitly. Avoid counting the full salary once as a build cost and again as a financial opportunity cost unless the second number represents a separate, defensible consequence. Otherwise the spreadsheet penalizes building twice for the same resource.</p>
+<p>A delayed revenue feature is not automatically lost revenue. Customers may buy later, the feature may not change purchasing behavior, or another team may deliver it. Treat a business-value estimate as a scenario with assumptions, not as an accounting fact. If the opportunity is strategically important but difficult to value, make it a named decision criterion. Honest qualitative judgment is preferable to a precise number that cannot be defended.</p>
+<p>Use the same discipline on the purchase side. A promised reduction in support effort should be measured after the pilot. If the vendor handles infrastructure incidents but your team still handles integration failures, subtract only the work removed. Include procurement, privacy review, contract negotiation, and renewal effort when those activities consume meaningful capacity.</p>
+<h2 id="exit-is-a-testable-capability"><a class="h-anchor" href="#exit-is-a-testable-capability" aria-hidden="true" tabindex="-1">#</a>Exit is a testable capability</h2>
+<p>Ask what can be exported, in which format, at what rate, and at what cost. Data export alone may omit permission models, workflow histories, configuration, identifiers, and references embedded in other systems. Test whether an exported record can be interpreted without the original product. A readable archive can satisfy a retention need while still being insufficient to run the workflow elsewhere.</p>
+<p>List the operational prerequisites for leaving: a destination system, mapping rules, a period of coexistence, reconciliation, and an owner for removing access. Document how customers or internal users would experience the transition. If the product requires proprietary client libraries, inspect how deeply those libraries enter business logic. An adapter can reduce coupling, but its existence does not prove migration will be inexpensive.</p>
+<p>For an internal build, perform the same exercise. The exit risk may be concentrated in undocumented behavior and scarce maintainers rather than a contract. Require a second engineer to operate the service from the documentation. Verify that its data can be exported and restored. Owning the source is valuable, but it does not by itself make a system easy to replace.</p>
+<h2 id="decision-worksheet-and-review-triggers"><a class="h-anchor" href="#decision-worksheet-and-review-triggers" aria-hidden="true" tabindex="-1">#</a>Decision worksheet and review triggers</h2>
+<p>Create a short record with the workflow, mandatory constraints, options tested, operating responsibilities, three-year cost range, unresolved risks, and recommendation. Attach the detailed calculations rather than placing every assumption in the executive summary. Name the person accepting the residual risk. Record why a superficially cheaper option was rejected, such as an unsupported recovery requirement or an unstaffed maintenance obligation.</p>
+<p>Choose triggers that can be observed: subscription usage approaching a pricing tier, loss of a required integration, a material change in data location, or a maintenance burden exceeding the agreed capacity. Schedule a review before the renewal notice deadline, not after it. Revisit an internal build when the market offers a credible replacement or when its differentiating value disappears.</p>
+<p>The practical takeaway is to preserve choice without pretending choice is free. A small adapter, an export test, and a maintained cost model may be sufficient. Building a complete alternative in parallel may cost more than the risk it addresses. Fund the evidence that can change the decision, keep the assumptions visible, and accept that the best answer can change as the workflow and organization evolve.</p>
+<h2 id="sources-and-further-reading"><a class="h-anchor" href="#sources-and-further-reading" aria-hidden="true" tabindex="-1">#</a>Sources and further reading</h2>
+<ul>
+<li><a href="https://adr.github.io/" rel="noopener" target="_blank">Architectural Decision Records · Motivation and definitions</a></li>
+<li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" rel="noopener" target="_blank">AWS · Well-Architected Framework</a></li>
+</ul>
+
+      </div>
+
+<section class="concept-method" aria-labelledby="concept-method-title"><h2 id="concept-method-title">Chart methodology and values</h2><p class="case-notice">Synthetic worked example. These figures illustrate the calculation; they are not customer results or industry benchmarks.</p><p>Synthetic undiscounted costs. Build: 120000 + 3 × 50000 + 20000. Buy: 30000 + 3 × 75000 + 35000. Excludes tax, inflation and benefits.</p><figure style="aspect-ratio:16/9;margin:1rem 0"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" data-article-art="build-vs-buy-framework" role="img" aria-label="Both hypothetical options total 290,000 currency units over three years."><rect x="-1280" y="-720" width="3840" height="2160" fill="#f3f6fa"/><g font-family="Inter, sans-serif"><text x="62" y="76" font-size="34" font-weight="700" fill="#243651" text-anchor="start"><tspan x="62" dy="0">Illustrative three-year ownership cost</tspan></text><text x="62" y="159" font-size="23" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Illustrative inputs · currency units</tspan></text><path d="M390 193V594" stroke="#dce4ed"/><text x="390" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="390" dy="0">0</tspan></text><path d="M608.3333333333334 193V594" stroke="#dce4ed"/><text x="608.3333333333334" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="608.3333333333334" dy="0">100,000</tspan></text><path d="M826.6666666666667 193V594" stroke="#dce4ed"/><text x="826.6666666666667" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="826.6666666666667" dy="0">200,000</tspan></text><path d="M1045 193V594" stroke="#dce4ed"/><text x="1045" y="626" font-size="20" font-weight="400" fill="#243651" text-anchor="middle"><tspan x="1045" dy="0">300,000</tspan></text><text x="352" y="311.5" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Build</tspan></text><rect x="390" y="281.5" width="633.1666666666666" height="44" rx="7" fill="#206c68"/><text x="1036.1666666666665" y="311.5" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="1036.1666666666665" dy="0">290,000</tspan></text><text x="352" y="496.5" font-size="24" font-weight="400" fill="#243651" text-anchor="end"><tspan x="352" dy="0">Buy</tspan></text><rect x="390" y="466.5" width="633.1666666666666" height="44" rx="7" fill="#306cb3"/><text x="1036.1666666666665" y="496.5" font-size="23" font-weight="600" fill="#243651" text-anchor="start"><tspan x="1036.1666666666665" dy="0">290,000</tspan></text><text x="62" y="682" font-size="19" font-weight="400" fill="#64748b" text-anchor="start"><tspan x="62" dy="0">Ajna Consulting Services · Method, assumptions and values accompany the article.</tspan></text></g></svg></figure><div class="explore" data-explore="{&quot;kind&quot;:&quot;values&quot;,&quot;recall&quot;:true,&quot;unit&quot;:&quot;currency units&quot;,&quot;points&quot;:[{&quot;label&quot;:&quot;Build&quot;,&quot;value&quot;:290000},{&quot;label&quot;:&quot;Buy&quot;,&quot;value&quot;:290000}]}" hidden></div><details><summary>Read the chart values</summary><ul><li>Build: <strong>290000 currency units</strong></li><li>Buy: <strong>290000 currency units</strong></li></ul></details><p><a href="/field-guides/examples/build-vs-buy-framework.csv" download>Download these example values (CSV)</a></p></section>
+
+
+<aside class="refs" aria-labelledby="refs-h">
+  <h2 id="refs-h" class="refs-title">References &amp; further reading</h2>
+  <p class="refs-note">Primary documentation, standards and research for the methods discussed here.</p>
+  <ul>
+    <li><a href="https://kafka.apache.org/documentation/" rel="noopener" target="_blank">Apache Kafka documentation</a><span>Partitioning, consumer groups and delivery semantics.</span></li>
+    <li><a href="https://aws.amazon.com/architecture/well-architected/" rel="noopener" target="_blank">AWS Well-Architected Framework</a><span>Pillars and review process.</span></li>
+  </ul>
+</aside>
+<nav class="series-box" aria-label="Study paths">
+    <h2 class="h3">Study this in more depth</h2>
+    <ul class="series-list"><li><a href="/deep-dives/learning/">Engineering learning and feedback <span>· Levels 2–4</span></a></li></ul>
+  </nav>
+
+
+
+      <section class="lane-reading" data-lane-continuation="cloud-finops" aria-labelledby="lane-reading-title" style="--reading-lane-accent:#976229"><h2 id="lane-reading-title" class="h3">Continue in Cloud &amp; FinOps</h2><a class="lane-reading-next" data-lane-next href="/insights/gcp-cost-management/"><strong>GCP Cost Management: Committed Use Discounts, Recommenders, and What Cloud Billing Doesn&#39;t Show You</strong><span class="lane-reading-reason">Continue with finops in another part of this topic.</span><span class="lane-reading-meta">8 min read</span></a><div class="lane-reading-related"><h3 class="h3">Related reading</h3><ul class="lane-reading-list"><li><a data-lane-related href="/insights/finops-chargeback-maturity/"><strong>From Showback to Chargeback: Building a Cloud Cost Ownership Model That Sticks</strong><span class="lane-reading-reason">Another perspective on finops.</span></a></li><li><a data-lane-related href="/insights/finops-anomaly-detection/"><strong>Cloud Cost Anomaly Detection: Catching Runaway Spend Before It Becomes a Bill</strong><span class="lane-reading-reason">Another perspective on finops.</span></a></li></ul></div><a class="lane-reading-index" href="/learn/cloud-finops/">All Cloud &amp; FinOps articles</a></section>
+      <footer class="article-foot">
+        <div class="row" style="gap:.4rem">
+          <a class="chip" href="/topics/engineering-leadership/">Engineering Leadership</a><a class="chip" href="/topics/architecture/">Architecture</a><a class="chip" href="/topics/technology-strategy/">Technology Strategy</a><a class="chip" href="/topics/finops/">FinOps</a><a class="chip" href="/topics/engineering-practice/">Engineering Practice</a>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="writing-promos" aria-label="Promotions" data-ad-slot="article-rail">
+  <p class="promo-label">From our projects</p>
+  <div class="promo-cards">
+    <section class="promo-card promo-techknowen" aria-label="TechKnowen">
+      <p class="promo-name">TechKnowen</p>
+      <p>Practical reading on software, architecture, and engineering.</p>
+      <a class="card-destination" href="https://www.techknowen.com/" rel="noopener">Explore TechKnowen</a>
+    </section>
+    <section class="promo-card promo-ziggle" aria-label="Ziggle">
+      <p class="promo-name">Ziggle</p>
+      <p>A new place to play brain teasers.</p>
+      <a class="card-destination" href="/projects/ziggle/">Ziggle preview</a> <span class="promo-status">Coming soon</span>
+    </section>
+  </div>
+</aside>
+  </div>
+
+  
+
+  <section class="section">
+    <div class="art-wrap"><div class="cta-panel">
+      <h2 class="h2">Working on this in production?</h2>
+      <p class="lede" style="margin-top:.7rem">We do this work directly alongside engineering teams — architecture review, migration, and hands-on enablement.</p>
+      <div class="row" style="margin-top:1.4rem">
+        <a class="btn" href="/contact/">Engage engineering <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/services/">See what we do</a>
+      </div>
+    </div></div>
+  </section>
+</article>
+<div class="read-bar" aria-hidden="true"><span id="readBar"></span></div>
+
+<div class="reader-tools">
+  <button class="icon-btn" id="readerBtn" type="button" aria-expanded="false" aria-controls="readerPanel" title="Reading settings" aria-label="Reading settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="focusBtn" type="button" aria-pressed="false" title="Focus mode" aria-label="Enter focus mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+</div>
+<div class="reader-panel" id="readerPanel" role="dialog" aria-label="Reading settings" hidden>
+  <fieldset><legend>Text size</legend>
+    <div class="seg" data-pref="rsize">
+      <button type="button" data-val="s" aria-pressed="false"><span class="sample s">Aa</span>Small</button><button type="button" data-val="m" aria-pressed="false"><span class="sample ">Aa</span>Default</button><button type="button" data-val="l" aria-pressed="false"><span class="sample l">Aa</span>Large</button><button type="button" data-val="xl" aria-pressed="false"><span class="sample l">Aa</span>Largest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Ground</legend>
+    <div class="seg" data-pref="theme">
+      <button type="button" data-val="light" aria-pressed="false"><span class="swatch light"></span>Light</button><button type="button" data-val="sepia" aria-pressed="false"><span class="swatch sepia"></span>Sepia</button><button type="button" data-val="dark" aria-pressed="false"><span class="swatch dark"></span>Dark</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Column width</legend>
+    <div class="seg" data-pref="rwidth">
+      <button type="button" data-val="s" aria-pressed="false">Narrow</button><button type="button" data-val="m" aria-pressed="false">Default</button><button type="button" data-val="l" aria-pressed="false">Wide</button><button type="button" data-val="xl" aria-pressed="false">Widest</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Typeface</legend>
+    <div class="seg" data-pref="rface">
+      <button type="button" data-val="sans" aria-pressed="false"><span class="sample">Aa</span>Sans</button>
+      <button type="button" data-val="serif" aria-pressed="false"><span class="sample serif">Aa</span>Serif</button>
+    </div>
+  </fieldset>
+  <button class="reader-close btn btn-ghost btn-sm" id="readerClose" type="button">Close settings</button>
+  <button class="reader-reset" id="readerReset" type="button">Reset reading layout</button>
+  <button class="reader-reset" id="clearHistory" type="button">Clear reading history</button>
+  <p class="reader-note">Preferences and reading history are saved only in this browser.</p>
+</div>
+<button class="focus-exit" id="focusExit" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg> Exit focus</button>
+
+<div class="chapter-bar" id="chapterBar">
+  <div class="chapter-where">
+    <b>Build vs Buy: A Framework That Survives Both Vendor Demos and Engineer Pride</b>
+    <span>Cloud &amp; FinOps</span>
+  </div>
+  <span class="chapter-left" id="chapterLeft"></span>
+  <nav class="chapter-step" aria-label="Article navigation">
+    <a href="/insights/finops-chargeback-maturity/" aria-label="Previous: From Showback to Chargeback: Building a Cloud Cost Ownership Model That Sticks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="/insights/gcp-cost-management/" aria-label="Next: GCP Cost Management: Committed Use Discounts, Recommenders, and What Cloud Billing Doesn&#39;t Show You"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </nav>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell-inner">
+    <div class="grid g-4" style="gap:2rem">
+      <div>
+        <a class="brand" href="/" style="color:#fff;margin-bottom:.9rem" aria-label="Ajna Consulting Services — home">
+          <svg class="ajna-mark is-still" viewBox="0 0 100 100" width="52" height="52" aria-hidden="true" focusable="false"><defs><linearGradient id="ftr-b" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="73" y2="27"><stop offset="0" stop-opacity=".15"/><stop offset=".3" stop-opacity=".05"/><stop offset=".45" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#fff" stop-opacity=".1"/><stop offset=".86" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-opacity="0"/><stop offset="1" stop-opacity=".08"/></linearGradient><radialGradient id="ftr-c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient></defs><g class="am-bud"><g><path d="M50 4.4L95.6 50L50 95.6L4.4 50Z" fill="#0B1226"/><g transform="rotate(0 50 50)"><path d="M50 4L96 50H50Z" fill="#D95547"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.07"/></g><g transform="rotate(90 50 50)"><path d="M50 4L96 50H50Z" fill="#E8A347"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.12"/></g><g transform="rotate(180 50 50)"><path d="M50 4L96 50H50Z" fill="#348C72"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#000" fill-opacity="0.05"/></g><g transform="rotate(270 50 50)"><path d="M50 4L96 50H50Z" fill="#3B69C4"/><path d="M50 4L96 50H50Z" fill="url(#ftr-b)"/><path d="M50 4L96 50H50Z" fill="#fff" fill-opacity="0.3"/></g><path d="M50 4.8L50.45 49.55L95.2 50L50.45 50.45L50 95.2L49.55 50.45L4.8 50L49.55 49.55Z" fill-opacity=".3"/><circle cx="50" cy="50" r="6" fill="#0B1226"/><circle cx="50" cy="50" r="6" fill="url(#ftr-c)"/></g></g></svg>
+          <span class="brand-name"><em>Ajna</em><b>Consulting Services</b></span>
+        </a>
+        <p style="font-size:.88rem;line-height:1.65;color:#9fb0d0;max-width:30ch">
+          Specialized engineering partner for enterprise architecture, AI &amp; MLOps, and technical enablement.
+        </p>
+        <div class="social" style="margin-top:1.1rem">
+          <a href="https://www.youtube.com/@TechKnowen" rel="noopener" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></a>
+          <a href="https://techknowen.com" rel="noopener" aria-label="TechKnowen blog"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16v3H4zm0 5h16v13l-8-4-8 4z"/></svg></a>
+          <a href="/feed.xml" aria-label="RSS feed"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3a6.6 6.6 0 0 1 6.6 6.6h3A9.6 9.6 0 0 0 4 10.2zM4 4v3c7.2 0 13 5.8 13 13h3C20 11.2 12.8 4 4 4z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="foot-title">Services</h2>
+        <ul>
+          <li><a href="/services/#architecture">Enterprise architecture</a></li>
+          <li><a href="/services/#ai">AI &amp; MLOps</a></li>
+          <li><a href="/services/#training">Technical enablement</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Insights</h2>
+        <ul>
+          <li><a href="/insights/">All articles</a></li>
+          <li><a href="/field-guides/">Field guides</a></li>
+          <li><a href="/deep-dives/">Deep dives</a></li>
+          <li><a href="/follow/">Follow new writing</a></li>
+          <li><a href="/series/">Series</a></li>
+          <li><a href="/topics/">Topics</a></li>
+          <li><a href="/notes/">Personal notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">Contact</h2>
+        <ul>
+          <li><a href="mailto:info@ajnacs.com">info@ajnacs.com</a></li>
+          <li><a href="/contact/">Start an engagement</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> Ajna Consulting Services. All rights reserved.</span>
+      <span style="display:flex;gap:1.2rem"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=877e1d8e" defer></script>
+<script src="/assets/js/interact.js?v=877e1d8e" defer></script>
+
+<script type="module" src="/assets/js/brand-motion.mjs?v=877e1d8e"></script>
+</body>
+</html>
